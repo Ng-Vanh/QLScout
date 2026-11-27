@@ -1,0 +1,141 @@
+{
+  "_doc": "Java vocabulary: atom -> QL formula over `n` (DataFlow::Node). Only public CodeQL java-all concepts and library APIs. Nothing CVE-specific.",
+  "codeql_language": "java",
+  "pack": "codeql/java-all",
+  "source_exts": [
+    ".java"
+  ],
+  "test_path_markers": [
+    "/test/",
+    "/tests/",
+    "/it/",
+    "/testFixtures/",
+    "Test.java",
+    "Tests.java",
+    "IT.java"
+  ],
+  "imports": [
+    "java",
+    "semmle.code.java.dataflow.DataFlow",
+    "semmle.code.java.dataflow.TaintTracking",
+    "semmle.code.java.dataflow.FlowSources",
+    "semmle.code.java.dataflow.ExternalFlow",
+    "semmle.code.java.controlflow.Guards",
+    "semmle.code.java.controlflow.Dominance",
+    "semmle.code.java.security.SensitiveActions",
+    "semmle.code.java.security.XmlParsers",
+    "semmle.code.java.security.UnsafeDeserializationQuery",
+    "semmle.code.java.security.XSS",
+    "semmle.code.java.security.TemplateInjection",
+    "semmle.code.java.security.SpelInjection",
+    "semmle.code.java.security.OgnlInjection",
+    "semmle.code.java.security.MvelInjection",
+    "semmle.code.java.security.GroovyInjection",
+    "semmle.code.java.security.LogInjection",
+    "semmle.code.java.security.XPath",
+    "semmle.code.java.security.ResponseSplitting",
+    "semmle.code.java.security.LdapInjection",
+    "semmle.code.java.security.JndiInjection"
+  ],
+  "sources": {
+    "remote": "n instanceof RemoteFlowSource",
+    "local": "n.(SourceNode).getThreatModel() = [\"local\", \"commandargs\", \"environment\", \"stdin\", \"properties\"]",
+    "file": "n.(SourceNode).getThreatModel() = \"file\"",
+    "database": "n.(SourceNode).getThreatModel() = \"database\"",
+    "sensitive": "n.asExpr() instanceof SensitiveExpr",
+    "exception-message": "exists(MethodCall c | n.asExpr() = c and c.getMethod().hasName([\"getMessage\", \"getLocalizedMessage\"]) and c.getMethod().getDeclaringType().getASourceSupertype*().hasQualifiedName(\"java.lang\", \"Throwable\"))"
+  },
+  "param_public": "exists(Parameter p | n.asParameter() = p and p.getCallable().fromSource() and p.getCallable().isPublic() and p.getCallable().getDeclaringType().isPublic() and not p.getType() instanceof PrimitiveType and not qsTestFile(p.getFile()))",
+  "sinks": {
+    "path-injection": "qsSinkKind(n, \"path-injection\")",
+    "command-injection": "qsSinkKind(n, \"command-injection\")",
+    "sql-injection": "qsSinkKind(n, \"sql-injection\")",
+    "request-forgery": "qsSinkKind(n, \"request-forgery\")",
+    "url-redirection": "qsSinkKind(n, \"url-redirection\")",
+    "jdbc-url": "qsSinkKind(n, \"jdbc-url\")",
+    "bean-validation": "qsSinkKind(n, \"bean-validation\")",
+    "fragment-injection": "qsSinkKind(n, \"fragment-injection\")",
+    "xss": "n instanceof XssSink",
+    "template-injection": "n instanceof TemplateInjectionSink",
+    "spel-injection": "n instanceof SpelExpressionEvaluationSink",
+    "ognl-injection": "n instanceof OgnlInjectionSink",
+    "mvel-injection": "n instanceof MvelEvaluationSink",
+    "groovy-injection": "n instanceof GroovyInjectionSink",
+    "log-injection": "n instanceof LogInjectionSink",
+    "xpath-injection": "n instanceof XPathInjectionSink",
+    "response-splitting": "n instanceof HeaderSplittingSink",
+    "ldap-injection": "n instanceof LdapInjectionSink",
+    "jndi-injection": "n instanceof JndiInjectionSink",
+    "unsafe-deserialization": "n instanceof UnsafeDeserializationSink",
+    "xxe": "exists(XmlParserCall c | n.asExpr() = c.getSink() and not c.isSafe())"
+  },
+  "extra_sinks": [
+    {
+      "api": "java.lang.ClassLoader.getResource",
+      "arg": 0,
+      "kind": "path-injection",
+      "ref": "JDK: classpath resource lookup by name"
+    },
+    {
+      "api": "java.lang.ClassLoader.getResourceAsStream",
+      "arg": 0,
+      "kind": "path-injection",
+      "ref": "JDK"
+    },
+    {
+      "api": "java.lang.Class.getResource",
+      "arg": 0,
+      "kind": "path-injection",
+      "ref": "JDK"
+    },
+    {
+      "api": "java.lang.Class.getResourceAsStream",
+      "arg": 0,
+      "kind": "path-injection",
+      "ref": "JDK"
+    },
+    {
+      "api": "javax.servlet.ServletContext.getResource",
+      "arg": 0,
+      "kind": "path-injection",
+      "ref": "Servlet API"
+    },
+    {
+      "api": "javax.servlet.ServletContext.getResourceAsStream",
+      "arg": 0,
+      "kind": "path-injection",
+      "ref": "Servlet API"
+    },
+    {
+      "api": "java.lang.System.exit",
+      "arg": 0,
+      "kind": "process-control",
+      "ref": "JDK: terminates the JVM"
+    },
+    {
+      "api": "java.lang.Runtime.halt",
+      "arg": 0,
+      "kind": "process-control",
+      "ref": "JDK"
+    }
+  ],
+  "assert_like": [
+    "isTrue",
+    "state",
+    "checkArgument",
+    "checkState",
+    "validState",
+    "assertTrue",
+    "verify",
+    "require",
+    "requireNonNull",
+    "notNull",
+    "hasText",
+    "isFalse"
+  ],
+  "steps": {
+    "T0": "TaintTracking::localTaintStep(a, b) or TaintTracking::defaultAdditionalTaintStep(a, b, _)",
+    "T1": "qsT1(a, b)",
+    "T2": "qsT2(a, b)"
+  }
+}

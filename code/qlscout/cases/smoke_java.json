@@ -1,0 +1,16 @@
+[
+  {
+    "cve": "CVE-2018-9159",
+    "lang": "java",
+    "repo": "https://github.com/perwendel/spark",
+    "fix_commits": [
+      "030e9d00125cbd1ad759668f85488aba1019c668",
+      "a221a864db28eb736d36041df2fa6eb8839fc5cd",
+      "ce9e11517eca69e58ed4378d1e47a02bd06863cc"
+    ],
+    "buggy_commit": "5316c0d0f057daaf556c3907c20df975f7bf8a8a",
+    "cwe": "CWE-22",
+    "advisory": "In Spark before 2.7.2, a remote attacker can read unintended static files via various representations of absolute or relative pathnames, as demonstrated by file: URLs and directory traversal sequences. NOTE: this product is unrelated to Ignite Realtime Spark.",
+    "split": "smoke"
+  }
+]

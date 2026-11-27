@@ -1,0 +1,77 @@
+[
+  {
+    "cve": "CVE-2024-23334",
+    "repo": "https://github.com/aio-libs/aiohttp",
+    "fix_commits": [
+      "1c335944d6a8b1298baf179b7c0b3069f10c514b"
+    ],
+    "cwe": "CWE-22",
+    "lang": "python",
+    "buggy_commit": "",
+    "advisory": "aiohttp.web.static(follow_symlinks=True) is vulnerable to directory traversal\naiohttp is an asynchronous HTTP client/server framework for asyncio and Python. When using aiohttp as a web server and configuring static routes, it is necessary to specify the root path for static files. Additionally, the option 'follow_symlinks' can be used to determine whether to follow symbolic links outside the static root directory. When 'follow_symlinks' is set to True, there is no validation to check if reading a file is within the root directory. This can lead to directory traversal vulnerabilities, resulting in unauthorized access to arbitrary files on the system, even when symlinks are not present.  Disabling follow_symlinks and using a reverse proxy are encouraged mitigations.  Version 3.9.2 fixes this issue.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2022-24065",
+    "repo": "https://github.com/cookiecutter/cookiecutter",
+    "fix_commits": [
+      "fdffddb31fd2b46344dfa317531ff155e7999f77"
+    ],
+    "cwe": "CWE-77",
+    "lang": "python",
+    "buggy_commit": "",
+    "advisory": "Command Injection\nThe package cookiecutter before 2.1.1 are vulnerable to Command Injection via hg argument injection. When calling the cookiecutter function from Python code with the checkout parameter, it is passed to the hg checkout command in a way that additional flags can be set. The additional flags can be used to perform a command injection.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2023-27586",
+    "repo": "https://github.com/Kozea/CairoSVG",
+    "fix_commits": [
+      "12d31c653c0254fa9d9853f66b04ea46e7397255"
+    ],
+    "cwe": "CWE-918",
+    "lang": "python",
+    "buggy_commit": "",
+    "advisory": "CairoSVG improperly processes SVG files loaded from external resources\nCairoSVG is an SVG converter based on Cairo, a 2D graphics library. Prior to version 2.7.0, Cairo can send requests to external hosts when processing SVG files. A malicious actor could send a specially crafted SVG file that allows them to perform a server-side request forgery or denial of service. Version 2.7.0 disables CairoSVG's ability to access other files online by default.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2022-24439",
+    "repo": "https://github.com/gitpython-developers/GitPython",
+    "fix_commits": [
+      "2625ed9fc074091c531c27ffcba7902771130261",
+      "e6108c7997f5c8f7361b982959518e982b973230"
+    ],
+    "cwe": "CWE-94",
+    "notes": "OSV lists the release commit 141cd651; the fix commits of PR #1521 are used instead (from git log).",
+    "lang": "python",
+    "buggy_commit": "",
+    "advisory": "Remote Code Execution (RCE)\nAll versions of package gitpython are vulnerable to Remote Code Execution (RCE) due to improper user input validation, which makes it possible to inject a maliciously crafted remote URL into the clone command. Exploiting this vulnerability is possible because the library makes external calls to git without sufficient sanitization of input arguments.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2023-0297",
+    "repo": "https://github.com/pyload/pyload",
+    "fix_commits": [
+      "7d73ba7919e594d783b3411d7ddb87885aea782d"
+    ],
+    "cwe": "CWE-94",
+    "lang": "python",
+    "buggy_commit": "",
+    "advisory": "Code Injection in pyload/pyload\nCode Injection in GitHub repository pyload/pyload prior to 0.5.0b3.dev31.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2022-34265",
+    "repo": "https://github.com/django/django",
+    "fix_commits": [
+      "54eb8a374d5d98594b264e8ec22337819b37443c"
+    ],
+    "cwe": "CWE-89",
+    "lang": "python",
+    "buggy_commit": "",
+    "advisory": "An issue was discovered in Django 3.2 before 3.2.14 and 4.0 before 4.0.6. The Trunc() and Extract() database functions are subject to SQL injection if untrusted data is used as a kind/lookup_name value. Applications that constrain the lookup name and kind choice to a known safe list are unaffected.",
+    "split": "dev",
+    "notes": "OSV lists the release commit caad462f (version bump only); the main-branch fix commit is used instead (from git log)."
+  }
+]

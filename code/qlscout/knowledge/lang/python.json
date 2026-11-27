@@ -1,0 +1,83 @@
+{
+  "_doc": "Python vocabulary: atom -> QL formula over `n`. Sinks come from the Sink classes of the standard queries (Customizations) and Concepts.",
+  "codeql_language": "python",
+  "pack": "codeql/python-all",
+  "source_exts": [
+    ".py"
+  ],
+  "test_path_markers": [
+    "/test/",
+    "/tests/",
+    "/testing/",
+    "test_",
+    "_test.py",
+    "conftest.py",
+    "/docs/",
+    "/examples/"
+  ],
+  "imports": [
+    "python",
+    "semmle.python.dataflow.new.DataFlow",
+    "semmle.python.dataflow.new.TaintTracking",
+    "semmle.python.dataflow.new.RemoteFlowSources",
+    "semmle.python.Concepts",
+    "semmle.python.ApiGraphs",
+    "semmle.python.dataflow.new.internal.DataFlowDispatch as QsDispatch",
+    "semmle.python.dataflow.new.SensitiveDataSources",
+    "semmle.python.security.dataflow.PathInjectionCustomizations",
+    "semmle.python.security.dataflow.CommandInjectionCustomizations",
+    "semmle.python.security.dataflow.UnsafeShellCommandConstructionCustomizations",
+    "semmle.python.security.dataflow.SqlInjectionCustomizations",
+    "semmle.python.security.dataflow.CodeInjectionCustomizations",
+    "semmle.python.security.dataflow.UnsafeDeserializationCustomizations",
+    "semmle.python.security.dataflow.ServerSideRequestForgeryCustomizations",
+    "semmle.python.security.dataflow.XxeCustomizations",
+    "semmle.python.security.dataflow.LogInjectionCustomizations",
+    "semmle.python.security.dataflow.CleartextLoggingCustomizations",
+    "semmle.python.security.dataflow.ReflectedXSSCustomizations",
+    "semmle.python.security.dataflow.UrlRedirectCustomizations",
+    "semmle.python.security.dataflow.TemplateInjectionCustomizations",
+    "semmle.python.security.dataflow.TarSlipCustomizations",
+    "semmle.python.security.dataflow.LdapInjectionCustomizations",
+    "semmle.python.security.dataflow.XpathInjectionCustomizations",
+    "semmle.python.security.dataflow.NoSqlInjectionCustomizations",
+    "semmle.python.security.dataflow.HttpHeaderInjectionCustomizations"
+  ],
+  "sources": {
+    "remote": "n instanceof RemoteFlowSource",
+    "local": "n.(ThreatModelSource).getThreatModel() = [\"local\", \"commandargs\", \"environment\", \"stdin\"]",
+    "file": "n.(ThreatModelSource).getThreatModel() = \"file\"",
+    "database": "n.(ThreatModelSource).getThreatModel() = \"database\"",
+    "sensitive": "n instanceof SensitiveDataSource",
+    "exception-message": "exists(DataFlow::AttrRead r | n = r and r.getAttributeName() = [\"message\", \"args\"])",
+    "library-input": "n instanceof UnsafeShellCommandConstruction::Source"
+  },
+  "param_public": "exists(Function f, int i | n.(DataFlow::ParameterNode).getParameter() = f.getArg(i) and not f.getName().matches(\"\\\\_%\") and exists(f.getLocation().getFile().getRelativePath()) and not qsTestFile(f.getLocation().getFile()))",
+  "sinks": {
+    "path-injection": "n instanceof PathInjection::Sink",
+    "command-injection": "n instanceof CommandInjection::Sink or n instanceof UnsafeShellCommandConstruction::Sink",
+    "sql-injection": "n instanceof SqlInjection::Sink",
+    "code-injection": "n instanceof CodeInjection::Sink",
+    "unsafe-deserialization": "n instanceof UnsafeDeserialization::Sink",
+    "request-forgery": "n instanceof ServerSideRequestForgery::Sink",
+    "xxe": "n instanceof Xxe::Sink",
+    "log-injection": "n instanceof LogInjection::Sink",
+    "cleartext-logging": "n instanceof CleartextLogging::Sink",
+    "xss": "n instanceof ReflectedXss::Sink",
+    "url-redirection": "n instanceof UrlRedirect::Sink",
+    "template-injection": "n instanceof TemplateInjection::Sink",
+    "tar-slip": "n instanceof TarSlip::Sink",
+    "ldap-injection": "n instanceof LdapInjection::DnSink or n instanceof LdapInjection::FilterSink",
+    "xpath-injection": "n instanceof XpathInjection::Sink",
+    "nosql-injection": "n instanceof NoSqlInjection::StringSink or n instanceof NoSqlInjection::DictSink",
+    "response-splitting": "n instanceof HttpHeaderInjection::Sink",
+    "process-control": "n = API::moduleImport([\"os\", \"sys\"]).getMember([\"_exit\", \"exit\", \"abort\"]).getACall().getArg(0)"
+  },
+  "extra_sinks": [],
+  "assert_like": [],
+  "steps": {
+    "T0": "TaintTracking::defaultAdditionalTaintStep(a, b, _)",
+    "T1": "qsT1(a, b)",
+    "T2": "qsT2(a, b)"
+  }
+}

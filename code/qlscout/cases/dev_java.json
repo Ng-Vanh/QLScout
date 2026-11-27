@@ -1,0 +1,172 @@
+[
+  {
+    "cve": "CVE-2016-9177",
+    "lang": "java",
+    "repo": "https://github.com/perwendel/spark",
+    "fix_commits": [
+      "efcb46c710e3f56805b9257a63d1306882f4faf9"
+    ],
+    "buggy_commit": "ce57dfb949ed183405f75dee8cf3262b45c9b3b5",
+    "cwe": "CWE-22",
+    "advisory": "Directory traversal vulnerability in Spark 2.5 allows remote attackers to read arbitrary files via a .. (dot dot) in the URI.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2018-1000850",
+    "lang": "java",
+    "repo": "https://github.com/square/retrofit",
+    "fix_commits": [
+      "b9a7f6ad72073ddd40254c0058710e87a073047d"
+    ],
+    "buggy_commit": "7158698314daa138e993fac6a590ed19d78a8599",
+    "cwe": "CWE-22",
+    "advisory": "Square Retrofit version versions from (including) 2.0 and 2.5.0 (excluding) contains a Directory Traversal vulnerability in RequestBuilder class, method addPathParameter that can result in By manipulating the URL an attacker could add or delete resources otherwise unavailable to her.. This attack appear to be exploitable via An attacker should have access to an encoded path parameter on POST, PUT or DELETE request.. This vulnerability appears to have been fixed in 2.5.0 and later.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2018-1002202",
+    "lang": "java",
+    "repo": "https://github.com/iris-sast/zip4j",
+    "fix_commits": [
+      "59aeea594ff885e06c25751dc6334dfea1bed8c6"
+    ],
+    "buggy_commit": "d87ffa2d64ffb3a0a1cf0c7a69c7b19d7015bfde",
+    "cwe": "CWE-22",
+    "advisory": "",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2022-25173",
+    "lang": "java",
+    "repo": "https://github.com/jenkinsci/workflow-cps-plugin",
+    "fix_commits": [
+      "f7ae7b75a457976853539bff1db52373b85fdb85"
+    ],
+    "buggy_commit": "6ed3b5b01ff16dc4f6f9f4b209dbc21394b13913",
+    "cwe": "CWE-78",
+    "advisory": "Jenkins Pipeline: Groovy Plugin 2648.va9433432b33c and earlier uses the same checkout directories for distinct SCMs when reading the script file (typically Jenkinsfile) for Pipelines, allowing attackers with Item/Configure permission to invoke arbitrary OS commands on the controller through crafted SCM contents.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2021-41269",
+    "lang": "java",
+    "repo": "https://github.com/jmrozanec/cron-utils",
+    "fix_commits": [
+      "cfd2880f80e62ea74b92fa83474c2aabdb9899da",
+      "d6707503ec2f20947f79e38f861dba93b39df9da"
+    ],
+    "buggy_commit": "34493c66edb490396202edad66c5f8cc5717d494",
+    "cwe": "CWE-94",
+    "advisory": "cron-utils is a Java library to define, parse, validate, migrate crons as well as get human readable descriptions for them. In affected versions A template Injection was identified in cron-utils enabling attackers to inject arbitrary Java EL expressions, leading to unauthenticated Remote Code Execution (RCE) vulnerability. Versions up to 9.1.2 are susceptible to this vulnerability. Please note, that only projects using the @Cron annotation to validate untrusted Cron expressions are affected. The issue was patched and a new version was released. Please upgrade to version 9.1.6. There are no known workarounds known.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2022-4963",
+    "lang": "java",
+    "repo": "https://github.com/folio-org/spring-module-core",
+    "fix_commits": [
+      "d374a5f77e6b58e36f0e0e4419be18b95edcd7ff"
+    ],
+    "buggy_commit": "e93b5ddd3022b81abf8ae81da8d3a740186f456e",
+    "cwe": "CWE-89",
+    "advisory": "Folio Spring Module Core Schema Name HibernateSchemaService.java dropSchema sql injection\nA vulnerability was found in Folio Spring Module Core up to 1.1.5. It has been rated as critical. Affected by this issue is the function dropSchema of the file tenant/src/main/java/org/folio/spring/tenant/hibernate/HibernateSchemaService.java of the component Schema Name Handler. The manipulation leads to sql injection. Upgrading to version 2.0.0 is able to address this issue. The name of the patch is d374a5f77e6b58e36f0e0e4419be18b95edcd7ff. It is recommended to upgrade the affected component. The identifier of this vulnerability is VDB-257516.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2022-45206",
+    "lang": "java",
+    "repo": "https://github.com/jeecgboot/JeecgBoot",
+    "fix_commits": [
+      "f18ced524c9ec13e876bfb74785a1b112cc8b6bb"
+    ],
+    "buggy_commit": "d34614c4224ec1af69d0d81329d84fe98e11f694",
+    "cwe": "CWE-89",
+    "advisory": "Jeecg-boot v3.4.3 was discovered to contain a SQL injection vulnerability via the component /sys/duplicate/check.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2025-27526",
+    "lang": "java",
+    "repo": "https://github.com/apache/inlong",
+    "fix_commits": [
+      "48c2f5cad4a92be2c3561174d70cdbc91a2d2626"
+    ],
+    "buggy_commit": "9d36b2338c1b7b3f151582eb447d9b6af2abbfe7",
+    "cwe": "CWE-502",
+    "advisory": "",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2025-52888",
+    "lang": "java",
+    "repo": "https://github.com/allure-framework/allure2",
+    "fix_commits": [
+      "cbcb33719851ff70adce85d38e15d20fc58d4eb7"
+    ],
+    "buggy_commit": "eaa87ff7d93e79074f7a1d785740bd3fed2f89fd",
+    "cwe": "CWE-611",
+    "advisory": "Allure 2's xunit-xml-plugin Vulnerable to Improper XXE Restriction\nAllure 2 is the version 2.x branch of Allure Report, a multi-language test reporting tool. A critical XML External Entity (XXE) vulnerability exists in the xunit-xml-plugin used by Allure 2 prior to version 2.34.1. The plugin fails to securely configure the XML parser (`DocumentBuilderFactory`) and allows external entity expansion when processing test result .xml files. This allows attackers to read arbitrary files from the file system and potentially trigger server-side request forgery (SSRF). Version 2.34.1 contains a patch for the issue.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2025-22233",
+    "lang": "java",
+    "repo": "https://github.com/spring-projects/spring-framework",
+    "fix_commits": [
+      "edfcc6ffb188e4614ec9b212e3208b666981851c"
+    ],
+    "buggy_commit": "f93132b11ef6aa5718d20a05846828659c082fe8",
+    "cwe": "CWE-20",
+    "advisory": "CVE-2024-38820 ensured Locale-independent, lowercase conversion for both the configured disallowedFields patterns and for request parameter names. However, there are still cases where it is possible to bypass the disallowedFields checks.\n\nAffected Spring Products and Versions\n\nSpring Framework:\n  *  6.2.0 - 6.2.6\n\n  *  6.1.0 - 6.1.19\n\n  *  6.0.0 - 6.0.27\n\n  *  5.3.0 - 5.3.42\n  *  Older, unsupported versions are also affected\n\n\n\nMitigation\n\nUsers of affected versions should upgrade to the corresponding fixed version.\n\nAffected version(s)Fix Version\u00a0Availability\u00a06.2.x\n 6.2.7\nOSS6.1.x\n 6.1.20\nOSS6.0.x\n 6.0.28\n Commercial https://enterprise.spring.io/ 5.3.x\n 5.3.43\n Commercial https://enterprise.spring.io/ \nNo further mitigation steps are necessary.\n\n\nGenerally, we recommend using a dedicated model object with properties only for data binding, or using constructor binding since constructor arguments explicitly declare what to bind together with turning off setter binding through the declarativeBinding flag. See the Model Design section in the reference documentation.\n\nFor setting binding, prefer the use of allowedFields (an explicit list) over disallowedFields.\n\nCredit\n\nThis issue was responsibly reported by the TERASOLUNA Framework Development Team from NTT DATA Group Corporation.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2025-48955",
+    "lang": "java",
+    "repo": "https://github.com/Erudika/para",
+    "fix_commits": [
+      "1e8a89558542854bb0683ab234c4429ad93b0835"
+    ],
+    "buggy_commit": "a48d3dff85e6d36402c2f6eea14f371acfcdbbf7",
+    "cwe": "CWE-532",
+    "advisory": "Para Server Logs Sensitive Information\nPara is a multitenant backend server/framework for object persistence and retrieval. A vulnerability that exists in versions prior to 1.50.8 exposes both access and secret keys in logs without redaction. These credentials are later reused in variable assignments for persistence but do not require logging for debugging or system health purposes. Version 1.50.8 fixes the issue.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2014-3576",
+    "lang": "java",
+    "repo": "https://github.com/apache/activemq",
+    "fix_commits": [
+      "00921f22ff9a8792d7663ef8fadd4823402a6324"
+    ],
+    "buggy_commit": "4ba1a1689f33d81bd2349a2bb8c66f0c95b04d1d",
+    "cwe": "CWE-264",
+    "advisory": "The processControlCommand function in broker/TransportConnection.java in Apache ActiveMQ before 5.11.0 allows remote attackers to cause a denial of service (shutdown) via a shutdown command.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2016-5394",
+    "lang": "java",
+    "repo": "https://github.com/apache/sling-org-apache-sling-xss",
+    "fix_commits": [
+      "de32b144ad2be3367559f6184d560db42a220529"
+    ],
+    "buggy_commit": "e23ca68878dd6504066015601b6b76e8fe19b752",
+    "cwe": "CWE-79",
+    "advisory": "",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2018-11762",
+    "lang": "java",
+    "repo": "https://github.com/apache/tika",
+    "fix_commits": [
+      "a09d853dbed712f644e274b497cce254f3189d57",
+      "5c78eb78893fa077a4e58be4484eab4717667d52"
+    ],
+    "buggy_commit": "38ff2a986af24ee255f1f91d654ea402f4016696",
+    "cwe": "CWE-22",
+    "advisory": "In Apache Tika 0.9 to 1.18, in a rare edge case where a user does not specify an extract directory on the commandline (--extract-dir=) and the input file has an embedded file with an absolute path, such as \"C:/evil.bat\", tika-app would overwrite that file.",
+    "split": "dev"
+  }
+]

@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qlscout"
+version = "0.1.0"
+description = "Verified synthesis of CodeQL taint queries from security fixes by residual-guided search"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+qlscout = "qlscout.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["qlscout*"]
+
+[tool.setuptools.package-data]
+qlscout = ["*.json", "knowledge/**/*.json", "knowledge/*.json", "prompts/*.md", "agents/*.json",
+           "cases/*.json", "cases/*.txt", "experiments/data/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

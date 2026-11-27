@@ -1,0 +1,284 @@
+{
+  "_doc": "Bug classes (K1). sink_kinds use a vocabulary shared across languages; a kind missing from a language's lang/*.json is ignored for that language. neighbors: related classes the Debugger may widen to when the CWE label is wrong.",
+  "classes": {
+    "path-traversal": {
+      "cwes": [
+        "CWE-22",
+        "CWE-23",
+        "CWE-36",
+        "CWE-73",
+        "CWE-59",
+        "CWE-426"
+      ],
+      "sink_kinds": [
+        "path-injection",
+        "tar-slip"
+      ],
+      "sources": [
+        "remote",
+        "file",
+        "local"
+      ],
+      "neighbors": [
+        "request-forgery",
+        "url-redirection"
+      ],
+      "note": "Attacker-controlled path reaches a file operation. Safe only if the path is canonicalized (canonical path / realpath) BEFORE the prefix check; checking before canonicalization is insufficient. Typical sources: request parameters, archive entry names, parameters of a library's public API."
+    },
+    "command-injection": {
+      "cwes": [
+        "CWE-78",
+        "CWE-77",
+        "CWE-88"
+      ],
+      "sink_kinds": [
+        "command-injection"
+      ],
+      "sources": [
+        "remote",
+        "local",
+        "file"
+      ],
+      "neighbors": [
+        "code-injection",
+        "path-traversal"
+      ],
+      "note": "External data reaches an OS command. Safe when arguments are passed as an array (no shell), options starting with '-' are rejected (argument injection), or values are properly escaped."
+    },
+    "code-injection": {
+      "cwes": [
+        "CWE-94",
+        "CWE-95",
+        "CWE-917",
+        "CWE-1336",
+        "CWE-913"
+      ],
+      "sink_kinds": [
+        "code-injection",
+        "template-injection",
+        "spel-injection",
+        "ognl-injection",
+        "mvel-injection",
+        "groovy-injection",
+        "bean-validation",
+        "jndi-injection"
+      ],
+      "sources": [
+        "remote",
+        "exception-message",
+        "file",
+        "local"
+      ],
+      "neighbors": [
+        "unsafe-deserialization",
+        "command-injection"
+      ],
+      "note": "External data is evaluated as code or an expression (EL, SpEL, OGNL, templates, eval). An error message that embeds input may also be evaluated (bean validation)."
+    },
+    "sql-injection": {
+      "cwes": [
+        "CWE-89",
+        "CWE-943"
+      ],
+      "sink_kinds": [
+        "sql-injection",
+        "nosql-injection"
+      ],
+      "sources": [
+        "remote",
+        "local"
+      ],
+      "neighbors": [
+        "code-injection"
+      ],
+      "note": "SQL text built from input. Safe with bound parameters (prepared statements) or an identifier allowlist."
+    },
+    "xss": {
+      "cwes": [
+        "CWE-79",
+        "CWE-80",
+        "CWE-83"
+      ],
+      "sink_kinds": [
+        "xss",
+        "html-injection",
+        "js-injection"
+      ],
+      "sources": [
+        "remote",
+        "database",
+        "file"
+      ],
+      "neighbors": [
+        "url-redirection",
+        "response-splitting"
+      ],
+      "note": "Input written to HTML/JS without context-appropriate encoding."
+    },
+    "xxe": {
+      "cwes": [
+        "CWE-611",
+        "CWE-776",
+        "CWE-827"
+      ],
+      "sink_kinds": [
+        "xxe"
+      ],
+      "sources": [
+        "remote",
+        "file",
+        "local"
+      ],
+      "neighbors": [
+        "request-forgery"
+      ],
+      "note": "XML parser resolves external entities/DTDs. Safe when DTDs/external entities are disabled or a safe entity resolver is installed before parsing."
+    },
+    "unsafe-deserialization": {
+      "cwes": [
+        "CWE-502"
+      ],
+      "sink_kinds": [
+        "unsafe-deserialization",
+        "jdbc-url",
+        "jndi-injection"
+      ],
+      "sources": [
+        "remote",
+        "file",
+        "local"
+      ],
+      "neighbors": [
+        "code-injection"
+      ],
+      "note": "External data is deserialized into arbitrary objects (including via JDBC URL or JNDI parameters). Safe with a type allowlist or by rejecting dangerous parameters."
+    },
+    "request-forgery": {
+      "cwes": [
+        "CWE-918"
+      ],
+      "sink_kinds": [
+        "request-forgery"
+      ],
+      "sources": [
+        "remote",
+        "file"
+      ],
+      "neighbors": [
+        "path-traversal",
+        "url-redirection"
+      ],
+      "note": "Input controls the target of a server- or client-side request (host, URL path)."
+    },
+    "url-redirection": {
+      "cwes": [
+        "CWE-601"
+      ],
+      "sink_kinds": [
+        "url-redirection"
+      ],
+      "sources": [
+        "remote"
+      ],
+      "neighbors": [
+        "xss"
+      ],
+      "note": "Redirect to a URL controlled by input."
+    },
+    "response-splitting": {
+      "cwes": [
+        "CWE-113",
+        "CWE-93"
+      ],
+      "sink_kinds": [
+        "response-splitting"
+      ],
+      "sources": [
+        "remote"
+      ],
+      "neighbors": [
+        "xss"
+      ],
+      "note": "CR/LF characters in HTTP headers."
+    },
+    "information-exposure": {
+      "cwes": [
+        "CWE-200",
+        "CWE-532",
+        "CWE-312",
+        "CWE-522",
+        "CWE-668",
+        "CWE-209"
+      ],
+      "sink_kinds": [
+        "log-injection",
+        "cleartext-logging"
+      ],
+      "sources": [
+        "sensitive"
+      ],
+      "neighbors": [],
+      "note": "Sensitive data (passwords, keys, secrets) reaches logs or output. The source is sensitive data, not attacker input."
+    },
+    "log-injection": {
+      "cwes": [
+        "CWE-117"
+      ],
+      "sink_kinds": [
+        "log-injection"
+      ],
+      "sources": [
+        "remote"
+      ],
+      "neighbors": [
+        "information-exposure"
+      ],
+      "note": "Unsanitized input written to logs."
+    },
+    "ldap-injection": {
+      "cwes": [
+        "CWE-90"
+      ],
+      "sink_kinds": [
+        "ldap-injection"
+      ],
+      "sources": [
+        "remote"
+      ],
+      "neighbors": [],
+      "note": "Input in LDAP queries."
+    },
+    "xpath-injection": {
+      "cwes": [
+        "CWE-643"
+      ],
+      "sink_kinds": [
+        "xpath-injection"
+      ],
+      "sources": [
+        "remote"
+      ],
+      "neighbors": [],
+      "note": "Input in XPath expressions."
+    },
+    "process-control": {
+      "cwes": [
+        "CWE-264",
+        "CWE-284",
+        "CWE-306",
+        "CWE-862",
+        "CWE-863",
+        "CWE-285",
+        "CWE-287"
+      ],
+      "sink_kinds": [
+        "process-control"
+      ],
+      "sources": [
+        "remote"
+      ],
+      "neighbors": [],
+      "note": "Authorization/authentication flaws. Usually NOT expressible as taint (the flaw is in a control condition, not a data flow). Only some cases have a dangerous operation fed by external data."
+    }
+  }
+}

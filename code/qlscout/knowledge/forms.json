@@ -1,0 +1,69 @@
+{
+  "_doc": "Hypothesis language. Primitives are monotone node/call predicates that every adapter defines in its QL library under the same name; forms are derivations over them. A form is used only after FormRegistry.admit() accepts it (C1-C6). Built-in forms are rendered by the adapter and listed here for their level and order. Primitives never depend on Delta (changed lines), so that final queries stay portable; restriction to the changed region comes from grounding.",
+  "primitives": {
+    "callTo":             {"type": "Call", "args": ["string"],          "ql": "qsCalleeName({out}) = {0}"},
+    "callUnder":          {"type": "Call", "args": ["string"],          "ql": "qsCalleeName({out}).matches({0} + \".%\")"},
+    "atModuleLevel":      {"type": "Call", "args": ["Call"],            "ql": "qsCallAtModuleLevel({out})", "filter": true},
+    "argOf":              {"type": "Node", "args": ["Call", "int"],     "ql": "qsArgNode({0}, {1}, {out})"},
+    "operandOf":          {"type": "Node", "args": ["Call"],            "ql": "qsOperandNode({0}, {out})"},
+    "retOf":              {"type": "Node", "args": ["Call"],            "ql": "{out}.asExpr() = {0}"},
+    "guardedBy":          {"type": "Node", "args": ["Call", "string"],  "ql": "qsGuardedByCall({0}, {1}, {out})"},
+    "whenExists":         {"type": "Cond", "args": ["Call"],            "ql": "any()"},
+    "fieldCallArg":       {"type": "Node", "args": ["string"],          "ql": "qsFieldCallArg({out}, {0})"},
+    "fieldWrittenIn":     {"type": "Cond", "args": ["string", "string"], "ql": "qsFieldWrittenIn({0}, {1})"},
+    "fieldReadFromParam": {"type": "Node", "args": ["string", "int"],   "ql": "qsFieldOfParam({out}, {0}, {1})"}
+  },
+  "combinators": ["union", "inter"],
+  "builtin": {
+    "threat":          {"slot": "src", "level": 1, "order": "none"},
+    "mad":             {"slot": "src", "level": 1, "order": "none"},
+    "param_public":    {"slot": "src", "level": 1, "order": "none"},
+    "api_return":      {"slot": "src", "level": 1, "order": "none"},
+    "param_of":        {"slot": "src", "level": 1, "order": "none"},
+    "callable_return": {"slot": "src", "level": 1, "order": "none"},
+    "kind":            {"slot": "snk", "level": 1, "order": "none"},
+    "api_arg":         {"slot": "snk", "level": 1, "order": "none"},
+    "callable_arg":    {"slot": "snk", "level": 1, "order": "none"},
+    "check":           {"slot": "bar", "level": 1, "order": "subset:ops,consts"},
+    "config":          {"slot": "bar", "level": 1, "order": "none"},
+    "transform":       {"slot": "bar", "level": 1, "order": "none"}
+  },
+  "forms": {
+    "validator_call": {
+      "slot": "bar", "level": 2, "order": "none",
+      "doc": "Uses of a value passed to a call of a validator, controlled by the call's result (mode true/false) or dominated by the call (mode call). Discriminates only when the fix ADDS the call; when the fix changes the validator's body, the frontier offers check atoms at calls of the changed callable instead (delta_checks).",
+      "params": {"callable": "string", "mode": "string"},
+      "def": ["guardedBy", ["callTo", "$callable"], "$mode"],
+      "ground": {"table": "delta", "side": "both", "bind": {"callable": 0}, "enum": {"mode": ["true", "false", "call"]}},
+      "repo_params": ["callable"],
+      "residuals": ["R2", "R3"]
+    },
+    "global_config": {
+      "slot": "bar", "level": 2, "order": "none",
+      "doc": "Operands of every call into a library once a module-level (or static) configuration call of that library exists in the program.",
+      "params": {"api": "string", "lib": "string"},
+      "def": ["inter", ["operandOf", ["callUnder", "$lib"]], ["whenExists", ["atModuleLevel", ["callTo", "$api"]]]],
+      "ground": {"table": "module_calls", "side": "new", "bind": {"api": 0}, "derive": {"lib": ["first_segment", "api"]}},
+      "repo_params": [],
+      "residuals": ["R3"]
+    },
+    "field_write": {
+      "slot": "bar", "level": 2, "order": "none",
+      "doc": "Arguments of calls through a field (strategy object) once a given callable assigns that field.",
+      "params": {"field": "string", "writer": "string"},
+      "def": ["inter", ["fieldCallArg", "$field"], ["fieldWrittenIn", "$field", "$writer"]],
+      "ground": {"table": "field_writes", "side": "new", "bind": {"field": 0, "writer": 1}},
+      "repo_params": ["writer"],
+      "residuals": ["R3"]
+    },
+    "field_of": {
+      "slot": "src", "level": 2, "order": "none",
+      "doc": "Reads of a field that a constructor assigns from its parameter: carries taint stored in the object into the other methods of its class.",
+      "params": {"init": "string", "arg": "int"},
+      "def": ["fieldReadFromParam", "$init", "$arg"],
+      "ground": {"table": "field_inits", "side": "old", "bind": {"init": 0, "arg": 1}},
+      "repo_params": ["init"],
+      "residuals": ["R2", "R2f"]
+    }
+  }
+}

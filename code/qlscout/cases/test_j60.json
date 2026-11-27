@@ -1,0 +1,797 @@
+[
+  {
+    "cve": "CVE-2011-4367",
+    "lang": "java",
+    "repo": "https://github.com/apache/myfaces",
+    "fix_commits": [
+      "236cd211327c557825c7fce091bcc68f57a88e8e",
+      "99ef1250ca3e28213e85eac14817e1ff93fc9e6a",
+      "c07c3bf93ad0e0cf530ddece0642783f1553ad89",
+      "9e7e996a4ef83c4d8e673ee6e4431348e598e031",
+      "b9b2e00bb53d3eb435256c5a140b83f7d6251b55"
+    ],
+    "buggy_commit": "bedac49daffc3cb792fa19884620af01ab5a01ab",
+    "cwe": "CWE-22",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2017-1000487",
+    "lang": "java",
+    "repo": "https://github.com/codehaus-plexus/plexus-utils",
+    "fix_commits": [
+      "b38a1b3a4352303e4312b2bb601a0d7ec6e28f41"
+    ],
+    "buggy_commit": "3b271b43f9e5021b4232fc2ffdfb4e469c7f8685",
+    "cwe": "CWE-78",
+    "advisory": "Plexus-utils before 3.0.16 is vulnerable to command injection because it does not correctly process the contents of double quoted strings.",
+    "split": "test",
+    "published": "2018-01-03"
+  },
+  {
+    "cve": "CVE-2018-1047",
+    "lang": "java",
+    "repo": "https://github.com/wildfly/wildfly",
+    "fix_commits": [
+      "735c77ce8b3bab6aa5072fb8575dc96db52d01ab",
+      "21c358acf0b06f38ec46034404c7a3d0bbbc132d",
+      "9ff55ed2da845a6f604b2edd1bc3bd311f1b776c"
+    ],
+    "buggy_commit": "4fd7bffaf2ee73201910684f2674aa1bced7fe81",
+    "cwe": "CWE-22",
+    "advisory": "A flaw was found in Wildfly 9.x. A path traversal vulnerability through the org.wildfly.extension.undertow.deployment.ServletResourceManager.getResource method could lead to information disclosure of arbitrary local files.",
+    "split": "test",
+    "published": "2018-01-24"
+  },
+  {
+    "cve": "CVE-2018-12036",
+    "lang": "java",
+    "repo": "https://github.com/jeremylong/DependencyCheck",
+    "fix_commits": [
+      "c106ca919aa343b95cca0ffff0a0b5dc20b2baf7"
+    ],
+    "buggy_commit": "c3b5b3c0d7fe7283b4cd421149d6fb620476f67d",
+    "cwe": "CWE-22",
+    "advisory": "OWASP Dependency-Check before 3.2.0 allows attackers to write to arbitrary files via a crafted archive that holds directory traversal filenames.",
+    "split": "test",
+    "published": "2018-06-07"
+  },
+  {
+    "cve": "CVE-2018-12542",
+    "lang": "java",
+    "repo": "https://github.com/vert-x3/vertx-web",
+    "fix_commits": [
+      "57a65dce6f4c5aa5e3ce7288685e7f3447eb8f3b"
+    ],
+    "buggy_commit": "3fe3873cc28b4d833c90f8989ff797a7b463da2c",
+    "cwe": "CWE-22",
+    "advisory": "In version from 3.0.0 to 3.5.3 of Eclipse Vert.x, the StaticHandler uses external input to construct a pathname that should be within a restricted directory, but it does not properly neutralize '\\' (forward slashes) sequences that can resolve to a location that is outside of that directory when running on Windows Operating Systems.",
+    "split": "test",
+    "published": "2018-10-10"
+  },
+  {
+    "cve": "CVE-2019-0222",
+    "lang": "java",
+    "repo": "https://github.com/apache/activemq",
+    "fix_commits": [
+      "98b9f2e2839da6ccff53260571b0e3a43aeb4285",
+      "f78c0962ffb46fae3397eed6b7ec1e6e15045031"
+    ],
+    "buggy_commit": "bcad7e1f6a6dd078d87787a03b56560e995ef773",
+    "cwe": "CWE-94",
+    "advisory": "In Apache ActiveMQ 5.0.0 - 5.15.8, unmarshalling corrupt MQTT frame can lead to broker Out of Memory exception making it unresponsive.",
+    "split": "test",
+    "published": "2019-03-28"
+  },
+  {
+    "cve": "CVE-2019-10076",
+    "lang": "java",
+    "repo": "https://github.com/apache/jspwiki",
+    "fix_commits": [
+      "60a9cb84ce36a0392fa5a01afcf28c11857c2f9e"
+    ],
+    "buggy_commit": "2ea7973c1c7fdf2771a9743dbc8ecb27c9bb162d",
+    "cwe": "CWE-79",
+    "advisory": "A carefully crafted malicious attachment could trigger an XSS vulnerability on Apache JSPWiki 2.9.0 to 2.11.0.M3, which could lead to session hijacking.",
+    "split": "test",
+    "published": "2019-05-20"
+  },
+  {
+    "cve": "CVE-2019-10219",
+    "lang": "java",
+    "repo": "https://github.com/hibernate/hibernate-validator",
+    "fix_commits": [
+      "124b7dd6d9a4ad24d4d49f74701f05a13e56ceee",
+      "20d729548511ac5cff6fd459f93de137195420fe"
+    ],
+    "buggy_commit": "7694cff9ed6325006382390c9bb2d8e4f3efedb6",
+    "cwe": "CWE-79",
+    "advisory": "A vulnerability was found in Hibernate-Validator. The SafeHtml validator annotation fails to properly sanitize payloads consisting of potentially malicious code in HTML comments and instructions. This vulnerability can result in an XSS attack.",
+    "split": "test",
+    "published": "2019-11-08"
+  },
+  {
+    "cve": "CVE-2019-17640",
+    "lang": "java",
+    "repo": "https://github.com/vert-x3/vertx-web",
+    "fix_commits": [
+      "b12f7c4c6576a8adc3f683b2899de4b0e7d099e4"
+    ],
+    "buggy_commit": "2146b7240096e25b40bb1acc083fa7ec79330989",
+    "cwe": "CWE-22",
+    "advisory": "In Eclipse Vert.x 3.4.x up to 3.9.4, 4.0.0.milestone1, 4.0.0.milestone2, 4.0.0.milestone3, 4.0.0.milestone4, 4.0.0.milestone5, 4.0.0.Beta1, 4.0.0.Beta2, and 4.0.0.Beta3, StaticHandler doesn't correctly processes back slashes on Windows Operating systems, allowing, escape the webroot folder to the current working directory.",
+    "split": "test",
+    "published": "2020-10-15"
+  },
+  {
+    "cve": "CVE-2020-11998",
+    "lang": "java",
+    "repo": "https://github.com/apache/activemq",
+    "fix_commits": [
+      "0d6e5f240ef34bae2e4089102047593bef628e6c",
+      "88b78d04efb41fa26b5156ad7120b1070f0d88bf",
+      "aa8900ca70e6f9422490c1a03627400375d3ff83"
+    ],
+    "buggy_commit": "cebbd7fdea0633e6a0cbbef427f9b753949fa531",
+    "cwe": "CWE-94",
+    "advisory": "A regression has been introduced in the commit preventing JMX re-bind. By passing an empty environment map to RMIConnectorServer, instead of the map that contains the authentication credentials, it leaves ActiveMQ open to the following attack: https://docs.oracle.com/javase/8/docs/technotes/guides/management/agent.html \"A remote client could create a javax.management.loading.MLet MBean and use it to create new MBeans from arbitrary URLs, at least if there is no security manager. In other words, a rogue remote client could make your Java application execute arbitrary code.\" Mitigation: Upgrade to Apache ActiveMQ 5.15.13",
+    "split": "test",
+    "published": "2020-09-10"
+  },
+  {
+    "cve": "CVE-2020-17519",
+    "lang": "java",
+    "repo": "https://github.com/apache/flink",
+    "fix_commits": [
+      "b561010b0ee741543c3953306037f00d7a9f0801"
+    ],
+    "buggy_commit": "fe3613574f76201a8d55d572a639a4ce7e18a9db",
+    "cwe": "CWE-22",
+    "advisory": "A change introduced in Apache Flink 1.11.0 (and released in 1.11.1 and 1.11.2 as well) allows attackers to read any file on the local filesystem of the JobManager through the REST interface of the JobManager process. Access is restricted to files accessible by the JobManager process. All users should upgrade to Flink 1.11.3 or 1.12.0 if their Flink instance(s) are exposed. The issue was fixed in commit b561010b0ee741543c3953306037f00d7a9f0801 from apache/flink:master.",
+    "split": "test",
+    "published": "2021-01-05"
+  },
+  {
+    "cve": "CVE-2021-21345",
+    "lang": "java",
+    "repo": "https://github.com/x-stream/xstream",
+    "fix_commits": [
+      "d5e51177634afea7213b9dc2d21f101d2e258db9"
+    ],
+    "buggy_commit": "f04bbec461f2c2a6f1e2cf41770f42c64aae24a4",
+    "cwe": "CWE-78",
+    "advisory": "XStream is a Java library to serialize objects to XML and back again. In XStream before version 1.4.16, there is a vulnerability which may allow a remote attacker who has sufficient rights to execute commands of the host only by manipulating the processed input stream. No user is affected, who followed the recommendation to setup XStream's security framework with a whitelist limited to the minimal required types. If you rely on XStream's default blacklist of the Security Framework, you will have to use at least version 1.4.16.",
+    "split": "test",
+    "published": "2021-03-23"
+  },
+  {
+    "cve": "CVE-2022-25175",
+    "lang": "java",
+    "repo": "https://github.com/jenkinsci/workflow-multibranch-plugin",
+    "fix_commits": [
+      "71c3f0a6ccdb2ba43f43686826b0d62160df85e8"
+    ],
+    "buggy_commit": "d43c65dec013812b084fecbb4a310d856eb6b89a",
+    "cwe": "CWE-78",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2022-25842",
+    "lang": "java",
+    "repo": "https://github.com/alibaba/one-java-agent",
+    "fix_commits": [
+      "359603b63fc6c59d8b57e061c171954bab3433bf",
+      "e0149bb36488fede2a12cb1ab3c2095e56dd7571"
+    ],
+    "buggy_commit": "b911af2bb779917c84a016350700745dc31c642a",
+    "cwe": "CWE-22",
+    "advisory": "Arbitrary File Write via Archive Extraction (Zip Slip)\nAll versions of package com.alibaba.oneagent:one-java-agent-plugin are vulnerable to Arbitrary File Write via Archive Extraction (Zip Slip) using a specially crafted archive that holds directory traversal filenames (e.g. ../../evil.exe). The attacker can overwrite executable files and either invoke them remotely or wait for the system or user to call them, thus achieving remote command execution on the victim\u2019s machine.",
+    "split": "test",
+    "published": "2022-05-01"
+  },
+  {
+    "cve": "CVE-2022-26884",
+    "lang": "java",
+    "repo": "https://github.com/apache/dolphinscheduler",
+    "fix_commits": [
+      "9717da6c255414eaef1c9ac943b0eb8989c1a85d"
+    ],
+    "buggy_commit": "f31328276c12821c21d1ce07e824bc74146c19b2",
+    "cwe": "CWE-22",
+    "advisory": "Apache DolphinScheduler exposes files without authentication\nUsers can read any files by log server, Apache DolphinScheduler users should upgrade to version 2.0.6 or higher.",
+    "split": "test",
+    "published": "2022-10-28"
+  },
+  {
+    "cve": "CVE-2022-28367",
+    "lang": "java",
+    "repo": "https://github.com/nahsra/antisamy",
+    "fix_commits": [
+      "0199e7e194dba5e7d7197703f43ebe22401e61ae"
+    ],
+    "buggy_commit": "b7c151112dd19928e700ee48639942fd1079d1e3",
+    "cwe": "CWE-79",
+    "advisory": "OWASP AntiSamy before 1.6.6 allows XSS via HTML tag smuggling on STYLE content with crafted input. The output serializer does not properly encode the supposed Cascading Style Sheets (CSS) content.",
+    "split": "test",
+    "published": "2022-04-21"
+  },
+  {
+    "cve": "CVE-2022-31192",
+    "lang": "java",
+    "repo": "https://github.com/DSpace/DSpace",
+    "fix_commits": [
+      "28eb8158210d41168a62ed5f9e044f754513bc37",
+      "f7758457b7ec3489d525e39aa753cc70809d9ad9"
+    ],
+    "buggy_commit": "eca7968be7d6b9f8f5f302c9fc09f8186ed4809e",
+    "cwe": "CWE-79",
+    "advisory": "Cross Site Scripting possible in DSpace JSPUI \"Request a Copy\" feature\nDSpace open source software is a repository application which provides durable access to digital resources. dspace-jspui is a UI component for DSpace. The JSPUI \"Request a Copy\" feature does not properly escape values submitted and stored from the \"Request a Copy\" form. This means that item requests could be vulnerable to XSS attacks. This vulnerability only impacts the JSPUI. Users are advised to upgrade. There are no known workarounds for this vulnerability.",
+    "split": "test",
+    "published": "2022-08-01"
+  },
+  {
+    "cve": "CVE-2022-31194",
+    "lang": "java",
+    "repo": "https://github.com/DSpace/DSpace",
+    "fix_commits": [
+      "7569c6374aefeafb996e202cf8d631020eda5f24",
+      "d1dd7d23329ef055069759df15cfa200c8e3"
+    ],
+    "buggy_commit": "eca7968be7d6b9f8f5f302c9fc09f8186ed4809e",
+    "cwe": "CWE-22",
+    "advisory": "Path traversal vulnerabilities in DSpace JSPUI submission upload\nDSpace open source software is a repository application which provides durable access to digital resources. dspace-jspui is a UI component for DSpace. The JSPUI resumable upload implementations in SubmissionController and FileUploadRequest are vulnerable to multiple path traversal attacks, allowing an attacker to create files/directories anywhere on the server writable by the Tomcat/DSpace user, by modifying some request parameters during submission. This path traversal can only be executed by a user with special privileges (submitter rights). This vulnerability only impacts the JSPUI. Users are advised to upgrade. There are no known workarounds. However, this vulnerability cannot be exploited by an anonymous user or a basic user. The user must first have submitter privileges to at least one Collection and be able to determine how to modify the request parameters to exploit the vulnerability.",
+    "split": "test",
+    "published": "2022-08-01"
+  },
+  {
+    "cve": "CVE-2022-36007",
+    "lang": "java",
+    "repo": "https://github.com/jlangch/venice",
+    "fix_commits": [
+      "215ae91bb964013b0a2d70718a692832d561ae0a",
+      "c942c73136333bc493050910f171a48e6f575b23"
+    ],
+    "buggy_commit": "9306c93686100a6bc52ad0c8cb617ed199b5f75c",
+    "cwe": "CWE-22",
+    "advisory": "Partial Path Traversal in com.github.jlangch:venice\nVenice is a Clojure inspired sandboxed Lisp dialect with excellent Java interoperability. A partial path traversal issue exists within the functions `load-file` and `load-resource`. These functions can be limited to load files from a list of load paths. Assuming Venice has been configured with the load paths: `[ \"/Users/foo/resources\" ]` When passing **relative** paths to these two vulnerable functions everything is fine: `(load-resource \"test.png\")` => loads the file \"/Users/foo/resources/test.png\" `(load-resource \"../resources-alt/test.png\")` => rejected, outside the load path When passing **absolute** paths to these two vulnerable functions Venice may return files outside the configured load paths: `(load-resource \"/Users/foo/resources/test.png\")` => loads the file \"/Users/foo/resources/test.png\" `(load-resource \"/Users/foo/resources-alt/test.png\")` => loads the file \"/Users/foo/resources-alt/test.png\" !!! The latter call suffers from the _Partial Path Traversal_ vulnerability. This issue\u2019s scope is limited to absolute paths whose name prefix matches a load path. E.g. for a load-path `\"/Users/foo/resources\"`, the actor can cause loading a resource also from `\"/Users/foo/resources-alt\"`, but not from `\"/Users/foo/images\"`. Versions of Venice before and including v1.10.17 are affected by this issue. Upgrade to Venice >= 1.10.18, if you are on a version < 1.10.18. There are currently no known workarounds.",
+    "split": "test",
+    "published": "2022-08-14"
+  },
+  {
+    "cve": "CVE-2022-37422",
+    "lang": "java",
+    "repo": "https://github.com/payara/Payara",
+    "fix_commits": [
+      "6490d4918c65ba6df8344424cb9b8ab583d90b1a"
+    ],
+    "buggy_commit": "7680990e55c04d628f16a591f950a2b3a4dcb401",
+    "cwe": "CWE-22",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2022-3782",
+    "lang": "java",
+    "repo": "https://github.com/keycloak/keycloak",
+    "fix_commits": [
+      "da8d61616399d5c4e4c470c16dd6b0bd98f2b656"
+    ],
+    "buggy_commit": "cce8ee2b1ab7c925bfbb62d8f12a33e93d943040",
+    "cwe": "CWE-22",
+    "advisory": "keycloak: path traversal via double URL encoding. A flaw was found in Keycloak, where it does not properly validate URLs included in a redirect. An attacker can use this flaw to construct a malicious request to bypass validation and access other URLs and potentially sensitive information within the domain or possibly conduct further attacks. This flaw affects any client that utilizes a wildcard in the Valid Redirect URIs field.",
+    "split": "test",
+    "published": "2023-01-11"
+  },
+  {
+    "cve": "CVE-2022-4065",
+    "lang": "java",
+    "repo": "https://github.com/cbeust/testng",
+    "fix_commits": [
+      "9150736cd2c123a6a3b60e6193630859f9f0422b"
+    ],
+    "buggy_commit": "d8adcef70a9e0b8fcef5eab92ca87a8d398cfb89",
+    "cwe": "CWE-22",
+    "advisory": "cbeust testng XML File Parser JarFileUtils.java testngXmlExistsInJar path traversal\nA vulnerability was found in cbeust testng 7.5.0/7.6.0/7.6.1/7.7.0. It has been declared as critical. Affected by this vulnerability is the function testngXmlExistsInJar of the file testng-core/src/main/java/org/testng/JarFileUtils.java of the component XML File Parser. The manipulation leads to path traversal. The attack can be launched remotely. Upgrading to version 7.5.1 and 7.7.1 is able to address this issue. The patch is named 9150736cd2c123a6a3b60e6193630859f9f0422b. It is recommended to upgrade the affected component. The associated identifier of this vulnerability is VDB-214027.",
+    "split": "test",
+    "published": "2022-11-19"
+  },
+  {
+    "cve": "CVE-2022-4244",
+    "lang": "java",
+    "repo": "https://github.com/codehaus-plexus/plexus-utils",
+    "fix_commits": [
+      "33a2853df8185b4519b1b8bfae284f03392618ef"
+    ],
+    "buggy_commit": "6176f91bb843eecddac857591ed20bda38e01470",
+    "cwe": "CWE-22",
+    "advisory": "Codehaus-plexus: directory traversal\nA flaw was found in codeplex-codehaus. A directory traversal attack (also known as path traversal) aims to access files and directories stored outside the intended folder. By manipulating files with \"dot-dot-slash (../)\" sequences and their variations or by using absolute file paths, it may be possible to access arbitrary files and directories stored on the file system, including application source code, configuration, and other critical system files.",
+    "split": "test",
+    "published": "2023-09-25"
+  },
+  {
+    "cve": "CVE-2022-4361",
+    "lang": "java",
+    "repo": "https://github.com/keycloak/keycloak",
+    "fix_commits": [
+      "a1cfe6e24e5b34792699a00b8b4a8016a5929e3a"
+    ],
+    "buggy_commit": "0ca0a5fa4459d97c4d769fec15b4ba99c3824314",
+    "cwe": "CWE-79",
+    "advisory": "Keycloak, an open-source identity and access management solution, has a cross-site scripting (XSS) vulnerability in the SAML or OIDC providers. The vulnerability can allow an attacker to execute malicious scripts by setting the AssertionConsumerServiceURL value or the redirect_uri.",
+    "split": "test",
+    "published": "2023-07-07"
+  },
+  {
+    "cve": "CVE-2022-46166",
+    "lang": "java",
+    "repo": "https://github.com/codecentric/spring-boot-admin",
+    "fix_commits": [
+      "c14c3ec12533f71f84de9ce3ce5ceb7991975f75"
+    ],
+    "buggy_commit": "650db9e89d80f54b41ebd18f8c27389e8741516d",
+    "cwe": "CWE-94",
+    "advisory": "Spring Boot Admins integrated notifier support allows arbitrary code execution\nSpring boot admins is an open source administrative user interface for management of spring boot applications. All users who run Spring Boot Admin Server, having enabled Notifiers (e.g. Teams-Notifier) and write access to environment variables via UI are affected. Users are advised to upgrade to the most recent releases of Spring Boot Admin 2.6.10 and 2.7.8 to resolve this issue. Users unable to upgrade may disable any notifier or disable write access (POST request) on `/env` actuator endpoint.",
+    "split": "test",
+    "published": "2022-12-09"
+  },
+  {
+    "cve": "CVE-2023-28465",
+    "lang": "java",
+    "repo": "https://github.com/hapifhir/org.hl7.fhir.core",
+    "fix_commits": [
+      "909f7e64fea6532a00b3eb8904bf620fc3cae6d1"
+    ],
+    "buggy_commit": "0b8e2c39841b51def04e29d3b745602517602d5b",
+    "cwe": "CWE-22",
+    "advisory": "The package-decompression feature in HL7 (Health Level 7) FHIR Core Libraries before 5.6.106 allows attackers to copy arbitrary files to certain directories via directory traversal, if an allowed directory name is a substring of the directory name chosen by the attacker. NOTE: this issue exists because of an incomplete fix for CVE-2023-24057.",
+    "split": "test",
+    "published": "2023-12-12"
+  },
+  {
+    "cve": "CVE-2023-32697",
+    "lang": "java",
+    "repo": "https://github.com/xerial/sqlite-jdbc",
+    "fix_commits": [
+      "edb4b8adc2447bc04e05b9b908195a4bc7926242"
+    ],
+    "buggy_commit": "a3322b2ae802b28624bcd4e2e20c55558e46cf99",
+    "cwe": "CWE-94",
+    "advisory": "Sqlite-jdbc vulnerable to remote code execution when JDBC url is attacker controlled\nSQLite JDBC is a library for accessing and creating SQLite database files in Java. Sqlite-jdbc addresses a remote code execution vulnerability via JDBC URL. This issue impacting versions 3.6.14.1 through 3.41.2.1 and has been fixed in version 3.41.2.2.",
+    "split": "test",
+    "published": "2023-05-23"
+  },
+  {
+    "cve": "CVE-2023-33246",
+    "lang": "java",
+    "repo": "https://github.com/apache/rocketmq",
+    "fix_commits": [
+      "9d411cf04a695e7a3f41036e8377b0aa544d754d",
+      "c3ada731405c5990c36bf58d50b3e61965300703"
+    ],
+    "buggy_commit": "b8e9334d2a1ed8868a3b15b63b8ef3198fcb81ce",
+    "cwe": "CWE-94",
+    "advisory": "Apache RocketMQ: Possible remote code execution vulnerability when using the update configuration function\nFor RocketMQ versions 5.1.0 and below, under certain conditions, there is a risk of remote command execution.\u00a0\n\nSeveral components of RocketMQ, including NameServer, Broker, and Controller, are leaked on the extranet and lack permission verification, an attacker can exploit this vulnerability by using the update configuration function to execute commands as the system users that RocketMQ is running as. Additionally, an attacker can achieve the same effect by forging the RocketMQ protocol content.\u00a0\n\nTo prevent these attacks, users are recommended to upgrade to version 5.1.1 or above\u00a0for using RocketMQ 5.x\u00a0or 4.9.6 or above for using RocketMQ 4.x .",
+    "split": "test",
+    "published": "2023-05-24"
+  },
+  {
+    "cve": "CVE-2023-34468",
+    "lang": "java",
+    "repo": "https://github.com/apache/nifi",
+    "fix_commits": [
+      "4faf3ea59895e7e153db3f8f61147ff70a254361"
+    ],
+    "buggy_commit": "892f822107da84ca0dcfefdb5c91c5bc11dc3dc1",
+    "cwe": "CWE-94",
+    "advisory": "Apache NiFi: Potential Code Injection with Database Services using H2\nThe DBCPConnectionPool and HikariCPConnectionPool Controller Services in Apache NiFi 0.0.2 through 1.21.0 allow an authenticated and authorized user to configure a Database URL with the H2 driver that enables custom code execution.\n\nThe resolution validates the Database URL and rejects H2 JDBC locations.\n\nYou are recommended to upgrade to version 1.22.0 or later which fixes this issue.",
+    "split": "test",
+    "published": "2023-06-12"
+  },
+  {
+    "cve": "CVE-2023-36471",
+    "lang": "java",
+    "repo": "https://github.com/xwiki/xwiki-commons",
+    "fix_commits": [
+      "99484d48e899a68a1b6e33d457825b776c6fe8c3"
+    ],
+    "buggy_commit": "8dfb9fcb4f456c70f82ea670ca0e2f3dee373ee4",
+    "cwe": "CWE-79",
+    "advisory": "HTML sanitizer allows form elements in restricted in org.xwiki.commons:xwiki-commons-xml\nXwiki commons is the common modules used by other XWiki top level projects. The HTML sanitizer that is included in XWiki since version 14.6RC1 allowed form and input HTML tags. In the context of XWiki, this allows an attacker without script right to either create forms that can be used for phishing attacks or also in the context of a sheet, the attacker could add an input like `{{html}}<input type=\"hidden\" name=\"content\" value=\"{{groovy}}println(&quot;Hello from Groovy!&quot;)\" />{{/html}}` that would allow remote code execution when it is submitted by an admin (the sheet is rendered as part of the edit form). The attacker would need to ensure that the edit form looks plausible, though, which can be non-trivial as without script right the attacker cannot display the regular content of the document. This has been patched in XWiki 14.10.6 and 15.2RC1 by removing the central form-related tags from the list of allowed tags. Users are advised to upgrade. As a workaround an admin can manually disallow the tags by adding `form, input, select, textarea, button` to the configuration option `xml.htmlElementSanitizer.forbidTags` in the `xwiki.properties` configuration file.",
+    "split": "test",
+    "published": "2023-06-29"
+  },
+  {
+    "cve": "CVE-2023-37582",
+    "lang": "java",
+    "repo": "https://github.com/apache/rocketmq",
+    "fix_commits": [
+      "fb1c67d536c95ec7bd5904e61b9d97c4c2ee5a3d"
+    ],
+    "buggy_commit": "db4ba459bec9392ac37647ff1a4d24d30466814d",
+    "cwe": "CWE-94",
+    "advisory": "Apache RocketMQ: Possible remote code execution when using the update configuration function\nThe RocketMQ NameServer component still has a remote command execution vulnerability as the CVE-2023-33246 issue was not completely fixed in version 5.1.1. \n\nWhen NameServer address are leaked on the extranet and lack permission verification, an attacker can exploit this vulnerability by using the update configuration function on the NameServer component to execute commands as the system users that RocketMQ is running as. \n\nIt is recommended for users to upgrade their NameServer version to 5.1.2 or above for RocketMQ 5.x or 4.9.7 or above for RocketMQ 4.x to prevent these attacks.",
+    "split": "test",
+    "published": "2023-07-12"
+  },
+  {
+    "cve": "CVE-2023-37908",
+    "lang": "java",
+    "repo": "https://github.com/xwiki/xwiki-rendering",
+    "fix_commits": [
+      "f4d5acac451dccaf276e69f0b49b72221eef5d2f"
+    ],
+    "buggy_commit": "0b0286c4caeab4cc1fdd617ec5bf0a91e6f46762",
+    "cwe": "CWE-79",
+    "advisory": "org.xwiki.rendering:xwiki-rendering-xml Improper Neutralization of Invalid Characters in Identifiers in Web Pages vulnerability\nXWiki Rendering is a generic Rendering system that converts textual input in a given syntax into another syntax. The cleaning of attributes during XHTML rendering, introduced in version 14.6-rc-1, allowed the injection of arbitrary HTML code and thus cross-site scripting via invalid attribute names. This can be exploited, e.g., via the link syntax in any content that supports XWiki syntax like comments in XWiki. When a user moves the mouse over a malicious link, the malicious JavaScript code is executed in the context of the user session. When this user is a privileged user who has programming rights, this allows server-side code execution with programming rights, impacting the confidentiality, integrity and availability of the XWiki instance. While this attribute was correctly recognized as not allowed, the attribute was still printed with a prefix `data-xwiki-translated-attribute-` without further cleaning or validation. This problem has been patched in XWiki 14.10.4 and 15.0 RC1 by removing characters not allowed in data attributes and then validating the cleaned attribute again. There are no known workarounds apart from upgrading to a version including the fix.",
+    "split": "test",
+    "published": "2023-10-25"
+  },
+  {
+    "cve": "CVE-2023-51982",
+    "lang": "java",
+    "repo": "https://github.com/crate/crate",
+    "fix_commits": [
+      "b8b4cec49a1c7eb2b5af568400bd571d194dc03e"
+    ],
+    "buggy_commit": "74716bfa6440c2130cd19ed30219189565f897bd",
+    "cwe": "CWE-287",
+    "advisory": "CrateDB 5.5.1 is contains an authentication bypass vulnerability in the Admin UI component. After configuring password authentication and_ Local_ In the case of an address, identity authentication can be bypassed by setting the X-Real IP request header to a specific value and accessing the Admin UI directly using the default user identity.(https://github.com/crate/crate/issues/15231)",
+    "split": "test",
+    "published": "2024-01-30"
+  },
+  {
+    "cve": "CVE-2024-23673",
+    "lang": "java",
+    "repo": "https://github.com/apache/sling-org-apache-sling-servlets-resolver",
+    "fix_commits": [
+      "b54d4e6693e0bcd63a97a0328f4f065b8a81b75e"
+    ],
+    "buggy_commit": "cb80c5e80144fcd9f6ac283ffb564f3b863cfbb2",
+    "cwe": "CWE-22",
+    "advisory": "Apache Sling Servlets Resolver: Malicious code execution via path traversal\nMalicious code execution via path traversal in Apache Software Foundation Apache Sling Servlets Resolver.This issue affects all version of Apache Sling Servlets Resolver before 2.11.0. However, whether a system is vulnerable to this attack depends on the exact configuration of the system.\nIf the system is vulnerable, a user with write access to the repository might be able to trick the Sling Servlet Resolver to load a previously uploaded script.\u00a0\n\nUsers are recommended to upgrade to version 2.11.0, which fixes this issue. It is recommended to upgrade, regardless of whether your system configuration currently allows this attack or not.",
+    "split": "test",
+    "published": "2024-02-06"
+  },
+  {
+    "cve": "CVE-2024-48944",
+    "lang": "java",
+    "repo": "https://github.com/apache/kylin",
+    "fix_commits": [
+      "4e6a5acd799ae7543c7161e72ef1019c74d5b4ad"
+    ],
+    "buggy_commit": "b0a6fa377109fe6d2b0dd2601d7aa7073b534ed9",
+    "cwe": "CWE-918",
+    "advisory": "Apache Kylin: SSRF vulnerability in the diagnosis api\nServer-Side Request Forgery (SSRF) vulnerability in Apache Kylin. Through a kylin server, an attacker may forge a request to invoke \"/kylin/api/xxx/diag\" api on another internal host and possibly get leaked information. There are two preconditions: 1) The attacker has got admin access to a kylin server; 2) Another internal host has the \"/kylin/api/xxx/diag\" api\n\nendpoint open for service.\n\n\nThis issue affects Apache Kylin: from 5.0.0 \nthrough \n\n5.0.1.\n\nUsers are recommended to upgrade to version 5.0.2, which fixes the issue.",
+    "split": "test",
+    "published": "2025-03-27"
+  },
+  {
+    "cve": "CVE-2025-0851",
+    "lang": "java",
+    "repo": "https://github.com/deepjavalibrary/djl",
+    "fix_commits": [
+      "7415cc5f72aae69ea9716a5e4f709af03a77a619"
+    ],
+    "buggy_commit": "503289a69c581e2373e12cff78ea2adc03a8d86f",
+    "cwe": "CWE-22",
+    "advisory": "Path traversal issue in Deep Java Library\nA path traversal issue in ZipUtils.unzip and TarUtils.untar in Deep Java Library (DJL) on all platforms allows a bad actor to write files to arbitrary locations.",
+    "split": "test",
+    "published": "2025-01-29"
+  },
+  {
+    "cve": "CVE-2025-23026",
+    "lang": "java",
+    "repo": "https://github.com/casid/jte",
+    "fix_commits": [
+      "a6fb00d53c7b8dbb86de933215dbe1b9191a57f1"
+    ],
+    "buggy_commit": "0c7d4ad7a135d169b2db85062d827279e6d86aaf",
+    "cwe": "CWE-79",
+    "advisory": "HTML templates containing Javascript template strings are subject to XSS in jte\njte (Java Template Engine) is a secure and lightweight template engine for Java and Kotlin. In affected versions Jte HTML templates with `script` tags or script attributes that include a Javascript template string (backticks) are subject to XSS. The `javaScriptBlock` and `javaScriptAttribute` methods in the `Escape` class do not escape backticks, which are used for Javascript template strings. Dollar signs in template strings should also be escaped as well to prevent undesired interpolation. HTML templates rendered by Jte's `OwaspHtmlTemplateOutput` in versions less than or equal to `3.1.15` with `script` tags or script attributes that contain Javascript template strings (backticks) are vulnerable. Users are advised to upgrade to version 3.1.16 or later to resolve this issue. There are no known workarounds for this vulnerability.",
+    "split": "test",
+    "published": "2025-01-13"
+  },
+  {
+    "cve": "CVE-2025-23367",
+    "lang": "java",
+    "repo": "https://github.com/wildfly/wildfly-core",
+    "fix_commits": [
+      ""
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-284",
+    "advisory": "Org.wildfly.core:wildfly-server: wildfly improper rbac permission\nA flaw was found in the Wildfly Server Role Based Access Control (RBAC) provider. When authorization to control management operations is secured using the Role Based Access Control provider, a user without the required privileges can suspend or resume the server. A user with a Monitor or Auditor role is supposed to have only read access permissions and should not be able to suspend the server. \nThe vulnerability is caused by the Suspend and Resume handlers not performing authorization checks to validate whether the current user has the required permissions to proceed with the action.",
+    "split": "test",
+    "published": "2025-01-30"
+  },
+  {
+    "cve": "CVE-2025-25193",
+    "lang": "java",
+    "repo": "https://github.com/netty/netty",
+    "fix_commits": [
+      "d1fbda62d3a47835d3fb35db8bd42ecc205a5386"
+    ],
+    "buggy_commit": "f844d78e4e23182610a24576d225de933f90f92e",
+    "cwe": "CWE-400",
+    "advisory": "Denial of Service attack on windows app using Netty\nNetty, an asynchronous, event-driven network application framework, has a vulnerability in versions up to and including 4.1.118.Final. An unsafe reading of environment file could potentially cause a denial of service in Netty. When loaded on an Windows application, Netty attempts to load a file that does not exist. If an attacker creates such a large file, the Netty application crash. A similar issue was previously reported as CVE-2024-47535. This issue was fixed, but the fix was incomplete in that null-bytes were not counted against the input limit. Commit d1fbda62d3a47835d3fb35db8bd42ecc205a5386 contains an updated fix.",
+    "split": "test",
+    "published": "2025-02-10"
+  },
+  {
+    "cve": "CVE-2025-26074",
+    "lang": "java",
+    "repo": "https://github.com/conductor-oss/conductor",
+    "fix_commits": [
+      "e9816501df1e364a3d39d7fe37d6e167c40eaa1b"
+    ],
+    "buggy_commit": "5976cad67bab4204e3ec4b2edd6f6831623c7c9a",
+    "cwe": "CWE-78",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2025-26511",
+    "lang": "java",
+    "repo": "https://github.com/instaclustr/cassandra-lucene-index",
+    "fix_commits": [
+      "94380b165bd3e597d3e22e47f8cc674ec7c7bf7f"
+    ],
+    "buggy_commit": "75b83c55705e38a4e93fbeb3d841779810074924",
+    "cwe": "CWE-288",
+    "advisory": "Cassandra-Lucene-Index allows bypass of Cassandra RBAC\nSystems running the Instaclustr \nfork of Stratio's Cassandra-Lucene-Index plugin versions 4.0-rc1-1.0.0 \nthrough 4.0.16-1.0.0 and 4.1.2-1.0.0 through 4.1.8-1.0.0, installed into\n Apache Cassandra version 4.x, are susceptible to a vulnerability which \nwhen successfully exploited could allow authenticated Cassandra users to\n remotely bypass RBAC and escalate their privileges.",
+    "split": "test",
+    "published": "2025-02-13"
+  },
+  {
+    "cve": "CVE-2025-27505",
+    "lang": "java",
+    "repo": "https://github.com/geoserver/geoserver",
+    "fix_commits": [
+      ""
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-862",
+    "advisory": "GeoServer Missing Authorization on REST API Index\nGeoServer is an open source server that allows users to share and edit geospatial data. It is possible to bypass the default REST API security and access the index page. The REST API security handles rest and its subpaths but not rest with an extension (e.g., rest.html). The REST API index can disclose whether certain extensions are installed. This vulnerability is fixed in 2.26.3 and 2.25.6. As a workaround, in ${GEOSERVER_DATA_DIR}/security/config.xml, change the paths for the rest filter to /rest.*,/rest/** and change the paths for the gwc filter to /gwc/rest.*,/gwc/rest/** and restart GeoServer.",
+    "split": "test",
+    "published": "2025-06-10"
+  },
+  {
+    "cve": "CVE-2025-27528",
+    "lang": "java",
+    "repo": "https://github.com/apache/inlong",
+    "fix_commits": [
+      "48c2f5cad4a92be2c3561174d70cdbc91a2d2626"
+    ],
+    "buggy_commit": "9d36b2338c1b7b3f151582eb447d9b6af2abbfe7",
+    "cwe": "CWE-502",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2025-27818",
+    "lang": "java",
+    "repo": "https://github.com/apache/kafka",
+    "fix_commits": [
+      "4038edfafe43f01f262c47d81786442ad7ab0b03"
+    ],
+    "buggy_commit": "cebba1772bb4cb2f464e2c129037091e93d042bd",
+    "cwe": "CWE-502",
+    "advisory": "Apache Kafka: Possible RCE attack via SASL JAAS LdapLoginModule configuration\nA possible security vulnerability has been identified in Apache Kafka.\nThis requires access to a alterConfig to the\u00a0cluster resource, or Kafka Connect worker, and the ability to create/modify connectors on it with an arbitrary Kafka client SASL JAAS config\nand a SASL-based security protocol, which has been possible on Kafka clusters since Apache Kafka 2.0.0 (Kafka Connect 2.3.0).\nWhen configuring the broker via config file or AlterConfig command, or connector via the Kafka Kafka Connect REST API, an authenticated operator\u00a0can set the `sasl.jaas.config`\nproperty for any of the connector's Kafka clients to \"com.sun.security.auth.module.LdapLoginModule\", which can be done via the\n`producer.override.sasl.jaas.config`, `consumer.override.sasl.jaas.config`, or `admin.override.sasl.jaas.config` properties.\nThis will allow the server to connect to the attacker's LDAP server\nand deserialize the LDAP response, which the attacker can use to execute java deserialization gadget chains on the Kafka connect server.\nAttacker can cause unrestricted deserialization of untrusted data (or) RCE vulnerability when there are gadgets in the classpath.\n\nSince Apache Kafka 3.0.0, users are allowed to specify these properties in connector configurations for Kafka Connect clusters running with out-of-the-box\nconfigurations. Before Apache Kafka 3.0.0, users may not specify these properties unless the Kafka Connect cluster has been reconfigured with a connector\nclient override policy that permits them.\n\nSince Apache Kafka 3.9.1/4.0.0, we have added a system property (\"-Dorg.apache.kafka.disallowed.login.modules\") to disable the problematic login modules usage\nin SASL JAAS configuration. Also by default \"com.sun.security.auth.module.JndiLoginModule,com.sun.security.auth.module.LdapLoginModule\" are disabled in Apache Kafka Connect 3.9.1/4.0.0. \n\nWe advise the Kafka users to validate connector configurations and only allow trusted LDAP configurations. Also examine connector dependencies for \nvulnerable versions and either upgrade their connectors, upgrading that specific dependency, or removing the connectors as options for remediation. Finally,\nin addition to leveraging the \"org.apache.kafka.disallowed.login.modules\" system property, Kafka Connect users can also implement their own connector\nclient config override policy, which can be used to control which Kafka client properties can be overridden directly in a connector config and which cannot.",
+    "split": "test",
+    "published": "2025-06-10"
+  },
+  {
+    "cve": "CVE-2025-2901",
+    "lang": "java",
+    "repo": "https://github.com/hal/console",
+    "fix_commits": [
+      "216de3b8aa82ea92df10cc296d88c68467cf2c52"
+    ],
+    "buggy_commit": "d9112153b83df2977df41795b0676267fa37a1f0",
+    "cwe": "CWE-79",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2025-30145",
+    "lang": "java",
+    "repo": "https://github.com/geoserver/geoserver",
+    "fix_commits": [
+      ""
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-835",
+    "advisory": "GeoServer has an Infinite Loop Vulnerability in Jiffle process\nGeoServer is an open source server that allows users to share and edit geospatial data. Malicious Jiffle scripts can be executed by GeoServer, either as a rendering transformation in WMS dynamic styles or as a WPS process, that can enter an infinite loop to trigger denial of service. This vulnerability is fixed in 2.27.0, 2.26.3, and 2.25.7. This vulnerability can be mitigated by disabling WMS dynamic styling and  the Jiffle process.",
+    "split": "test",
+    "published": "2025-06-10"
+  },
+  {
+    "cve": "CVE-2025-32960",
+    "lang": "java",
+    "repo": "https://github.com/cuba-platform/restapi",
+    "fix_commits": [
+      "b3d599f6657d7e212fdb134a61ab5e0888669eb1"
+    ],
+    "buggy_commit": "f0f76a8fa8f087e98ac715430a7f142965c9282a",
+    "cwe": "CWE-79",
+    "advisory": "CUBA Generic REST API Vulnerable to Cross-Site Scripting (XSS) in the /files Endpoint\nThe CUBA REST API add-on performs operations on data and entities. Prior to version 7.2.7, the input parameter, which consists of a file path and name, can be manipulated to return the Content-Type header with text/html if the name part ends with .html. This could allow malicious JavaScript code to be executed in the browser. For a successful attack, a malicious file needs to be uploaded beforehand. This issue has been patched in version 7.2.7. A workaround is provided on the Jmix documentation website.",
+    "split": "test",
+    "published": "2025-04-22"
+  },
+  {
+    "cve": "CVE-2025-32961",
+    "lang": "java",
+    "repo": "https://github.com/cuba-platform/jpawebapi",
+    "fix_commits": [
+      "78b837d7e2b12d0df69cef1bc6042ebf3bdaf22c"
+    ],
+    "buggy_commit": "14fa1acacc2401f75a639fe33e71961460b97505",
+    "cwe": "CWE-79",
+    "advisory": "CUBA JPA Web API Vulnerable to Cross-Site Scripting (XSS) in the /download Endpoint\nThe Cuba JPA web API enables loading and saving any entities defined in the application data model by sending simple HTTP requests. Prior to version 1.1.1, the input parameter, which consists of a file path and name, can be manipulated to return the Content-Type header with text/html if the name part ends with .html. This could allow malicious JavaScript code to be executed in the browser. For a successful attack, a malicious file needs to be uploaded beforehand. This issue has been patched in version 1.1.1. A workaround is provided on the Jmix documentation website.",
+    "split": "test",
+    "published": "2025-04-22"
+  },
+  {
+    "cve": "CVE-2025-3910",
+    "lang": "java",
+    "repo": "https://github.com/keycloak/keycloak",
+    "fix_commits": [
+      "e66e2292b9068d712f316044f62f51690e77c7c6"
+    ],
+    "buggy_commit": "0ff4cce3180d6441b5dfaa269a33cb3cab15dd5e",
+    "cwe": "CWE-287",
+    "advisory": "Org.keycloak.authentication: two factor authentication bypass\nA flaw was found in Keycloak. The org.keycloak.authorization package may be vulnerable to circumventing required actions, allowing users to circumvent requirements such as setting up two-factor authentication.",
+    "split": "test",
+    "published": "2025-04-29"
+  },
+  {
+    "cve": "CVE-2025-41234",
+    "lang": "java",
+    "repo": "https://github.com/spring-projects/spring-framework",
+    "fix_commits": [
+      "f0e7b42704e6b33958f242d91bd690d6ef7ada9c"
+    ],
+    "buggy_commit": "e86dc9ad95204e71f93e1338cb7ccf379e3fbd70",
+    "cwe": "CWE-113",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2025-46558",
+    "lang": "java",
+    "repo": "https://github.com/xwiki-contrib/syntax-markdown",
+    "fix_commits": [
+      "d136472d6e8a47981a0ede420a9096f88ffa5035"
+    ],
+    "buggy_commit": "6b32e97760b9f8b9c9e751e0ccfb989f57ffc07b",
+    "cwe": "CWE-79",
+    "advisory": "org.xwiki.contrib.markdown:syntax-markdown-commonmark12 vulnerable to XSS via Markdown content\nXWiki Contrib's Syntax Markdown allows importing Markdown content into wiki pages and creating wiki content in Markdown. In versions starting from 8.2 to before 8.9, the Markdown syntax is vulnerable to cross-site scripting (XSS) through HTML. In particular, using Markdown syntax, it's possible for any user to embed Javascript code that will then be executed on the browser of any other user visiting either the document or the comment that contains it. In the instance that this code is executed by a user with admins or programming rights, this issue compromises the confidentiality, integrity and availability of the whole XWiki installation. This issue has been patched in version 8.9.",
+    "split": "test",
+    "published": "2025-04-30"
+  },
+  {
+    "cve": "CVE-2025-47293",
+    "lang": "java",
+    "repo": "https://github.com/powsybl/powsybl-core",
+    "fix_commits": [
+      "e6c7c4997ae8758b54a2f23ce1a499e25113acdc"
+    ],
+    "buggy_commit": "72f79dec6d4292f892fbddd68a19c67935c7d81f",
+    "cwe": "CWE-611",
+    "advisory": "PowSyBl Core XML Reader allows XXE and SSRF\nPowSyBl (Power System Blocks) is a framework to build power system oriented software. Prior to version 6.7.2, in certain places, powsybl-core XML parsing is vulnerable to an XML external entity (XXE) attack and to a server-side request forgery (SSRF) attack. This allows an attacker to elevate their privileges to read files that they do not have permissions to, including sensitive files on the system. The vulnerable class is com.powsybl.commons.xml.XmlReader which is considered to be untrusted in use cases where untrusted users can submit their XML to the vulnerable methods. This can be a multi-tenant application that hosts many different users perhaps with different privilege levels. This issue has been patched in com.powsybl:powsybl-commons: 6.7.2.",
+    "split": "test",
+    "published": "2025-06-19"
+  },
+  {
+    "cve": "CVE-2025-48059",
+    "lang": "java",
+    "repo": "https://github.com/powsybl/powsybl-core",
+    "fix_commits": [
+      "d8398f689a5ccd505bd62eee2bd6670a29133110"
+    ],
+    "buggy_commit": "e6c7c4997ae8758b54a2f23ce1a499e25113acdc",
+    "cwe": "CWE-1333",
+    "advisory": "PowSyBl Core Contains a Polynomial ReDoS in RegexCriterion\nPowSyBl (Power System Blocks) is a framework to build power system oriented software. In com.powsybl:powsybl-iidm-criteria versions 6.3.0 to before 6.7.2 and com.powsybl:powsybl-contingency-api versions 5.0.0 to before 6.3.0, there is a a potential polynomial Regular Expression Denial of Service (ReDoS) vulnerability in the RegexCriterion class. This class compiles and evaluates an unvalidated, user-supplied regular expression against the identifier of an Identifiable object via Pattern.compile(regex).matcher(id).find(). If successfully exploited, a malicious actor can cause significant CPU exhaustion through repeated or recursive filter(...) calls \u2014 especially if performed over large network models or filtering operations. This issue has been patched in com.powsybl:powsybl-iidm-criteria 6.7.2.",
+    "split": "test",
+    "published": "2025-06-20"
+  },
+  {
+    "cve": "CVE-2025-48795",
+    "lang": "java",
+    "repo": "https://github.com/apache/cxf",
+    "fix_commits": [
+      "1c1d687f8e295f433a3592a3bc0b0a63c432bfde"
+    ],
+    "buggy_commit": "51ad92012fbcfbdd77b722214631303850315799",
+    "cwe": "CWE-400",
+    "advisory": "Apache CXF: Denial of Service and sensitive data exposure in logs\nApache CXF stores large stream based messages as temporary files on the local filesystem. A bug was introduced which means that the entire temporary file is read into memory and then logged. An attacker might be able to exploit this to cause a denial of service attack by causing an out of memory exception. In addition, it is possible to configure CXF to encrypt temporary files to prevent sensitive credentials from being cached unencrypted on the local filesystem, however this bug means that the cached files are written out to logs unencrypted.\n\nUsers are recommended to upgrade to versions 3.5.11, 3.6.6, 4.0.7 or 4.1.1, which fixes this issue.",
+    "split": "test",
+    "published": "2025-07-15"
+  },
+  {
+    "cve": "CVE-2025-48881",
+    "lang": "java",
+    "repo": "https://github.com/valtimo-platform/valtimo-backend-libraries",
+    "fix_commits": [
+      "6ab04b30d3dab816bfea32d40ba50e5dd4517272"
+    ],
+    "buggy_commit": "33779f203273a6b02007217965d97d5036178d8e",
+    "cwe": "CWE-863",
+    "advisory": "Valtimo backend libraries allows objects in the object-api to be accessed and modified by unauthorized users\nValtimo is a platform for Business Process Automation. In versions starting from 11.0.0.RELEASE to 11.3.3.RELEASE and 12.0.0.RELEASE to 12.12.0.RELEASE, all objects for which an object-management configuration exists can be listed, viewed, edited, created or deleted by unauthorised users. If object-urls are exposed via other channels, the contents of these objects can be viewed independent of object-management configurations. This issue has been patched in version 12.13.0.RELEASE.  A workaround for this issue involves overriding the endpoint security as defined in ObjectenApiHttpSecurityConfigurer and ObjectManagementHttpSecurityConfigurer. Depending on the implementation, this could result in loss of functionality.",
+    "split": "test",
+    "published": "2025-05-30"
+  },
+  {
+    "cve": "CVE-2025-48976",
+    "lang": "java",
+    "repo": "https://github.com/apache/commons-fileupload",
+    "fix_commits": [
+      "bf68f63cfb312ef4710fb3dfb4d8e4e1665f4497"
+    ],
+    "buggy_commit": "24e6cadd3dabf63d9093b277284453c551a01dec",
+    "cwe": "CWE-770",
+    "advisory": "Apache Commons FileUpload, Apache Commons FileUpload: FileUpload DoS via part headers\nAllocation of resources for multipart headers with insufficient limits enabled a DoS vulnerability in Apache Commons FileUpload.\n\nThis issue affects Apache Commons FileUpload: from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4.\n\nUsers are recommended to upgrade to versions 1.6 or 2.0.0-M4, which fix the issue.",
+    "split": "test",
+    "published": "2025-06-16"
+  },
+  {
+    "cve": "CVE-2025-49009",
+    "lang": "java",
+    "repo": "https://github.com/Erudika/para",
+    "fix_commits": [
+      "46a908d887da02037384193f70a69345f04887cf"
+    ],
+    "buggy_commit": "d0ef6f9a749178049bb232de99a4c187c0dc4173",
+    "cwe": "CWE-532",
+    "advisory": "Para Inserts Sensitive Information into Log File for Facebook authentication\nPara is a multitenant backend server/framework for object persistence and retrieval. A vulnerability that exists in versions prior to 1.50.8 in `FacebookAuthFilter.java` results in a full request URL being logged during a failed request to a Facebook user profile. The log includes the user's access token in plain text. Since WARN-level logs are often retained in production and accessible to operators or log aggregation systems, this poses a risk of token exposure. Version 1.50.8 fixes the issue.",
+    "split": "test",
+    "published": "2025-06-05"
+  },
+  {
+    "cve": "CVE-2025-53003",
+    "lang": "java",
+    "repo": "https://github.com/JanssenProject/jans",
+    "fix_commits": [
+      "92eea4d4637f1cae16ad2f07b2c16378ff3fc5f1"
+    ],
+    "buggy_commit": "c8b743763d6177fead693f916d0c14b42612daa9",
+    "cwe": "CWE-200",
+    "advisory": "Janssen Config API returns results without scope verification\nThe Janssen Project is an open-source identity and access management (IAM) platform. Prior to version 1.8.0, the Config API returns results without scope verification. This has a large internal surface attack area that exposes all sorts of information from the IDP including clients, users, scripts ..etc. This issue has been patched in version 1.8.0. A workaround for this vulnerability involves users forking and building the config api, patching it in their system following commit 92eea4d.",
+    "split": "test",
+    "published": "2025-07-01"
+  },
+  {
+    "cve": "CVE-2025-53689",
+    "lang": "java",
+    "repo": "https://github.com/apache/jackrabbit",
+    "fix_commits": [
+      "02786c0a01838580252bdab79bfa54026c30294e"
+    ],
+    "buggy_commit": "8b60b53546ebca4aa5160c9b764412fd381d5635",
+    "cwe": "CWE-611",
+    "advisory": "Apache Jackrabbit: XXE vulnerability in jackrabbit-spi-commons\nBlind XXE Vulnerabilities in jackrabbit-spi-commons and jackrabbit-core in Apache Jackrabbit < 2.23.2 due to usage of an unsecured document build to load privileges.\n\nUsers are recommended to upgrade to versions 2.20.17 (Java 8), 2.22.1 (Java 11) or 2.23.2 (Java 11, beta versions), which fix this issue. Earlier versions (up to 2.20.16) are not supported anymore, thus users should update to the respective supported version.",
+    "split": "test",
+    "published": "2025-07-14"
+  },
+  {
+    "cve": "CVE-2025-54380",
+    "lang": "java",
+    "repo": "https://github.com/opencast/opencast",
+    "fix_commits": [
+      "2d3219113e2b9fadfb06443f5468b1c2157827a6"
+    ],
+    "buggy_commit": "9bda49b6021f665c78a950c589b1a31198e2df49",
+    "cwe": "CWE-200",
+    "advisory": "Opencast still publishes global system account credentials\nOpencast is a free, open-source platform to support the management of educational audio and video content. Prior to version 17.6, Opencast would incorrectly send the hashed global system account credentials (ie: org.opencastproject.security.digest.user and org.opencastproject.security.digest.pass) when attempting to fetch mediapackage elements included in a mediapackage XML file. A previous CVE prevented many cases where the credentials were inappropriately sent, but not all. Anyone with ingest permissions could cause Opencast to send its hashed global system account credentials to a url of their choosing. This issue is fixed in Opencast 17.6.",
+    "split": "test",
+    "published": "2025-07-26"
+  }
+]

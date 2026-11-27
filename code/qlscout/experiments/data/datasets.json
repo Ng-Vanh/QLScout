@@ -1,0 +1,67 @@
+{
+  "seed": 2026,
+  "D-dev-J": {
+    "file": "dev_java.json",
+    "n": 14
+  },
+  "D-dev-P": {
+    "file": "dev_python.json",
+    "n": 6
+  },
+  "D-smoke": {
+    "file": "smoke_java.json",
+    "n": 1
+  },
+  "D-test-J": {
+    "file": "test_java.json",
+    "n": 201
+  },
+  "D-test-J60": {
+    "file": "test_j60.json",
+    "n": 60,
+    "strata": {
+      "CWE-113": 1,
+      "CWE-1333": 1,
+      "CWE-200": 2,
+      "CWE-22": 17,
+      "CWE-284": 1,
+      "CWE-287": 2,
+      "CWE-288": 1,
+      "CWE-400": 2,
+      "CWE-502": 2,
+      "CWE-532": 1,
+      "CWE-611": 2,
+      "CWE-770": 1,
+      "CWE-78": 4,
+      "CWE-79": 12,
+      "CWE-835": 1,
+      "CWE-862": 1,
+      "CWE-863": 1,
+      "CWE-918": 1,
+      "CWE-94": 7
+    }
+  },
+  "D-QLC": {
+    "file": "test_qlc.json",
+    "n": 161
+  },
+  "D-QLabl20": {
+    "file": "qlabl20.json",
+    "n": 20,
+    "in_test": 18,
+    "in_dev": 2
+  },
+  "D-QLxm20": {
+    "file": "qlxm20.json",
+    "n": 20,
+    "in_test": 19,
+    "in_dev": 1
+  },
+  "D-post": {
+    "rule": "D-test-J with OSV 'published' after the model's training cutoff; see post_cutoff()",
+    "missing_date": 18
+  },
+  "D-test-P": {
+    "status": "to build (T6): OSV/GHSA Python CVEs with fix commit, taint class, manual GT"
+  }
+}

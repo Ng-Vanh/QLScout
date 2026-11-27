@@ -1,0 +1,61 @@
+{
+  "_doc": "Role configuration. Each role: prompt file (qlscout/prompts), allowed tools (by data layer), tool-step budget, and output schema name. Edit here to tune agents without touching code.",
+  "analyst": {
+    "prompt": "analyst.md",
+    "tools": [
+      "case_info",
+      "diff_index",
+      "read_diff",
+      "list_changed_callables",
+      "list_check_sites",
+      "read_code",
+      "list_bug_classes",
+      "get_bug_class",
+      "list_vocabulary",
+      "search_callables"
+    ],
+    "max_steps": 8,
+    "output": "analyst"
+  },
+  "modeler": {
+    "prompt": "modeler.md",
+    "tools": [
+      "case_info",
+      "diff_index",
+      "read_diff",
+      "list_external_calls",
+      "list_changed_callables",
+      "read_code",
+      "get_bug_class",
+      "list_vocabulary",
+      "search_callables"
+    ],
+    "max_steps": 8,
+    "output": "atoms"
+  },
+  "proposer": {
+    "prompt": "proposer.md",
+    "tools": [
+      "case_info",
+      "diff_index",
+      "read_diff",
+      "read_code",
+      "list_changed_callables",
+      "list_check_sites",
+      "list_external_calls",
+      "search_callables",
+      "list_bug_classes",
+      "get_bug_class",
+      "list_vocabulary",
+      "evidence_summary",
+      "pair_detail",
+      "list_residuals",
+      "residual_detail",
+      "list_frontier",
+      "list_forms",
+      "incumbent"
+    ],
+    "max_steps": 10,
+    "output": "proposals"
+  }
+}

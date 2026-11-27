@@ -1,0 +1,70 @@
+cve,repo,accepted,why,files
+CVE-2025-14009,https://github.com/nltk/nltk,True,,4
+CVE-2021-43837,https://github.com/peopledoc/vault-cli,False,unreachable commit,0
+CVE-2025-27145,https://github.com/9001/copyparty,False,no non-test Python change,1
+CVE-2026-34726,https://github.com/copier-org/copier,True,,2
+CVE-2025-53354,https://github.com/zauberzeug/nicegui,False,too many files,30
+CVE-2023-38673,https://github.com/PaddlePaddle/Paddle,True,,3
+CVE-2019-25095,https://github.com/kakwa/ldapcherry,True,,5
+CVE-2026-12482,https://github.com/keras-team/keras,False,too many files,17
+CVE-2024-46455,https://github.com/Unstructured-IO/unstructured,True,,3
+CVE-2026-40315,https://github.com/MervinPraison/PraisonAI,True,,3
+CVE-2026-128138,https://github.com/nltk/nltk,True,,2
+CVE-2026-77246,https://github.com/sooperset/mcp-atlassian,False,too many files,34
+CVE-2022-24840,https://github.com/codingjoe/django-s3file,True,,7
+CVE-2026-62677,https://github.com/omnigent-ai/omnigent,True,,2
+CVE-2024-27083,https://github.com/dpgaspar/Flask-AppBuilder,False,no non-test Python change,1
+CVE-2025-55156,https://github.com/pyload/pyload,True,,1
+CVE-2026-77271,https://github.com/sooperset/mcp-atlassian,False,too many files,34
+CVE-2021-41131,https://github.com/theupdateframework/python-tuf,True,,11
+CVE-2022-43985,https://github.com/apache/airflow,True,,3
+CVE-2026-70480,https://github.com/open-webui/open-webui,False,no non-test Python change,1
+CVE-2026-43979,https://github.com/LearningCircuit/local-deep-research,False,unreachable commit,2
+CVE-2025-55214,https://github.com/copier-org/copier,True,,3
+CVE-2026-2531,https://github.com/themavik/mindsdb,False,unreachable commit,0
+CVE-2025-62164,https://github.com/vllm-project/vllm,False,too many files,25
+CVE-2015-8557,https://github.com/pygments/pygments,False,too many files,652
+CVE-2022-25303,https://github.com/benbusby/whoogle-search,False,no non-test Python change,1
+CVE-2026-96620,https://github.com/anthropics/claude-agent-sdk-python,True,,3
+CVE-2025-8709,https://github.com/langchain-ai/langgraph,True,,2
+CVE-2024-3848,https://github.com/mlflow/mlflow,True,,2
+CVE-2026-54457,https://github.com/tensorzero/tensorzero,False,too many files,37
+CVE-2026-54549,https://github.com/pipeboard-co/meta-ads-mcp,True,,7
+CVE-2015-4706,https://github.com/ipython/ipython,False,unreachable commit,0
+CVE-2025-54886,https://github.com/skops-dev/skops,True,,3
+CVE-2024-26151,https://github.com/FelixSchwarz/mjml-python,True,,8
+CVE-2024-5824,https://github.com/parisneo/lollms,False,unreachable commit,0
+CVE-2022-3355,https://github.com/inventree/inventree,True,,3
+CVE-2026-28222,https://github.com/wagtail/wagtail,True,,2
+CVE-2023-36281,https://github.com/langchain-ai/langchain,True,,6
+CVE-2022-30284,https://github.com/savon-noir/python-libnmap,True,,2
+CVE-2026-40961,https://github.com/apache/airflow,True,,6
+CVE-2017-1002150,https://github.com/fedora-infra/python-fedora,True,,1
+CVE-2020-15141,https://github.com/triaxtec/openapi-python-client,True,,7
+CVE-2024-54000,https://github.com/MobSF/Mobile-Security-Framework-MobSF,True,,1
+CVE-2021-4118,https://github.com/pytorchlightning/pytorch-lightning,True,,4
+CVE-2022-41892,https://github.com/archesproject/arches,True,,2
+CVE-2026-62675,https://github.com/omnigent-ai/omnigent,True,,2
+CVE-2016-1000001,https://github.com/puiterwijk/flask-oidc,True,,1
+CVE-2025-54381,https://github.com/bentoml/BentoML,True,,2
+CVE-2022-21187,https://github.com/vcs-python/vcspull,False,no non-test Python change,2
+CVE-2026-87817,https://github.com/gitpython-developers/GitPython,True,,4
+CVE-2026-44307,https://github.com/sqlalchemy/mako,True,,4
+CVE-2022-23531,https://github.com/DataDog/guarddog,True,,4
+CVE-2019-6802,https://github.com/pypiserver/pypiserver,True,,6
+CVE-2026-105743,https://github.com/docling-project/docling,True,,12
+CVE-2014-3994,https://github.com/djblets/djblets,True,,3
+CVE-2026-110859,https://github.com/gitpython-developers/GitPython,True,,3
+CVE-2026-77266,https://github.com/sooperset/mcp-atlassian,False,too many files,34
+CVE-2026-113723,https://github.com/pypa/virtualenv,False,no non-test Python change,3
+CVE-2026-77332,https://github.com/memtomem/memtomem-stm,True,,4
+CVE-2025-71378,https://github.com/mmaitre314/picklescan,True,,14
+CVE-2022-2514,https://github.com/beancount/fava,True,,6
+CVE-2021-22557,https://github.com/google/slo-generator,True,,1
+CVE-2023-6730,https://github.com/huggingface/transformers,True,,4
+CVE-2026-24486,https://github.com/Kludex/python-multipart,True,,2
+CVE-2023-6015,https://github.com/mlflow/mlflow,True,,2
+CVE-2026-59216,https://github.com/open-webui/open-webui,True,,1
+CVE-2025-1750,https://github.com/run-llama/llama_index,True,,2
+CVE-2022-35411,https://github.com/abersheeran/rpc.py,True,,1
+CVE-2020-10799,https://github.com/deeplook/svglib,True,,2

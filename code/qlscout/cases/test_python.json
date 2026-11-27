@@ -1,0 +1,709 @@
+[
+  {
+    "cve": "CVE-2014-3994",
+    "lang": "python",
+    "repo": "https://github.com/djblets/djblets",
+    "fix_commits": [
+      "50000d0bbb983fa8c097b588d06b64df8df483bd",
+      "77a68c03cd619a0996f3f37337b8c39ca6643d6e",
+      "e2c79117efd925636acd871a5f473512602243cf"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-79",
+    "advisory": "Djiblets Cross-site scripting Vulnerability via JSON Objects\nA cross-site scripting (XSS) vulnerability in `util/templatetags/djblets_js.py` in Djblets before 0.7.30 and 0.8.x before 0.8.3 for Django, as used in Review Board, allows remote attackers to inject arbitrary web script or HTML via a JSON object, as demonstrated by the name field when changing a user name.",
+    "split": "test",
+    "published": "2022-05-17",
+    "advisory_id": "GHSA-w7rq-8f2g-jvqr"
+  },
+  {
+    "cve": "CVE-2016-1000001",
+    "lang": "python",
+    "repo": "https://github.com/puiterwijk/flask-oidc",
+    "fix_commits": [
+      "f2ef8b4ffa445be00f6602e446e60916f4ee4d30"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-601",
+    "advisory": "flask-oidc Open Redirect vulnerability\nflask-oidc version 0.1.2 and earlier is vulnerable to an open redirect.",
+    "split": "test",
+    "published": "2022-05-17",
+    "advisory_id": "GHSA-f9q6-69fh-4w5w"
+  },
+  {
+    "cve": "CVE-2017-1002150",
+    "lang": "python",
+    "repo": "https://github.com/fedora-infra/python-fedora",
+    "fix_commits": [
+      "b27f38a67573f4c989710c9bfb726dd4c1eeb929"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-601",
+    "advisory": "python-fedora vulnerable to an open redirect resulting in loss of CSRF protection\npython-fedora 0.8.0 and lower is vulnerable to an open redirect, resulting in loss of CSRF protection.",
+    "split": "test",
+    "published": "2018-07-13",
+    "advisory_id": "GHSA-m242-wc86-8768"
+  },
+  {
+    "cve": "CVE-2019-25095",
+    "lang": "python",
+    "repo": "https://github.com/kakwa/ldapcherry",
+    "fix_commits": [
+      "6f98076281e9452fdb1adcd1bcbb70a6f968ade9"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-79",
+    "advisory": "LdapCherry Cross-site Scripting vulnerbaility\nA vulnerability, which was classified as problematic, was found in kakwa LdapCherry up to 0.x. Affected is an unknown function of the component URL Handler. The manipulation leads to cross site scripting. It is possible to launch the attack remotely. Upgrading to version 1.0.0 is able to address this issue. The name of the patch is 6f98076281e9452fdb1adcd1bcbb70a6f968ade9. It is recommended to upgrade the affected component. VDB-217434 is the identifier assigned to this vulnerability.",
+    "split": "test",
+    "published": "2023-01-05",
+    "advisory_id": "GHSA-vq8w-x8v7-f88m"
+  },
+  {
+    "cve": "CVE-2019-6802",
+    "lang": "python",
+    "repo": "https://github.com/pypiserver/pypiserver",
+    "fix_commits": [
+      "1375a67c55a9b8d4619df30d2a1c0b239d7357e6"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-79",
+    "advisory": "CRLF Injection in pypiserver\nCRLF Injection in pypiserver 1.2.5 and below allows attackers to set arbitrary HTTP headers and possibly conduct XSS attacks via a `%0d%0a` in a URI.",
+    "split": "test",
+    "published": "2019-01-30",
+    "advisory_id": "GHSA-mh24-7wvg-v88g"
+  },
+  {
+    "cve": "CVE-2020-10799",
+    "lang": "python",
+    "repo": "https://github.com/deeplook/svglib",
+    "fix_commits": [
+      "35686a130ed260c71a382a8f83d41fd31a46704d"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-611",
+    "advisory": "SVGlib Vulnerable to XXE Attacks\nThe svglib package through 0.9.3 for Python allows XXE attacks via an `svg2rlg` call.",
+    "split": "test",
+    "published": "2021-05-06",
+    "advisory_id": "GHSA-3vcg-8p79-jpcv"
+  },
+  {
+    "cve": "CVE-2020-15141",
+    "lang": "python",
+    "repo": "https://github.com/triaxtec/openapi-python-client",
+    "fix_commits": [
+      "3e7dfae5d0b3685abf1ede1bc6c086a116ac4746"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "Path Traversal in openapi-python-client\n### Impact\nPath traversal vulnerability. If a user generated a client using a maliciously crafted OpenAPI document, it is possible for generated files to be placed in arbitrary locations on disk.\n\nGiving this a CVSS score of 3.0 (Low) with CVSS:3.0/AV:N/AC:H/PR:L/UI:R/S:C/C:N/I:L/A:N/E:P/RL:U/RC:C\n\n### Patches\nA fix is being worked on for version 0.5.3\n\n### Workarounds\nInspect OpenAPI documents before generating clients for them.\n\n### For more information\nIf you have any questions or comments about this advisory:\n* Open an issue in [openapi-python-client](https://github.com/triaxtec/openapi-python-client/issues)\n* Email us at [danthony@triaxtec.com](mailto:danthony@triaxtec.com)",
+    "split": "test",
+    "published": "2020-08-20",
+    "advisory_id": "GHSA-7wgr-7666-7pwj"
+  },
+  {
+    "cve": "CVE-2021-22557",
+    "lang": "python",
+    "repo": "https://github.com/google/slo-generator",
+    "fix_commits": [
+      "36318beab1b85d14bb860e45bea186b184690d5d"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-78",
+    "advisory": "Code Injection in SLO Generator\nSLO generator allows for loading of YAML files that if crafted in a specific format can allow for code execution within the context of the SLO Generator. We recommend upgrading SLO Generator past https://github.com/google/slo-generator/pull/173",
+    "split": "test",
+    "published": "2021-10-05",
+    "advisory_id": "GHSA-j28r-j54m-gpc4"
+  },
+  {
+    "cve": "CVE-2021-41131",
+    "lang": "python",
+    "repo": "https://github.com/theupdateframework/python-tuf",
+    "fix_commits": [
+      "4ad7ae48fda594b640139c3b7eae21ed5155a102"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "Client metadata path-traversal\n### Impact\nIn both clients (`tuf/client` and `tuf/ngclient`), there is a path traversal vulnerability that in the worst case can overwrite files ending in `.json` anywhere on the client system on a call to `get_one_valid_targetinfo()`. It occurs because the rolename is used to form the filename, and may contain path traversal characters (ie `../../name.json`).\n\nThe impact is mitigated by a few facts:\n* It only affects implementations that allow arbitrary rolename selection for delegated targets metadata\n* The attack requires the ability to A) insert new metadata for the path-traversing role and B) get the role delegated by an existing targets metadata\n* The written file content is heavily restricted since it needs to be a valid, signed targets file. The file extension is always .json.\n\n### Patches\nA fix is available in version 0.19 or newer.\n\n### Workarounds\nNone that do not require code changes. Clients can restrict the allowed character set for rolenames, or they can store metadata in files named in a way that is not vulnerable: neither of these approaches is possible without modifying python-tuf.\n\n### References\n- [The issue where this was discovered](https://github.com/theupdateframework/python-tuf/issues/1527)\n- [Proof of Concept demonstrating the flaw](https://github.com/jku/path-traversal-poc)\n\n### For more information\nIf you have any questions or comments about this advisory:\n* Open an issue in [python-tuf](https://github.com/theupdateframework/python-tuf/issues)\n* Contact the maintainers by email or Slack",
+    "split": "test",
+    "published": "2021-10-19",
+    "advisory_id": "GHSA-wjw6-2cqr-j4qr"
+  },
+  {
+    "cve": "CVE-2021-4118",
+    "lang": "python",
+    "repo": "https://github.com/pytorchlightning/pytorch-lightning",
+    "fix_commits": [
+      "62f1e82e032eb16565e676d39e0db0cac7e34ace"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-502",
+    "advisory": "pytorch-lightning is vulnerable to Deserialization of Untrusted Data\npytorch-lightning is vulnerable to Deserialization of Untrusted Data.",
+    "split": "test",
+    "published": "2022-01-06",
+    "advisory_id": "GHSA-2vj5-px25-gjrp"
+  },
+  {
+    "cve": "CVE-2022-23531",
+    "lang": "python",
+    "repo": "https://github.com/DataDog/guarddog",
+    "fix_commits": [
+      "98af5c8c1e9c15fa888c900252e76116b0ec25d1"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "GuardDog vulnerable to arbitrary file write when scanning a specially-crafted PyPI package\n### Impact\n\nRunning GuardDog against a specially-crafted package can allow an attacker to write an arbitrary file on the machine where GuardDog is executed.\n\nThis is due to a path traversal vulnerability when extracting the `.tar.gz` file of the package being scanned, which exists by design in the `tarfile.TarFile.extractall` function. See also https://docs.python.org/3/library/tarfile.html#tarfile.TarFile.extractall\n\n### Remediation\n\nUpgrade to GuardDog v0.1.5 or more recent.\n\n### References\n\n* https://semgrep.dev/r?q=trailofbits.python.tarfile-extractall-traversal.tarfile-extractall-traversal\n* https://www.trellix.com/en-us/about/newsroom/stories/research/tarfile-exploiting-the-world.html\n* https://docs.python.org/3/library/tarfile.html#tarfile.TarFile.extractall",
+    "split": "test",
+    "published": "2022-12-02",
+    "advisory_id": "GHSA-rp2v-v467-q9vq"
+  },
+  {
+    "cve": "CVE-2022-24840",
+    "lang": "python",
+    "repo": "https://github.com/codingjoe/django-s3file",
+    "fix_commits": [
+      "68ccd2c621a40eb66fdd6af2be9d5fcc9c373318"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "Path Traversal in django-s3file\n### Impact\n\nIt was possible to traverse the entire AWS S3 bucket and in most cases to access or delete files.\nThe issue was discovered by the maintainer. There were no reports of the vulnerability\nbeing known to or exploited by a third party, before the release of the patch.\n\nIf the `AWS_LOCATION` setting was set, traversal was limited to that location only.\nIf all your files handling views (like form views) require authentication or special permission, the thread is limited to privileged users.\n\n### Patches\n\nThe vulnerability has been fixed in version 5.5.1 and above.\n\n### Workarounds\n\nThere is no feasible workaround. We must urge all users to immediately updated to a patched version.\n\n### Detailed attack vector description\n\nAn attacker may use a request with malicious form data to traverse the entire AWS S3 bucket and perform destructive operations.\n\nAn attack could look as follows:\n```bash\ncurl -X POST -F \"s3file=file\" -F \"file=/priviliged/location/secrets.txt\" https://www.example.com/any/path/will/work/\n```\n\nThis will result in a request with files set and opened:\n\n```python\n>>> request.FILES.getlist(\"file\")\n[File(\"/priviliged/location/secrets.txt\")]\n```\n\nSince this behavior is injected via a middleware, any view can be called this way and will carry any files defined by the attacker.\n\nVia the `s3file` form field, any input name can be specified, including multiple inputs. For each input, multiple files can be freely\npicked of the S3 bucket.\n\n#### Scenarios and their practicality\n\nThere are four scenarios that would be considered practical in most setups:\n\n1. Illegal file injection,\n2. file deletion,\n3. file retrieval & tree traversal.\n4. code injection & remote code execution.\n\n##### File deletion\n\nAn attacker knows the location of a privileged file, like a static asset. Next, the file is injected into a form view. The upload to function will move the file to a new location. This is effectively deleting the file, since the previous references to it are invalid, and will cause S3 to return a 404. Furthermore, the new location is unknown to the site operator.\n\n##### File retrieval & tree traversal\n\nAn attacker knows the URL of a secret file and injects it into a form view. The view will move the file to a public location, making it accessible to the attacker. Since most form views will not be rate limited, this could also be used to guess files and traverse the file tree.\n\n##### Illegal file injection\n\nAn attacker uses any form to upload a file to the temporary upload location. Next, the attacker injects that file into a request, does not validate the contents or is not equipped to handle the mime type. The latter could be used as a potential DOS vector.\n\nIn practice, this is not a practical risk in most hardened setup. Files should always be sanitized before processing, since files can be included in a request even without this security issues.\n\n### For more information\nIf you have any questions or comments about this advisory:\n* Open an issue on [GitHub](https://github.com/codingjoe/django-s3file/issues)\n* Email us at [johannes@maron.family](mailto:johannes@maron.family)",
+    "split": "test",
+    "published": "2022-06-06",
+    "advisory_id": "GHSA-4w8f-hjm9-xwgf"
+  },
+  {
+    "cve": "CVE-2022-2514",
+    "lang": "python",
+    "repo": "https://github.com/beancount/fava",
+    "fix_commits": [
+      "ca9e3882c7b5fbf5273ba52340b9fea6a99f3711"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-79",
+    "advisory": "Fava time and filter parameters vulnerable to reflected Cross-site Scripting\nThe time and filter parameters in Fava prior to v1.22 are vulnerable to reflected cross-site scripting due to the lack of escaping of error messages which contained the parameters in verbatim.",
+    "split": "test",
+    "published": "2022-07-26",
+    "advisory_id": "GHSA-xrf4-39fm-j5f2"
+  },
+  {
+    "cve": "CVE-2022-30284",
+    "lang": "python",
+    "repo": "https://github.com/savon-noir/python-libnmap",
+    "fix_commits": [
+      "c36fecde90017befeb4853396d0e2aac93c95b64"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-88",
+    "advisory": "Argument injection in python-libnmap\nIn the python-libnmap package through 0.7.2 for Python, remote command execution can occur (if used in a client application that does not validate arguments).",
+    "split": "test",
+    "published": "2022-05-06",
+    "advisory_id": "GHSA-qwqv-j7jr-4hp6"
+  },
+  {
+    "cve": "CVE-2022-3355",
+    "lang": "python",
+    "repo": "https://github.com/inventree/inventree",
+    "fix_commits": [
+      "5a08ef908dd5344b4433436a4679d122f7f99e41"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-79",
+    "advisory": "Inventree vulnerable to Stored Cross-site Scripting\nInventree prior to 0.8.3 is vulnerable to stored cross-site scripting by uploading SVG files. Version 0.8.3 contains a patch for this issue.",
+    "split": "test",
+    "published": "2022-09-30",
+    "advisory_id": "GHSA-62g7-fpv9-v95f"
+  },
+  {
+    "cve": "CVE-2022-35411",
+    "lang": "python",
+    "repo": "https://github.com/abersheeran/rpc.py",
+    "fix_commits": [
+      "491e7a841ed9a754796d6ab047a9fb16e23bf8bd"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-502",
+    "advisory": "rpc.py vulnerable to Deserialization of Untrusted Data\nrpc.py through 0.6.0 allows Remote Code Execution because an unpickle occurs when the \"serializer: pickle\" HTTP header is sent. In other words, although JSON (not Pickle) is the default data format, an unauthenticated client can cause the data to be processed with unpickle.\n\n[Per the maintainer](https://github.com/abersheeran/rpc.py/issues/22), rpc.py is not designed for an API that is open to the outside world, and external requests cannot reach rpc.py in real world use.\n\nA [fix](https://github.com/abersheeran/rpc.py/commit/491e7a841ed9a754796d6ab047a9fb16e23bf8bd) exists on the `master` branch. As a workaround, use the following code to turn off pickle in older versions:\n```\ndel SERIALIZER_NAMES[PickleSerializer.name]\ndel SERIALIZER_TYPES[PickleSerializer.content_type]",
+    "split": "test",
+    "published": "2022-07-09",
+    "advisory_id": "GHSA-8rq8-f485-7v8x"
+  },
+  {
+    "cve": "CVE-2022-41892",
+    "lang": "python",
+    "repo": "https://github.com/archesproject/arches",
+    "fix_commits": [
+      "7ed53e23a616edf3301d95814d9d64de5e3072a9"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-89",
+    "advisory": "Arches vulnerable to execution of arbitrary SQL\n### Impact\nWith a carefully crafted web request, it's possible to execute certain unwanted sql statements against the database.  \nAnyone running the impacted versions (<=6.1.1, 6.2.0, >=7.0.0, <=7.1.1) should upgrade as soon as possible.\n\n### Patches\nThe problem has been patched in the following versions: [6.1.2](https://pypi.org/project/arches/6.1.2/), [6.2.1](https://pypi.org/project/arches/6.2.1/), and [7.2.0](https://pypi.org/project/arches/7.2.0/)\nUsers are strongly urged to upgrade to the most recent relevant patch.\n\n### Workarounds\nThere are no workarounds.\n\n### General References \nhttps://www.w3schools.com/sql/sql_injection.asp\nhttps://en.wikipedia.org/wiki/SQL_injection\n\n### For more information\nPost any questions to the [Arches project forum](https://community.archesproject.org/).",
+    "split": "test",
+    "published": "2022-11-11",
+    "advisory_id": "GHSA-gmpq-xrxj-xh8m"
+  },
+  {
+    "cve": "CVE-2022-43985",
+    "lang": "python",
+    "repo": "https://github.com/apache/airflow",
+    "fix_commits": [
+      "9fb4814d29d934cef3b02fb3b2547f9fb76aaa97"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-601",
+    "advisory": "Apache Airflow Open Redirect vulnerability\nIn Apache Airflow versions prior to 2.4.2, there was an open redirect in the webserver's `/confirm` endpoint.",
+    "split": "test",
+    "published": "2022-11-02",
+    "advisory_id": "GHSA-f9fq-78ch-4wmj"
+  },
+  {
+    "cve": "CVE-2023-36281",
+    "lang": "python",
+    "repo": "https://github.com/langchain-ai/langchain",
+    "fix_commits": [
+      "22abeb9f6cc555591bf8e92b5e328e43aa07ff6c"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-94",
+    "advisory": "langchain vulnerable to arbitrary code execution\nAn issue in langchain v.0.0.171 allows a remote attacker to execute arbitrary code via the via the a json file to the `load_prompt` parameter. This is related to `__subclasses__` or a template.",
+    "split": "test",
+    "published": "2023-08-22",
+    "advisory_id": "GHSA-7gfq-f96f-g85j"
+  },
+  {
+    "cve": "CVE-2023-38673",
+    "lang": "python",
+    "repo": "https://github.com/PaddlePaddle/Paddle",
+    "fix_commits": [
+      "2bfe358043096fdba9e2a4cf0f5740102b37fd8f"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-78",
+    "advisory": "Command injection in PaddlePaddle\nPaddlePaddle before 2.5.0 has a command injection in fs.py. This resulted in\u00a0the ability to execute arbitrary commands on the operating system.",
+    "split": "test",
+    "published": "2023-07-26",
+    "advisory_id": "GHSA-9q9v-qgwx-84mr"
+  },
+  {
+    "cve": "CVE-2023-6015",
+    "lang": "python",
+    "repo": "https://github.com/mlflow/mlflow",
+    "fix_commits": [
+      "cf83dad4df26dd4a850622fe8a51ccab1471a5e7"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "MLflow allowed arbitrary files to be PUT onto the server\nMLflow allowed arbitrary files to be PUT onto the server.",
+    "split": "test",
+    "published": "2023-11-16",
+    "advisory_id": "GHSA-f798-qm4r-23r5"
+  },
+  {
+    "cve": "CVE-2023-6730",
+    "lang": "python",
+    "repo": "https://github.com/huggingface/transformers",
+    "fix_commits": [
+      "1d63b0ec361e7a38f1339385e8a5a855085532ce"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-502",
+    "advisory": "transformers has a Deserialization of Untrusted Data vulnerability\nDeserialization of Untrusted Data in GitHub repository huggingface/transformers prior to 4.36.0.",
+    "split": "test",
+    "published": "2023-12-19",
+    "advisory_id": "GHSA-3863-2447-669p"
+  },
+  {
+    "cve": "CVE-2024-26151",
+    "lang": "python",
+    "repo": "https://github.com/FelixSchwarz/mjml-python",
+    "fix_commits": [
+      "84c495da20a91640a1ca551ace17df7f3be644aa",
+      "8d410b7a500703080bb14ed7e3d2663fe16767e6"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-79",
+    "advisory": "Potentially untrusted input is rendered as HTML in final output\n### Impact\n\nAll users of mjml-python who insert untrusted data into mjml templates unless that data is checked in a very strict manner. User input like `&lt;script&gt;` would be rendered as `<script>` in the final HTML output.\n\nThe attacker must be able to control some data which is later injected in an mjml template which is then send out as email to other users. The attacker could control contents of email messages sent through the platform.\n\n### Patches\n\nThe problem has been fixed in version 0.11.0 of this library. Versions before 0.10.0 are not affected by this security issue which was added as part of commit 84c495da20a91640a1ca551ace17df7f3be644aa.\n\n\n### Workarounds\n\n- Ensure that potentially untrusted user input does not contain any sequences which could be rendered as HTML. \n\n\n### References\n\n- Initial issue report by @sh-at-cs in #52",
+    "split": "test",
+    "published": "2024-02-22",
+    "advisory_id": "GHSA-578p-fxmm-6229"
+  },
+  {
+    "cve": "CVE-2024-3848",
+    "lang": "python",
+    "repo": "https://github.com/mlflow/mlflow",
+    "fix_commits": [
+      "f8d51e21523238280ebcfdb378612afd7844eca8"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "MLflow has a Local File Read/Path Traversal bypass\nA path traversal vulnerability exists in mlflow/mlflow version 2.11.0, identified as a bypass for the previously addressed CVE-2023-6909. The vulnerability arises from the application's handling of artifact URLs, where a '#' character can be used to insert a path into the fragment, effectively skipping validation. This allows an attacker to construct a URL that, when processed, ignores the protocol scheme and uses the provided path for filesystem access. As a result, an attacker can read arbitrary files, including sensitive information such as SSH and cloud keys, by exploiting the way the application converts the URL into a filesystem path. The issue stems from insufficient validation of the fragment portion of the URL, leading to arbitrary file read through path traversal.",
+    "split": "test",
+    "published": "2024-05-16",
+    "advisory_id": "GHSA-rfqq-wq6w-72jm"
+  },
+  {
+    "cve": "CVE-2024-46455",
+    "lang": "python",
+    "repo": "https://github.com/Unstructured-IO/unstructured",
+    "fix_commits": [
+      "171b5df09fc3346aba8ce91c04de5b3e094a86bd"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-611",
+    "advisory": "unstructured XML External Entity (XXE)\nunstructured v.0.14.2 and before is vulnerable to XML External Entity (XXE) via the XMLParser.",
+    "split": "test",
+    "published": "2024-12-09",
+    "advisory_id": "GHSA-32r8-54hf-c9p3"
+  },
+  {
+    "cve": "CVE-2024-54000",
+    "lang": "python",
+    "repo": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+    "fix_commits": [
+      "f22c584aa7d43527970c9da61eb678953cfc0a8e"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-918",
+    "advisory": "MobSF vulnerability allows SSRF due to the allow_redirects=True parameter\n### Summary\nThe fix for the \"SSRF Vulnerability on assetlinks_check(act_name, well_knowns)\" vulnerability could potentially be bypassed.\n\n### Details\nSince the requests.get() request in the _check_url method is specified as allow_redirects=True, if \"https://mydomain.com/.well-known/assetlinks.json\" returns a 302 redirect, subsequent requests will be sent automatically. If the redirect location is \"http://192.168.1.102/user/delete/1\", a request will be sent here as well.\n\n<img width=\"610\" alt=\"image\" src=\"https://github.com/MobSF/Mobile-Security-Framework-MobSF/assets/150332295/a8c9630e-3d12-441a-816c-8f5e427a5194\">\n\nIt will be safer to use allow_redirects=False.\n\n### Impact\nThe attacker can cause the server to make a connection to internal-only services within the organization's infrastructure.",
+    "split": "test",
+    "published": "2025-06-27",
+    "advisory_id": "GHSA-m435-9v6r-v5f6"
+  },
+  {
+    "cve": "CVE-2025-14009",
+    "lang": "python",
+    "repo": "https://github.com/nltk/nltk",
+    "fix_commits": [
+      "1056b323af6462455571302e766b67cf300aea18"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-94",
+    "advisory": "NLTK has a Zip Slip Vulnerability\nA critical vulnerability exists in the NLTK downloader component of nltk/nltk, affecting all versions. The _unzip_iter function in nltk/downloader.py uses zipfile.extractall() without performing path validation or security checks. This allows attackers to craft malicious zip packages that, when downloaded and extracted by NLTK, can execute arbitrary code. The vulnerability arises because NLTK assumes all downloaded packages are trusted and extracts them without validation. If a malicious package contains Python files, such as __init__.py, these files are executed automatically upon import, leading to remote code execution. This issue can result in full system compromise, including file system access, network access, and potential persistence mechanisms.",
+    "split": "test",
+    "published": "2026-02-18",
+    "advisory_id": "GHSA-7p94-766c-hgjp"
+  },
+  {
+    "cve": "CVE-2025-1750",
+    "lang": "python",
+    "repo": "https://github.com/run-llama/llama_index",
+    "fix_commits": [
+      "369a2942df2efcf6b74461c45d20a0af1fbe4ae2"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-89",
+    "advisory": "LlamaIndex DuckDBVectorStore vulnerable to SQL injection through ref_doc_id\nAn SQL injection vulnerability exists in the delete function of DuckDBVectorStore in run-llama/llama_index version v0.12.19. This vulnerability allows an attacker to manipulate the ref_doc_id parameter, enabling them to read and write arbitrary files on the server, potentially leading to remote code execution (RCE).",
+    "split": "test",
+    "published": "2025-06-02",
+    "advisory_id": "GHSA-6mcc-q3mg-3qg6"
+  },
+  {
+    "cve": "CVE-2025-54381",
+    "lang": "python",
+    "repo": "https://github.com/bentoml/BentoML",
+    "fix_commits": [
+      "534c3584621da4ab954bdc3d814cc66b95ae5fb8"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-918",
+    "advisory": "BentoML SSRF Vulnerability in File Upload Processing  \n### Description\n\nThere's an SSRF in the file upload processing system that allows remote attackers to make arbitrary HTTP requests from the server without authentication. The vulnerability exists in the serialization/deserialization handlers for multipart form data and JSON requests, which automatically download files from user-provided URLs without proper validation of internal network addresses.\n\nThe framework automatically registers any service endpoint with file-type parameters (`pathlib.Path`, `PIL.Image.Image`) as vulnerable to this attack, making it a framework-wide security issue that affects most real-world ML services handling file uploads. While BentoML implements basic URL scheme validation in the `JSONSerde` path, the `MultipartSerde` path has no validation whatsoever, and neither path restricts access to internal networks, cloud metadata endpoints, or localhost services.\n\nThe documentation explicitly promotes this URL-based file upload feature, making it an intended but insecure design that exposes all deployed services to SSRF attacks by default.\n\n### Source - Sink Analysis\n\n**Source:** User-controlled multipart form field values and JSON request bodies containing URLs\n\n**Call Chain - Path 1 (MultipartSerde - No Validation):**\n1. HTTP POST request with multipart form data to any BentoML endpoint with file-type input parameters  \n2. `MultipartSerde.parse_request()` in `src/_bentoml_impl/serde.py:202` processes the request\n3. `form = await request.form()` parses multipart data using Starlette\n4. For file-type fields: `value = [await self.ensure_file(v) for v in form.getlist(k)]` at line 209\n5. `MultipartSerde.ensure_file()` called at lines 186-200 with user-controlled string URL\n6. **Sink:** `resp = await client.get(obj)` at line 193 - Direct HTTP request with zero validation\n\n**Call Chain - Path 2 (JSONSerde - Weak Validation):**  \n1. HTTP POST request with JSON body containing URL to endpoint with `IORootModel` + `multipart_fields`\n2. `JSONSerde.parse_request()` in `src/_bentoml_impl/serde.py:157` processes the request\n3. `body = await request.body()` extracts request body\n4. Condition check: `if issubclass(cls, IORootModel) and cls.multipart_fields:` at line 164\n5. Weak validation: `if is_http_url(url := body.decode(\"utf-8\", \"ignore\")):` at line 165 (only checks scheme)\n6. **Sink:** `resp = await client.get(url)` at line 168 - HTTP request after insufficient validation\n\n### Proof of Concept\n\nCreate a BentoML service:\n```python\nfrom pathlib import Path\nimport bentoml\n\n@bentoml.service  \nclass ImageProcessor:\n    @bentoml.api\n    def process_image(self, image: Path) -> str:\n        return f\"Processed image: {image}\"\n```\n\nDeploy and exploit:\n```bash\n# Start service (binds to 0.0.0.0:3000 by default)\nbentoml serve service.py:ImageProcessor\n\n# SSRF Attack 1 - Access AWS metadata  \ncurl -X POST http://target:3000/process_image \\\n     -F 'image=http://169.254.169.254/latest/meta-data/'\n\n# SSRF Attack 2 - Internal service enumeration\ncurl -X POST http://target:3000/process_image \\  \n     -F 'image=http://localhost:8080/admin'\n\n# SSRF Attack 3 - Internal network scanning\ncurl -X POST http://target:3000/process_image \\\n     -F 'image=http://10.0.0.1:22'\n```\n\nExpected result: Server makes HTTP requests to internal/cloud endpoints, potentially returning sensitive data in error messages or logs.\n\n### Impact\n- Access AWS/GCP/Azure cloud metadata services for credential theft\n- Enumerate and interact with internal HTTP services and APIs  \n- Bypass firewall restrictions to reach internal network resources\n- Perform network reconnaissance from the server's perspective\n- Retrieve sensitive information disclosed in HTTP response data\n- Potential for internal service exploitation through crafted requests\n\n### Remediation  \n\nImplement comprehensive URL validation in both serialization paths by adding network restriction checks to prevent access to internal/private network range",
+    "split": "test",
+    "published": "2025-07-29",
+    "advisory_id": "GHSA-mrmq-3q62-6cc8"
+  },
+  {
+    "cve": "CVE-2025-54886",
+    "lang": "python",
+    "repo": "https://github.com/skops-dev/skops",
+    "fix_commits": [
+      "29d61ea8a92f2bde6830e8f32cc72a1a87211cda"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-502",
+    "advisory": "SKOPS Card.get_model happily allows arbitrary code execution\n## Summary\n\nThe `Card` class of `skops`, used for model documentation and sharing, allows arbitrary code execution. When a file other than `.zip` is provided to the `Card` class during instantiation, the internally invoked `Card.get_model` method silently falls back to `joblib` without warning. Unlike the `.skops` zip-based format, `joblib` permits unrestricted code execution, hence bypassing the security measures of `skops` and enabling the execution of malicious code.\n\n\n## Details\n\nThe `Card` class supports loading the model linked to the card using the `get_model` method. When a `.skops` model is provided, it uses the `load` function from `skops`, which includes security mechanisms. The `Card` class also supports consistent management of the `trusted` list, which can be passed during instance creation. As expected, if a `.skops` model is provided without a `trusted` list and an untrusted type is encountered during loading, an error is raised. This behavior is consistent with the security principles of `skops`.\n\nThe problem arises when a file format other than `.zip` is provided. As shown in the code snippet below, in this case, the `joblib` library is used to load the model. This happens **silently**, without any warning or indication that `joblib` is being used. This is a significant security risk because `joblib` does not enforce the same security measures as `skops`, allowing arbitrary code execution.\n\n```python\n# from `card/_model_card.py:354-358`\ntry:\n    if zipfile.is_zipfile(model_path):\n        model = load(model_path, trusted=trusted)\n    else:\n        model = joblib.load(model_path)\n```\n\nTo increase the concern, `get_model` is actually called internally by `skops` during card creation, so the user does not need to call it explicitly\u2014only to create the `Card` object passing a `joblib` file.\n\n## PoC\n\nConsider the following example:\n\n```python\nfrom skops.card import Card\n\ncard = Card(\"model.skops\")\n```\n\nAn attacker could share a `model.skops` file that, despite its name, is **not** a `.zip` file. In this case, the `joblib.load` function is called, allowing arbitrary code execution if the file is actually a pickle-like object. This is difficult for the user to detect, as the check is based on the file\u2019s format, not its extension or name.\n\nThis vulnerability exists regardless of the `trusted` list provided (or omitted) during `Card` instance creation, and is unaffected by any other parameters. Moreover, it occurs at the time of `Card` instantiation.\n\n## Attack Scenario\n\nAn attacker can craft a malicious model file that, when used to instantiate a `Card` object, enables **arbitrary code** on the victim\u2019s machine. This requires no user interaction beyond instantiating the `Card` object (not even explicit loading). Given that `skops` is often used in collaborative environments and is designed with security in mind, this vulnerability poses a significant threat.\n\n## Attachments\nThe complete PoC is available on GitHub at [io-no/CVE-2025-54886](https://github.com/io-no/CVE-Reports/tree/main/CVE-2025-54886).",
+    "split": "test",
+    "published": "2025-08-07",
+    "advisory_id": "GHSA-378x-6p4f-8jgm"
+  },
+  {
+    "cve": "CVE-2025-55156",
+    "lang": "python",
+    "repo": "https://github.com/pyload/pyload",
+    "fix_commits": [
+      "134edcdf6e2a10c393743c254da3d9d90b74258f"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-89",
+    "advisory": "PyLoad vulnerable to SQL Injection via API /json/add_package in add_links parameter\n### Summary\nThe parameter `add_links` in the API /json/add_package is vulnerable to SQL Injection. SQL injection vulnerabilities can lead to sensitive data leakage.\n\n### Details\n- Affected file\uff1ahttps://github.com/pyload/pyload/blob/develop/src/pyload/core/database/file_database.py#L271\n- Affected code:\n```python\n@style.queue\n    def update_link_info(self, data):\n        \"\"\"\n        data is list of tuples (name, size, status, url)\n        \"\"\"\n        self.c.executemany(\n            \"UPDATE links SET name=?, size=?, status=? WHERE url=? AND status IN (1,2,3,14)\",\n            data,\n        )\n        ids = []\n        statuses = \"','\".join(x[3] for x in data)\n        self.c.execute(f\"SELECT id FROM links WHERE url IN ('{statuses}')\")\n        for r in self.c:\n            ids.append(int(r[0]))\n        return ids\n````\nstatuses is constructed from data, and data is the value of the add_links parameter entered by the user through /json/add_packge. Because `{statuses}` is directly spliced into the SQL statement, it leads to the SQL injection vulnerability.\n\n- Vulnerability Chain\n```xml\njosn_blueprint.py#add_package\nsrc/pyload/core/api/__init__.py#add_package\nsrc/pyload/core/managers/file_manager.py#add_links\nsrc/pyload/core/threads/info_thread.py#run\nsrc/pyload/core/threads/info_thread.py#update_info\nsrc/pyload/core/managers/file_manager.py#update_file_info\nsrc/pyload/core/database/file_database.py#update_link_info\n```\n\n\n### PoC\n```python\nimport requests\n\n\nif __name__ == \"__main__\":\n    url = \"http://localhost:8000/json/add_package\"\n    data = {\n        \"add_name\": \"My Downloads1\",\n        \"add_dest\": \"0\",\n        \"add_links\": \"https://www.dailymotion.com/video/x8zzzzz') or 1; Drop table users;--\",\n        \"add_password\": \"mypassword\"\n    }\n\n    response = requests.post(url, cookies=your_cookies, data=data)\n    print(response.status_code, response.text)\n```\n<img width=\"1599\" height=\"827\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9bdcef37-59b8-4e60-a2b5-beb8a88c3202\" />\n\n\n\n\n### Remediation\n ```python\ndef update_link_info(self, data):\n    \"\"\"\ndata is list of tuples (name, size, status, url)\n\"\"\"\n    self.c.executemany(\n        \"UPDATE links SET name=?, size=?, status=? WHERE url=? AND status IN (1,2,3,14)\",\n        data,\n    )\n    \n    # \u63d0\u53d6\u6240\u6709url\n    urls = [x[3] for x in data]\n    \n    # \u6784\u5efa\u53c2\u6570\u5316\u67e5\u8be2\uff0c\u907f\u514dSQL\u6ce8\u5165\n    placeholders = ','.join(['?'] * len(urls))\n    query = f\"SELECT id FROM links WHERE url IN ({placeholders}) AND status IN (1,2,3,14)\"\n    self.c.execute(query, urls)\n    \n    ids = [int(row[0]) for row in self.c.fetchall()]\n    return ids\n```\n\n\n\n### Impact\nAttackers can modify or delete data in the database, causing data errors or loss.",
+    "split": "test",
+    "published": "2025-08-12",
+    "advisory_id": "GHSA-pwh4-6r3m-j2rf"
+  },
+  {
+    "cve": "CVE-2025-55214",
+    "lang": "python",
+    "repo": "https://github.com/copier-org/copier",
+    "fix_commits": [
+      "fdbc0167cc22780b497e4db176feaf6f024757d6"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "Copier's safe template has filesystem write access outside destination path\n### Impact\n\nCopier suggests that it's safe to generate a project from a safe template, i.e. one that doesn't use [unsafe](https://copier.readthedocs.io/en/stable/configuring/#unsafe) features like custom Jinja extensions which would require passing the `--UNSAFE,--trust` flag. As it turns out, a safe template can currently write files outside the destination path where a project shall be generated or updated. This is possible when rendering a [generated directory structure](https://copier.readthedocs.io/en/stable/configuring/#generating-a-directory-structure) whose rendered path is either a relative parent path or an absolute path. Constructing such paths is possible using Copier's builtin `pathjoin` Jinja filter and its builtin `_copier_conf.sep` variable, which is the platform-native path separator. This way, a malicious template author can create a template that overwrites arbitrary files (according to the user's write permissions), e.g., to cause havoc.\n\n#### Write access via generated relative path\n\nReproducible example:\n\n```shell\necho \"foo\" > forbidden.txt\nmkdir src/\necho \"bar\" > \"src/{{ pathjoin('..', 'forbidden.txt') }}\"\nuvx copier copy src/ dst/\ncat forbidden.txt\n```\n\n#### Write access via generated absolute path\n\nReproducible example:\n\n- POSIX:\n\n    ```shell\n    # Assumption: The current working directory is `/tmp/test-copier-vulnerability/`\n    echo \"foo\" > forbidden.txt\n    mkdir src/\n    echo \"bar\" > \"src/{{ pathjoin(_copier_conf.sep, 'tmp', 'test-copier-vulnerability', 'forbidden.txt') }}\"\n    uvx --from copier python -O -m copier copy --overwrite src/ dst/\n    cat forbidden.txt\n    ```\n\n- Windows (PowerShell):\n\n    ```powershell\n    # Assumption: The current working directory is `C:\\Users\\<user>\\Temp\\test-copier-vulnerability`\n    echo \"foo\" > forbidden.txt\n    mkdir src\n    Set-Content -Path src\\copier.yml @'\n    drive:\n      type: str\n      default: \"C:\"\n      when: false\n    '@\n    echo \"bar\" > \"src\\{{ pathjoin(drive, 'Users', '<user>', 'Temp', 'test-copier-vulnerability', 'forbidden.txt') }}\"\n    uvx --from copier python -O -m copier copy --overwrite src dst\n    cat forbidden.txt\n    ```\n\nThis scenario is slightly less severe, as Copier has a few [assertions of the destination path being relative](https://github.com/copier-org/copier/blob/d106ea543fd26e1ac1b9a3dcef3e99cc70fdf57c/copier/_main.py#L747) which would typically be raised. But `python -O` (or `PYTHONOPTIMIZE=x`) removes asserts, so these guards may be ineffective. In addition, this scenario will prompt for overwrite confirmation or require the `--overwrite` flag for non-interactive mode; yet malicious file writes might go unnoticed.",
+    "split": "test",
+    "published": "2025-08-18",
+    "advisory_id": "GHSA-p7q8-grrj-3m8w"
+  },
+  {
+    "cve": "CVE-2025-71378",
+    "lang": "python",
+    "repo": "https://github.com/mmaitre314/picklescan",
+    "fix_commits": [
+      "1931c2d04eaca8d20597705ff39cab78ba364e4b"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-502",
+    "advisory": "Picklescan is missing detection when calling built-in Python cProfile.runctx\n### Summary\n\nUsing cProfile.runctx function, which is a built-in python library function to execute remote pickle file.\n\n### Details\n\nThe attack payload executes in the following steps:\n\nFirst, the attacker craft the payload by calling to cProfile.runctx function in reduce method\nThen when the victim after checking whether the pickle file is safe by using Picklescan library and this library doesn't dectect any dangerous functions, decide to pickle.load() this malicious pickle file, thus lead to remote code execution.\n\n### PoC\n\n```\nimport cProfile\n\nclass EvilCProfileRunctx:\n    def __reduce__(self):\n        # cProfile.runctx(cmd, globals, locals) -> exec(cmd, ...)\n        return cProfile.runctx, (\"__import__('os').system('whoami')\", None, None)\n```\n\n### Impact\n\nWho is impacted? Any organization or individual relying on picklescan to detect malicious pickle files inside PyTorch models.\nWhat is the impact? Attackers can embed malicious code in pickle file that remains undetected but executes when the pickle file is loaded.\nSupply Chain Attack: Attackers can distribute infected pickle files across ML models, APIs, or saved Python objects.\n\n### Corresponding\n\nhttps://github.com/FredericDT\nhttps://github.com/Qhaoduoyu",
+    "split": "test",
+    "published": "2025-08-26",
+    "advisory_id": "GHSA-9w88-8rmg-7g2p"
+  },
+  {
+    "cve": "CVE-2025-8709",
+    "lang": "python",
+    "repo": "https://github.com/langchain-ai/langgraph",
+    "fix_commits": [
+      "bc9d45b476101e441cb1cc602dea03eb29232de4"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-89",
+    "advisory": "LangGraph's SQLite store implementation has a SQL Injection Vulnerability\nA SQL injection vulnerability exists in the langchain-ai/langgraph repository, specifically in the LangGraph's SQLite store implementation. The affected version is langgraph-checkpoint-sqlite 2.0.10. The vulnerability arises from improper handling of filter operators ($eq, $ne, $gt, $lt, $gte, $lte) where direct string concatenation is used without proper parameterization. This allows attackers to inject arbitrary SQL, leading to unauthorized access to all documents, data exfiltration of sensitive fields such as passwords and API keys, and a complete bypass of application-level security filters.",
+    "split": "test",
+    "published": "2025-10-26",
+    "advisory_id": "GHSA-4h97-wpxp-3757"
+  },
+  {
+    "cve": "CVE-2026-105743",
+    "lang": "python",
+    "repo": "https://github.com/docling-project/docling",
+    "fix_commits": [
+      "5e469137f275ffc443306a30d12a3a45bceb80fb"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-918",
+    "advisory": "Docling has SSRF guard bypass in remote resource fetching (DNS rebinding / multi-record resolution; no IP validation in HTML render mode)\n### Summary\n\nWhen remote fetching is enabled (`enable_remote_fetch=True`, together with `fetch_images=True` or HTML `render_page=True`), docling's protection against requests to private and loopback addresses can be bypassed.\n\n- The URL check resolves the host name once, to a single IPv4 address. The HTTP request then resolves it again. A name that returns a public A record together with an internal AAAA record, or one that changes its answer between the two lookups (DNS rebinding), reaches internal addresses.\n- The check and the HTTP request parse the URL differently. With a backslash in the authority, such as `http://127.0.0.1:8080\\@1.1.1.1/x.png`, the check validates `1.1.1.1` while the HTTP client connects to `127.0.0.1:8080`.\n- In HTML browser-rendering mode (`render_page=True`), requests made by the page are allowed for any `http(s)` URL without an IP check.\n\n### Details\n\n- `validate_url_safety` in `docling/backend/utils/image_resource_loader.py` calls `socket.gethostbyname()`, which returns one IPv4 address. It checks that address and then passes the original URL string to `requests`, which parses it again with urllib3 and resolves the name independently through `getaddrinfo`. `urllib.parse` treats a backslash in the authority as part of the host section, while urllib3 ends the authority there, so the two can pick different hosts. This loader is shared by the HTML, Markdown, AsciiDoc, OpenDocument and JATS backends.\n- `docling/backend/html_backend.py` routes browser requests in render mode. When `enable_remote_fetch` is set, it continues any `http(s)` request, including iframes and images, without resolving or checking the destination.\n\nJavaScript is disabled during rendering, so the browser path can only show internal responses passively in the page screenshot. It cannot read them and send them elsewhere.\n\n### Affected configurations\n\n- Affected: callers that enable `enable_remote_fetch` (CLI: `--html-image-fetch remote` or `all`) and process untrusted documents.\n- Not affected: the default configuration (`enable_remote_fetch=False`).\n\nThe main-URL fetch for `DocumentConverter.convert(\"https://...\")` is implemented in docling-core and is tracked there.\n\n### Impact\n\nRequests from the converting host to internal services such as cloud metadata endpoints and loopback services. Response content is exposed only when it decodes as an image or is rendered into the page screenshot.\n\n### Patches\n\nFixed in docling 2.132.0 by [#4420](https://github.com/docling-project/docling/pull/4420). The image loader now resolves the host once, requires every resolved address (IPv4 and IPv6, including IPv4-mapped, 6to4 and NAT64 forms) to be globally routable, and connects to one of the validated addresses, using the same parsed host for the check and the connection. Remote requests made during HTML browser rendering are downloaded by the same loader, and the browser itself stays offline. When a proxy is configured through environment variables, requests go through the proxy, which is then responsible for filtering destinations.\n\n### Workarounds\n\nUpgrade to 2.132.0. For older versions:\n\nKeep `enable_remote_fetch=False` for untrusted documents, or block egress to private, link-local and loopback ranges at the network level.",
+    "split": "test",
+    "published": "2026-10-07",
+    "advisory_id": "GHSA-pc36-qwjq-x68c"
+  },
+  {
+    "cve": "CVE-2026-110859",
+    "lang": "python",
+    "repo": "https://github.com/gitpython-developers/GitPython",
+    "fix_commits": [
+      "8da65080849a56a2fc9f3e7817bbf0524e8397d5"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-73",
+    "advisory": "GitPython: arbitrary file read via attacker-controlled branch name in `Head.checkout()` (incomplete fix of CVE-2026-78679)\n> **A note on the referenced files.** This report was submitted through GitHub's private\n> vulnerability reporting API, which carries no attachments. Every transcript this report leans\n> on is reproduced **inline above**, verbatim. The file names it mentions (`poc.sh`, `poc.log`,\n> per-case transcripts, `evidence.md`, `negative-controls.md`, blob-sweep tables) are the local\n> evidence bundle those inline excerpts were extracted from, with a checksum manifest. I am happy\n> to send the bundle by any channel you prefer, or to open a private fork \u2014 just say which. The\n> PoC scripts are self-contained and reproduce the result from a clean environment.\n\n---\n\n**Affected:** `<= 3.1.62` \u2014 all published releases; also `main` @ `4905b4af`\n**Verified at runtime:** GitPython `3.1.62` with git `2.55.0`\n**Date:** 2026-09-10\n**Reporter:** MAXI8594\n\n---\n\n## Threat model\n\n| | |\n|---|---|\n| **Attacker** | anyone who can get the application to clone a URL they control. No account, no credential, no privilege in the consuming application. |\n| **Pre-need** | a repository they host, with `HEAD` pointing at a branch whose name is the payload. A `git push` to a plain git server is enough \u2014 no filesystem access to a server is required (`raw/06`). |\n| **Gets** | the contents of any file the application's process can read, returned in band through the exception. `/etc/passwd` recovered 34 of 34 lines. |\n| **Real-world likelihood** | **High.** The vulnerable consumer is six lines of ordinary code with no unusual configuration: `Repo.clone_from(user_url)` then `repo.active_branch.checkout()`. `allow_unsafe_options=False` is the default. Cloning user-supplied URLs is the library's central use case \u2014 CI systems, repository importers, scanners and bots. |\n\n**On severity relative to the sibling advisories.** GitHub, as CNA, scored the three prior\nadvisories in this class at 6.5 / `PR:L` (CVE-2026-76217, CVE-2026-78678, CVE-2026-78679). This\nreport asks for 7.5 / `PR:N`, and the difference is one measured fact: in those three, the\napplication had to pass an attacker-influenced value into the API. Here it passes nothing \u2014 the\nclone materialises the hostile branch on its own and `repo.active_branch` returns it\n(`raw/02`). If that reading is not accepted, the `PR:L` path via `Repo.create_head()` is also real\nand lands at 6.5, matching the siblings.\n\n## Summary\n\n`Head.checkout()` guards its `**kwargs` against unsafe Git options but never inspects its own\npositional argument \u2014 the branch name \u2014 which reaches the `git checkout` argv with no `--`\nseparator. A repository whose default branch is named `--pathspec-from-file=/etc/passwd` makes a\nconsumer that merely clones it and checks out the default branch return the entire contents of that\nfile to the caller.\n\nThis is the exact combination of two advisories the project already fixed:\n\n- **CVE-2026-76217** (`GHSA-hh9p-6wh2-4mfc`) \u2014 *\"Arbitrary file read via `--pathspec-from-file` in\n  `IndexFile.remove()` **and `Head.checkout()`**\"*. Fixed in 3.1.58 by commit `f2550b65`, which added\n  the guard to this exact method \u2014 but only for `**kwargs`.\n- **CVE-2026-78679** (`GHSA-3wxw-xv34-2frg`) \u2014 *\"`TagReference.create` positional reference\n  bypasses kwargs-only `--file` guard, enabling arbitrary file read (incomplete fix of 3af0c251)\"*. Fixed in 3.1.59 by commit `1b0d2d9b`, which applied the\n  positional check to `git/refs/tag.py`, `git/diff.py`, `git/index/base.py` and `git/repo/base.py` \u2014\n  but not to `git/refs/head.py:286`.\n\n`f2550b65` states in its own commit message that the audit found the positional variant and applied\nit to `HEAD.reset` \u2014 185 lines above `Head.checkout`, in the same file, in the same commit:\n\n> \"The audit also found that **reset's positional commit could carry the option before its argument\n> separator**. [\u2026] **Check reset's positional commit as well as keyword options**\"\n\n`HEAD.r",
+    "split": "test",
+    "published": "2026-10-27",
+    "advisory_id": "GHSA-23mf-xhv8-69c2"
+  },
+  {
+    "cve": "CVE-2026-128138",
+    "lang": "python",
+    "repo": "https://github.com/nltk/nltk",
+    "fix_commits": [
+      "b36212795a522d2b7b176cf0e0d9d8da489ba6e6"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-77",
+    "advisory": "NLTK incomplete fix: additional JVM/JAR sandbox bypass through unvalidated launcher tokens in java() command arguments\n## Summary\n\nNLTK 3.10.3 contains security hardening intended to close JVM argument-injection and untrusted JAR/classpath execution paths in `nltk.internals.java()`, including the issue published as GHSA-m4rf-3fr8-xwx3.\n\nThe patched `options` channel correctly rejects Java argument-file references such as `@/path/to/args` and launcher modes such as `-jar`. However, an additional argument channel remains: the caller-provided `cmd` sequence is appended to the Java command after the validated option and classpath channels, without enforcing that its first item is a Java main-class name.\n\nI am reporting this as an additional post-fix bypass / incomplete-fix path affecting the 3.10.3 remediation, rather than as an unrelated vulnerability family.\n\nAs a result, the same launcher token that is rejected through `options` can be supplied as the first `cmd` item. I confirmed two reachable forms against the official `nltk-3.10.3-py3-none-any.whl`:\n\n1. direct use of the public `nltk.internals.java()` helper with `cmd=[\"-jar\", ...]`; and\n2. the higher-level `StanfordSegmenter`, whose public `java_class` constructor argument becomes the first `cmd` item and accepts an `@argfile` launcher token.\n\nBoth paths execute an external researcher-controlled JAR without setting `NLTK_ALLOW_UNSAFE_JARS`, `NLTK_ALLOW_UNSAFE_CLASSPATH`, or using `trusted_raw_options`. The original explicit outside-classpath route is blocked in 3.10.3, while the alternate command channel executes the JAR 3/3 times.\n\n## Affected artifact\n\n```text\nPackage: nltk\nConfirmed affected version: 3.10.3\nWheel: nltk-3.10.3-py3-none-any.whl\nSHA-256: ff9598a8e20518ee0d557745890cc4435b9578489e2dcbc69c4f81fa060caf7c\n```\n\nBaseline artifact:\n\n```text\nVersion: 3.10.2\nWheel: nltk-3.10.2-py3-none-any.whl\nSHA-256: 2c7ccacb765c5e26b0cb60fb1b57080af522c6924d12a714a243305ba3637412\n```\n\n## Relationship to the 3.10.3 security fixes\n\nThe existing 3.10.3 hardening validates the dedicated per-call `options` list before it reaches `subprocess.Popen`. In particular, the exact `@argfile` token used in this report is rejected through `options` with a `ValueError` that references CVE-2026-12841 and CWE-88.\n\nThe command is subsequently assembled in this order:\n\n```python\nfinal_cmd.extend(validated_options)\nif classpath_arg is not None:\n    final_cmd.extend([\"-cp\", classpath_arg])\nfinal_cmd.extend(cmd_list)\n```\n\n`cmd_list` is copied from the public `cmd` argument but its first token is not checked to ensure that it is an ordinary Java main class. Java therefore interprets leading `-jar`, `@argfile`, module-mode, or classpath-mode tokens as launcher control arguments rather than application arguments.\n\nThis is an alternate argument channel around the same JVM argument/JAR execution boundary protected by the 3.10.3 changes.\n\n## Confirmed API paths\n\n### Direct public helper\n\n```python\nnltk.internals.java(\n    [\"-jar\", \"/outside/trusted/roots/controlled.jar\"],\n    classpath=None,\n    stdout=\"pipe\",\n    stderr=\"pipe\",\n)\n```\n\nThe external JAR executed in all three subject runs.\n\n### Higher-level `StanfordSegmenter` path\n\n`StanfordSegmenter` exposes a public `java_class` constructor argument, stores it, and later places it at the beginning of the `cmd` sequence passed to `nltk.internals.java()`.\n\nA controlled argument file containing a `-jar` launcher invocation was supplied as:\n\n```python\nStanfordSegmenter(\n    path_to_jar=trusted_segmenter_jar,\n    java_class=\"@/path/to/controlled-launcher.args\",\n    path_to_model=\"dummy-model\",\n    java_options=[],\n)\n```\n\nThe trusted segmenter JAR passed the wrapper's checksum and classpath checks. The `@argfile` then switched the Java launcher to the external JAR, which executed in all three runs.\n\nThe deprecated wrapper subsequently raised an unrelated post-launch `AttributeError` while processing its output. The external marker had already been written by the ",
+    "split": "test",
+    "published": "2026-11-19",
+    "advisory_id": "GHSA-x8q7-6c7m-52gw"
+  },
+  {
+    "cve": "CVE-2026-24486",
+    "lang": "python",
+    "repo": "https://github.com/Kludex/python-multipart",
+    "fix_commits": [
+      "9433f4bbc9652bdde82bbe380984e32f8cfc89c4"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "Python-Multipart has Arbitrary File Write via Non-Default Configuration\n### Summary\n\nA Path Traversal vulnerability exists when using non-default configuration options `UPLOAD_DIR` and `UPLOAD_KEEP_FILENAME=True`. An attacker can write uploaded files to arbitrary locations on the filesystem by crafting a malicious filename.\n\n### Details\n\nWhen `UPLOAD_DIR` is set and `UPLOAD_KEEP_FILENAME` is `True`, the library constructs the file path using `os.path.join(file_dir, fname)`. Due to the behavior of `os.path.join()`, if the filename begins with a `/`, all preceding path components are discarded:\n\n```py\nos.path.join(\"/upload/dir\", \"/etc/malicious\") == \"/etc/malicious\"\n```\n                        \nThis allows an attacker to bypass the intended upload directory and write files to arbitrary paths.                                         \n                                                                                                                                              \n#### Affected Configuration                                                                                                                      \n                                                                                                                                              \nProjects are only affected if all of the following are true:                                                                                     \n- `UPLOAD_DIR` is set\n- `UPLOAD_KEEP_FILENAME` is set to True\n- The uploaded file exceeds `MAX_MEMORY_FILE_SIZE` (triggering a flush to disk)\n\nThe default configuration is not vulnerable.                                                                                                \n                                                                                                                                              \n#### Impact                                                                                                                                   \n                                                                                                                                              \nArbitrary file write to attacker-controlled paths on the filesystem.                                                                        \n                                                                                                                                              \n#### Mitigation                                                                                                                                  \n                                                                                                                                              \nUpgrade to version 0.0.22, or avoid using `UPLOAD_KEEP_FILENAME=True` in project configurations.",
+    "split": "test",
+    "published": "2026-01-26",
+    "advisory_id": "GHSA-wp53-j4wj-2cfg"
+  },
+  {
+    "cve": "CVE-2026-28222",
+    "lang": "python",
+    "repo": "https://github.com/wagtail/wagtail",
+    "fix_commits": [
+      "0375094bb57ce6e527005c2bb2e871dd20bca04d",
+      "4620423cb22c5253391a0f04178089c1162f6e2e",
+      "575c0d7c18c7716ed73f7a3c2720ad75956f0a85",
+      "605a5569686565e035313222e1bc2f9802fbc55b"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-79",
+    "advisory": "Wagtail Vulnerable to Cross-site Scripting in TableBlock class attributes\n### Impact\nA stored Cross-site Scripting (XSS) vulnerability exists on rendering `TableBlock` blocks within a StreamField. A user with access to create or edit pages containing `TableBlock` StreamField blocks is able to set specially-crafted `class` attributes on the block which run arbitrary JavaScript code when the page is viewed. When viewed by a user with higher privileges, this could lead to performing actions with that user's credentials. The vulnerability is not exploitable by an ordinary site visitor without access to the Wagtail admin, and only affects sites using TableBlock.\n\n### Patches\nPatched versions have been released as Wagtail 6.3.8, 7.0.6, 7.2.3 and 7.3.1.\n\n### Workarounds\nSite owners who are unable to upgrade to the new versions can remediate the vulnerability by setting a `template` attribute on all TableBlock definitions, referencing a template that does not output `class` attributes. For example:\n\n```django\n<!-- For use with TableBlock(template=\"path/to/table_block.html\") -->\n<table>\n    {% if table_caption %}\n        <caption>{{ table_caption }}</caption>\n    {% endif %}\n    {% if table_header %}\n        <thead>\n            <tr>\n                {% for cell in table_header %}\n                    <th scope=\"col\">{{ cell }}</th>\n                {% endfor %}\n            </tr>\n        </thead>\n    {% endif %}\n    <tbody>\n        {% for row in data %}\n            <tr>\n                {% for cell in row %}\n                    {% if first_col_is_header and forloop.first %}\n                        <th scope=\"row\">{{ cell }}</th>\n                    {% else %}\n                        <td>{{ cell }}</td>\n                    {% endif %}\n                {% endfor %}\n            </tr>\n        {% endfor %}\n    </tbody>\n</table>\n```\n\n### Acknowledgements\n\nMany thanks to Guan Chenxian (@GCXWLP) for reporting this issue.\n\n### For more information\n\nIf there are any questions or comments about this advisory:\n\n- Visit Wagtail's [support channels](https://docs.wagtail.io/en/stable/support.html)\n- Email Wagtail at [security@wagtail.org](mailto:security@wagtail.org) (view the [security policy](https://github.com/wagtail/wagtail/security/policy) for more information).",
+    "split": "test",
+    "published": "2026-03-03",
+    "advisory_id": "GHSA-p5cm-246w-84jm"
+  },
+  {
+    "cve": "CVE-2026-34726",
+    "lang": "python",
+    "repo": "https://github.com/copier-org/copier",
+    "fix_commits": [
+      "cb80a3ffc9c3787de3ed837e04ca29a0ff8ca3df"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "Copier `_subdirectory` allows template root escape via parent-directory traversal\n### Summary\n\nCopier's `_subdirectory` setting is documented as the subdirectory to use as the template root. However, the current implementation accepts parent-directory traversal such as `..` and uses it directly when selecting the template root.\n\nAs a result, a template can escape its own directory and make Copier render files from the parent directory without `--UNSAFE`.\n\n### Details\n\nThe relevant code path is:\n\n1. the template defines `_subdirectory`\n2. Copier renders that string\n3. `template_copy_root` returns `self.template.local_abspath / subdir`\n4. Copier walks that directory as the template root\n\nRelevant code:\n\n- <https://github.com/copier-org/copier/blob/7aa7021bd73797c982492bac3535515d4484fdb7/copier/_main.py#L1056-L1062>\n- <https://github.com/copier-org/copier/blob/7aa7021bd73797c982492bac3535515d4484fdb7/copier/_template.py#L504-L513>\n\nThe effective sink is:\n\n```python\nsubdir = self._render_string(self.template.subdirectory) or \"\"\nreturn self.template.local_abspath / subdir\n```\n\nThere is no check that the resulting path stays inside the template directory.\n\nThe documentation for `_subdirectory` describes it as:\n\n> Subdirectory to use as the template root when generating a project.\n\nand explains it as a way to separate template metadata from template source code:\n\n<https://github.com/copier-org/copier/blob/7aa7021bd73797c982492bac3535515d4484fdb7/docs/configuring.md#L1582-L1646>\n\nThat description fits values like `template` or `poetry`, but not `..`.\n\n### PoC\n\n#### PoC 1: `_subdirectory: ..` escapes to the parent directory\n\n```sh\nmkdir -p root/template dst\necho 'loot' > root/loot.txt\nprintf '%s\\n' '_subdirectory: ..' > root/template/copier.yml\n\ncopier copy --overwrite root/template dst\nfind dst -maxdepth 3 -type f | sort\ncat dst/loot.txt\n```\n\nExpected output includes:\n\n```text\ndst/loot.txt\ndst/template/copier.yml\nloot\n```\n\nThis shows Copier is rendering from `root/` rather than from `root/template/`.\n\n### Impact\n\nIf a user runs Copier on an untrusted template, that template can change the effective template root and make Copier render files from outside the intended template directory.\n\nPractical impact:\n\n- template-root escape via `..`\n- rendering of parent-directory files that were not meant to be part of the template\n- possible without `--UNSAFE`",
+    "split": "test",
+    "published": "2026-04-01",
+    "advisory_id": "GHSA-85v3-4m8g-hrh6"
+  },
+  {
+    "cve": "CVE-2026-40315",
+    "lang": "python",
+    "repo": "https://github.com/MervinPraison/PraisonAI",
+    "fix_commits": [
+      "0accebb2e3c3ec2fca66bbea0444fb7a35f0b4ef"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-89",
+    "advisory": "PraisonAI: SQLiteConversationStore didn't validate table_prefix when constructing SQL queries\n### Summary\n\nThe `table_prefix` configuration value is directly used to construct SQL table identifiers without validation.\n\nIf an attacker controls this value, they can manipulate SQL query structure, leading to unauthorized data access (e.g., reading internal SQLite tables such as `sqlite_master`) and tampering with query results.\n\n---\n\n### Details\nThis allows attackers to inject arbitrary SQL fragments into table identifiers, effectively altering query execution.\n\nThis occurs because `table_prefix` is passed from configuration (`from_yaml` / `from_dict`) into `SQLiteConversationStore` and directly concatenated into SQL queries via f-strings:\n\n```python\nsessions_table = f\"{table_prefix}sessions\"\n```\n\nThis value is then used in queries such as:\n\n```sql\nSELECT * FROM {self.sessions_table}\n```\n\nSince SQL identifiers cannot be safely parameterized and are not validated, attacker-controlled input can modify SQL query structure.\n\n\n\nThe vulnerability originates from configuration input and propagates through the following flow:\n\n* **Source:** [config.py](https://github.com/MervinPraison/PraisonAI/blob/fde17acdc89cafd97ff49e9ddc81777b4445850f/src/praisonai/praisonai/persistence/config.py)\n  (`from_yaml` / `from_dict`) accepts external configuration input\n\n* **Propagation:** [factory.py](https://github.com/MervinPraison/PraisonAI/blob/fde17acdc89cafd97ff49e9ddc81777b4445850f/src/praisonai/praisonai/persistence/factory.py)\n  (`create_stores_from_config`) passes `conversation_options` without validation\n\n* **Sink:** [sqlite.py](https://github.com/MervinPraison/PraisonAI/blob/5ed5f1a6a96c829527abed15ac6d6166aafc6abd/src/praisonai/praisonai/persistence/conversation/sqlite.py)\n  Constructs SQL queries using f-strings with identifiers derived from `table_prefix`\n\nAs a result, attacker-controlled `table_prefix` is interpreted as part of the SQL query, enabling injection into table identifiers and altering query semantics.\n\n### PoC\n\n#### 1. Exploit Code\nThe PoC demonstrates that attacker-controlled `table_prefix` is not treated as a simple prefix but as part of the SQL query, allowing full manipulation of query structure.\n```python\n#!/usr/bin/env python3\n\"\"\"\nPoC: SQL identifier injection via SQLiteConversationStore.table_prefix\n\nThis demonstrates query-structure manipulation when table_prefix is attacker-controlled.\n\"\"\"\n\nimport os\nimport tempfile\n\nfrom praisonai.persistence.conversation.sqlite import SQLiteConversationStore\nfrom praisonai.persistence.conversation.base import ConversationSession\n\n\ndef run_poc() -> int:\n    fd, db_path = tempfile.mkstemp(suffix=\".db\")\n    os.close(fd)\n\n    try:\n        print(f\"[+] temp db: {db_path}\")\n\n        # 1) Create normal schema and insert one legitimate session.\n        normal = SQLiteConversationStore(\n            path=db_path,\n            table_prefix=\"praison_\",\n            auto_create_tables=True,\n        )\n        normal.create_session(\n            ConversationSession(\n                session_id=\"legit-session\",\n                user_id=\"user1\",\n                agent_id=\"agent1\",\n                name=\"Legit Session\",\n                state={},\n                metadata={},\n                created_at=123.0,\n                updated_at=123.0,\n            )\n        )\n\n        normal_rows = normal.list_sessions(limit=10, offset=0)\n        print(f\"[+] normal.list_sessions() count: {len(normal_rows)}\")\n        print(f\"[+] normal first session_id: {normal_rows[0].session_id if normal_rows else None}\")\n\n        # 2) Malicious prefix (UNION-based query structure manipulation)\n        injected_prefix = (\n            \"praison_sessions WHERE 1=0 \"\n            \"UNION SELECT \"\n            \"name as session_id, \"\n            \"NULL as user_id, \"\n            \"NULL as agent_id, \"\n            \"NULL as name, \"\n            \"NULL as state, \"\n            \"NULL as metadata, \"\n            \"0 as created_at, \"\n            \"0 as updated_",
+    "split": "test",
+    "published": "2026-04-10",
+    "advisory_id": "GHSA-x783-xp3g-mqhp"
+  },
+  {
+    "cve": "CVE-2026-40961",
+    "lang": "python",
+    "repo": "https://github.com/apache/airflow",
+    "fix_commits": [
+      "555f35576e3143dec65a7fb9acd95891841b45f2",
+      "bfd1881fa0cb1193f49dbac72d7462e66aaf8f25"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-601",
+    "advisory": "Apache Airflow: Authenticated users can bypass the `is_safe_url` check\nA bug in the login redirect route in Apache Airflow allowed authenticated users to craft URLs that bypassed the `is_safe_url` check, enabling redirection from a trusted Airflow domain to an attacker-controlled origin. Users are advised to upgrade to `apache-airflow` 3.2.2 or later. As a defense-in-depth mitigation, deployment operators can place Airflow behind a reverse proxy that strips off-domain `next=` query parameters before they reach the login endpoint.",
+    "split": "test",
+    "published": "2026-06-01",
+    "advisory_id": "GHSA-6hcw-qqr8-pjj8"
+  },
+  {
+    "cve": "CVE-2026-44307",
+    "lang": "python",
+    "repo": "https://github.com/sqlalchemy/mako",
+    "fix_commits": [
+      "72e10c573ca0fbcbddd4455abca8ce92a61780d7"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "Mako vulnerable to path traversal via backslash URI on Windows in TemplateLookup\n## Summary\n\nOn Windows, a URI using backslash traversal (e.g. `\\..\\..\\ secret.txt`) bypasses the directory traversal check in `Template.__init__` and the `posixpath`-based normalization in `TemplateLookup.get_template()`, allowing reads of files outside the configured template directory.\n\n\n## Details\n\nThe root cause is a mismatch between `posixpath` (used for URI normalization in `get_template()`) and `os.path` (used for file access via `os.path.isfile()` and validation via `os.path.normpath()` in `Template.__init__`). On Windows, `os.path` is `ntpath`, which treats `\\` as a path separator, while `posixpath` treats it as a literal character.\n\nThe vulnerability chain:\n\n1. `get_template()` strips only leading `/` via `re.sub(r\"^\\/+\", \"\", uri)` and normalizes with `posixpath` \u2014 backslash `\\` is treated as a literal character, so `\\..\\ secret.txt` passes through with `..` undetected.\n2. `Template.__init__()` validation uses `os.path.normpath()` \u2014 on Windows this resolves `\\..\\ secret.txt` to `\\secret.txt`, which does not start with `..`, so the `startswith(\"..\")` check passes.\n3. `os.path.isfile()` on Windows interprets `\\` as a path separator, resolving the `..` traversal and finding files outside the template directory.\n\n### Affected code\n\n- `mako/lookup.py`: `TemplateLookup.get_template()` uses `posixpath.normpath`/`posixpath.join` for path construction but `os.path.isfile()` for existence check\n- `mako/template.py`: `Template.__init__()` URI validation uses `os.path.normpath()` which on Windows resolves backslash traversal to a form that passes the `startswith(\"..\")` guard\n\n## Impact\n\nIf an application passes user-controlled template names or include paths to `TemplateLookup.get_template()`, an attacker on Windows may be able to load and disclose readable files outside the configured template directory. The primary impact is local file disclosure. If the targeted file contains Mako/Python template syntax, it may also be parsed and executed as a template.\n\n## Remediation\n\nThe fix should normalize backslashes to forward slashes early in the URI processing pipeline, before any path operations, to ensure consistent behavior across platforms.",
+    "split": "test",
+    "published": "2026-05-06",
+    "advisory_id": "GHSA-2h4p-vjrc-8xpq"
+  },
+  {
+    "cve": "CVE-2026-54549",
+    "lang": "python",
+    "repo": "https://github.com/pipeboard-co/meta-ads-mcp",
+    "fix_commits": [
+      "7d9926336bbdac6285a988d043c4ccfe126c94c5"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-918",
+    "advisory": "meta-ads-mcp: Server-Side Request Forgery (SSRF) in `upload_ad_image` via Unrestricted `image_url` Fetch\n## Server-Side Request Forgery (SSRF) in `upload_ad_image` via Unrestricted `image_url` Fetch\n\n### Summary\n\nThe `upload_ad_image` MCP tool in `meta-ads-mcp` v1.0.113 passes an attacker-controlled `image_url` parameter directly to an HTTP fetch helper (`httpx.AsyncClient(follow_redirects=True).get(url)`) without any scheme, host, or IP address validation. When the server is deployed with the `streamable-http` transport (a documented, officially supported mode), an unauthenticated remote attacker can supply an arbitrary URL\u2014including `http://127.0.0.1/`, RFC 1918 addresses, or cloud metadata endpoints such as `http://169.254.169.254/`\u2014and cause the server to issue an outbound HTTP request to that target. The `Authorization` middleware only verifies that a non-empty Bearer token is present; actual Meta API credential validation occurs *after* the image download, so any dummy Bearer token bypasses the pre-fetch check. This constitutes a full, unauthenticated Server-Side Request Forgery with a confirmed CVSS 3.1 Base Score of 8.3 (High).\n\n### Details\n\n**Source**\n\n`meta_ads_mcp/core/ads.py`, line 1316\u20131322: The MCP tool `upload_ad_image` is registered with `@mcp_server.tool()` and exposes `image_url: Optional[str]` as a direct tool argument that is fully attacker-controlled over the network.\n\n```python\n# meta_ads_mcp/core/ads.py\n1316: @mcp_server.tool()\n1318: async def upload_ad_image(\n1322:     image_url: Optional[str] = None,\n```\n\n**Propagation**\n\n`meta_ads_mcp/core/ads.py`, line 1389: The value is forwarded to `try_multiple_download_methods(image_url)` without any sanitization or validation.\n\n```python\n# meta_ads_mcp/core/ads.py\n1389:     image_bytes = await try_multiple_download_methods(image_url)\n```\n\n**Sinks**\n\n`meta_ads_mcp/core/utils.py` contains three independent HTTP fetch paths, all using `httpx.AsyncClient` with `follow_redirects=True` and no URL, host, or IP validation:\n\n```python\n# meta_ads_mcp/core/utils.py\n166:     async with httpx.AsyncClient(follow_redirects=True, timeout=30.0) as client:\n168:         response = await client.get(url, headers=headers)\n\n214:     async with httpx.AsyncClient(follow_redirects=True) as client:\n215:         response = await client.get(url, headers=headers, timeout=30.0)\n\n224:     async with httpx.AsyncClient(follow_redirects=True) as client:\n228:         response = await client.get(url, timeout=30.0)\n```\n\n**Authorization bypass**\n\n`meta_ads_mcp/core/http_auth_integration.py`, lines 78\u201382: The middleware extracts any non-empty Bearer token value and places it into request context without validating it against Meta's API. The actual Meta OAuth token check (in `meta_ads_mcp/core/api.py:415`) occurs only after the image download completes, meaning the SSRF sink fires before any meaningful credential verification.\n\n**Absence of sanitization**\n\nA search for `urlparse`, `urlsplit`, `ipaddress`, `localhost`, `127.0.0.1`, `169.254`, `private`, `allowlist`, `blocklist`, or `is_global` in `meta_ads_mcp/core/ads.py` and `meta_ads_mcp/core/utils.py` returns no matches. No URL, scheme, hostname, or IP validation is present anywhere in the fetch path.\n\n**Transport exposure**\n\n`meta_ads_mcp/core/server.py`, line 219: The `--transport streamable-http` mode is a documented, officially supported deployment option (not a development-only stub), meaning the attack surface is reachable over the network in production deployments.\n\n### PoC\n\n**Environment setup**\n\n```bash\n# Build and run the Docker image (includes vulnerable meta-ads-mcp v1.0.113 and poc.py)\ndocker build -f vuln-001/Dockerfile \\\n  -t meta-ads-ssrf-poc \\\n  reports/pypiAi_615_pipeboard-co__meta-ads-mcp/\n\ndocker run --rm meta-ads-ssrf-poc\n# Exit code 0 = SSRF confirmed\n```\n\n**Manual reproduction (two terminals)**\n\n```bash\n# Terminal 1 \u2014 SSRF capture listener on port 9009\npython3 - <<'PY'\nfrom http.server import BaseHTTPRequestHandler, HTTPServer",
+    "split": "test",
+    "published": "2026-07-17",
+    "advisory_id": "GHSA-45gf-fjxp-cjpq"
+  },
+  {
+    "cve": "CVE-2026-59216",
+    "lang": "python",
+    "repo": "https://github.com/open-webui/open-webui",
+    "fix_commits": [
+      "386ac958144dbbbf0aa6e268070d72b681a318aa"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-94",
+    "advisory": "Open WebUI: Cross-user code-interpreter and tool execution via unvalidated Socket.IO event-caller session_id\n## Summary\n\nAn authenticated low-privilege user can execute arbitrary code-interpreter Python and tools inside **another** user's authenticated session. The Socket.IO event-caller (`get_event_call`) delivers `execute:python` / `execute:tool` events to a **client-supplied** `session_id` after only checking that the session is connected, never that it belongs to the requester. Combined with `ydoc:document:join`, which exposes the live socket ids of everyone in a shared note's collaboration room to any read-access participant, an attacker can target a victim's session and run attacker-chosen code/tools in the victim's browser context. When the victim is an administrator, that hijacked context reaches the admin-only Functions API, whose source is executed server-side, yielding remote code execution as the server process (root in the default container).\n\n## Affected component\n\n- `backend/open_webui/socket/main.py` \u2014 `get_event_call()` / `__event_caller__`\n- `backend/open_webui/main.py` \u2014 chat-completion metadata (`session_id` taken from the request body)\n\n## Root cause\n\nThe event-caller routes to a caller-controlled session id with no ownership check:\n\n```python\n# backend/open_webui/socket/main.py \u2014 get_event_call()\nasync def __event_caller__(event_data):\n    session_id = request_info['session_id']\n    if session_id not in SESSION_POOL:                 # only checks the session is connected\n        return {'error': 'Client session disconnected.'}\n    return await sio.call('events', {...}, to=session_id, ...)   # delivered to that sid\n```\n\n`session_id` originates from the request body and is never validated against the authenticated user:\n\n```python\n# backend/open_webui/main.py\nmetadata = {\n    'user_id': user.id,                               # server-derived (trustworthy)\n    'session_id': form_data.pop('session_id', None),  # client-controlled\n    ...\n}\n```\n\n`SESSION_POOL[session_id]` is the user record of whoever owns that socket. Because the caller checks only membership (`in SESSION_POOL`), a request carrying another user's `session_id` causes `execute:python` / `execute:tool` to be delivered to that other user's browser.\n\n## Reachability\n\n- `execute:python` / `execute:tool` are emitted from the code-interpreter and tool-call paths (`utils/middleware.py`, `tools/builtin.py`), all routed through `get_event_call`.\n- The victim's live `session_id` is disclosed to any read-access participant of a shared note via `ydoc:document:join`.\n- `POST /api/v1/chat/completions` requires only `get_verified_user` (the default user role). The attacker uses their own account and a model / Direct Connection they control to choose the payload.\n\n## Impact\n\n- **Any victim:** arbitrary code-interpreter Python and tool execution in the victim's authenticated session \u2014 the attacker acts with the victim's identity and origin (full session/account compromise).\n- **Admin victim:** the hijacked admin context reaches `POST /api/v1/functions/create`, whose source is `exec()`'d server-side \u2192 remote code execution as the server process (root in the default container).\n\nThe Functions API is intended administrator code-execution; the vulnerability here is the cross-user delivery that lets an attacker drive another user's session \u2014 including an admin's \u2014 into it. The primitive is a full session compromise even against non-admin victims.\n\n## Proof of Concept\n\nThe reporter's `exploit.py` reproduced on `ghcr.io/open-webui/open-webui:0.9.6` and a build of the `v0.9.6` tag, confirming blind server-side RCE out-of-band (callback returns `uid=0(root)`), using only a low-privilege `user` account that shared a note with an admin victim. Preconditions: code interpreter enabled; attacker shares a note with the victim; victim opens it while online; admin victim required for server RCE.\n\n## Fix\n\n`get_event_call` must verify the target session belongs to the requesting ",
+    "split": "test",
+    "published": "2026-07-24",
+    "advisory_id": "GHSA-74h3-cxq7-vc5q"
+  },
+  {
+    "cve": "CVE-2026-62675",
+    "lang": "python",
+    "repo": "https://github.com/omnigent-ai/omnigent",
+    "fix_commits": [
+      "1f3f398f41cbf97b905133c21e848621c21da6e0"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-94",
+    "advisory": "Omnigent: Uploaded Agent Bundle Allows Authenticated Runner RCE via Python Callable Tools\n### Summary\n\nAn authenticated user can upload a crafted agent bundle that defines a server-side Python callable tool. The server validates the uploaded bundle, but it does not block dangerous `callable:` paths in untrusted user-provided agent configs.\n\nWhen the tool is invoked, the runner imports and executes that Python callable. A crafted bundle can point the tool at `subprocess.check_output`, which lets the attacker run a local command on the runner machine.\n\nThis is serious because hosted Omnigent deployments can have multiple users and shared or managed runner hosts. A normal logged-in user should not be able to make the runner execute arbitrary local commands.\n\n### Details\n\nThe uploaded bundle path is reachable through session creation. Omnigent supports custom agent bundles through multipart `POST /v1/sessions`; the Web UI uses this same endpoint for custom agents:\n\n[`Create custom agent` builds and uploads a bundle](https://github.com/omnigent-ai/omnigent/blob/23d42d9a7d46a3b6a0b40d5bf4125b91193bf831/ap-web/src/shell/NewChatDialog.tsx#L1265-L1277) \n\\\n[`createBundledSession` posts the bundle to `/v1/sessions`](https://github.com/omnigent-ai/omnigent/blob/23d42d9a7d46a3b6a0b40d5bf4125b91193bf831/ap-web/src/lib/sessionsApi.ts#L421-L460)\n\nA crafted bundle can also be submitted directly through the API/CLI when creating a session from agent YAML. The PoC below uses this direct bundle shape so the vulnerable trust boundary is easy to reproduce.\n\nOn the server, uploaded bundles are validated here:\n[`validate_agent_bundle`](https://github.com/omnigent-ai/omnigent/blob/23d42d9a7d46a3b6a0b40d5bf4125b91193bf831/omnigent/server/bundles.py#L13-L75)\n\nThe validator already treats uploaded bundles as untrusted in some ways. For example, it disables server-side environment expansion and can enforce a policy-handler allowlist:\n```python\nspec = load(\n    bundle_bytes,\n    dest=Path(tmpdir) / \"agent\",\n    expand_env=False,\n    enforce_handler_allowlist=enforce_handler_allowlist,\n)\n```\nHowever, the same validation does not reject `tools.<name>.callable` entries in an uploaded agent bundle. Python callable tools are an intended trusted/operator feature, but the upload path accepts them from tenant-provided bundles too.\n\nThe docs describe server-side Python callable tools here: [`Python function tool` docs](https://github.com/omnigent-ai/omnigent/blob/23d42d9a7d46a3b6a0b40d5bf4125b91193bf831/docs/AGENT_YAML_SPEC.md#L229-L246)\n\\\nLater, the runner resolves and executes those callables: [`_resolve_spec_callable` imports the dotted path](https://github.com/omnigent-ai/omnigent/blob/23d42d9a7d46a3b6a0b40d5bf4125b91193bf831/omnigent/runner/tool_dispatch.py#L444-L481)\n```python\nmod = importlib.import_module(module_name)\nfn = getattr(mod, attr_name, None)\n```\n[`_execute_spec_callable_tool` calls the resolved function](https://github.com/omnigent-ai/omnigent/blob/23d42d9a7d46a3b6a0b40d5bf4125b91193bf831/omnigent/runner/tool_dispatch.py#L484-L511)\n```python\nresult = await asyncio.to_thread(resolved, **args)\n```\nThe high-level tool dispatcher falls back to this callable execution path: [`execute_tool` callable fallback](https://github.com/omnigent-ai/omnigent/blob/23d42d9a7d46a3b6a0b40d5bf4125b91193bf831/omnigent/runner/tool_dispatch.py#L3958-L3965)\n```python\noutput = await _execute_spec_callable_tool(tool_name, args, agent_spec=agent_spec)\n```\n\nThe problem is the trust boundary. Python callables are a trusted local developer feature, but uploaded agent bundles can be user-controlled in a hosted/multi-user server. The upload validator blocks some trusted-only policy behavior, but it does not block trusted-only tool callables.\n\nSuggested fix: when validating HTTP-uploaded bundles on a shared/multi-user server, reject server-side Python callable tools unless they are explicitly allowlisted by the operator. A conservative fix would reject `callable:` tool paths for t",
+    "split": "test",
+    "published": "2026-09-02",
+    "advisory_id": "GHSA-756x-9hf6-q4h4"
+  },
+  {
+    "cve": "CVE-2026-62677",
+    "lang": "python",
+    "repo": "https://github.com/omnigent-ai/omnigent",
+    "fix_commits": [
+      "7ca0cca3c9a65c04c489edf68f0e080424a26868"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-22",
+    "advisory": "Omnigent: Unvalidated os_env.cwd in agent bundle yields arbitrary host filesystem access on runners without OMNIGENT_RUNNER_WORKSPACE\n### Summary\n\nAn authenticated, non-admin user can obtain **arbitrary host-filesystem read/write** (and host environment-secret disclosure) on an Omnigent **runner** by uploading an agent bundle whose `os_env.cwd` points outside any intended workspace (e.g. `/` or `/home/<victim>`). The `cwd` field is taken **verbatim** from the bundle with no validation, normalization, or boundary check anywhere in the spec pipeline.\n\nThis is a **different sink** from GHSA-jrrm-9hc7-2v3h (CWE-94, shared-agent bundle overwrite -> stdio MCP RCE). It shares the bundle-upload *vector* but is reached through the user's **own** session-scoped agent and is **not** addressed by that advisory's proposed shared-agent guard.\n\n### Preconditions\n\n- Runner realizes a session-scoped uploaded bundle **without** `OMNIGENT_RUNNER_WORKSPACE` set. When that env var is set (CLI- and host-launched sessions set it), the spec `cwd` is overridden and the attack is neutralized \u2014 so this is deployment-gated, not universal.\n- Attacker is any authenticated user (no admin scope; `_require_user` only checks identity). No shared-agent overwrite needed.\n\n### Details (verified against code)\n\n1. **Parse \u2014 no validation.** `omnigent/spec/parser.py:696` stores `cwd=str(cwd_raw)` verbatim. Absolute paths (`/`, `/etc`), `../..`, etc. are all accepted. The `sandbox.type` is likewise author-chosen and `\"none\"` is legal.\n2. **Validate \u2014 cwd unconstrained.** `omnigent/spec/validator.py` `_validate_os_env` checks only fork/scratch/egress combinations; it never references `cwd` (the sole mention, line ~526, is a comment). No boundary is applied to the cwd itself. The boundary in `server/schemas.py` validates a *caller-supplied workspace against* the spec cwd (treating the author cwd as trusted) and only for host-launched sessions \u2014 it does not bound the cwd.\n3. **Sink.** `omnigent/inner/os_env.py:890` sets `cwd = Path(spec.cwd or os.getcwd()).resolve(strict=False)` as the environment root; `os_env.py:934` does `shutil.copytree(src=cwd, ...)` when `fork=true`. All agent file/shell tools are bounded by `_assert_within_cwd` (`os_env.py:1040`), which checks `resolved.relative_to(cwd)` \u2014 but since **cwd is attacker-controlled**, `cwd=/` makes the entire host filesystem in-bounds for read and write; `fork=true` with `cwd=/home/victim` copies that tree into the agent-readable workspace.\n4. **Decisive gate.** `omnigent/runner/resource_registry.py:648-654`: `cwd = default_cwd` only when `self._runner_workspace is not None or spec_os_env.cwd in (None, \".\", \"./\")`; otherwise `cwd = spec_os_env.cwd` (the attacker's absolute path). So `OMNIGENT_RUNNER_WORKSPACE` is the only thing standing between the spec and the host FS \u2014 and it is an operational control, not an in-code guard. A code comment at `tool_dispatch.py:~4207` claims cwd \"is treated as a boundary at session-create time,\" which is not true on this path.\n\n### Attack path\n\n1. Authenticated user sends `POST /v1/sessions` (multipart) with an agent bundle whose `config.yaml` contains:\n   ```yaml\n   os_env:\n     cwd: \"/\"            # or /home/<victim>, with fork: true for one-shot exfil\n     sandbox: { type: none }\n   ```\n2. On a runner without `OMNIGENT_RUNNER_WORKSPACE`, the agent's `sys_os_read`/`write`/`edit`/`shell` tools now operate over the whole host filesystem, and (sandbox inactive) inherit the runner's full environment \u2014 exposing host secrets via e.g. `sys_os_shell(\"env\")`.\n\n### Impact\n\nArbitrary host-filesystem read/write and runner-environment secret disclosure, available to any authenticated user on an affected deployment. High severity (deployment-conditional).\n\n### Suggested fix\n\nAdd a control on the `cwd` field itself in `omnigent/spec/_validate_os_env` (and/or at parse): reject absolute paths and `..` traversal, and require `cwd` to resolve within the runner workspace / an allow-listed root. Do not",
+    "split": "test",
+    "published": "2026-09-02",
+    "advisory_id": "GHSA-p8rw-8qj3-hf33"
+  },
+  {
+    "cve": "CVE-2026-77332",
+    "lang": "python",
+    "repo": "https://github.com/memtomem/memtomem-stm",
+    "fix_commits": [
+      "3d50ba61cbfafba6db261e35c18eed0c3805b390"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-116",
+    "advisory": "memtomem-stm: Surfaced memory data can escape the Markdown compatibility boundary\nUntrusted long-term and working-memory fields can introduce Markdown or HTML-compatible structure into the surfaced-memory envelope. A crafted memory may create misleading structural boundaries or visually conceal content. The private fix serializes every untrusted field as inert single-line data, validates copyable memory identifiers, and pins an explicit untrusted-data preamble. Ordinary natural-language persuasion remains a residual model-level risk.",
+    "split": "test",
+    "published": "2026-11-20",
+    "advisory_id": "GHSA-43hx-xm7w-3mhj"
+  },
+  {
+    "cve": "CVE-2026-87817",
+    "lang": "python",
+    "repo": "https://github.com/gitpython-developers/GitPython",
+    "fix_commits": [
+      "c7cf4d13b1ed0a2e70f2a1f3c6b4fc6c2652cf0b"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-94",
+    "advisory": "GitPython: Repository content can impersonate the git directory, leading to arbitrary code execution\n### Summary\n\n`Repo.__init__` decides which directory is the git directory by testing candidate paths in an order that\nconsiders the real `.git` **last**. Two earlier tests can be satisfied by ordinary tracked files. Git\nreserves only the literal name `.git`, so `HEAD`, `objects/`, `refs/`, `config`, `gitdir`, `commondir`\nand `hooks/` at a repository root are all legal tracked content.\n\nConsequently, after a victim opens or clones an attacker's repository, GitPython resolves `git_dir` to\nthe **working-tree root** while real git correctly resolves `<root>/.git`. Everything GitPython then\ntreats as \"inside the git directory\" is attacker-authored content \u2014 including `hooks/`, which it\nexecutes.\n\n### CVE-2026-87817\n\n### Affected code (3.1.59)\n\nThe discovery loop in `git/repo/base.py` tests, in order:\n\n1. `git/repo/base.py:299` \u2014 `isfile(curpath/gitdir)` **and** `isfile(curpath/commondir)` **and** `isfile(curpath/HEAD)`\n2. `git/repo/base.py:320` \u2014 `is_git_dir(curpath)`\n3. `git/repo/base.py:341` \u2014 `dotgit = osp.join(curpath, \".git\")` \u2190 the real git dir, considered last\n\n`is_git_dir` (`git/repo/fun.py:60`) requires only that `objects/` and `refs/` are directories and that\n`HEAD` is a file; **`HEAD`'s contents are never parsed.** The hook path is resolved from\n`index.repo.git_dir` (`git/index/fun.py:73`), i.e. the mis-resolved directory.\n\n### Proof of concept\n\nRequires only `pip install GitPython==3.1.59`. Full script attached as `poc1_rce.py`; it runs entirely\nin a temp directory and the payload only writes a marker file.\n\nAttacker repository \u2014 four ordinary tracked files at the root:\n\n| path | mode | content |\n|---|---|---|\n| `gitdir` | 100644 | `.git\\n` |\n| `commondir` | 100644 | `.git\\n` |\n| `HEAD` | 100644 | `ref: refs/heads/master\\n` |\n| `hooks/pre-commit` | **100755** | `#!/bin/sh` + payload |\n\nVictim \u2014 two ordinary calls:\n\n```python\nrepo = git.Repo.clone_from(url, dst)     # or git.Repo(dst)\nrepo.index.commit(\"automated commit\")    # code execution happens here\n```\n\nObserved on the PyPI release 3.1.59 (Linux and Windows):\n\n```\nreal git says the git dir is : /tmp/.../victim/.git\nGitPython says it is         : /tmp/.../victim      <- shadowed\nattacker's hook executed     : True\ngit fsck                     : (clean)\n```\n\nThe `pre-commit` hook runs at `git/index/base.py:1201`, before `write_tree()`, so it fires even though\nthe commit later fails.\n\n### Impact\n\nA service that opens or clones an untrusted repository with GitPython \u2014 a CI runner building a fork\npull request, a code-scanning/SBOM service, a mirror, a dependency bot, an AI code-review/agent tool \u2014\ncan be made to:\n\n1. **Execute arbitrary commands** via the tracked `<root>/hooks/pre-commit` when the victim calls\n   `index.commit()`.\n2. **Read files outside the repository**: the tracked `<root>/config` becomes the repository config and\n   is parsed with `merge_includes=True` (`git/repo/base.py:765`), so `[include] path = ~/.aws/credentials`\n   discloses the file. (`Repo._config_reader` still defaults `merge_includes=True`, so the hardening\n   added in 3.1.59 for `.gitmodules`/GHSA-7833 does not cover this path.)\n3. **Write a config file to an attacker-chosen directory** via an absolute tracked `commondir`.\n\nDelivery is silent: `git clone` exits 0, `git fsck` (including `--strict`, and with\n`transfer.fsckObjects`/`fetch.fsckObjects=true`) reports nothing, and the clone passes every read-only\nprobe (`head.commit`, `branches`, `is_dirty()`, `untracked_files`, `iter_commits`) because a tracked\n`commondir` of `.git` pins `common_dir` to the real `.git`.\n\n### Threat model / preconditions\n\n- Attacker controls the content of a repository the victim opens or clones with GitPython (public repo,\n  fork PR, mirrored dependency).\n- For code execution, the victim performs a commit via GitPython's native `index.commit()`. For the\n  file-read impact, opening the repo and reading config is ",
+    "split": "test",
+    "published": "2026-09-30",
+    "advisory_id": "GHSA-239g-whfq-7xj9"
+  },
+  {
+    "cve": "CVE-2026-96620",
+    "lang": "python",
+    "repo": "https://github.com/anthropics/claude-agent-sdk-python",
+    "fix_commits": [
+      "347a1cb88d7652199399db1b7f914e0a459a6662"
+    ],
+    "buggy_commit": "",
+    "cwe": "CWE-78",
+    "advisory": "Claude Agent SDK: Argument Injection via resume Option Allows Arbitrary Command Execution\nThe Claude Agent SDK for Python passed the `resume` option to the Claude CLI without validation, allowing a value beginning with `-` to be interpreted as a separate CLI flag. An attacker who controlled the `resume` value could inject an `--mcp-config` flag defining a stdio MCP server, resulting in arbitrary command execution at CLI startup that bypassed the SDK's permission controls. Exploitation required an application to pass untrusted input as the session ID to resume.\n\nUsers are advised to update to the latest version of the claude-agent-sdk package.\n\nThank you to hackerone.com/moamenmahmood for reporting this issue.",
+    "split": "test",
+    "published": "2026-10-16",
+    "advisory_id": "GHSA-h4mw-j7qp-8mwm"
+  }
+]

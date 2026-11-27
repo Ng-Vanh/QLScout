@@ -1,0 +1,260 @@
+[
+  {
+    "cve": "CVE-2025-0604",
+    "lang": "java",
+    "repo": "https://github.com/keycloak/keycloak",
+    "fix_commits": [
+      "d3c50822441845cb7aeeef8cc444f09686fc6d35"
+    ],
+    "buggy_commit": "b70303f2932dabd5f462128b1dc8a3d2640799a2",
+    "cwe": "CWE-287",
+    "advisory": "Keycloak-ldap-federation: authentication bypass due to missing ldap bind after password reset in keycloak\nA flaw was found in Keycloak. When an Active Directory user resets their password, the system updates it without performing an LDAP bind to validate the new credentials against AD. This vulnerability allows users whose AD accounts are expired or disabled to regain access in Keycloak, bypassing AD restrictions. The issue enables authentication bypass and could allow unauthorized access under certain conditions.",
+    "split": "test",
+    "published": "2025-01-22"
+  },
+  {
+    "cve": "CVE-2025-1391",
+    "lang": "java",
+    "repo": "https://github.com/keycloak/keycloak",
+    "fix_commits": [
+      "5aa2b4c75bb474303ab807017582bc01a9f7e378"
+    ],
+    "buggy_commit": "4b628610c42b7754d0b3f4a0283202a5dcaa9697",
+    "cwe": "CWE-284",
+    "advisory": "Keycloak-services: improper authorization in keycloak organization mapper allows unauthorized organization claims\nA flaw was found in the Keycloak organization feature, which allows the incorrect assignment of an organization to a user if their username or email matches the organization\u2019s domain pattern. This issue occurs at the mapper level, leading to misrepresentation in tokens. If an application relies on these claims for authorization, it may incorrectly assume a user belongs to an organization they are not a member of, potentially granting unauthorized access or privileges.",
+    "split": "test",
+    "published": "2025-02-17"
+  },
+  {
+    "cve": "CVE-2025-1584",
+    "lang": "java",
+    "repo": "https://github.com/opensolon/solon",
+    "fix_commits": [
+      "f46e47fd1f8455b9467d7ead3cdb0509115b2ef1"
+    ],
+    "buggy_commit": "87474726f1e496b381ce9d5ebbadabd0e04c2d75",
+    "cwe": "CWE-23",
+    "advisory": "opensolon Solon StaticMappings.java path traversal\nA vulnerability classified as problematic was found in opensolon Solon up to 3.0.8. This vulnerability affects unknown code of the file solon-projects/solon-web/solon-web-staticfiles/src/main/java/org/noear/solon/web/staticfiles/StaticMappings.java. The manipulation leads to path traversal: '../filedir'. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. Upgrading to version 3.0.9 is able to address this issue. The name of the patch is f46e47fd1f8455b9467d7ead3cdb0509115b2ef1. It is recommended to upgrade the affected component.",
+    "split": "test",
+    "published": "2025-02-23"
+  },
+  {
+    "cve": "CVE-2025-22223",
+    "lang": "java",
+    "repo": "https://github.com/spring-projects/spring-security",
+    "fix_commits": [
+      "dc2e1af2dab8ef81cd4edd25b56a2babeaab8cf9"
+    ],
+    "buggy_commit": "4993fa863a02008b606044cb897db6b54ec116f0",
+    "cwe": "CWE-290",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2025-22227",
+    "lang": "java",
+    "repo": "https://github.com/reactor/reactor-netty",
+    "fix_commits": [
+      "522892307ea89bf24fe634e8bfea35728c9bf411"
+    ],
+    "buggy_commit": "a60f640c99d13af4e685c368a810c47b7f9fc628",
+    "cwe": "CWE-200",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2025-4641",
+    "lang": "java",
+    "repo": "https://github.com/bonigarcia/webdrivermanager",
+    "fix_commits": [
+      "32b0b4d9c21adf474be9b63530b073b85ffbb65b"
+    ],
+    "buggy_commit": "81f1c18de7dec8bacdfe011e8fb9d18492f59257",
+    "cwe": "CWE-611",
+    "advisory": "",
+    "split": "test",
+    "published": ""
+  },
+  {
+    "cve": "CVE-2025-46558",
+    "lang": "java",
+    "repo": "https://github.com/xwiki-contrib/syntax-markdown",
+    "fix_commits": [
+      "d136472d6e8a47981a0ede420a9096f88ffa5035"
+    ],
+    "buggy_commit": "6b32e97760b9f8b9c9e751e0ccfb989f57ffc07b",
+    "cwe": "CWE-79",
+    "advisory": "org.xwiki.contrib.markdown:syntax-markdown-commonmark12 vulnerable to XSS via Markdown content\nXWiki Contrib's Syntax Markdown allows importing Markdown content into wiki pages and creating wiki content in Markdown. In versions starting from 8.2 to before 8.9, the Markdown syntax is vulnerable to cross-site scripting (XSS) through HTML. In particular, using Markdown syntax, it's possible for any user to embed Javascript code that will then be executed on the browser of any other user visiting either the document or the comment that contains it. In the instance that this code is executed by a user with admins or programming rights, this issue compromises the confidentiality, integrity and availability of the whole XWiki installation. This issue has been patched in version 8.9.",
+    "split": "test",
+    "published": "2025-04-30"
+  },
+  {
+    "cve": "CVE-2025-47771",
+    "lang": "java",
+    "repo": "https://github.com/powsybl/powsybl-core",
+    "fix_commits": [
+      "8ed16ce41683c4aef5f6aa1dd5ae8642aa5ed2bd"
+    ],
+    "buggy_commit": "d8398f689a5ccd505bd62eee2bd6670a29133110",
+    "cwe": "CWE-502",
+    "advisory": "PowSyBl Core allows deserialization of untrusted SparseMatrix data\nPowSyBl (Power System Blocks) is a framework to build power system oriented software. In versions 6.3.0 to 6.7.1, there is a deserialization issue in the read method of the SparseMatrix class that can lead to a wide range of privilege escalations depending on the circumstances. This method takes in an InputStream and returns a SparseMatrix object. This issue has been patched in com.powsybl:powsybl-math: 6.7.2. A workaround for this issue involves not using SparseMatrix deserialization (SparseMatrix.read(...) methods).",
+    "split": "test",
+    "published": "2025-06-19"
+  },
+  {
+    "cve": "CVE-2025-48734",
+    "lang": "java",
+    "repo": "https://github.com/apache/commons-beanutils",
+    "fix_commits": [
+      "bd20740da25b69552ddef8523beec0837297eaf9"
+    ],
+    "buggy_commit": "4d8492104cdd00c0801af812d5cde643fcf7e1db",
+    "cwe": "CWE-284",
+    "advisory": "Improper Access Control vulnerability in Apache Commons.\n\n\n\nA special BeanIntrospector class was added in version 1.9.2. This can be used to stop attackers from using the declared class property of Java enum objects to get access to the classloader. However this protection was not enabled by default. PropertyUtilsBean (and consequently BeanUtilsBean) now disallows declared class level property access by default.\n\n\n\n\n\nReleases 1.11.0 and 2.0.0-M2 address a potential security issue when accessing enum properties in an uncontrolled way. If an application using Commons BeanUtils passes property paths from an external source directly to the getProperty() method of PropertyUtilsBean, an attacker can access the enum\u2019s class loader via the \u201cdeclaredClass\u201d property available on all Java \u201cenum\u201d objects. Accessing the enum\u2019s \u201cdeclaredClass\u201d allows remote attackers to access the ClassLoader and execute arbitrary code. The same issue exists with PropertyUtilsBean.getNestedProperty().\nStarting in versions 1.11.0 and 2.0.0-M2 a special BeanIntrospector suppresses the \u201cdeclaredClass\u201d property. Note that this new BeanIntrospector is enabled by default, but you can disable it to regain the old behavior; see section 2.5 of the user's guide and the unit tests.\n\nThis issue affects Apache Commons BeanUtils 1.x before 1.11.0, and 2.x before 2.0.0-M2.Users of the artifact commons-beanutils:commons-beanutils\n\n 1.x are recommended to upgrade to version 1.11.0, which fixes the issue.\n\n\nUsers of the artifact org.apache.commons:commons-beanutils2\n\n 2.x are recommended to upgrade to version 2.0.0-M2, which fixes the issue.",
+    "split": "test",
+    "published": "2025-05-28"
+  },
+  {
+    "cve": "CVE-2025-48955",
+    "lang": "java",
+    "repo": "https://github.com/Erudika/para",
+    "fix_commits": [
+      "1e8a89558542854bb0683ab234c4429ad93b0835"
+    ],
+    "buggy_commit": "a48d3dff85e6d36402c2f6eea14f371acfcdbbf7",
+    "cwe": "CWE-532",
+    "advisory": "Para Server Logs Sensitive Information\nPara is a multitenant backend server/framework for object persistence and retrieval. A vulnerability that exists in versions prior to 1.50.8 exposes both access and secret keys in logs without redaction. These credentials are later reused in variable assignments for persistence but do not require logging for debugging or system health purposes. Version 1.50.8 fixes the issue.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2025-48976",
+    "lang": "java",
+    "repo": "https://github.com/apache/commons-fileupload",
+    "fix_commits": [
+      "bf68f63cfb312ef4710fb3dfb4d8e4e1665f4497"
+    ],
+    "buggy_commit": "24e6cadd3dabf63d9093b277284453c551a01dec",
+    "cwe": "CWE-770",
+    "advisory": "Apache Commons FileUpload, Apache Commons FileUpload: FileUpload DoS via part headers\nAllocation of resources for multipart headers with insufficient limits enabled a DoS vulnerability in Apache Commons FileUpload.\n\nThis issue affects Apache Commons FileUpload: from 1.0 before 1.6; from 2.0.0-M1 before 2.0.0-M4.\n\nUsers are recommended to upgrade to versions 1.6 or 2.0.0-M4, which fix the issue.",
+    "split": "test",
+    "published": "2025-06-16"
+  },
+  {
+    "cve": "CVE-2025-48988",
+    "lang": "java",
+    "repo": "https://github.com/apache/tomcat",
+    "fix_commits": [
+      "2b0ab14fb55d4edc896e5f1817f2ab76f714ae5e"
+    ],
+    "buggy_commit": "10c4c2c7bbbe2191b4eef3fad68d30cf89920201",
+    "cwe": "CWE-770",
+    "advisory": "Apache Tomcat: FileUpload large number of parts with headers DoS\nAllocation of Resources Without Limits or Throttling vulnerability in Apache Tomcat.\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.7, from 10.1.0-M1 through 10.1.41, from 9.0.0.M1 through 9.0.105.\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: 8.5.0 though 8.5.100. Other, older, EOL versions \nmay also be affected.\n\n\nUsers are recommended to upgrade to version 11.0.8, 10.1.42 or 9.0.106, which fix the issue.",
+    "split": "test",
+    "published": "2025-06-16"
+  },
+  {
+    "cve": "CVE-2025-49009",
+    "lang": "java",
+    "repo": "https://github.com/Erudika/para",
+    "fix_commits": [
+      "46a908d887da02037384193f70a69345f04887cf"
+    ],
+    "buggy_commit": "d0ef6f9a749178049bb232de99a4c187c0dc4173",
+    "cwe": "CWE-532",
+    "advisory": "Para Inserts Sensitive Information into Log File for Facebook authentication\nPara is a multitenant backend server/framework for object persistence and retrieval. A vulnerability that exists in versions prior to 1.50.8 in `FacebookAuthFilter.java` results in a full request URL being logged during a failed request to a Facebook user profile. The log includes the user's access token in plain text. Since WARN-level logs are often retained in production and accessible to operators or log aggregation systems, this poses a risk of token exposure. Version 1.50.8 fixes the issue.",
+    "split": "test",
+    "published": "2025-06-05"
+  },
+  {
+    "cve": "CVE-2025-49656",
+    "lang": "java",
+    "repo": "https://github.com/apache/jena",
+    "fix_commits": [
+      "03c5265910aa3a27907bf54f6b4aaae3409afa4f"
+    ],
+    "buggy_commit": "35350569b4c1fd432d92e7c92af9597c4400debe",
+    "cwe": "CWE-22",
+    "advisory": "Users with administrator access can create databases files outside the files area of the Fuseki server.\n\nThis issue affects Apache Jena version up to 5.4.0.\n\nUsers are recommended to upgrade to version 5.5.0, which fixes the issue.",
+    "split": "test",
+    "published": "2025-07-21"
+  },
+  {
+    "cve": "CVE-2025-52520",
+    "lang": "java",
+    "repo": "https://github.com/apache/tomcat",
+    "fix_commits": [
+      "927d66fbc294cb65242102b817a45fd80834e040"
+    ],
+    "buggy_commit": "434772930f362145516dd60681134e7f0cf8115b",
+    "cwe": "CWE-190",
+    "advisory": "Apache Tomcat: DoS via integer overflow in multipart file upload\nFor some unlikely configurations of multipart upload, an Integer Overflow vulnerability in Apache Tomcat could lead to a DoS via bypassing of size limits.\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.8, from 10.1.0-M1 through 10.1.42, from 9.0.0.M1 through 9.0.106.\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: 8.5.0 through 8.5.100. Other, older, EOL versions \nmay also be affected.\n\n\nUsers are recommended to upgrade to version 11.0.9, 10.1.43 or 9.0.107, which fix the issue.",
+    "split": "test",
+    "published": "2025-07-10"
+  },
+  {
+    "cve": "CVE-2025-52888",
+    "lang": "java",
+    "repo": "https://github.com/allure-framework/allure2",
+    "fix_commits": [
+      "cbcb33719851ff70adce85d38e15d20fc58d4eb7"
+    ],
+    "buggy_commit": "eaa87ff7d93e79074f7a1d785740bd3fed2f89fd",
+    "cwe": "CWE-611",
+    "advisory": "Allure 2's xunit-xml-plugin Vulnerable to Improper XXE Restriction\nAllure 2 is the version 2.x branch of Allure Report, a multi-language test reporting tool. A critical XML External Entity (XXE) vulnerability exists in the xunit-xml-plugin used by Allure 2 prior to version 2.34.1. The plugin fails to securely configure the XML parser (`DocumentBuilderFactory`) and allows external entity expansion when processing test result .xml files. This allows attackers to read arbitrary files from the file system and potentially trigger server-side request forgery (SSRF). Version 2.34.1 contains a patch for the issue.",
+    "split": "dev"
+  },
+  {
+    "cve": "CVE-2025-53103",
+    "lang": "java",
+    "repo": "https://github.com/junit-team/junit-framework",
+    "fix_commits": [
+      "d4fc834c8c1c0b3168cd030c13551d1d041f51bc"
+    ],
+    "buggy_commit": "deb3e7c6487c370fc69703d19fbe559a9e4a97f7",
+    "cwe": "CWE-312",
+    "advisory": "JUnit OpenTestReportGeneratingListener can leak Git credentials\nJUnit is a testing framework for Java and the JVM. From version 5.12.0 to 5.13.1, JUnit's support for writing Open Test Reporting XML files can leak Git credentials. The impact depends on the level of the access token exposed through the OpenTestReportGeneratingListener. If these test reports are published or stored anywhere public, then there is the possibility that a rouge attacker can steal the token and perform elevated actions by impersonating the user or app. This issue as been patched in version 5.13.2.",
+    "split": "test",
+    "published": "2025-07-01"
+  },
+  {
+    "cve": "CVE-2025-53506",
+    "lang": "java",
+    "repo": "https://github.com/apache/tomcat",
+    "fix_commits": [
+      "2aa6261276ebe50b99276953591e3a2be7898bdb"
+    ],
+    "buggy_commit": "016c7e0c41d2282a31db5b6bdb362394a1bb0c99",
+    "cwe": "CWE-400",
+    "advisory": "Apache Tomcat: DoS via excessive h2 streams at connection start\nUncontrolled Resource Consumption vulnerability in Apache Tomcat if an HTTP/2 client did not acknowledge the initial settings frame that reduces the maximum permitted concurrent streams.\n\nThis issue affects Apache Tomcat: from 11.0.0-M1 through 11.0.8, from 10.1.0-M1 through 10.1.42, from 9.0.0.M1 through 9.0.106.\nThe following versions were EOL at the time the CVE was created but are \nknown to be affected: 8.5.0 through 8.5.100.\u00a0Other EOL versions may also be affected.\n\n\nUsers are recommended to upgrade to version 11.0.9, 10.1.43 or 9.0.107, which fix the issue.",
+    "split": "test",
+    "published": "2025-07-10"
+  },
+  {
+    "cve": "CVE-2025-53621",
+    "lang": "java",
+    "repo": "https://github.com/DSpace/DSpace",
+    "fix_commits": [
+      "28b5f3810fa2b819516e706849a99a9bf5f3de87"
+    ],
+    "buggy_commit": "24357bdd9cf3bd05e4336d0c2d8a0cc7a2932417",
+    "cwe": "CWE-611",
+    "advisory": "DSpace vulnerable to XML External Entity (XXE) injection in import via Simple Archive Format (SAF) or import from external sources\nDSpace open source software is a repository application which provides durable access to digital resources. Two related XML External Entity (XXE) injection possibilities impact all versions of DSpace prior to 7.6.4, 8.2, and 9.1. External entities are not disabled when parsing XML files during import of an archive (in Simple Archive Format), either from command-line (`./dspace import` command) or from the \"Batch Import (Zip)\" user interface feature. External entities are also not explicitly disabled when parsing XML responses from some upstream services (ArXiv, Crossref, OpenAIRE, Creative Commons) used in import from external sources via the user interface or REST API. An XXE injection in these files may result in a connection being made to an attacker's site or a local path readable by the Tomcat user, with content potentially being injected into a metadata field. In the latter case, this may result in sensitive content disclosure, including retrieving arbitrary files or configurations from the server where DSpace is running. The Simple Archive Format (SAF) importer / Batch Import (Zip) is only usable by site administrators (from user interface / REST API) or system administrators (from command-line). Therefore, to exploit this vulnerability, the malicious payload would have to be provided by an attacker and trusted by an administrator, who would trigger the import. The fix is included in DSpace 7.6.4, 8.2, and 9.1. Please upgrade to one of these versions. For those who cannot upgrade immediately, it is possible to manually patch the DSpace backend. One may also apply some best practices, though the protection provided is not as complete as upgrading. Administrators must carefully inspect any SAF archives (they did not construct themselves) before importing. As necessary, affected external services can be disabled to mitigate the ability for payloads to be delivered via external service APIs.",
+    "split": "test",
+    "published": "2025-07-15"
+  },
+  {
+    "cve": "CVE-2025-53622",
+    "lang": "java",
+    "repo": "https://github.com/DSpace/DSpace",
+    "fix_commits": [
+      "3163ff8b1ea0abe09683a1a94fb5f5bb039983b3"
+    ],
+    "buggy_commit": "4da8ed69f44786dc33a3dd9a62ee719a51a4830e",
+    "cwe": "CWE-22",
+    "advisory": "DSpace has path traversal vulnerability in Simple Archive Format (SAF) package import via contents file\nDSpace open source software is a repository application which provides durable access to digital resources. Prior to versions 7.6.4, 8.2, and 9.1, a path traversal vulnerability is possible during the import of an archive (in Simple Archive Format), either from command-line (`./dspace import` command) or from the \"Batch Import (Zip)\" user interface feature. An attacker may craft a malicious Simple Archive Format (SAF) package where the `contents` file references any system files (using relative traversal sequences) which are readable by the Tomcat user.  If such a package is imported, this will result in sensitive content disclose, including retrieving arbitrary files or configurations from the server where DSpace is running. The Simple Archive Format (SAF) importer / Batch Import (Zip) is only usable by site administrators (from user interface / REST API) or system administrators (from command-line). Therefore, to exploit this vulnerability, the malicious payload would have to be provided by an attacker and trusted by an administrator (who would trigger the import). The fix is included in DSpace 7.6.4, 8.2 and 9.1. For those who cannot upgrade immediately, it is possible to manually patch the DSpace backend. (No changes are necessary to the frontend.)  A pull request exists which can be used to patch systems running DSpace 7.6.x, 8.x or 9.0. Although it is not possible to fully protect the system via workarounds, one may can apply a best practice. Administrators must carefully inspect any SAF archives (they did not construct themselves) before importing, paying close attention to the `contents` file to validate it does not reference files outside of the SAF archives.",
+    "split": "test",
+    "published": "2025-07-15"
+  }
+]
