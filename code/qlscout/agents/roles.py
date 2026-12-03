@@ -88,6 +88,66 @@ def output_schema(kind: str, ctx) -> dict:
     raise KeyError(kind)
 
 
+# ------------------------------------------------------------------ prefetched context (PF-1b, T2)
+DIFF_INLINE = 8000  # characters of diff put in the prompt; larger diffs get the hunk index (read_diff pages them)
+
+
+def _diff_view(ctx) -> dict:
+    text = open(os.path.join(config.case_dir(ctx.case.cve), "diff.patch"), errors="replace").read()
+    if len(text) <= DIFF_INLINE:
+        return {"diff": text}
+    try:
+        idx = toolmod.diff_index(ctx)
+    except Exception as e:  # noqa: BLE001 - prefetching must never stop the search
+        return {"diff": text[:DIFF_INLINE] + "...(truncated; read the rest with read_diff)", "note": str(e)[:200]}
+    return {"diff_index": {"hunks": idx["hunks"][:80], "total_hunks": idx["total_hunks"],
+                           "files": {f: {k: v for k, v in x.items() if k != "hunks"} for f, x in list(idx["files"].items())[:40]}},
+            "note": f"diff of {len(text)} characters: read hunks with read_diff"}
+
+
+def _context(ctx, role: str) -> dict:
+    """What the role would otherwise fetch with several tool calls, in one message (each call resends the whole
+    conversation, so prefetching is far cheaper than exploring)."""
+    out = {"case": toolmod.case_info(ctx), **_diff_view(ctx), "changed_callables": toolmod.list_changed_callables(ctx)}
+    if role == "analyst":
+        out["check_sites_new"] = toolmod.list_check_sites(ctx, "new")[:20]
+        out["bug_classes"] = toolmod.list_bug_classes(ctx)
+        out["vocabulary"] = toolmod.list_vocabulary(ctx)
+    elif role == "modeler":
+        out["external_calls_old"] = toolmod.list_external_calls(ctx, "old")[:40]
+        out["bug_class_details"] = {c: spacemod.schemas().get(c) for c in ctx.classes[:4]}
+        out["vocabulary"] = toolmod.list_vocabulary(ctx)
+    return out
+
+
+def _safe(fn) -> dict:
+    """Prefetched context is an optimization: on any error the agent still runs (and can use its tools)."""
+    try:
+        return fn()
+    except Exception as e:  # noqa: BLE001
+        return {"context_error": str(e)[:200]}
+
+
+def _safe_context(ctx, role: str) -> dict:
+    return _safe(lambda: _context(ctx, role))
+
+
+def _evidence(ctx) -> dict:
+    from ..search import summarize_tensor
+
+    s = summarize_tensor(ctx)
+    pairs = sorted(s.get("pairs", []), key=lambda p: (-p["touch_old"], -p["alerts_old"]))
+    return {"T": s.get("T"), "chi": s.get("chi"), "pairs": pairs[:20], "n_pairs": len(pairs)}
+
+
+def _issues(ctx) -> list:
+    if ctx.incumbent is None:
+        return []
+    from ..exploit import issues
+
+    return issues(ctx, ctx.incumbent)
+
+
 # ------------------------------------------------------------------ grounding
 def _lookup(rows: list, key: str, ref, what: str):
     """Resolve an id (int or digit string) or an exact name to a row. Returns (row, error)."""
@@ -176,9 +236,10 @@ def _evidence_stats(summary: dict) -> dict:
 class LLMPolicy:
     name = "llm"
 
-    def __init__(self, cfg: LLMConfig, case_dir: str, fallback, agent_steps: dict | None = None):
+    def __init__(self, cfg: LLMConfig, case_dir: str, fallback, agent_steps: dict | None = None, roles: str = "all"):
         self.cfg, self.case_dir, self.fallback = cfg, case_dir, fallback
         self.agent_steps = agent_steps or {}
+        self.roles = {"analyst", "modeler", "proposer"} if roles in ("all", "") else {r.strip() for r in roles.split(",")}
         self.log_path = os.path.join(case_dir, "agents.jsonl")
 
     # ------------------------------------------------------------ plumbing
@@ -192,7 +253,8 @@ class LLMPolicy:
                             lambda n, a: toolmod.call(ctx, n, a) if n in spec["tools"] else {"error": "tool not allowed"},
                             max_steps=int(self.agent_steps.get(role, spec["max_steps"])), transcript=transcript,
                             output_schema=output_schema(spec["output"], ctx), validate=validate,
-                            max_retries=int(spec.get("max_retries", self.cfg.max_retries)))
+                            max_retries=int(spec.get("max_retries", self.cfg.max_retries)),
+                            max_tool_chars=int(spec.get("max_tool_chars", 12000)))
             rec.update(answer=out["answer"], errors=out["errors"], usage=out["usage"], steps=out["steps"],
                        attempts=out["attempts"], feedback=out["feedback"])
             return out["answer"]
@@ -214,6 +276,8 @@ class LLMPolicy:
     # ------------------------------------------------------------ roles
     def analyse(self, ctx) -> dict:
         base = self.fallback.analyse(ctx)
+        if "analyst" not in self.roles:
+            return base
         sch = spacemod.schemas()
 
         def validate(ans):
@@ -224,7 +288,8 @@ class LLMPolicy:
                 errs.append("give at least one valid bug class or sink kind")
             return errs
 
-        ans = self._run("analyst", ctx, json.dumps({"task": "analyse", "cwe": ctx.case.cwe, "language": ctx.case.lang}), validate)
+        msg = {"task": "analyse", "cwe": ctx.case.cwe, "language": ctx.case.lang, **_safe_context(ctx, "analyst")}
+        ans = self._run("analyst", ctx, json.dumps(msg, default=str), validate)
         if not ans:
             return base
         classes = [c for c in ans.get("classes", []) if c in sch]
@@ -236,6 +301,8 @@ class LLMPolicy:
                 "library_mode": bool(ans.get("library_mode")), "rationale": str(ans.get("rationale", ""))[:600], "by": self.name}
 
     def model_calls(self, ctx) -> list:
+        if "modeler" not in self.roles:
+            return self.fallback.model_calls(ctx)
         kept: dict = {}  # valid atoms of every submission: a resubmission that drops a valid item does not lose it
 
         def validate(ans):
@@ -243,14 +310,16 @@ class LLMPolicy:
             kept.update((a.id, a) for a in atoms)
             return errs
 
-        self._run("modeler", ctx, json.dumps({"task": "model_calls", "bug_classes": ctx.classes,
-                                              "library_mode": ctx.library_mode}), validate)
+        msg = {"task": "model_calls", "bug_classes": ctx.classes, "library_mode": ctx.library_mode, **_safe_context(ctx, "modeler")}
+        self._run("modeler", ctx, json.dumps(msg, default=str), validate)
         return self.fallback.model_calls(ctx) + list(kept.values())
 
     def propose(self, ctx, R, frontier, mode) -> list:
         """k diverse proposals for the open residuals (EXPLORE/DIVERSIFY) or around the incumbent (INTENSIFY)."""
         from ..model import Candidate
 
+        if "proposer" not in self.roles:
+            return []
         open_ids = {r.id for r in R}
         k = ctx.p.proposals_k
         built: dict = {}
@@ -331,7 +400,8 @@ class LLMPolicy:
                "budget_left": ctx.ledger.left(), "residuals": [r.to_dict() for r in R],
                "frontier_sample": [{"family": c.family, "adds": c.short(), "targets": c.targets, "rel": c.rel} for c in frontier[:15]],
                "family_stats": ctx.stats.to_dict(), "history": ctx.history[-6:],
-               "incumbent": ctx.describe(ctx.incumbent)["text"] if ctx.incumbent else None}
+               "incumbent": ctx.describe(ctx.incumbent)["text"] if ctx.incumbent else None,
+               **_safe(lambda: {"incumbent_issues": _issues(ctx), "evidence": _evidence(ctx), "diff": _diff_view(ctx)})}
         ans = self._run("proposer", ctx, json.dumps(msg, default=str), validate)
         if not ans:
             return []

@@ -47,7 +47,8 @@ def fixed_locations(cve: str, lang: str = "java") -> dict:
             for r in csv.DictReader(open(PY_GT)):
                 if r["cve_id"] == cve and r.get("reviewed", "").strip().lower() == "y":
                     files.add(r["file"])
-                    methods.add(f"{r['file']}:{r['class']}:{r['method']}")
+                    if r["method"]:  # a module-level fix has a file-level row only (Python functions may have no class)
+                        methods.add(f"{r['file']}:{r['class']}:{r['method']}")
         return {"files": files, "methods": methods}
     for r in csv.DictReader(open(os.path.join(QLCODER, "data", "fix_info.csv"))):
         if r["cve_id"] != cve or not r["file"].endswith(".java") or _is_test_file(r["file"]):

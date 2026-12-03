@@ -54,6 +54,7 @@ class Ctx:
     frontier_cache: list = field(default_factory=list)
     costly: list = field(default_factory=list)  # [s, k] pairs whose barrier queries timed out (not retried)
     exhausted: bool = False  # set when no admissible candidate is left at any open level
+    agent_calls: int = 0  # Proposer sessions so far (capped by p.proposer_max_calls)
 
     # ------------------------------------------------------------ levels
     def levels(self) -> list:
@@ -240,7 +241,7 @@ def run_case(case: Case, cq: CodeQL, params: SearchParams | None = None, policy=
     ad.registry = ctx.forms
     _restore(ctx, state)
     cq.timeout = p.query_timeout
-    policy = policy or make_policy(p.llm, cdir, p.agent_steps)
+    policy = policy or make_policy(p.llm and p.llm_roles != "none", cdir, p.agent_steps, p.llm_roles)
     if state.get("policy"):
         policy.restore(state["policy"])
     ctx.policy = policy
@@ -257,8 +258,13 @@ def run_case(case: Case, cq: CodeQL, params: SearchParams | None = None, policy=
             for side, f in futs.items():
                 ctx.facts[side] = f.result()
         cq.timeout = p.query_timeout
+        # the wall clock counts everything after the one-time facts: atom phase, pruning and every query of an
+        # iteration (checking it only between iterations let one iteration of 20-min queries overrun the unit cap)
+        t_search = time.time()
+        cq.deadline = t_search + p.wall_clock_s
         # facts are one-time preparation (cached): they do not count against the search budget
         result["fact_runs"] = cq.runs - runs0
+        result["facts_partial"] = factsmod.partial(case.cve)
         ledger.limit = p.budget + cq.runs
         runner.names = factsmod.delta_names(case.cve)
         if not runner.names:
@@ -272,6 +278,10 @@ def run_case(case: Case, cq: CodeQL, params: SearchParams | None = None, policy=
         improve_left = p.improve_rounds
         start = int(state.get("it", 0))
         for it in range(start, p.iterations):
+            if time.time() - t_search > p.wall_clock_s:
+                ctx.note("stop", why="wall-clock limit", seconds=round(time.time() - t_search))
+                last_why = f"cost: wall-clock limit of {p.wall_clock_s // 60} min reached"
+                break
             share = ledger.begin_iteration(p.iterations - it)
             runs_it = cq.runs
             xr = ExploitResult()
@@ -321,8 +331,10 @@ def run_case(case: Case, cq: CodeQL, params: SearchParams | None = None, policy=
             # ---- propose, prune, choose (escalate radius / level when nothing is left)
             mode = sched.mode(R)
             batch = []
+            calls_at_start = ctx.agent_calls
             while True:
-                cands, front = generators.propose(ctx, R, mode, policy)
+                # the agent is asked at most once per iteration, not again at every radius/level escalation
+                cands, front = generators.propose(ctx, R, mode, policy, allow_agent=ctx.agent_calls == calls_at_start)
                 ctx.frontier_cache = front
                 cands, pruned = analysis.hard_prune(ctx, cands, R)
                 if p.scheduler != "random":  # B7 ignores relevance
@@ -362,9 +374,18 @@ def run_case(case: Case, cq: CodeQL, params: SearchParams | None = None, policy=
         return _conclude(ctx, result, f"budget: {e}", t0, runs0)
     except QueryTimeout as e:
         return _conclude(ctx, result, f"cost: {e}", t0, runs0)
+    finally:
+        cq.deadline = None
+
+
+def _grace(ctx: Ctx) -> None:
+    """Final queries of the incumbent (issues, write_final) get 10 more minutes past the wall clock."""
+    if ctx.cq.deadline is not None:
+        ctx.cq.deadline = max(ctx.cq.deadline, time.time() + 600)
 
 
 def _conclude(ctx: Ctx, result: dict, why: str, t0: float, runs0: int) -> dict:
+    _grace(ctx)
     g = ctx.incumbent
     result["residuals_open"] = [r.to_dict() for r in ctx.residuals]
     result["levels"] = {"level": ctx.level, "radius": ctx.radius, "T": ctx.T, "chi": ctx.chi}
@@ -386,7 +407,7 @@ def _state(ctx: Ctx, it: int) -> dict:
             "library_mode": ctx.library_mode, "level": ctx.level, "radius": ctx.radius, "it": it,
             "stagnation": ctx.stagnation, "stats": ctx.stats.to_dict(), "history": ctx.history[-20:],
             "ledger": ctx.ledger.state(), "verified": ctx.verified, "refined": sorted(ctx.refined),
-            "incumbent": ctx.incumbent, "costly": ctx.costly, "dead": [a.id for a in ctx.space.atoms.values() if getattr(a, "_dead", False)],
+            "incumbent": ctx.incumbent, "costly": ctx.costly, "agent_calls": ctx.agent_calls, "dead": [a.id for a in ctx.space.atoms.values() if getattr(a, "_dead", False)],
             "policy": ctx.policy.state() if ctx.policy is not None else None}
 
 
@@ -404,6 +425,7 @@ def _restore(ctx: Ctx, st: dict) -> None:
     ctx.radius = st.get("radius", 0)
     ctx.stagnation = st.get("stagnation", 0)
     ctx.costly = [list(x) for x in st.get("costly", [])]
+    ctx.agent_calls = int(st.get("agent_calls", 0))
     ctx.stats = Stats(st.get("stats"))
     ctx.history = list(st.get("history", []))
     ctx.ledger.restore(st.get("ledger"))

@@ -11,7 +11,7 @@ from . import config
 class SearchParams:
     budget: int = 40  # CodeQL evaluations allowed in THIS run (cache hits are free, so resuming is cheap)
     query_timeout: int = 1200  # seconds per CodeQL invocation; a timeout caps the propagation level (cost bound)
-    facts_timeout: int = 3600  # fact extraction (once per database, cached): large repositories with few threads
+    facts_timeout: int = 14400  # Tier I fact extraction (once per database, cached; preparation, not search budget)
     fp_budget: int = 20  # S1: max alerts on the vulnerable version
     t_levels: list = field(default_factory=lambda: ["T0", "T1", "T2"])  # propagation levels the search may use
     iterations: int = 8  # exploit/explore iterations (each: verify the best hypothesis, then grow the space)
@@ -52,6 +52,15 @@ class SearchParams:
     db_clone: str = ""  # run on private clones <db>@<name> of the databases (parallel runs); "" = shared
     resume: bool = True  # keep evidence, atoms and search state from previous runs of the same case
     agent_steps: dict = field(default_factory=dict)  # role -> max tool steps override
+    wall_clock_s: int = 6900  # search wall-clock cap (after facts): past it the run concludes `cost` (120 min/case)
+    proposer_max_calls: int = 3  # Proposer sessions per case (at most one per iteration, only when needed; PF-1b)
+    llm_roles: str = "all"  # roles that use the LLM: all | none | analyst | modeler | proposer (role ablation L2-L4)
+    use_composite_barrier: bool = True  # Path 1: two-atom barriers b1 or b2 when no single barrier is feasible
+    composite_top: int = 3  # composite barriers verified per guard pair group (ranked on the tensor)
+    use_cmp_ops: bool = True  # Path 1: comparison / literal-only check operations (__cmp_null__, __cmp_eq__, ...)
+    use_h4: bool = True  # acceptance constraint H4 (barrier is causal); off = ablation C1
+    use_h5: bool = True  # acceptance constraint H5 (barrier keeps the vulnerable flows); off = ablation C2
+    use_verify: bool = True  # real-run verification of the chosen hypothesis; off = ablation C4 (trust the tensor)
 
     @classmethod
     def load(cls, path: str | None = None, overrides: list[str] | None = None) -> "SearchParams":

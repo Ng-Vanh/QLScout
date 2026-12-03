@@ -33,13 +33,24 @@ def rules(ctx, R: list[Residual]) -> list[Candidate]:
     return out
 
 
-def propose(ctx, R: list[Residual], mode: str, policy) -> tuple[list[Candidate], list[Candidate]]:
-    """All candidates of this iteration (before pruning) and the frontier used to compute relevance."""
+def agent_needed(ctx, base: list[Candidate]) -> bool:
+    """The Proposer is the expensive generator (PF-1b): call it at most `proposer_max_calls` times per case, and only
+    for the first proposal of the case (A7: what the frontier cannot reach), after an iteration without credit, or
+    when the frontier and the rules have nothing left at the current radius and level."""
+    if getattr(ctx, "agent_calls", 0) >= ctx.p.proposer_max_calls:
+        return False
+    return getattr(ctx, "agent_calls", 0) == 0 or ctx.stagnation >= 1 or not base
+
+
+def propose(ctx, R: list[Residual], mode: str, policy, allow_agent: bool = True) -> tuple[list[Candidate], list[Candidate]]:
+    """All candidates of this iteration (before pruning) and the frontier used to compute relevance.
+    `allow_agent` is False once the agent was already asked in this iteration (radius/level escalation)."""
     front = analysis.frontier(ctx, R, ctx.radius, ctx.level) if ctx.p.use_frontier else []
     cands = list(front)
     cands += rules(ctx, R)
     agent = getattr(policy, "propose", None)
-    if agent is not None:
+    if agent is not None and allow_agent and agent_needed(ctx, cands):
+        ctx.agent_calls = getattr(ctx, "agent_calls", 0) + 1
         cands += agent(ctx, R, front, mode) or []
     analysis.relevance(ctx, cands, front)
     return cands, front

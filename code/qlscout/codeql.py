@@ -85,6 +85,7 @@ class CodeQL:
     threads: int = 0
     ram: int = 0
     timeout: int = 3600
+    deadline: Optional[float] = None  # absolute time.time() after which no query may run (search wall clock)
     runs: int = 0  # number of real query evaluations (cache hits excluded)
     seconds: float = 0.0
     log: list = field(default_factory=list)
@@ -93,17 +94,23 @@ class CodeQL:
     def available(self) -> bool:
         return bool(shutil.which(self.bin) or os.path.isfile(self.bin))
 
-    def _exec(self, args: list[str], env=None, cwd=None) -> subprocess.CompletedProcess:
+    def _exec(self, args: list[str], env=None, cwd=None, timeout: int | None = None) -> subprocess.CompletedProcess:
         # own process group, so that a timeout also stops the evaluator JVM and releases the DB cache lock
+        limit = timeout or self.timeout or None
+        if self.deadline is not None and args[:1] in (["query"], ["database"]):
+            left = int(self.deadline - time.time())
+            if left <= 0:
+                raise QueryTimeout(f"codeql {' '.join(args[:2])}: wall-clock deadline reached")
+            limit = min(limit, left) if limit else left
         proc = subprocess.Popen([self.bin, *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                 env=env, cwd=cwd, start_new_session=True)
         try:
-            out, err = proc.communicate(timeout=self.timeout or None)
+            out, err = proc.communicate(timeout=limit)
         except subprocess.TimeoutExpired:
             with contextlib.suppress(ProcessLookupError):
                 os.killpg(proc.pid, signal.SIGKILL)
             proc.communicate()
-            raise QueryTimeout(f"codeql {' '.join(args[:2])}: timed out after {self.timeout}s")
+            raise QueryTimeout(f"codeql {' '.join(args[:2])}: timed out after {limit}s")
         p = subprocess.CompletedProcess(proc.args, proc.returncode, out, err)
         if p.returncode != 0:
             raise CodeQLError(f"codeql {' '.join(args[:2])}: {(p.stderr or p.stdout).strip()[-3000:]}")
@@ -161,11 +168,11 @@ class CodeQL:
     def run_rows(self, query: str, db: str, tag: str = "") -> list[list[str]]:
         return self.run_many([query], db, tag)[0]
 
-    def run_many(self, queries: list[str], db: str, tag: str = "") -> list[list[list[str]]]:
+    def run_many(self, queries: list[str], db: str, tag: str = "", timeout: int | None = None) -> list[list[list[str]]]:
         """Evaluate several queries on one database in a single CodeQL process (shared evaluator and caches).
 
         Returns the #select rows of each query (no header). Results are cached by hash of pack contents + DB;
-        cache hits do not count as evaluations.
+        cache hits do not count as evaluations. `timeout` overrides `self.timeout` for this call only (thread safe).
         """
         os.makedirs(self.cache_dir, exist_ok=True)
         out: list = [None] * len(queries)
@@ -181,15 +188,18 @@ class CodeQL:
             return out
         args = ["database", "run-queries", db, *[q for _, q, _ in todo], "--rerun"]
         with _db_lock(db):  # CodeQL locks the evaluation cache of a database; serialize across processes
-            return self._run_locked(args, todo, out, db, tag)
+            return self._run_locked(args, todo, out, db, tag, timeout)
 
-    def _run_locked(self, args, todo, out, db, tag):
+    def cache_path(self, query: str, db: str) -> str:
+        return os.path.join(self.cache_dir, self._key(query, db) + ".json")
+
+    def _run_locked(self, args, todo, out, db, tag, timeout=None):
         if self.threads:
             args.append(f"--threads={self.threads}")
         if self.ram:
             args.append(f"--ram={self.ram}")
         t = time.time()
-        self._exec(args)
+        self._exec(args, timeout=timeout)
         dt = time.time() - t
         for i, q, key in todo:
             bqrs = self._result_path(q, db)

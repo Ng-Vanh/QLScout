@@ -66,6 +66,8 @@ class Atom:
             if p.get("branch") is not None:
                 s += f"@{str(p['branch']).lower()}"
             return s
+        if self.form == "any":
+            return " | ".join(Atom("bar", x["form"], x["params"]).short() for x in p["parts"])
         if self.form in ("config", "transform"):
             return f"{self.form}:{p.get('op')}"
         if self.form in ("threat", "kind", "mad"):
@@ -82,6 +84,8 @@ class Atom:
             return 0
         if self.slot == "bar":
             p = self.params
+            if self.form == "any":  # composite: less general than each part
+                return min(Atom("bar", x["form"], x["params"]).generality() for x in p["parts"]) - 20
             return 100 - 10 * len(p.get("ops", [])) - 5 * len(p.get("consts", []))
         return {"threat": 3, "kind": 3, "mad": 3, "param_public": 2, "api_return": 1, "api_arg": 1}.get(self.form, 0)
 

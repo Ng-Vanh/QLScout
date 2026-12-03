@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import random
 import time
 import urllib.error
 import urllib.request
@@ -42,7 +43,7 @@ def _post(cfg: LLMConfig, payload: dict) -> dict:
     req = urllib.request.Request(f"{cfg.base_url}/chat/completions", data=json.dumps(payload).encode(),
                                  headers={"Content-Type": "application/json", "Authorization": f"Bearer {cfg.api_key}"})
     last = None
-    for attempt in range(3):
+    for attempt in range(7):  # rate limits (429) and overload (5xx): exponential backoff with jitter, ~6 min in all
         try:
             with urllib.request.urlopen(req, timeout=cfg.timeout) as r:
                 return json.load(r)
@@ -51,10 +52,9 @@ def _post(cfg: LLMConfig, payload: dict) -> dict:
             if 400 <= e.code < 500 and e.code != 429:
                 raise RuntimeError(f"LLM request rejected (HTTP {e.code}): {body}") from e  # not retryable
             last = f"HTTP {e.code}: {body}"
-            time.sleep(2 * (attempt + 1))
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             last = e
-            time.sleep(2 * (attempt + 1))
+        time.sleep(min(120, 3 * 2 ** attempt) * (0.5 + random.random()))
     raise RuntimeError(f"LLM request failed: {last}")
 
 
@@ -72,6 +72,15 @@ def extract_json(text: str) -> dict:
 SUBMIT = "submit_answer"
 
 
+def _history(messages: list) -> list:
+    """Messages sent to the endpoint, without the `reasoning_content` of earlier assistant turns: the model sees its
+    own tool calls and their results, not its old thinking. Resending it made each turn carry every earlier turn's
+    thinking (B10 on Kaggle: 1.57M prompt tokens in 31 turns, mostly old reasoning); DeepSeek accepts tool-call
+    histories without it (checked against the API). Applies to every agent alike (QLScout roles and baselines)."""
+    return [{k: v for k, v in m.items() if k != "reasoning_content"} if m.get("role") == "assistant" else m
+            for m in messages]
+
+
 def submit_tool(schema: dict, strict: bool = False) -> dict:
     """The final answer is a tool call whose arguments follow `schema` (structured output over tool calling,
     which every OpenAI-compatible endpoint supports; `strict` asks the endpoint to enforce the schema)."""
@@ -84,10 +93,10 @@ def submit_tool(schema: dict, strict: bool = False) -> dict:
 
 def run_agent(cfg: LLMConfig, system: str, user: str, tools: list[dict], call_tool: Callable[[str, dict], object],
               max_steps: int = 8, transcript: list | None = None, output_schema: dict | None = None,
-              validate: Callable[[dict], list] | None = None, max_retries: int = 2) -> dict:
+              validate: Callable[[dict], list] | None = None, max_retries: int = 2, max_tool_chars: int = 12000) -> dict:
     """Tool-calling loop that ends with a structured `submit_answer` call.
 
-    `max_steps` bounds exploration turns (read-only tools). Each submission is checked by `validate`
+    `max_steps` bounds exploration turns (read-only tools); every tool result is cut at `max_tool_chars`. Each submission is checked by `validate`
     (returns a list of error strings); errors go back to the model as the tool result and it may resubmit,
     at most `max_retries` times. Returns the last submission with its remaining errors (empty = valid).
     A plain-text JSON answer is still accepted as a submission (endpoints that ignore tool calling).
@@ -117,7 +126,7 @@ def run_agent(cfg: LLMConfig, system: str, user: str, tools: list[dict], call_to
         if not exploring and not nudged:
             messages.append({"role": "user", "content": f"Tool budget exhausted. Call {SUBMIT} now with your final answer."})
             nudged = True
-        payload = {"model": cfg.model, "messages": messages, "temperature": cfg.temperature, "max_tokens": cfg.max_tokens,
+        payload = {"model": cfg.model, "messages": _history(messages), "temperature": cfg.temperature, "max_tokens": cfg.max_tokens,
                    "tools": [{"type": "function", "function": t} for t in (tools if exploring else []) + [submit]]}
         if cfg.force_tool_choice and not exploring:
             payload["tool_choice"] = "required"
@@ -130,7 +139,6 @@ def run_agent(cfg: LLMConfig, system: str, user: str, tools: list[dict], call_to
             usage[k] += (resp.get("usage") or {}).get(k, 0)
         msg = resp["choices"][0]["message"]
         calls = msg.get("tool_calls") or []
-        # reasoning_content is kept: thinking modes may require it back within a tool-calling turn
         messages.append({k: v for k, v in msg.items() if k in ("role", "content", "tool_calls", "reasoning_content") and v is not None})
         if transcript is not None:
             transcript.append({"turn": turn, "content": msg.get("content"), "tool_calls": calls})
@@ -180,8 +188,8 @@ def run_agent(cfg: LLMConfig, system: str, user: str, tools: list[dict], call_to
                 except Exception as e:  # noqa: BLE001 - tool errors are reported to the model
                     out = {"error": str(e)}
             text = json.dumps(out, default=str)
-            if len(text) > 12000:
-                text = text[:12000] + "...(truncated)"
+            if len(text) > max_tool_chars:
+                text = text[:max_tool_chars] + "...(truncated)"
             messages.append({"role": "tool", "tool_call_id": c["id"], "content": text})
             if transcript is not None:
                 transcript.append({"tool": name, "args": c["function"].get("arguments"), "result_chars": len(text)})

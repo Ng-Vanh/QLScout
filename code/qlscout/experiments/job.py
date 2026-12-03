@@ -70,7 +70,9 @@ class Job:
         return {cve: allc[cve] for _, cve in self.spec["cases"]}
 
     def save_done(self) -> None:
-        json.dump({"job": self.spec["id"], "units": self.done, "seconds": round(time.time() - self.t0)},
+        json.dump({"job": self.spec["id"], "code_version": self.spec.get("code_version", ""),
+                   "codeql_version": self.spec.get("codeql_version", ""), "units": self.done,
+                   "seconds": round(time.time() - self.t0)},
                   open(os.path.join(OUT, "done.json"), "w"), indent=1)
 
     # ------------------------------------------------------------ stage A
@@ -322,6 +324,7 @@ class Job:
 
         cases = self.cases()
         found = self.restore()
+        self._write_prior()  # results of earlier runs this job builds on (B12 reads its QLScout run)
         # configuration-major order, so that parallel workers usually hold different cases; units of the same case
         # are serialized by a lock (they unpack the same database path, which must stay fixed for the facts cache)
         if self.spec.get("units"):  # explicit (run, cve) list from the planner
@@ -372,17 +375,16 @@ class Job:
                 env = {**os.environ, **{k: os.path.expandvars(v) for k, v in (cfg.get("env") or {}).items()},
                        "QLSCOUT_CACHE": self.seed_cache(cfg["run"])}
                 if cfg.get("baseline"):
-                    proc = subprocess.run([sys.executable, "-m", "qlscout.experiments", "baseline", cfg["baseline"],
-                                           "--cve", cve, "--threads", str(self.threads)], env=env,
-                                          capture_output=True, text=True, timeout=int(cfg.get("timeout_min", 90)) * 60)
+                    proc = _run_group([sys.executable, "-m", "qlscout.experiments", "baseline", cfg["baseline"],
+                                       "--cve", cve, "--threads", str(self.threads)], env, int(cfg.get("timeout_min", 140)) * 60)  # safety net: the baseline stops itself at 110 min
                 else:
                     args = [sys.executable, "-m", "qlscout", "--threads", str(self.threads), "--ram", str(self.ram), "--run", cfg["run"], "run",
                             "--cases", case_file(case), "--cve", cve, "--fresh"]
                     args += ["--no-llm"] if cfg.get("no_llm") else []
                     for s in cfg.get("set") or []:
                         args += ["--set", s]
-                    proc = subprocess.run(args, env=env, capture_output=True, text=True,
-                                          timeout=int(cfg.get("timeout_min", 120)) * 60)
+                    # safety net only: the search stops itself at wall_clock_s (115 min) and records `cost`
+                    proc = _run_group(args, env, int(cfg.get("timeout_min", 140)) * 60)
                 rdir = os.path.join(config.case_dir(cve), "runs", cfg["baseline"].lower() if cfg.get("baseline") else cfg["run"])
                 os.makedirs(rdir, exist_ok=True)
                 open(os.path.join(rdir, "stdout.log"), "w").write((proc.stdout or "")[-20000:] + "\n--- stderr\n" + (proc.stderr or "")[-20000:])
@@ -405,6 +407,13 @@ class Job:
                 shutil.copytree(rdir, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("_cache", "work", "*.bqrs", "packs"))
             except subprocess.TimeoutExpired:
                 unit["status"] = "unit-timeout"
+                try:  # keep the partial trace of the killed unit (log.json, state) for diagnosis
+                    rdir = os.path.join(config.case_dir(cve), "runs", cfg["baseline"].lower() if cfg.get("baseline") else cfg["run"])
+                    if os.path.isdir(rdir):
+                        shutil.copytree(rdir, os.path.join(OUT, "runs", cve, os.path.basename(rdir)), dirs_exist_ok=True,
+                                        ignore=shutil.ignore_patterns("_cache", "work", "*.bqrs", "packs"))
+                except Exception:  # noqa: BLE001
+                    pass
             except Exception as e:  # noqa: BLE001
                 unit.update({"status": "error", "error": str(e)[-1000:]})
                 traceback.print_exc()
@@ -414,15 +423,161 @@ class Job:
             _log(f"[{unit['status']}] {cfg['run']} {cve} {unit['sec']}s")
             return unit
 
+    def run_facts(self) -> None:
+        """Facts of both versions of every case with the current fact queries, from the stored databases, into a
+        fresh cache (PF-1a benchmark and Wave 0). Per unit: seconds per side, Tier I timeout, partial Tier II tables,
+        row counts. The new facts cache is archived like a stage-A cache, so later run jobs can attach this kernel
+        and start with these facts (job.restore() untars every archive/_cache_facts.tar.gz it finds)."""
+        import logging
+
+        from .. import config, facts as factsmod
+        from ..codeql import CodeQL, QueryTimeout
+        from ..lang import get as get_adapter
+        from ..params import SearchParams
+        from ..prepare import load_deltas
+        from .gt import dbs
+
+        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+        cases = self.cases()
+        found = self.restore()
+        cache = os.path.join(config.WORK, "_cache_facts")
+        seed = os.path.join(config.WORK, "_seed", "_cache_facts")
+        if os.path.isdir(seed):  # attached facts caches: tables already computed with the same queries are hits
+            shutil.copytree(seed, cache, dirs_exist_ok=True)
+        timeout = int(self.spec.get("facts_timeout") or SearchParams.load().facts_timeout)
+        if self.spec.get("tier2_timeout"):
+            os.environ["QLSCOUT_TIER2_TIMEOUT"] = str(int(self.spec["tier2_timeout"]))
+
+        def side(case, sd, db, deltas, ad, cq):
+            t = time.time()
+            try:
+                rows = factsmod.run_facts(case.cve, sd, db, deltas, ad, cq)
+                return {"sec": round(time.time() - t), "rows": {k: len(v) for k, v in rows.items()}}
+            except QueryTimeout:
+                return {"sec": round(time.time() - t), "timeout": True}
+
+        for cve, case in cases.items():
+            unit = {"cve": cve, "kind": "facts"}
+            if cve not in found:
+                unit["status"] = "no-db"
+            elif self.time_left() < 1800:
+                unit["status"] = "deferred"
+            else:
+                t = time.time()
+                try:
+                    self.unpack(cve, found[cve])
+                    shutil.rmtree(os.path.join(config.case_dir(cve), "facts"), ignore_errors=True)
+                    cq = CodeQL(config.default_codeql(), cache, threads=self.threads, ram=self.ram)
+                    cq.timeout = timeout
+                    deltas, ad = load_deltas(cve), get_adapter(case.lang)
+                    with ThreadPoolExecutor(2) as ex:  # both versions at once, as the search does
+                        futs = {sd: ex.submit(side, case, sd, db, deltas, ad, cq) for sd, db in dbs(cve).items()}
+                        unit["sides"] = {sd: f.result() for sd, f in futs.items()}
+                    unit["partial"] = factsmod.partial(cve)
+                    unit["status"] = "timeout" if any(x.get("timeout") for x in unit["sides"].values()) else "ok"
+                    self._export_case(cve)
+                except Exception as e:  # noqa: BLE001
+                    unit.update({"status": "error", "error": str(e)[-1000:]})
+                    traceback.print_exc()
+                finally:
+                    self.drop_dbs(cve, found[cve])
+                unit["sec"] = round(time.time() - t)
+                if os.path.isdir(cache):
+                    _tar(cache, os.path.join(OUT, "archive", "_cache_facts.tar.gz"))
+            _log(f"[{unit['status']}] facts {cve} {unit.get('sec')}s {unit.get('sides', '')}")
+            self.done.append(unit)
+            self.save_done()
+
+    def run_g3(self) -> None:
+        """G3 generalization units [exp, run, cve] (experiments/generalize.py) on accepted queries embedded as
+        `prior`; X2c targets per case in spec["x2c_targets"]. Databases are unpacked per unit and dropped after."""
+        from .. import config
+        from . import generalize as G
+
+        cases = self.cases()
+        found = self.restore()
+        self._write_prior()
+        sources = self.spec.get("x2c_sources") or {}  # target -> [[source cve, run], ...]
+        for exp, runs, cve in self.spec["units"]:
+            unit = {"cve": cve, "run": f"{exp}:{runs}"}
+            need = [cve] if exp in ("x2a", "x2c") else []
+            missing = [c for c in need if c not in found]
+            if missing:
+                unit["status"] = "no-db"
+            elif self.time_left() < 2400:
+                unit["status"] = "deferred"
+            else:
+                t = time.time()
+                try:
+                    for c in need:
+                        self.unpack(c, found[c])
+                    if exp == "x2a":
+                        r = G.x2a(cve, runs.split(","), self.threads)
+                    elif exp == "x2b":
+                        r = G.x2b(cve, runs.split(","), self.threads)
+                    else:
+                        r = G.x2c_target(cve, [tuple(x) for x in sources.get(cve, [])], self.threads)
+                    unit.update(status="ok", result=r)
+                except Exception as e:  # noqa: BLE001
+                    unit.update(status="error", error=str(e)[-1000:])
+                    traceback.print_exc()
+                finally:
+                    for c in need:
+                        self.drop_dbs(c, found[c])
+                unit["sec"] = round(time.time() - t)
+            # every run directory touched by this unit (sources of x2c write under their own case)
+            touched = [(cve, r) for r in runs.split(",")] if exp != "x2c" else [tuple(x) for x in sources.get(cve, [])]
+            for c, r in touched:
+                src = os.path.join(config.case_dir(c), "runs", r, exp)
+                if os.path.isdir(src):
+                    shutil.copytree(src, os.path.join(OUT, "runs", c, r, exp), dirs_exist_ok=True,
+                                    ignore=shutil.ignore_patterns("*.bqrs", "_cache"))
+            _log(f"[{unit['status']}] {exp} {runs} {cve} {unit.get('sec')}s")
+            self.done.append(unit)
+            self.save_done()
+
+    def _write_prior(self) -> None:
+        from .. import config
+
+        for cve, runs in (self.spec.get("prior") or {}).items():
+            for run, files in runs.items():
+                for rel, text in files.items():
+                    dst = os.path.join(config.case_dir(cve), "runs", run, rel)
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    with open(dst, "w") as f:
+                        f.write(text)
+
     def run(self) -> None:
         os.makedirs(OUT, exist_ok=True)
         _log(f"job {self.spec['id']} kind={self.spec['kind']} cases={len(self.spec['cases'])}")
         if self.spec["kind"] == "db":
             self.run_db()
+        elif self.spec["kind"] == "facts":
+            self.run_facts()
+        elif self.spec["kind"] == "g3":
+            self.run_g3()
         else:
             self.run_runs()
         self.save_done()
         _log("finished")
+
+
+def _run_group(args: list, env: dict, timeout: int) -> subprocess.CompletedProcess:
+    """Run a unit in its own process group; on timeout the whole group is killed, CodeQL JVMs included (killing only
+    the Python child left its JVM writing into the database the next unit of the case had just unpacked)."""
+    import signal
+
+    p = subprocess.Popen(args, env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        out, err = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        p.communicate()
+        raise
+    return subprocess.CompletedProcess(args, p.returncode, out, err)
 
 
 def _unit_from_prepared(sdir: str, cve: str, meta: dict) -> dict | None:

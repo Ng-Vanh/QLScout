@@ -1,0 +1,222 @@
+{
+ "hybrid_java": {
+  "n": 158,
+  "accepted": 126,
+  "success": 109,
+  "false_accepts": 17,
+  "precision": 0.865,
+  "success_rate": 0.69,
+  "refused": 22,
+  "flagged": 7,
+  "invalid": 3,
+  "qlcoder_success": 81,
+  "both": 68,
+  "only_ours": 41,
+  "only_qlc": 13,
+  "union": 122
+ },
+ "hybrid_java_missing": [
+  "CVE-2020-8570"
+ ],
+ "j60_common": {
+  "n": 49,
+  "qlcoder": 21,
+  "main_llm": {
+   "n": 49,
+   "accepted": 16,
+   "success": 15,
+   "false_accepts": 1,
+   "precision": 0.938,
+   "success_rate": 0.306,
+   "refused": 30,
+   "flagged": 3,
+   "invalid": 0
+  },
+  "b12": {
+   "n": 49,
+   "accepted": 38,
+   "success": 34,
+   "false_accepts": 4,
+   "precision": 0.895,
+   "success_rate": 0.694,
+   "refused": 7,
+   "flagged": 3,
+   "invalid": 1,
+   "both": 20,
+   "only_ours": 14,
+   "only_qlc": 1
+  },
+  "b12b": {
+   "n": 49,
+   "accepted": 38,
+   "success": 34,
+   "false_accepts": 4,
+   "precision": 0.895,
+   "success_rate": 0.694,
+   "refused": 8,
+   "flagged": 3,
+   "invalid": 0,
+   "both": 20,
+   "only_ours": 14,
+   "only_qlc": 1
+  },
+  "b10": {
+   "n": 49,
+   "accepted": 37,
+   "success": 34,
+   "false_accepts": 3,
+   "precision": 0.919,
+   "success_rate": 0.694,
+   "refused": 11,
+   "flagged": 0,
+   "invalid": 1
+  },
+  "b4": {
+   "n": 49,
+   "accepted": 42,
+   "success": 30,
+   "false_accepts": 12,
+   "precision": 0.714,
+   "success_rate": 0.612,
+   "refused": 0,
+   "flagged": 0,
+   "invalid": 7
+  }
+ },
+ "j60_refused": {
+  "n": 30,
+  "b12_success": 19,
+  "b12b_success": 19,
+  "b12_tokens_median": 831420.0,
+  "b12b_tokens_median": 879504.5,
+  "b12_tokens_sum": 28375415,
+  "b12b_tokens_sum": 26426471
+ },
+ "hybrid_cost": {
+  "tokens_median_all": 774753.0,
+  "tokens_mean_all": 814437.6075949367,
+  "main_llm_tokens_median_all": 171723.0,
+  "b12_fallback_runs_median": 12.5
+ },
+ "abl_c1": {
+  "base": "main_nollm",
+  "n": 49,
+  "accepted": 13,
+  "success": 12,
+  "false_accepts": 1,
+  "precision": 0.923,
+  "base_success": 13,
+  "base_fa": 1,
+  "tokens_median_acc": 0
+ },
+ "abl_c2": {
+  "base": "main_nollm",
+  "n": 49,
+  "accepted": 15,
+  "success": 14,
+  "false_accepts": 1,
+  "precision": 0.933,
+  "base_success": 13,
+  "base_fa": 1,
+  "tokens_median_acc": 0
+ },
+ "abl_c3": {
+  "base": "main_nollm",
+  "n": 49,
+  "accepted": 18,
+  "success": 15,
+  "false_accepts": 3,
+  "precision": 0.833,
+  "base_success": 13,
+  "base_fa": 1,
+  "tokens_median_acc": 0.0
+ },
+ "abl_c4": {
+  "base": "main_nollm",
+  "n": 49,
+  "accepted": 15,
+  "success": 14,
+  "false_accepts": 1,
+  "precision": 0.933,
+  "base_success": 13,
+  "base_fa": 1,
+  "tokens_median_acc": 0
+ },
+ "abl_nobar2": {
+  "base": "main_nollm",
+  "n": 49,
+  "accepted": 15,
+  "success": 14,
+  "false_accepts": 1,
+  "precision": 0.933,
+  "base_success": 13,
+  "base_fa": 1,
+  "tokens_median_acc": 0
+ },
+ "l2_analyst": {
+  "base": "main_llm",
+  "n": 49,
+  "accepted": 13,
+  "success": 11,
+  "false_accepts": 2,
+  "precision": 0.846,
+  "base_success": 15,
+  "base_fa": 1,
+  "tokens_median_acc": 16873
+ },
+ "l3_modeler": {
+  "base": "main_llm",
+  "n": 49,
+  "accepted": 14,
+  "success": 12,
+  "false_accepts": 2,
+  "precision": 0.857,
+  "base_success": 15,
+  "base_fa": 1,
+  "tokens_median_acc": 36839.0
+ },
+ "l4_proposer": {
+  "base": "main_llm",
+  "n": 49,
+  "accepted": 19,
+  "success": 17,
+  "false_accepts": 2,
+  "precision": 0.895,
+  "base_success": 15,
+  "base_fa": 1,
+  "tokens_median_acc": 101006
+ },
+ "x3_b10_llm": {
+  "base": "main_llm",
+  "n": 49,
+  "accepted": 9,
+  "success": 9,
+  "false_accepts": 0,
+  "precision": 1.0,
+  "base_success": 15,
+  "base_fa": 1,
+  "tokens_median_acc": 103126
+ },
+ "x3_b20_llm": {
+  "base": "main_llm",
+  "n": 49,
+  "accepted": 16,
+  "success": 15,
+  "false_accepts": 1,
+  "precision": 0.938,
+  "base_success": 15,
+  "base_fa": 1,
+  "tokens_median_acc": 168432.0
+ },
+ "x3_b80_llm": {
+  "base": "main_llm",
+  "n": 49,
+  "accepted": 16,
+  "success": 15,
+  "false_accepts": 1,
+  "precision": 0.938,
+  "base_success": 15,
+  "base_fa": 1,
+  "tokens_median_acc": 163827.5
+ }
+}

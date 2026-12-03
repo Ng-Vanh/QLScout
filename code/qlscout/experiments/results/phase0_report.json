@@ -1,0 +1,2103 @@
+{
+ "PF-1a": {
+  "cases": 25,
+  "ok": 25,
+  "timeout": 0,
+  "partial": 23,
+  "under_5min": 0,
+  "median_sec": 1364,
+  "max_sec": 6993,
+  "per_case": {
+   "CVE-2025-48795": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1223,
+      "rows": {
+       "delta": 1,
+       "checks": 0,
+       "calls": 2,
+       "delta_params": 1,
+       "callgraph": 11,
+       "callables": 22345,
+       "module_calls": 3706,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1213,
+      "rows": {
+       "delta": 1,
+       "checks": 0,
+       "calls": 2,
+       "delta_params": 1,
+       "callgraph": 12,
+       "callables": 22345,
+       "module_calls": 3706,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-53621": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1256,
+      "rows": {
+       "delta": 44,
+       "checks": 303,
+       "calls": 556,
+       "delta_params": 83,
+       "callgraph": 1451,
+       "callables": 14080,
+       "module_calls": 1591,
+       "field_writes": 19,
+       "delta_checks": 1274,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1262,
+      "rows": {
+       "delta": 53,
+       "checks": 423,
+       "calls": 566,
+       "delta_params": 89,
+       "callgraph": 1510,
+       "callables": 14109,
+       "module_calls": 1591,
+       "field_writes": 19,
+       "delta_checks": 1305,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-53622": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1214,
+      "rows": {
+       "delta": 3,
+       "checks": 0,
+       "calls": 75,
+       "delta_params": 11,
+       "callgraph": 159,
+       "callables": 13643,
+       "module_calls": 1558,
+       "field_writes": 0,
+       "delta_checks": 201,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1105,
+      "rows": {
+       "delta": 4,
+       "checks": 77,
+       "calls": 82,
+       "delta_params": 13,
+       "callgraph": 163,
+       "callables": 11307,
+       "module_calls": 917,
+       "field_writes": 0,
+       "delta_checks": 569,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2022-33140": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1391,
+      "rows": {
+       "delta": 51,
+       "checks": 366,
+       "calls": 167,
+       "delta_params": 51,
+       "callgraph": 378,
+       "callables": 36670,
+       "module_calls": 34514,
+       "field_writes": 16,
+       "delta_checks": 256,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1391,
+      "rows": {
+       "delta": 12,
+       "checks": 156,
+       "calls": 80,
+       "delta_params": 11,
+       "callgraph": 298,
+       "callables": 36887,
+       "module_calls": 34514,
+       "field_writes": 11,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2023-34468": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 899,
+      "rows": {
+       "delta": 0,
+       "checks": 0,
+       "calls": 0,
+       "delta_params": 0,
+       "callgraph": 0,
+       "callables": 40716,
+       "module_calls": 39253,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1356,
+      "rows": {
+       "delta": 4,
+       "checks": 9,
+       "calls": 4,
+       "delta_params": 4,
+       "callgraph": 50,
+       "callables": 40246,
+       "module_calls": 35589,
+       "field_writes": 1,
+       "delta_checks": 19,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-27017": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1265,
+      "rows": {
+       "delta": 6,
+       "checks": 10,
+       "calls": 5,
+       "delta_params": 7,
+       "callgraph": 14,
+       "callables": 30992,
+       "module_calls": 6131,
+       "field_writes": 3,
+       "delta_checks": 22,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1386,
+      "rows": {
+       "delta": 4,
+       "checks": 17,
+       "calls": 7,
+       "delta_params": 4,
+       "callgraph": 23,
+       "callables": 34059,
+       "module_calls": 6197,
+       "field_writes": 3,
+       "delta_checks": 43,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-26795": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1211,
+      "rows": {
+       "delta": 3,
+       "checks": 0,
+       "calls": 34,
+       "delta_params": 4,
+       "callgraph": 44,
+       "callables": 29397,
+       "module_calls": 5941,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1222,
+      "rows": {
+       "delta": 3,
+       "checks": 0,
+       "calls": 27,
+       "delta_params": 4,
+       "callgraph": 45,
+       "callables": 29397,
+       "module_calls": 5941,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-26864": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1364,
+      "rows": {
+       "delta": 3,
+       "checks": 0,
+       "calls": 34,
+       "delta_params": 4,
+       "callgraph": 44,
+       "callables": 29397,
+       "module_calls": 5941,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1363,
+      "rows": {
+       "delta": 3,
+       "checks": 0,
+       "calls": 27,
+       "delta_params": 4,
+       "callgraph": 45,
+       "callables": 29397,
+       "module_calls": 5941,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-27427": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1215,
+      "rows": {
+       "delta": 1,
+       "checks": 2,
+       "calls": 10,
+       "delta_params": 1,
+       "callgraph": 137,
+       "callables": 20529,
+       "module_calls": 2836,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1210,
+      "rows": {
+       "delta": 1,
+       "checks": 4,
+       "calls": 11,
+       "delta_params": 1,
+       "callgraph": 140,
+       "callables": 20529,
+       "module_calls": 2836,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-49574": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1632,
+      "rows": {
+       "delta": 3,
+       "checks": 0,
+       "calls": 4,
+       "delta_params": 1,
+       "callgraph": 23,
+       "callables": 45970,
+       "module_calls": 8663,
+       "field_writes": 0,
+       "delta_checks": 2,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1643,
+      "rows": {
+       "delta": 5,
+       "checks": 1,
+       "calls": 7,
+       "delta_params": 3,
+       "callgraph": 30,
+       "callables": 45973,
+       "module_calls": 8663,
+       "field_writes": 0,
+       "delta_checks": 2,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2022-4137": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1249,
+      "rows": {
+       "delta": 2,
+       "checks": 0,
+       "calls": 49,
+       "delta_params": 2,
+       "callgraph": 233,
+       "callables": 23040,
+       "module_calls": 5605,
+       "field_writes": 0,
+       "delta_checks": 631,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1289,
+      "rows": {
+       "delta": 3,
+       "checks": 5,
+       "calls": 52,
+       "delta_params": 3,
+       "callgraph": 237,
+       "callables": 24566,
+       "module_calls": 5665,
+       "field_writes": 0,
+       "delta_checks": 657,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-7365": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1216,
+      "rows": {
+       "delta": 8,
+       "checks": 29,
+       "calls": 9,
+       "delta_params": 16,
+       "callgraph": 362,
+       "callables": 23909,
+       "module_calls": 5755,
+       "field_writes": 0,
+       "delta_checks": 9,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1208,
+      "rows": {
+       "delta": 14,
+       "checks": 70,
+       "calls": 16,
+       "delta_params": 21,
+       "callgraph": 384,
+       "callables": 23909,
+       "module_calls": 5755,
+       "field_writes": 0,
+       "delta_checks": 13,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2018-8041": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 4604,
+      "rows": {
+       "delta": 1,
+       "checks": 0,
+       "calls": 29,
+       "delta_params": 2,
+       "callgraph": 36,
+       "callables": 42551,
+       "module_calls": 4360,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 4610,
+      "rows": {
+       "delta": 6,
+       "checks": 9,
+       "calls": 30,
+       "delta_params": 4,
+       "callgraph": 52,
+       "callables": 42564,
+       "module_calls": 4360,
+       "field_writes": 2,
+       "delta_checks": 192,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2019-0194": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 4554,
+      "rows": {
+       "delta": 17,
+       "checks": 61,
+       "calls": 108,
+       "delta_params": 13,
+       "callgraph": 395,
+       "callables": 44500,
+       "module_calls": 4614,
+       "field_writes": 5,
+       "delta_checks": 310,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 4570,
+      "rows": {
+       "delta": 28,
+       "checks": 87,
+       "calls": 120,
+       "delta_params": 19,
+       "callgraph": 509,
+       "callables": 44235,
+       "module_calls": 4537,
+       "field_writes": 9,
+       "delta_checks": 373,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2022-1274": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1297,
+      "rows": {
+       "delta": 2,
+       "checks": 0,
+       "calls": 13,
+       "delta_params": 5,
+       "callgraph": 73,
+       "callables": 27518,
+       "module_calls": 6932,
+       "field_writes": 0,
+       "delta_checks": 42,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1308,
+      "rows": {
+       "delta": 7,
+       "checks": 5,
+       "calls": 14,
+       "delta_params": 9,
+       "callgraph": 85,
+       "callables": 27520,
+       "module_calls": 6932,
+       "field_writes": 0,
+       "delta_checks": 49,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-30177": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1682,
+      "rows": {
+       "delta": 1,
+       "checks": 0,
+       "calls": 0,
+       "delta_params": 0,
+       "callgraph": 8,
+       "callables": 60142,
+       "module_calls": 22347,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1687,
+      "rows": {
+       "delta": 1,
+       "checks": 0,
+       "calls": 0,
+       "delta_params": 0,
+       "callgraph": 9,
+       "callables": 60142,
+       "module_calls": 22347,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2024-48944": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 741,
+      "rows": {
+       "delta": 2,
+       "checks": 0,
+       "calls": 11,
+       "delta_params": 2,
+       "callgraph": 60,
+       "callables": 20625,
+       "module_calls": 3605,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 746,
+      "rows": {
+       "delta": 2,
+       "checks": 12,
+       "calls": 12,
+       "delta_params": 2,
+       "callgraph": 80,
+       "callables": 20625,
+       "module_calls": 3605,
+       "field_writes": 0,
+       "delta_checks": 55,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {}
+   },
+   "CVE-2023-24057": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 5913,
+      "rows": {
+       "delta": 9,
+       "checks": 325,
+       "calls": 164,
+       "delta_params": 12,
+       "callgraph": 529,
+       "callables": 156871,
+       "module_calls": 62160,
+       "field_writes": 1,
+       "delta_checks": 656,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 5877,
+      "rows": {
+       "delta": 10,
+       "checks": 400,
+       "calls": 149,
+       "delta_params": 13,
+       "callgraph": 530,
+       "callables": 156590,
+       "module_calls": 49482,
+       "field_writes": 1,
+       "delta_checks": 646,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2023-28465": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 6055,
+      "rows": {
+       "delta": 46,
+       "checks": 1666,
+       "calls": 197,
+       "delta_params": 78,
+       "callgraph": 4511,
+       "callables": 158470,
+       "module_calls": 62395,
+       "field_writes": 7,
+       "delta_checks": 7889,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 6056,
+      "rows": {
+       "delta": 18,
+       "checks": 1744,
+       "calls": 157,
+       "delta_params": 48,
+       "callgraph": 4323,
+       "callables": 158454,
+       "module_calls": 62395,
+       "field_writes": 0,
+       "delta_checks": 17272,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-30067": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 4290,
+      "rows": {
+       "delta": 6,
+       "checks": 0,
+       "calls": 18,
+       "delta_params": 7,
+       "callgraph": 174,
+       "callables": 22619,
+       "module_calls": 3718,
+       "field_writes": 5,
+       "delta_checks": 184,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 4290,
+      "rows": {
+       "delta": 29,
+       "checks": 319,
+       "calls": 52,
+       "delta_params": 16,
+       "callgraph": 249,
+       "callables": 22644,
+       "module_calls": 3720,
+       "field_writes": 19,
+       "delta_checks": 795,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2020-17519": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1418,
+      "rows": {
+       "delta": 1,
+       "checks": 2,
+       "calls": 2,
+       "delta_params": 1,
+       "callgraph": 5,
+       "callables": 36197,
+       "module_calls": 8014,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1459,
+      "rows": {
+       "delta": 1,
+       "checks": 2,
+       "calls": 3,
+       "delta_params": 1,
+       "callgraph": 7,
+       "callables": 39742,
+       "module_calls": 9535,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2022-37422": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 1142,
+      "rows": {
+       "delta": 5,
+       "checks": 54,
+       "calls": 66,
+       "delta_params": 13,
+       "callgraph": 276,
+       "callables": 49141,
+       "module_calls": 6343,
+       "field_writes": 0,
+       "delta_checks": 314,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 1147,
+      "rows": {
+       "delta": 9,
+       "checks": 141,
+       "calls": 82,
+       "delta_params": 16,
+       "callgraph": 298,
+       "callables": 48730,
+       "module_calls": 6321,
+       "field_writes": 0,
+       "delta_checks": 406,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-49656": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 653,
+      "rows": {
+       "delta": 2,
+       "checks": 11,
+       "calls": 9,
+       "delta_params": 3,
+       "callgraph": 20,
+       "callables": 29803,
+       "module_calls": 11236,
+       "field_writes": 0,
+       "delta_checks": 4,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 637,
+      "rows": {
+       "delta": 2,
+       "checks": 4,
+       "calls": 6,
+       "delta_params": 1,
+       "callgraph": 11,
+       "callables": 29801,
+       "module_calls": 11237,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {}
+   },
+   "CVE-2022-31159": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 6987,
+      "rows": {
+       "delta": 70,
+       "checks": 4,
+       "calls": 254,
+       "delta_params": 56,
+       "callgraph": 1175,
+       "callables": 477463,
+       "module_calls": 460122,
+       "field_writes": 0,
+       "delta_checks": 368,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 6993,
+      "rows": {
+       "delta": 830,
+       "checks": 1978,
+       "calls": 603,
+       "delta_params": 459,
+       "callgraph": 2932,
+       "callables": 477852,
+       "module_calls": 460596,
+       "field_writes": 243,
+       "delta_checks": 1698,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   },
+   "CVE-2025-23015": {
+    "status": "ok",
+    "sides": {
+     "old": {
+      "sec": 4272,
+      "rows": {
+       "delta": 1,
+       "checks": 0,
+       "calls": 5,
+       "delta_params": 1,
+       "callgraph": 29,
+       "callables": 21177,
+       "module_calls": 4045,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     },
+     "new": {
+      "sec": 4277,
+      "rows": {
+       "delta": 1,
+       "checks": 1,
+       "calls": 5,
+       "delta_params": 1,
+       "callgraph": 29,
+       "callables": 21177,
+       "module_calls": 4045,
+       "field_writes": 0,
+       "delta_checks": 0,
+       "field_inits": 0
+      }
+     }
+    },
+    "partial": {
+     "old": [
+      "field_inits"
+     ],
+     "new": [
+      "field_inits"
+     ]
+    }
+   }
+  }
+ },
+ "PF-1b/1d": {
+  "cases": 17,
+  "success": {
+   "p0_main_llm": 8,
+   "old_main_llm": 7,
+   "p0_main_nollm": 4,
+   "p0_nobar2": 6,
+   "old_main_nollm": 5
+  },
+  "false_accept": {
+   "p0_main_llm": 0,
+   "old_main_llm": 0,
+   "p0_main_nollm": 3,
+   "p0_nobar2": 3,
+   "old_main_nollm": 3
+  },
+  "tokens_median_new": 146766,
+  "tokens_median_old": 491462,
+  "lost_vs_old_llm": [],
+  "gained_vs_old_llm": [
+   "CVE-2016-9177"
+  ],
+  "path1_gain": [],
+  "rows": [
+   {
+    "cve": "CVE-2016-5394",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 22,
+     "sec": 3334.7,
+     "tokens": 190823,
+     "summary": "removal; S=['param_public:{}'] K=['api_arg:org.owasp.encoder.Encode.forJavaScriptSource#0'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 12,
+     "sec": 1718.4,
+     "tokens": 0,
+     "summary": "removal; S=['param_public:{}'] K=['api_arg:org.owasp.encoder.Encode.forJavaScriptSource#0'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 12,
+     "sec": 732.6,
+     "tokens": 0,
+     "summary": "removal; S=['param_public:{}'] K=['api_arg:org.owasp.encoder.Encode.forJavaScriptSource#0'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 4,
+     "sec": 1575.4,
+     "tokens": 552040,
+     "summary": "removal; S=['param_public:{}'] K=['api_arg:org.owasp.encoder.Encode.forJavaScriptSource#0'] b=None T=T0",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 12,
+     "sec": 1653.3,
+     "tokens": 0,
+     "summary": "removal; S=['param_public:{}'] K=['api_arg:org.owasp.encoder.Encode.forJavaScriptSource#0'] b=None T=T0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2016-9177",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 19,
+     "sec": 1937.3,
+     "tokens": 136007,
+     "summary": "guard; S=['param_of:spark.staticfiles.StaticFilesConfiguration.configure#0'] K=['api_arg:org.slf4j.Logger.info#0'] b=con",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 25,
+     "sec": 2965.3,
+     "tokens": 0,
+     "summary": "guard; S=['param_of:spark.staticfiles.StaticFilesConfiguration.configureExternal#0'] K=['api_arg:org.slf4j.Logger.info#0",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 23,
+     "sec": 1028.7,
+     "tokens": 0,
+     "summary": "guard; S=['param_of:spark.staticfiles.StaticFilesConfiguration.configureExternal#0'] K=['api_arg:org.slf4j.Logger.info#0",
+     "facts_partial": {}
+    },
+    "old_main_llm": null,
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 25,
+     "sec": 2569.4,
+     "tokens": 0,
+     "summary": "guard; S=['param_of:spark.staticfiles.StaticFilesConfiguration.configureExternal#0'] K=['api_arg:org.slf4j.Logger.info#0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2018-1000850",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 12,
+     "sec": 1675.8,
+     "tokens": 72559,
+     "summary": "guard; S=['param_of:retrofit2.RequestBuilder.addPathParam#1'] K=['api_arg:okhttp3.HttpUrl.resolve#0'] b=config:matcher T",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 16,
+     "sec": 1956.9,
+     "tokens": 0,
+     "summary": "removal; S=['param_of:retrofit2.RequestBuilder.addHeader#1'] K=['api_arg:okhttp3.MediaType.parse#0'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 16,
+     "sec": 474.7,
+     "tokens": 0,
+     "summary": "removal; S=['param_of:retrofit2.RequestBuilder.addHeader#1'] K=['api_arg:okhttp3.MediaType.parse#0'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 12,
+     "sec": 5370.7,
+     "tokens": 482450,
+     "summary": "guard; S=['param_of:retrofit2.RequestBuilder.addPathParam#1'] K=['api_arg:okhttp3.HttpUrl.resolve#0'] b=config:matcher T",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 16,
+     "sec": 1812.5,
+     "tokens": 0,
+     "summary": "removal; S=['param_of:retrofit2.RequestBuilder.addHeader#1'] K=['api_arg:okhttp3.MediaType.parse#0'] b=None T=T0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2018-1002202",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 11,
+     "sec": 1590.1,
+     "tokens": 113165,
+     "summary": "guard; S=['param_of:net.lingala.zip4j.unzip.Unzip.initExtractFile#1'] K=['api_arg:java.io.File.setLastModified#-1', 'api",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 11,
+     "sec": 1100.6,
+     "tokens": 0,
+     "summary": "guard; S=['param_of:net.lingala.zip4j.unzip.Unzip.initExtractFile#1'] K=['api_arg:java.io.File.setLastModified#-1', 'api",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 11,
+     "sec": 795.1,
+     "tokens": 0,
+     "summary": "guard; S=['param_of:net.lingala.zip4j.unzip.Unzip.initExtractFile#1'] K=['api_arg:java.io.FileOutputStream.<init>#0', 'a",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 15,
+     "sec": 5680.1,
+     "tokens": 491462,
+     "summary": "guard; S=['param_of:net.lingala.zip4j.model.FileHeader.setFileName#0'] K=['api_arg:java.io.File.setReadOnly#-1', 'api_ar",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 11,
+     "sec": 998.5,
+     "tokens": 0,
+     "summary": "guard; S=['param_of:net.lingala.zip4j.unzip.Unzip.initExtractFile#1'] K=['api_arg:java.io.FileOutputStream.<init>#0', 'a",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2021-41269",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 5,
+     "sec": 830.4,
+     "tokens": 91884,
+     "summary": "removal; S=['threat:exception-message'] K=['kind:bean-validation'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 7,
+     "sec": 863.2,
+     "tokens": 0,
+     "summary": "removal; S=['threat:exception-message'] K=['kind:bean-validation'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 7,
+     "sec": 311.1,
+     "tokens": 0,
+     "summary": "removal; S=['threat:exception-message'] K=['kind:bean-validation'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 5,
+     "sec": 1034.2,
+     "tokens": 190365,
+     "summary": "removal; S=['threat:exception-message'] K=['kind:bean-validation'] b=None T=T0",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 7,
+     "sec": 627.7,
+     "tokens": 0,
+     "summary": "removal; S=['threat:exception-message'] K=['kind:bean-validation'] b=None T=T0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2022-24065",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 11,
+     "sec": 1348.9,
+     "tokens": 73476,
+     "summary": "removal; S=['param_of:cookiecutter.main.cookiecutter#1', 'param_of:cookiecutter.vcs.clone#1'] K=['api_arg:subprocess.che",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 17,
+     "sec": 2212.1,
+     "tokens": 0,
+     "summary": "removal; S=['param_of:cookiecutter.vcs.clone#1'] K=['api_arg:subprocess.check_output#0'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 17,
+     "sec": 571.2,
+     "tokens": 0,
+     "summary": "removal; S=['param_of:cookiecutter.vcs.clone#1'] K=['api_arg:subprocess.check_output#0'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 9,
+     "sec": 2391.8,
+     "tokens": 291527,
+     "summary": "removal; S=['param_of:cookiecutter.repository.determine_repo_dir#3', 'param_of:cookiecutter.vcs.clone#1', 'param_of:cook",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 17,
+     "sec": 2295.5,
+     "tokens": 0,
+     "summary": "removal; S=['param_of:cookiecutter.vcs.clone#1'] K=['api_arg:subprocess.check_output#0'] b=None T=T0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2022-24439",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 16,
+     "sec": 1818.1,
+     "tokens": 220668,
+     "summary": "removal; S=['threat:library-input'] K=['api_arg:builtins.None._clone().git.remote#2'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 36,
+     "sec": 6339.5,
+     "tokens": 0,
+     "summary": "budget: budget of 40 CodeQL evaluations used (4 reserved for verification) [open: R3; level 1 stopped]",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "refused",
+     "Success": null,
+     "runs": 44,
+     "sec": 2323.9,
+     "tokens": 0,
+     "summary": "budget: budget of 40 CodeQL evaluations used (4 reserved for verification) [open: R3; level 1 stopped]",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 18,
+     "sec": 5325.5,
+     "tokens": 523584,
+     "summary": "removal; S=['threat:library-input'] K=['api_arg:builtins.None._clone().git.remote#2'] b=None T=T0",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 38,
+     "sec": 5304.9,
+     "tokens": 0,
+     "summary": "removal; S=['param_public:{}'] K=['api_arg:builtins.None._clone().git.remote#2'] b=None T=T0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2022-25173",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 19,
+     "sec": 2554.7,
+     "tokens": 285203,
+     "summary": "guard; S=['api_return:hudson.EnvVars.expand#ret'] K=['api_arg:hudson.FilePath.exists#-1', 'api_arg:hudson.FilePath.readT",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 4,
+     "sec": 543.7,
+     "tokens": 0,
+     "summary": "all candidate pairs violate S1 (too many alerts on P-)",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "refused",
+     "Success": null,
+     "runs": 4,
+     "sec": 113.8,
+     "tokens": 0,
+     "summary": "all candidate pairs violate S1 (too many alerts on P-)",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 23,
+     "sec": 6772.7,
+     "tokens": 866515,
+     "summary": "removal; S=['threat:local'] K=['api_arg:hudson.slaves.WorkspaceList.acquire#0', 'api_arg:java.lang.String.startsWith#0']",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 4,
+     "sec": 290.9,
+     "tokens": 0,
+     "summary": "all candidate pairs violate S1 (too many alerts on P-)",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2022-34265",
+    "p0_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 12,
+     "sec": 5057.5,
+     "tokens": 264679,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 1 stopped]",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 8,
+     "sec": 4322.0,
+     "tokens": 0,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 1 stopped]",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "refused",
+     "Success": null,
+     "runs": 8,
+     "sec": 3565.9,
+     "tokens": 0,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 1 stopped]",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 12,
+     "sec": 5909.6,
+     "tokens": 1590926,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 1 stopped]",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 12,
+     "sec": 4984.0,
+     "tokens": 0,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 1 stopped]",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2022-45206",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 8,
+     "sec": 1764.6,
+     "tokens": 216023,
+     "summary": "guard; S=['callable_return:org.jeecg.modules.system.model.DuplicateCheckVo.getFieldName', 'param_of:org.jeecg.common.uti",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 14,
+     "sec": 3135.7,
+     "tokens": 0,
+     "summary": "removal; S=['api_return:java.lang.String.replaceAll#ret'] K=['api_arg:java.lang.RuntimeException.<init>#0', 'api_arg:org",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 14,
+     "sec": 1615.3,
+     "tokens": 0,
+     "summary": "removal; S=['api_return:java.lang.String.replaceAll#ret'] K=['api_arg:java.lang.RuntimeException.<init>#0', 'api_arg:org",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 16,
+     "sec": 5000.7,
+     "tokens": 577822,
+     "summary": "guard; S=['api_return:javax.servlet.ServletRequest.getParameter#ret', 'callable_return:org.jeecg.modules.system.model.Du",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 14,
+     "sec": 1526.1,
+     "tokens": 0,
+     "summary": "removal; S=['api_return:java.lang.String.replaceAll#ret'] K=['api_arg:org.slf4j.Logger.error#1', 'api_arg:java.lang.Runt",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2022-4963",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 7,
+     "sec": 1263.1,
+     "tokens": 97323,
+     "summary": "removal; S=['threat:remote', 'param_public:{}'] K=['api_arg:java.sql.Statement.executeQuery#0'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 7,
+     "sec": 899.0,
+     "tokens": 0,
+     "summary": "removal; S=['threat:remote'] K=['kind:sql-injection'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 7,
+     "sec": 222.7,
+     "tokens": 0,
+     "summary": "removal; S=['threat:remote'] K=['kind:sql-injection'] b=None T=T0",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 9,
+     "sec": 3459.8,
+     "tokens": 119178,
+     "summary": "guard; S=['param_public:{}'] K=['api_arg:java.sql.Statement.execute#0', 'kind:sql-injection'] b=config:matcher T=T0",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": false,
+     "runs": 7,
+     "sec": 694.9,
+     "tokens": 0,
+     "summary": "removal; S=['threat:remote'] K=['kind:sql-injection'] b=None T=T0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2023-0297",
+    "p0_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 16,
+     "sec": 2731.9,
+     "tokens": 146766,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 3 stopped]",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 12,
+     "sec": 1628.0,
+     "tokens": 0,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 3 stopped]",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "refused",
+     "Success": null,
+     "runs": 12,
+     "sec": 690.6,
+     "tokens": 0,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 3 stopped]",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 16,
+     "sec": 3605.4,
+     "tokens": 1449056,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 2 stopped]",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 12,
+     "sec": 1795.5,
+     "tokens": 0,
+     "summary": "spec-gap: no source/sink pair reaches the changed code on P- [open: R2, R2f; level 3 stopped]",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2023-27586",
+    "p0_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 37,
+     "sec": 3065.5,
+     "tokens": 207577,
+     "summary": "unexplained: flows reach the changed code on P+ and no barrier satisfies H3-H5 [open: R3; level 1 stopped]",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 36,
+     "sec": 4357.9,
+     "tokens": 0,
+     "summary": "unexplained: flows reach the changed code on P+ and no barrier satisfies H3-H5 [open: R3; level 2 stopped]",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "refused",
+     "Success": null,
+     "runs": 16,
+     "sec": 431.7,
+     "tokens": 0,
+     "summary": "unexplained: flows reach the changed code on P+ and no barrier satisfies H3-H5 [open: R3; level 2 stopped]",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 19,
+     "sec": 4166.9,
+     "tokens": 2043894,
+     "summary": "unexplained: flows reach the changed code on P+ and no barrier satisfies H3-H5 [open: R3; level 1 stopped]",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 36,
+     "sec": 4861.2,
+     "tokens": 0,
+     "summary": "unexplained: flows reach the changed code on P+ and no barrier satisfies H3-H5 [open: R3; level 2 stopped]",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2024-23334",
+    "p0_main_llm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 7,
+     "sec": 586.4,
+     "tokens": 46109,
+     "summary": "guard; S=['api_return:pathlib.Path().resolve().joinpath#ret'] K=['api_arg:pathlib.Path#0'] b=transform:normpath T=T0",
+     "facts_partial": {}
+    },
+    "p0_main_nollm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 9,
+     "sec": 1400.7,
+     "tokens": 0,
+     "summary": "guard; S=['api_return:pathlib.Path#ret'] K=['api_arg:pathlib.Path#0'] b=transform:normpath T=T0",
+     "facts_partial": {}
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 9,
+     "sec": 378.5,
+     "tokens": 0,
+     "summary": "guard; S=['api_return:pathlib.Path#ret'] K=['api_arg:pathlib.Path#0'] b=transform:normpath T=T0",
+     "facts_partial": {}
+    },
+    "old_main_llm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 15,
+     "sec": 3240.7,
+     "tokens": 353777,
+     "summary": "guard; S=['api_return:pathlib.Path#ret'] K=['api_arg:pathlib.Path#0'] b=transform:normpath T=T0",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": null,
+     "runs": 9,
+     "sec": 676.2,
+     "tokens": 0,
+     "summary": "guard; S=['api_return:pathlib.Path#ret'] K=['api_arg:pathlib.Path#0'] b=transform:normpath T=T0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2025-22233",
+    "p0_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 6,
+     "sec": 5540.3,
+     "tokens": 199557,
+     "summary": "query timeout after expanding class:request-forgery, class:url-redirection, class:command-injection, class:code-injectio",
+     "facts_partial": {
+      "old": [
+       "field_inits"
+      ],
+      "new": [
+       "field_inits"
+      ]
+     }
+    },
+    "p0_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 0,
+     "sec": 1208.6,
+     "tokens": 0,
+     "summary": "cost: codeql database run-queries: timed out after 1200s",
+     "facts_partial": {
+      "old": [
+       "field_inits"
+      ],
+      "new": [
+       "field_inits"
+      ]
+     }
+    },
+    "p0_nobar2": {
+     "status": "refused",
+     "Success": null,
+     "runs": 0,
+     "sec": 1201.6,
+     "tokens": 0,
+     "summary": "cost: codeql database run-queries: timed out after 1200s",
+     "facts_partial": {
+      "old": [
+       "field_inits"
+      ],
+      "new": [
+       "field_inits"
+      ]
+     }
+    },
+    "old_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 0,
+     "sec": 1315.3,
+     "tokens": 155101,
+     "summary": "cost: codeql database run-queries: timed out after 1200s",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 0,
+     "sec": 1204.4,
+     "tokens": 0,
+     "summary": "cost: codeql database run-queries: timed out after 1200s",
+     "facts_partial": {
+      "old": [
+       "field_inits"
+      ],
+      "new": [
+       "field_inits"
+      ]
+     }
+    }
+   },
+   {
+    "cve": "CVE-2025-27526",
+    "p0_main_llm": null,
+    "p0_main_nollm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 0,
+     "sec": 1214.7,
+     "tokens": 0,
+     "summary": "cost: codeql database run-queries: timed out after 1200s",
+     "facts_partial": {
+      "old": [
+       "field_inits"
+      ],
+      "new": [
+       "field_inits"
+      ]
+     }
+    },
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 8,
+     "sec": 6749.8,
+     "tokens": 0,
+     "summary": "removal; S=['threat:remote'] K=['api_arg:org.apache.commons.lang3.StringUtils.replaceIgnoreCase#0'] b=None T=T0",
+     "facts_partial": {
+      "old": [
+       "field_inits"
+      ],
+      "new": [
+       "field_inits"
+      ]
+     }
+    },
+    "old_main_llm": {
+     "status": "refused",
+     "Success": null,
+     "runs": 0,
+     "sec": 1321.6,
+     "tokens": 325783,
+     "summary": "cost: codeql database run-queries: timed out after 1200s",
+     "facts_partial": null
+    },
+    "old_main_nollm": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 8,
+     "sec": 5427.0,
+     "tokens": 0,
+     "summary": "removal; S=['threat:remote'] K=['api_arg:org.apache.commons.lang3.StringUtils.replaceIgnoreCase#0'] b=None T=T0",
+     "facts_partial": {}
+    }
+   },
+   {
+    "cve": "CVE-2025-52888",
+    "p0_main_llm": null,
+    "p0_main_nollm": null,
+    "p0_nobar2": {
+     "status": "accepted",
+     "Success": true,
+     "runs": 37,
+     "sec": 4439.8,
+     "tokens": 0,
+     "summary": "guard; S=['param_of:io.qameta.allure.trx.TrxPlugin.parseTestRun#0'] K=['kind:xxe'] b=config:setEntityResolver T=T0",
+     "facts_partial": {}
+    },
+    "old_main_llm": null,
+    "old_main_nollm": null
+   }
+  ]
+ },
+ "PF-7": {
+  "b1": {
+   "CVE-2018-1000850": {
+    "status": "accepted",
+    "Success": false,
+    "runs": 2,
+    "tokens": 0
+   },
+   "CVE-2018-1002202": {
+    "status": "accepted",
+    "Success": false,
+    "runs": 2,
+    "tokens": 0
+   },
+   "CVE-2022-24065": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 2,
+    "tokens": 0
+   },
+   "CVE-2024-23334": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 2,
+    "tokens": 0
+   }
+  },
+  "b10": {
+   "CVE-2018-1000850": {
+    "status": "accepted",
+    "Success": true,
+    "runs": 10,
+    "tokens": 754583
+   },
+   "CVE-2018-1002202": {
+    "status": "accepted",
+    "Success": true,
+    "runs": 15,
+    "tokens": 1635527
+   },
+   "CVE-2021-41269": {
+    "status": "refused",
+    "Success": null,
+    "runs": 16,
+    "tokens": 671487
+   },
+   "CVE-2022-24065": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 6,
+    "tokens": 283828
+   },
+   "CVE-2024-23334": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 26,
+    "tokens": 1094919
+   }
+  },
+  "b4": {
+   "CVE-2018-1000850": {
+    "status": "accepted",
+    "Success": true,
+    "runs": 13,
+    "tokens": 957665
+   },
+   "CVE-2018-1002202": {
+    "status": "accepted",
+    "Success": true,
+    "runs": 2,
+    "tokens": 518250
+   },
+   "CVE-2021-41269": {
+    "status": "accepted",
+    "Success": true,
+    "runs": 4,
+    "tokens": 137177
+   },
+   "CVE-2022-24065": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 13,
+    "tokens": 862520
+   },
+   "CVE-2024-23334": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 12,
+    "tokens": 386383
+   }
+  },
+  "b5": {
+   "CVE-2018-1000850": {
+    "status": "accepted",
+    "Success": false,
+    "runs": 3,
+    "tokens": 0
+   },
+   "CVE-2018-1002202": {
+    "status": "accepted",
+    "Success": true,
+    "runs": 3,
+    "tokens": 0
+   },
+   "CVE-2022-24065": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 3,
+    "tokens": 0
+   },
+   "CVE-2024-23334": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 3,
+    "tokens": 0
+   }
+  },
+  "b9": {
+   "CVE-2018-1000850": {
+    "status": "invalid",
+    "Success": null,
+    "runs": 0,
+    "tokens": 20765
+   },
+   "CVE-2018-1002202": {
+    "status": "invalid",
+    "Success": null,
+    "runs": 0,
+    "tokens": 19367
+   },
+   "CVE-2022-24065": {
+    "status": "invalid",
+    "Success": null,
+    "runs": 0,
+    "tokens": 15452
+   },
+   "CVE-2024-23334": {
+    "status": "invalid",
+    "Success": null,
+    "runs": 0,
+    "tokens": 23939
+   }
+  },
+  "b12": {
+   "CVE-2025-22233": {
+    "status": "accepted",
+    "Success": true,
+    "runs": 16,
+    "tokens": 316083
+   },
+   "CVE-2023-27586": {
+    "status": "refused",
+    "Success": null,
+    "runs": 49,
+    "tokens": 2121223
+   },
+   "CVE-2022-34265": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 22,
+    "tokens": 343804
+   },
+   "CVE-2023-0297": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 29,
+    "tokens": 552808
+   }
+  },
+  "b12b": {
+   "CVE-2025-22233": {
+    "status": "accepted",
+    "Success": true,
+    "runs": 11,
+    "tokens": 190351
+   },
+   "CVE-2023-27586": {
+    "status": "refused",
+    "Success": null,
+    "runs": 49,
+    "tokens": 864581
+   },
+   "CVE-2022-34265": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 17,
+    "tokens": 166092
+   },
+   "CVE-2023-0297": {
+    "status": "accepted",
+    "Success": null,
+    "runs": 28,
+    "tokens": 327725
+   }
+  }
+ }
+}

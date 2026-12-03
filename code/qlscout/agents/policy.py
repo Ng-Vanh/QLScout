@@ -26,12 +26,14 @@ class DefaultPolicy:
         pass
 
 
-def make_policy(use_llm: bool, case_dir: str, agent_steps: dict | None = None):
-    if use_llm:
+def make_policy(use_llm: bool, case_dir: str, agent_steps: dict | None = None, roles: str = "all"):
+    """`roles`: which roles use the LLM (all | analyst | modeler | proposer, comma separated); the others fall back
+    to DefaultPolicy (role ablation L2-L4)."""
+    if use_llm and roles != "none":
         from .llm import LLMConfig
         from .roles import LLMPolicy
 
         cfg = LLMConfig.from_env()
         if cfg.api_key:
-            return LLMPolicy(cfg, case_dir, DefaultPolicy(), agent_steps or {})
+            return LLMPolicy(cfg, case_dir, DefaultPolicy(), agent_steps or {}, roles)
     return DefaultPolicy()

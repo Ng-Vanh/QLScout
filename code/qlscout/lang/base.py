@@ -10,7 +10,7 @@ from ..model import Atom
 
 def qs(s: str) -> str:
     """QL string literal."""
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t") + '"'
 
 
 def qset(xs: Iterable[str]) -> str:
@@ -150,6 +150,9 @@ class Adapter:
             else:
                 conds.append("qsCallBarrier(s, v, n)")
             return f"exists({self.SITE_T} s, {self.VAR_T} v | " + " and ".join(conds) + ")"
+        if a.form == "any":  # composite barrier (Path 1): a node blocked by any part
+            parts = [self.barrier_body(Atom("bar", x["form"], x["params"])) for x in p["parts"]]
+            return " or ".join(f"({x})" for x in parts)
         if a.form == "transform":
             return f"qsTransform(n, {qs(p['op'])})"
         if a.form == "config":
@@ -224,8 +227,10 @@ class Adapter:
         """(sink atom id, API name, argument index, node location) for every sink node that is a call operand."""
         return self.header() + "\n" + self.lib() + "\n" + atoms_text + "\n" + self.SINK_APIS
 
+    FACTS_LIB = ""  # scoped helpers used only by fact queries (PF-1a)
+
     def fact_query(self, name: str) -> str:
-        return self.header() + "\n" + self.lib() + "\n" + self.FACT_QUERIES[name]
+        return self.header() + "\n" + self.lib() + "\n" + self.FACTS_LIB + "\n" + self.FACT_QUERIES[name]
 
     LOC = ""
 

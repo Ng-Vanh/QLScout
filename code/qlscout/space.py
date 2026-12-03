@@ -40,7 +40,11 @@ def class_atoms(ad: Adapter, classes: list[str], library_mode: bool) -> tuple[li
     return srcs, snks
 
 
-def barrier_atoms(sites: list[dict], added_ops: Iterable[str] = (), max_ops: int = 10, max_consts: int = 3) -> list[Atom]:
+CMP_PREFIX = "__cmp_"  # comparison pseudo-operations (Path 1)
+
+
+def barrier_atoms(sites: list[dict], added_ops: Iterable[str] = (), max_ops: int = 10, max_consts: int = 3,
+                  cmp_ops: bool = True) -> list[Atom]:
     """Most specific barrier atoms for every check site the patch adds: one per (site, variable) op-set.
 
     The variable itself is not part of the atom: an atom matches ANY check with these operations.
@@ -50,7 +54,7 @@ def barrier_atoms(sites: list[dict], added_ops: Iterable[str] = (), max_ops: int
     for s in sites:
         consts = s["consts"][:max_consts]
         for var, ops in s["ops_by_var"].items():
-            ops = sorted(ops)[:max_ops]
+            ops = sorted(o for o in ops if cmp_ops or not o.startswith(CMP_PREFIX))[:max_ops]
             if not ops:
                 continue
             branches = [True, False] if s["mode"] == "cond" else [None]

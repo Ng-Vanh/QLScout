@@ -2,7 +2,7 @@
   "_doc": "Search parameters (all limits of the search). Override per run with --params FILE or --set key=value. Every result.json records the parameters it ran with.",
   "budget": 40,
   "query_timeout": 1200,
-  "facts_timeout": 3600,
+  "facts_timeout": 14400,
   "fp_budget": 20,
   "t_levels": [
     "T0",
@@ -45,5 +45,14 @@
   "prune_empty": false,
   "llm": true,
   "resume": true,
-  "agent_steps": {}
+  "agent_steps": {},
+  "proposer_max_calls": 3,
+  "llm_roles": "all",
+  "use_composite_barrier": true,
+  "composite_top": 3,
+  "use_cmp_ops": true,
+  "use_h4": true,
+  "use_h5": true,
+  "use_verify": true,
+  "wall_clock_s": 6900
 }

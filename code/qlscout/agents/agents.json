@@ -1,5 +1,5 @@
 {
-  "_doc": "Role configuration. Each role: prompt file (qlscout/prompts), allowed tools (by data layer), tool-step budget, and output schema name. Edit here to tune agents without touching code.",
+  "_doc": "Role configuration. Each role: prompt file (qlscout/prompts), allowed tools (by data layer), tool-step budget, and output schema name. Edit here to tune agents without touching code. PF-1b: analyst/modeler get their context prefetched in the user message (few steps); the proposer has 6 tools, 4 steps; tool results are capped at max_tool_chars.",
   "analyst": {
     "prompt": "analyst.md",
     "tools": [
@@ -14,8 +14,9 @@
       "list_vocabulary",
       "search_callables"
     ],
-    "max_steps": 8,
-    "output": "analyst"
+    "max_steps": 2,
+    "output": "analyst",
+    "max_tool_chars": 4000
   },
   "modeler": {
     "prompt": "modeler.md",
@@ -30,32 +31,22 @@
       "list_vocabulary",
       "search_callables"
     ],
-    "max_steps": 8,
-    "output": "atoms"
+    "max_steps": 3,
+    "output": "atoms",
+    "max_tool_chars": 4000
   },
   "proposer": {
     "prompt": "proposer.md",
     "tools": [
-      "case_info",
-      "diff_index",
       "read_diff",
       "read_code",
-      "list_changed_callables",
-      "list_check_sites",
-      "list_external_calls",
       "search_callables",
-      "list_bug_classes",
-      "get_bug_class",
-      "list_vocabulary",
-      "evidence_summary",
+      "list_external_calls",
       "pair_detail",
-      "list_residuals",
-      "residual_detail",
-      "list_frontier",
-      "list_forms",
-      "incumbent"
+      "list_forms"
     ],
-    "max_steps": 10,
-    "output": "proposals"
+    "max_steps": 3,
+    "output": "proposals",
+    "max_tool_chars": 3000
   }
 }

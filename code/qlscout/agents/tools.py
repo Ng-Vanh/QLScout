@@ -78,8 +78,8 @@ def diff_index(ctx):
     if t is not None:
         for cell in t.cells.values():
             for paths in cell.values():
-                for s, k, _ in paths:
-                    for loc in (s, k):
+                for path in paths:
+                    for loc in path[:2]:  # (source loc, sink loc, touch, ...)
                         f = loc.rsplit(":", 1)[0]
                         if f in files:
                             files[f]["evidence_paths"] = files[f].get("evidence_paths", 0) + 1
@@ -91,7 +91,7 @@ def diff_index(ctx):
 
 @tool("read_diff", "L0", "Read diff hunks by id (from diff_index) or all hunks of one file, paginated.",
       {"hunks": {"type": "array", "items": {"type": "integer"}}, "file": {"type": "string"},
-       "page": {"type": "integer", "description": "0-based page of 300 lines"}})
+       "page": {"type": "integer", "description": "0-based page of 120 lines"}})
 def read_diff(ctx, hunks: list | None = None, file: str = "", page: int = 0):
     sel = [h for h in _hunks(ctx) if (hunks and h["id"] in hunks) or (file and h["file"] == file)]
     if not sel and not hunks and not file:
@@ -100,7 +100,7 @@ def read_diff(ctx, hunks: list | None = None, file: str = "", page: int = 0):
     for h in sel:
         lines.append(f"### hunk {h['id']} in {h['file']}")
         lines += h["lines"]
-    per = 300
+    per = 120
     chunk = lines[page * per:(page + 1) * per]
     return {"page": page, "pages": (len(lines) + per - 1) // per, "diff": "\n".join(chunk)}
 
@@ -137,7 +137,7 @@ def list_check_sites(ctx, side: str = "new"):
       {"side": {"type": "string", "enum": ["old", "new"]}})
 def list_external_calls(ctx, side: str = "old"):
     calls = factsmod.external_calls(ctx.facts.get(side, {}).get("calls", []))
-    return [{"call_id": i, "side": side, **c} for i, c in enumerate(calls)][:150]
+    return [{"call_id": i, "side": side, **c} for i, c in enumerate(calls)][:50]
 
 
 @tool("search_callables", "L1", "Search every callable invoked anywhere in the code base (repository code and "

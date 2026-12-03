@@ -13,7 +13,6 @@ CASESETS = {
     "qlxm20": ["qlxm20.json"],
 }
 
-NOLLM_SETS = ["dev", "j60"]  # X4/X9 are run without LLM (deterministic, no tokens)
 
 
 def _rgx(run, exp, sets, set_=(), no_llm=False, env=None, reps=1, ready=True, prio=5, note="", cves=None):
@@ -28,79 +27,58 @@ def _bl(bid, exp, sets, prio=5, reps=1):
 
 
 def all_configs() -> list[dict]:
+    """The ~25 core configurations (priority = wave)."""
     C = []
-    # ---- X1 / L1 (main runs, once after freeze); priority 1
-    C += [_rgx("main_nollm", "X1,X5:L1,X7b", ["test", "testp", "dev"], no_llm=True, prio=1),
-          _rgx("main_llm", "X1,X7b", ["test", "testp", "dev"], prio=1, reps=1)]
-    # ---- baselines on the full test set (cheap ones first)
-    C += [_bl("B1", "X1,X2d,X10,X7b", ["test", "testp", "dev"], prio=0),   # no RGX code needed: runs before the freeze
-          _bl("B5", "X1,X7b", ["test", "testp", "dev"], prio=1),
-          _bl("B9", "X1,X5,X7b", ["j60", "test", "testp"], prio=2),
-          _bl("B4", "X1,X2,X3,X7b", ["j60", "testp"], prio=1),
-          _bl("B10", "X4,X5,X8,X7b", ["j60", "testp"], prio=1)]
-    b6 = REGISTRY["B6"]["set"]
-    C += [_rgx("b6", "X1,X7b", ["test", "testp", "dev"], b6, no_llm=False, prio=1, note="minimal RGX"),
-          _rgx("b11", "X4", ["j60", "dev"], REGISTRY["B11"]["set"], prio=1, note="one-shot spec + exploit")]
-    C += [_rgx(f"b7_s{s}", "X4,X6:E-H3a", ["dev", "j60"], ["scheduler=random", f"seed={s}"], no_llm=True, prio=2,
-               note="blind generator") for s in REGISTRY["B7"]["seeds"]]
-    C += [_rgx("b8", "X6:E-T2", ["devj"], REGISTRY["B8"]["set"], no_llm=True, prio=4, note="exhaustive, small cases")]
-
-    # ---- X4 ablations (no LLM on dev + j60; A2/A3 also with LLM). prio 2 = reduced set of
-    abl = {
-        "A1": (["use_hard_prune=false"], 2), "A2": (["use_frontier=false"], 2), "A3": (["proposals_k=1", "max_batch=1"], 2),
-        "A4a": (["ucb_c=0"], 3), "A4b": (["use_priors=false"], 3), "A5": (["improve_rounds=0"], 3),
-        "A6a": (["descend=false"], 3), "A6b": (["descend_exact=false"], 3), "A6c": (["descend=false", "descend_exact=false"], 2),
-        "A7l1": (["level_max=1"], 2), "A7l2": (["level_max=2"], 2), "A8": (["iter_min_budget=40"], 3),
-        "A9a": (["relax=false"], 3), "A9b": (["generalize=false"], 3), "A9c": (["generalize_support=false"], 3),
-        "A10a": (['t_levels=["T0"]'], 3), "A11": (["stagnation_k=1000"], 3), "A12": (["refine=false"], 3),
-        "A13": (["frontier_r3_sources=false"], 2), "A14": (["barrier_pairs=1000"], 3),
-    }
-    for aid, (s, prio) in abl.items():
-        C.append(_rgx(f"abl_{aid.lower()}", f"X4:{aid}", NOLLM_SETS, s, no_llm=True, prio=prio))
-    for aid in ("A2", "A3"):
-        C.append(_rgx(f"abl_{aid.lower()}_llm", f"X4:{aid}", ["j60"], abl[aid][0], prio=3))
-    C += [_rgx("abl_a15", "X4:A15", NOLLM_SETS, ["rollback=false"], no_llm=True, ready=False),
-          _rgx("abl_a16", "X4:A16", NOLLM_SETS, ["certificate=false"], no_llm=True, ready=False)]
-    # QLCoder-comparable ablations on the 20 ablation CVEs (Table 4b)
-    for aid in ("A2", "A3", "A6c", "A7l1"):
-        C.append(_rgx(f"q20_{aid.lower()}", f"X4:4b:{aid}", ["qlabl20"], abl[aid][0], prio=3))
-    C += [_rgx("q20_full", "X4:4b", ["qlabl20"], prio=3), _rgx("q20_l1", "X4:4b:L1", ["qlabl20"], no_llm=True, prio=3)]
-    # constraints (part C)
-    C += [_rgx("abl_c3", "X4:C3", NOLLM_SETS, ["fp_budget=100000"], no_llm=True, prio=3)]
-    C += [_rgx(f"abl_{c.lower()}", f"X4:{c}", NOLLM_SETS, [f"constraints=-{c}"], no_llm=True, ready=False)
-          for c in ("C1", "C2", "C5")]
-    C += [_rgx("abl_c4", "X4:C4", NOLLM_SETS, ["verify=false"], no_llm=True, ready=False)]
-
-    # ---- X5 LLM roles / models (3 repetitions each)
-    C += [_rgx(f"l{i}", f"X5:L{i}", ["dev", "j60"], [f"llm_roles={r}"], reps=3, ready=False)
-          for i, r in ((2, "analyst"), (3, "modeler"), (4, "proposer"))]
-    C += [_rgx("l5", "X5:L5", ["dev", "j60"], ["proposer_residual_tools=false"], reps=3, ready=False),
-          _rgx("l6", "X5:L6", ["dev", "j60"], env={"LLM_MAX_RETRIES": "0"}, reps=3, prio=3),
-]  # the variance of the default model is l7_small (3 repetitions)
+    # ---- prio 0, Wave 0: B1 for D-test-P (Java B1 ran inside the stage-A database jobs)
+    C += [_bl("B1", "G1,G8", ["testp"], prio=0)]
+    # ---- prio 1, Wave 1: G1 (main results, Path 1 on by default) + G2/G8 baselines
+    C += [_rgx("main_nollm", "G1", ["test", "testp", "dev"], no_llm=True, prio=1),
+          _rgx("main_llm", "G1", ["test", "testp", "dev"], prio=1),
+          _bl("B5", "G1,G8", ["test", "testp", "dev"], prio=1),
+          _bl("B9", "G2,G8", ["j60", "testp"], prio=1),
+          _bl("B4", "G2,G8", ["j60", "testp"], prio=1),
+          _bl("B10", "G2,G8", ["j60", "testp"], prio=1),
+          _rgx("b6", "G2,G8", ["j60", "testp"], REGISTRY["B6"]["set"], prio=1, note="QLScout-Min"),
+          _rgx("b11", "G2,G4", ["j60", "testp"], REGISTRY["B11"]["set"], prio=1, note="QLScout-OneShot")]
+    # ---- prio 2, Wave 2: Path 2 (B12 on the cases main_llm refuses; B12b offline from main_llm + b10)
+    C += [_bl("B12", "G2,G4,G8", ["j60", "testp"], prio=2),
+          _bl("B12b", "G4", ["j60"], prio=4)]  # direct NoCert run only if the offline B12b is contested
+    # ---- prio 2: G4 search ablations and G5 constraint ablations, no LLM, all 57 J60 cases
+    g4 = {"abl_a1": ["use_hard_prune=false"], "abl_a2": ["use_frontier=false"], "abl_a3": ["proposals_k=1", "max_batch=1"],
+          "abl_a6c": ["descend=false", "descend_exact=false"], "abl_a7l1": ["level_max=1"],
+          "abl_nobar2": ["use_composite_barrier=false", "use_cmp_ops=false"]}
+    C += [_rgx(run, f"G4:{run}", ["j60"], st, no_llm=True, prio=2) for run, st in g4.items()]
+    C += [_rgx(f"b7_s{s}", "G4", ["j60"], ["scheduler=random", f"seed={s}"], no_llm=True, prio=2, note="random scheduler")
+          for s in REGISTRY["B7"]["seeds"]]
+    g5 = {"abl_c1": ["use_h4=false"], "abl_c2": ["use_h5=false"], "abl_c3": ["fp_budget=100000"], "abl_c4": ["use_verify=false"]}
+    C += [_rgx(run, f"G5:{run}", ["j60"], st, no_llm=True, prio=2) for run, st in g5.items()]
+    # ---- G3 generalization: scripts over accepted queries (experiments/generalize.py), not RGX configurations
+    C += [_rgx(run, "G3", ["j60", "testp"], ready=False, prio=2, note="experiments/generalize.py")
+          for run in ("x2a_rename", "x2b_temporal", "x2c_cross")]
+    # ---- prio 3, Wave 3: G6 role ablation and cross-model, G7 budget curve
+    C += [_rgx(f"l{i}_{r}", "G6", ["j60"], [f"llm_roles={r}"], prio=3) for i, r in ((2, "analyst"), (3, "modeler"), (4, "proposer"))]
+    C += [_rgx("q20xm_nollm", "G6", ["qlxm20"], no_llm=True, prio=3)]
     for tag, env in {"small": {}, "strong": {"LLM_MODEL": "deepseek-v4-pro"},
                      "open": {"LLM_MODEL": "qwen3-coder", "LLM_BASE_URL": "${OPEN_LLM_BASE_URL}"}}.items():
-        C.append(_rgx(f"l7_{tag}", "X5:L7", ["dev", "j60", "qlxm20"], env=env, reps=3, prio=2,
-                      ready=tag != "open", note="open model needs an endpoint (OPEN_LLM_BASE_URL)"))
-    C += [_rgx(f"l8_{lvl}", "X5:L8", ["j60"], env={"LLM_REASONING_EFFORT": lvl}, prio=4) for lvl in ("low", "high")]
-    C += [_rgx("q20xm_l1", "X5:5c", ["qlxm20"], no_llm=True, prio=2)]
-
-    # ---- X3 anytime curve; X7a levels are A7; X9 sensitivity (no LLM)
+        C.append(_rgx(f"l7_{tag}", "G6", ["qlxm20"], env=env, reps=3, prio=3, ready=tag != "open",
+                      note="open model needs an endpoint (OPEN_LLM_BASE_URL)"))
     for b in (10, 20, 80):  # B=40 is main_*
-        C += [_rgx(f"x3_b{b}_nollm", "X3", ["j60"], [f"budget={b}"], no_llm=True, prio=2),
-              _rgx(f"x3_b{b}_llm", "X3", ["j60"], [f"budget={b}"], prio=3)]
-    C += [_rgx("x5_b120_nollm", "X5:H5a", ["dev", "j60"], ["budget=120", "iterations=24"], no_llm=True, prio=3)]
-    sens = {"ucb_c": [0, 0.25, 1, 2], "fp_budget": [5, 10, 50], "radius_max": [0, 2], "barrier_pairs": [1, 2, 8],
-            "exact_max": [4, 32], "iterations": [4, 16], "query_timeout": [600, 2400]}
-    for k, vals in sens.items():
-        for v in vals:
-            C.append(_rgx(f"x9_{k}_{str(v).replace('.', 'p')}", "X9", NOLLM_SETS, [f"{k}={v}"], no_llm=True, prio=4))
-    C += [_rgx(f"x9_proposals_k_{v}", "X9", ["j60"], [f"proposals_k={v}"], prio=4) for v in (1, 3, 8)]
-    # ---- case study CS1
-    C += [_rgx("cs1_a", "CS1", ["devj"], no_llm=True, prio=1, cves=["CVE-2022-45206"]),
-          _rgx("cs1_b", "CS1", ["devj"], ["frontier_r3_sources=false", "budget=120", "iterations=24"], no_llm=True, prio=1,
-               cves=["CVE-2022-45206"])]
+        C += [_rgx(f"x3_b{b}_nollm", "G7", ["j60"], [f"budget={b}"], no_llm=True, prio=3),
+              _rgx(f"x3_b{b}_llm", "G7", ["j60"], [f"budget={b}"], prio=3)]
+    # ---- prio 4: appendix, only with spare time
+    C += [_rgx("x9_fp_budget_50", "X9", ["j60"], ["fp_budget=50"], no_llm=True, prio=4),
+          _rgx("x9_radius_2", "X9", ["j60"], ["radius_max=2"], no_llm=True, prio=4)]
     return C
 
 
+def phase0_configs() -> list[dict]:
+    """Pre-flight checks of Phase 0 (PF-1b, PF-1d, PF-7) on the development sets. Run names carry a `p0_` prefix so
+    that they never overwrite the main runs; B-runners write runs/<bid>, so their smoke cases are dev cases only."""
+    return [_rgx("p0_main_llm", "PF-1b", ["dev"], prio=0, note="tokens/case after T1-T4; no lost dev case"),
+            _rgx("p0_main_nollm", "PF-1d", ["dev"], no_llm=True, prio=0, note="Path 1 on, no LLM"),
+            _rgx("p0_nobar2", "PF-1d", ["dev"], ["use_composite_barrier=false", "use_cmp_ops=false"], no_llm=True, prio=0,
+                 note="Path 1 off: what composite/comparison barriers add on dev")]
+
+
 def by_run() -> dict:
-    return {c["run"]: c for c in all_configs()}
+    return {c["run"]: c for c in all_configs() + phase0_configs()}

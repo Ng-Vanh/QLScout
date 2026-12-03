@@ -12,17 +12,26 @@ The search algorithm, **RGX** (residual-guided expand-and-exploit), returns eith
 refusal certificate that explains why no query in the current hypothesis language explains the fix. RGX terminates,
 improves its answer monotonically, and its correctness does not depend on the language model.
 
+A two-stage combination, **QLScout+Agent**, keeps every answer of the search and hands only its refusals, with
+their certificates, to a language-model agent whose queries must pass the same acceptance constraints.
+
 Results reported in the accompanying paper (`../paper/QLScout-M4.pdf`):
 
-| Method | Benchmark | Correct among returned queries |
-|---|---|---|
-| QLScout | CWE-Bench-Java, 201 CVEs | 84–94 % (depending on configuration) |
-| QLScout | new Python benchmark, 50 CVEs | 100 % (no false accept) |
-| CodeQL security suite, patch signatures, LLM-written queries | same | 6–81 % |
+| Method | Benchmark | CVEs solved | Correct among returned queries |
+|---|---|---|---|
+| QLScout+Agent | CWE-Bench-Java, CVEs with published QLCoder results | 69 % (QLCoder: 51 %) | 86.5 % |
+| QLScout+Agent | new Python benchmark, 50 CVEs | 74 % | > 86 % |
+| QLScout (search alone) | CWE-Bench-Java, 201 CVEs | 24–28 % | 86–94 % (depending on configuration) |
+| QLScout (search alone) | new Python benchmark, 50 CVEs | — | 100 % (no false accept) |
+| CodeQL security suite, patch signatures, LLM-written queries without a checker | same | — | 6–71 % |
 
-QLScout solves Java CVEs that QLCoder does not solve, and it also runs without any language model. Supporting Python
-needed only a new language adapter. Its main limitation is coverage on large repositories: there, CodeQL time limits
-cause many refusals (27–33 % of the Java cases solved, against 49–51 % for QLCoder).
+QLScout also runs without any language model; when it uses one, it needs about a fifth of the tokens of a
+query-writing agent. Supporting Python needed only a new language adapter. Its main limitation is the coverage of the
+search alone on large repositories, where CodeQL time limits cause many refusals; QLScout+Agent recovers most of
+them. The acceptance constraints alone raise the precision of a plain LLM agent from 71.4 % to 91.9 %.
+
+Result snapshots (JSON) behind every table of the paper are in
+[`qlscout/experiments/results/`](qlscout/experiments/results/).
 
 ---
 
@@ -147,7 +156,9 @@ python -m qlscout.eval --cases test_java.json test_python.json --run main_llm   
 | B6 | Minimal RGX | `--run b6` with the flags of `REGISTRY["B6"]` in `experiments/baselines.py` |
 | B7 | Blind generator (random scheduler, 3 seeds) | `--run b7_s1 run --no-llm --set scheduler=random --set seed=1` |
 | B9 | One-shot LLM query | `python -m qlscout.experiments baseline B9 --cve <CVEs>` |
-| B10 | One-shot LLM query + diff checks | `python -m qlscout.experiments baseline B10 --cve <CVEs>` |
+| B10 | LLM agent + QLScout's acceptance checks (LLM-Agent+Check) | `python -m qlscout.experiments baseline B10 --cve <CVEs>` |
+| B12 | **QLScout+Agent**: QLScout first, B10 on its refusals with the refusal certificate (needs a `main_llm` run) | `python -m qlscout.experiments baseline B12 --cve <CVEs>` |
+| B12b | Same as B12 without the certificate | `python -m qlscout.experiments baseline B12b --cve <CVEs>` |
 
 Every configuration of the paper, including its case sets and `--set` flags, is listed as data in
 `qlscout/experiments/configs.py`. For example, ablation A1 is
@@ -165,7 +176,22 @@ Every configuration of the paper, including its case sets and `--set` flags, is 
 | `x3_b10_nollm`, `x3_b20_nollm`, `x3_b80_nollm` | `budget=10/20/80` | anytime behaviour |
 | `l7_small_r*`, `l7_strong_r*` | `LLM_MODEL=...` | model size, 3 repetitions each |
 
-### 4.6 Tables and statistics
+### 4.6 Generalization (RQ2, G3)
+
+The accepted queries are run unchanged (`qlscout/experiments/generalize.py`):
+
+```bash
+python -m qlscout.experiments.generalize x2a --runs main_llm b4 b10 --cve CVE-...   # renaming invariance
+python -m qlscout.experiments.generalize x2b --runs main_llm b4 b10 --cve CVE-...   # later release / reverted fix
+python -m qlscout.experiments.generalize x2c --runs - --cve TARGET-CVE --sources CVE-A:main_llm CVE-B:b10  # other projects
+```
+
+X2a renames every identifier declared in the repository and rebuilds the databases; X2b checks cleanliness on a
+release at least 6 months after the fix and regression on the first release with the fix reverted; X2c runs the
+query of one CVE on the vulnerable version of every other CVE with the same CWE. The G3 numbers in the paper are
+preliminary: a second run with the corrected renaming and release choice is in progress.
+
+### 4.7 Tables and statistics
 
 ```bash
 python -m qlscout.experiments compare --runs main_llm main_nollm b6 b1 b5 b9 --set test   # McNemar + Holm vs the first run
@@ -176,7 +202,7 @@ python -m qlscout.experiments.report                                            
 The statistics are exact McNemar tests with Holm correction, bootstrap confidence intervals, and Wilcoxon
 signed-rank tests (`qlscout/experiments/stats.py`). Missing results count as failures.
 
-### 4.7 Batch jobs
+### 4.8 Batch jobs
 
 To run on remote machines, `python -m qlscout.experiments job --spec SPEC.json` runs one job spec. A `db` job builds
 and archives the databases of a shard of cases. A `run` job unpacks the databases and runs a list of configurations

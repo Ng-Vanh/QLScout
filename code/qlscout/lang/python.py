@@ -26,22 +26,29 @@ Name qsUse(Variable v) { result.getVariable() = v and result.isUse() }
 
 Name qsParamUse(Function f, int i) { result = qsUse(f.getArg(i).(Name).getVariable()) }
 
-predicate qsParamOp(Function f, int i, string op) {
-  qsInSource(f) and
+/** Maximum depth of repo-callee inlining in qsParamOp / qsThrows (PF-1a). */
+int qsInlineDepth() { result = 3 }
+
+predicate qsParamOpD(Function f, int i, string op, int d) {
+  d in [0 .. qsInlineDepth()] and qsInSource(f) and
   exists(QsCall c |
     c.getScope() = f and qsDep(qsParamUse(f, i), c.operand()) and
     (
       op = c.op()
       or
-      exists(int j | c.isRepo() and qsDep(qsParamUse(f, i), c.arg(j)) and qsParamOp(c.target(), j, op))
+      d > 0 and exists(int j | c.isRepo() and qsDep(qsParamUse(f, i), c.arg(j)) and qsParamOpD(c.target(), j, op, d - 1))
     )
   )
 }
 
-predicate qsThrows(Function f) {
-  qsInSource(f) and
-  (exists(Raise r | r.getScope() = f) or exists(QsCall c | c.getScope() = f and c.isRepo() and qsThrows(c.target())))
+predicate qsParamOp(Function f, int i, string op) { qsParamOpD(f, i, op, qsInlineDepth() - 1) }
+
+predicate qsThrowsD(Function f, int d) {
+  d in [0 .. qsInlineDepth()] and qsInSource(f) and
+  (exists(Raise r | r.getScope() = f) or d > 0 and exists(QsCall c | c.getScope() = f and c.isRepo() and qsThrowsD(c.target(), d - 1)))
 }
+
+predicate qsThrows(Function f) { qsThrowsD(f, qsInlineDepth()) }
 
 predicate qsCondSite(Expr g) { g = any(If s).getTest() or g = any(IfExp e).getTest() or g = any(While w).getTest() }
 
@@ -49,7 +56,32 @@ predicate qsCallSite(Expr c) { c.(QsCall).isRepo() and qsThrows(c.(QsCall).targe
 
 predicate siteMode(Expr s, string mode) { qsCondSite(s) and mode = "cond" or qsCallSite(s) and mode = "call" }
 
+/** Language-neutral pseudo-operation of a comparison (Path 1): never names a repo entity. */
+string qsCmpName(Compare e) {
+  exists(Cmpop o | o = e.getAnOp() |
+    (o instanceof Is or o instanceof IsNot) and (e.getLeft() instanceof None or e.getAComparator() instanceof None) and result = "__cmp_null__"
+    or
+    (o instanceof Eq or o instanceof NotEq or o instanceof Is or o instanceof IsNot) and
+      not (e.getLeft() instanceof None or e.getAComparator() instanceof None) and result = "__cmp_eq__"
+    or
+    (o instanceof Eq or o instanceof NotEq) and (e.getLeft() instanceof None or e.getAComparator() instanceof None) and result = "__cmp_null__"
+    or
+    (o instanceof Lt or o instanceof LtE or o instanceof Gt or o instanceof GtE) and result = "__cmp_rel__"
+    or
+    (o instanceof In or o instanceof NotIn) and result = "__cmp_in__"
+  )
+}
+
+Expr qsCmpOperand(Compare e) { result = e.getLeft() or result = e.getAComparator() }
+
+predicate qsCmpOp(Expr s, Variable v, string op) {
+  siteMode(s, _) and
+  exists(Compare e | (e = s or s.getAChildNode+() = e) and op = qsCmpName(e) and qsDep(qsUse(v), qsCmpOperand(e)))
+}
+
 predicate siteOp(Expr s, Variable v, string op) {
+  qsCmpOp(s, v, op)
+  or
   siteMode(s, _) and
   exists(QsCall c |
     (c = s or s.getAChildNode+() = c) and qsDep(qsUse(v), c.operand()) and
@@ -206,6 +238,84 @@ predicate inDeltaArg(DataFlow::Node n) {
 }
 """
 
+FACTS_LIB = r"""
+/* ---- fact extraction only (PF-1a): scoped to functions around dV before any dependence is computed; over the
+   scope, siteOpR / siteConstR equal siteOp / siteConst. ---- */
+
+/** dV, direct callers of dV, and __init__ of the classes that declare dV (field_inits). */
+predicate qsRel0(Function f) {
+  qsInSource(f) and
+  (
+    qsDeltaFunction(f)
+    or
+    exists(QsCall c | c.getScope() = f and qsDeltaFunction(c.target()))
+    or
+    f.getName() = "__init__" and exists(Function g | qsDeltaFunction(g) and g.getEnclosingScope() = f.getEnclosingScope() and f.getEnclosingScope() instanceof Class)
+  )
+}
+
+predicate qsRelD(Function f, int d) {
+  qsRel0(f) and d = 0
+  or
+  exists(Function p, QsCall c | qsRelD(p, d - 1) and d in [1 .. qsInlineDepth()] and c.getScope() = p and f = c.target())
+}
+
+predicate qsRel(Function f) { qsRelD(f, _) }
+
+/** Module-level code on changed lines has no enclosing function: it is in scope too. */
+predicate qsRelScope(Scope s) { qsRel(s) or s instanceof Module and exists(AstNode a | a.getScope() = s and qsOnChanged(a)) }
+
+predicate qsDepR(Expr a, Expr b) {
+  a instanceof Name and qsRelScope(a.getScope()) and
+  (qsLt(a, b) or exists(QsCall c | qsDepR(a, c.operand()) and qsLt(c, b)))
+}
+
+predicate qsParamOpR(Function f, int i, string op, int d) {
+  d in [0 .. qsInlineDepth()] and qsRel(f) and
+  exists(QsCall c |
+    c.getScope() = f and qsDepR(qsParamUse(f, i), c.operand()) and
+    (
+      op = c.op()
+      or
+      d > 0 and exists(int j | c.isRepo() and qsDepR(qsParamUse(f, i), c.arg(j)) and qsParamOpR(c.target(), j, op, d - 1))
+    )
+  )
+}
+
+predicate qsCandChecks(Expr s) { qsOnChanged(s) and not qsTestFile(s.getLocation().getFile()) and siteMode(s, _) }
+
+predicate qsCandDeltaChecks(Expr s) {
+  exists(QsCall c | qsDeltaFunction(c.target()) and (c = s or s.getAChildNode+() = c)) and
+  not qsTestFile(s.getLocation().getFile()) and siteMode(s, _)
+}
+
+predicate qsCandSite(Expr s) { qsCandChecks(s) or qsCandDeltaChecks(s) }
+
+predicate siteOpR(Expr s, Variable v, string op) {
+  qsCandSite(s) and
+  exists(Compare e | (e = s or s.getAChildNode+() = e) and op = qsCmpName(e) and qsDepR(qsUse(v), qsCmpOperand(e)))
+  or
+  qsCandSite(s) and
+  exists(QsCall c |
+    (c = s or s.getAChildNode+() = c) and qsDepR(qsUse(v), c.operand()) and
+    (
+      op = c.op()
+      or
+      exists(int j | c.isRepo() and qsDepR(qsUse(v), c.arg(j)) and qsParamOpR(c.target(), j, op, qsInlineDepth() - 1))
+    )
+  )
+}
+
+predicate siteConstR(Expr s, string k) {
+  qsCandSite(s) and
+  exists(StringLiteral l | k = l.getText() |
+    s.getAChildNode*() = l
+    or
+    exists(QsCall c | (c = s or s.getAChildNode+() = c) and c.isRepo() and l.getScope() = c.target())
+  )
+}
+"""
+
 FACTS = {
     "delta": r"""
 from Scope f
@@ -216,23 +326,26 @@ select qsScopeName(f), f.getLocation().getFile().getRelativePath(), f.getLocatio
 string siteId(Expr s) { result = s.getLocation().getFile().getRelativePath() + ":" + s.getLocation().getStartLine() + ":" + s.getLocation().getStartColumn() }
 
 from Expr s, string mode, string kind, string var, string val
-where siteMode(s, mode) and qsOnChanged(s) and not qsTestFile(s.getLocation().getFile()) and
+where qsCandChecks(s) and siteMode(s, mode) and
   (
-    exists(Variable v | siteOp(s, v, val) and kind = "op" and var = v.getId())
+    exists(Variable v | siteOpR(s, v, val) and kind = "op" and var = v.getId())
     or
-    siteConst(s, val) and kind = "const" and var = ""
+    siteConstR(s, val) and kind = "const" and var = ""
   )
 select siteId(s), mode, kind, var, val, qsScopeName(s.getScope())
 """,
     "callables": r"""
 string calleeName(QsCall c) { result = qsScopeName(c.target()) or not c.isRepo() and result = qsApiName(c) }
 
+pragma[noinline]
+predicate qsApiCall(QsCall c, string api) { api = calleeName(c) }
+
 from string api, string origin, int nargs, int sites
 where
-  exists(QsCall c | calleeName(c) = api and not qsTestFile(c.getLocation().getFile())) and
-  (if exists(QsCall c | calleeName(c) = api and c.isRepo()) then origin = "repo" else origin = "external") and
-  nargs = max(QsCall c | calleeName(c) = api | count(c.getAnArg())) and
-  sites = count(QsCall c | calleeName(c) = api and not qsTestFile(c.getLocation().getFile()))
+  qsApiCall(_, api) and
+  sites = count(QsCall c | qsApiCall(c, api) and not qsTestFile(c.getLocation().getFile())) and sites > 0 and
+  (if exists(QsCall c | qsApiCall(c, api) and c.isRepo()) then origin = "repo" else origin = "external") and
+  nargs = max(QsCall c | qsApiCall(c, api) | count(c.getAnArg()))
 select api, origin, nargs, sites
 """,
     "calls": r"""
@@ -248,12 +361,11 @@ select apiName(c), i, count(c.getAnArg()), c.getLocation().getFile().getRelative
 string siteId(Expr s) { result = s.getLocation().getFile().getRelativePath() + ":" + s.getLocation().getStartLine() + ":" + s.getLocation().getStartColumn() }
 
 from Expr s, string mode, string kind, string var, string val
-where siteMode(s, mode) and not qsTestFile(s.getLocation().getFile()) and
-  exists(QsCall c | (c = s or s.getAChildNode+() = c) and qsDeltaFunction(c.target())) and
+where qsCandDeltaChecks(s) and siteMode(s, mode) and
   (
-    exists(Variable v | siteOp(s, v, val) and kind = "op" and var = v.getId())
+    exists(Variable v | siteOpR(s, v, val) and kind = "op" and var = v.getId())
     or
-    siteConst(s, val) and kind = "const" and var = ""
+    siteConstR(s, val) and kind = "const" and var = ""
   )
 select siteId(s), mode, kind, var, val, qsScopeName(s.getScope())
 """,
@@ -286,10 +398,21 @@ where w.getCtx() instanceof Store and qsDeltaScope(w.getScope())
 select w.getName(), qsScopeName(w.getScope())
 """,
     "field_inits": r"""
+/** __init__ of the classes that declare a changed function. */
+predicate qsInitFn(Function f) {
+  f.getName() = "__init__" and f.getEnclosingScope() instanceof Class and
+  exists(Function g | qsDeltaFunction(g) and g.getEnclosingScope() = f.getEnclosingScope())
+}
+
+/** Dependence from __init__ parameters only (cheaper than qsDepR over the whole scope around dV). */
+predicate qsDepInit(Expr a, Expr b) {
+  exists(Function f, int i | qsInitFn(f) and a = qsParamUse(f, i)) and
+  (qsLt(a, b) or exists(QsCall k | qsDepInit(a, k.operand()) and qsLt(k, b)))
+}
+
 from Function f, int i, Attribute w, AssignStmt s
-where f.getName() = "__init__" and f.getEnclosingScope() instanceof Class and
-  (qsDeltaFunction(f) or exists(Function g | qsDeltaFunction(g) and g.getEnclosingScope() = f.getEnclosingScope())) and
-  s.getScope() = f and s.getATarget() = w and w.getObject().(Name).getId() = "self" and qsDep(qsParamUse(f, i), s.getValue())
+where qsInitFn(f) and s.getScope() = f and s.getATarget() = w and w.getObject().(Name).getId() = "self" and
+  qsDepInit(qsParamUse(f, i), s.getValue())
 select qsScopeName(f), i, w.getName()
 """,
 }
@@ -308,6 +431,7 @@ class PythonAdapter(Adapter):
     LIB_DELTA = LIB_DELTA
     FLOW = "TaintTracking"
     FACT_QUERIES = FACTS
+    FACTS_LIB = FACTS_LIB
     SINK_APIS = SINK_APIS
     SITE_T = "Expr"
     VAR_T = "Variable"

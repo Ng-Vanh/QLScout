@@ -25,24 +25,32 @@ predicate qsLt(Expr a, Expr b) { TaintTracking::localExprTaint(a, b) }
 /** Local data dependence: local taint, plus every call result depends on its operands. */
 predicate qsDep(Expr a, Expr b) { qsLt(a, b) or exists(QsCall c | qsDep(a, c.operand()) and qsLt(c, b)) }
 
-/** Operations that repo callable m applies to parameter i (repo callees are inlined recursively). */
-predicate qsParamOp(Callable m, int i, string op) {
-  m.fromSource() and
+/** Maximum depth of repo-callee inlining in qsParamOp / qsThrows (PF-1a: bounded, no blow-up on deep call graphs). */
+int qsInlineDepth() { result = 3 }
+
+/** Operations that repo callable m applies to parameter i, inlining repo callees at most d more levels. */
+predicate qsParamOpD(Callable m, int i, string op, int d) {
+  d in [0 .. qsInlineDepth()] and m.fromSource() and
   exists(QsCall c |
     c.getEnclosingCallable() = m and qsDep(m.getParameter(i).getAnAccess(), c.operand()) and
     (
       op = c.op()
       or
-      exists(int j | c.isRepo() and qsDep(m.getParameter(i).getAnAccess(), c.arg(j)) and qsParamOp(c.target(), j, op))
+      d > 0 and exists(int j | c.isRepo() and qsDep(m.getParameter(i).getAnAccess(), c.arg(j)) and qsParamOpD(c.target(), j, op, d - 1))
     )
   )
 }
 
-/** Repo callable that may exit by throwing (directly or through repo callees). */
-predicate qsThrows(Callable m) {
-  m.fromSource() and
-  (exists(ThrowStmt t | t.getEnclosingCallable() = m) or exists(QsCall c | c.getEnclosingCallable() = m and c.isRepo() and qsThrows(c.target())))
+/** Operations that repo callable m applies to parameter i (repo callees inlined up to the depth bound). */
+predicate qsParamOp(Callable m, int i, string op) { qsParamOpD(m, i, op, qsInlineDepth() - 1) }
+
+/** Repo callable that may exit by throwing (directly or through repo callees at most d levels down). */
+predicate qsThrowsD(Callable m, int d) {
+  d in [0 .. qsInlineDepth()] and m.fromSource() and
+  (exists(ThrowStmt t | t.getEnclosingCallable() = m) or d > 0 and exists(QsCall c | c.getEnclosingCallable() = m and c.isRepo() and qsThrowsD(c.target(), d - 1)))
 }
+
+predicate qsThrows(Callable m) { qsThrowsD(m, qsInlineDepth()) }
 
 predicate qsAssertLike(QsCall c) { not c.isRepo() and c.target().getName() = @@ASSERT_LIKE@@ }
 
@@ -54,8 +62,25 @@ predicate qsCallSite(Expr c) { c.(QsCall).isRepo() and qsThrows(c.(QsCall).targe
 
 predicate siteMode(Expr s, string mode) { qsCondSite(s) and mode = "cond" or qsCallSite(s) and mode = "call" }
 
+/** Language-neutral pseudo-operation of a comparison (Path 1): never names a repo entity. */
+string qsCmpName(BinaryExpr e) {
+  e instanceof EqualityTest and e.getAnOperand() instanceof NullLiteral and result = "__cmp_null__"
+  or
+  e instanceof EqualityTest and not e.getAnOperand() instanceof NullLiteral and result = "__cmp_eq__"
+  or
+  e instanceof ComparisonExpr and result = "__cmp_rel__"
+}
+
+/** Comparison e inside check site s whose operand depends on variable v. */
+predicate qsCmpOp(Expr s, Variable v, string op) {
+  siteMode(s, _) and
+  exists(BinaryExpr e | (e = s or s.getAChildExpr+() = e) and op = qsCmpName(e) and qsDep(v.getAnAccess(), e.getAnOperand()))
+}
+
 /** Check site s applies operation op to a value derived from variable v. */
 predicate siteOp(Expr s, Variable v, string op) {
+  qsCmpOp(s, v, op)
+  or
   siteMode(s, _) and
   exists(QsCall c |
     (c = s or s.getAChildExpr+() = c) and qsDep(v.getAnAccess(), c.operand()) and
@@ -201,6 +226,92 @@ predicate inDeltaArg(DataFlow::Node n) {
 }
 """
 
+FACTS_LIB = r"""
+/* ---- fact extraction only (PF-1a): everything is scoped to callables around dV before any dependence is
+   computed, so no relation over all expressions of the repository is materialized. Over the scope, siteOpR and
+   siteConstR are equal to siteOp and siteConst (qsLt is intraprocedural, inlining is depth-bounded in both). ---- */
+
+/** dV, direct callers of dV, and constructors of the types that declare dV (field_inits). */
+predicate qsRel0(Callable m) {
+  m.fromSource() and
+  (
+    qsDeltaCallable(m)
+    or
+    exists(Call c | c.getEnclosingCallable() = m and qsDeltaCallable(c.getCallee().getSourceDeclaration()))
+    or
+    m instanceof Constructor and exists(Callable d | qsDeltaCallable(d) and d.getDeclaringType() = m.getDeclaringType())
+  )
+}
+
+/** Repo callables reachable from the scope roots in at most d calls (d <= qsInlineDepth()). */
+predicate qsRelD(Callable m, int d) {
+  qsRel0(m) and d = 0
+  or
+  exists(Callable p, Call c | qsRelD(p, d - 1) and d in [1 .. qsInlineDepth()] and c.getEnclosingCallable() = p and
+    m = c.getCallee().getSourceDeclaration() and m.fromSource())
+}
+
+predicate qsRel(Callable m) { qsRelD(m, _) }
+
+/** qsDep from a variable access of a scoped callable. */
+predicate qsDepR(Expr a, Expr b) {
+  a instanceof VarAccess and qsRel(a.getEnclosingCallable()) and
+  (qsLt(a, b) or exists(QsCall c | qsDepR(a, c.operand()) and qsLt(c, b)))
+}
+
+predicate qsParamOpR(Callable m, int i, string op, int d) {
+  d in [0 .. qsInlineDepth()] and qsRel(m) and
+  exists(QsCall c |
+    c.getEnclosingCallable() = m and qsDepR(m.getParameter(i).getAnAccess(), c.operand()) and
+    (
+      op = c.op()
+      or
+      d > 0 and exists(int j | c.isRepo() and qsDepR(m.getParameter(i).getAnAccess(), c.arg(j)) and qsParamOpR(c.target(), j, op, d - 1))
+    )
+  )
+}
+
+/** Candidate sites of `checks`: check sites on changed lines. */
+predicate qsCandChecks(Expr s) { qsOnChanged(s) and not qsTestFile(s.getFile()) and siteMode(s, _) }
+
+/** Candidate sites of `delta_checks`: check sites that call a changed callable. */
+predicate qsCandDeltaChecks(Expr s) {
+  exists(QsCall c | c.isRepo() and qsDeltaCallable(c.target()) and (c = s or s.getAChildExpr+() = c)) and
+  not qsTestFile(s.getFile()) and siteMode(s, _)
+}
+
+predicate qsCandSite(Expr s) { qsCandChecks(s) or qsCandDeltaChecks(s) }
+
+predicate siteOpR(Expr s, Variable v, string op) {
+  qsCandSite(s) and
+  exists(BinaryExpr e | (e = s or s.getAChildExpr+() = e) and op = qsCmpName(e) and qsDepR(v.getAnAccess(), e.getAnOperand()))
+  or
+  qsCandSite(s) and
+  exists(QsCall c |
+    (c = s or s.getAChildExpr+() = c) and qsDepR(v.getAnAccess(), c.operand()) and
+    (
+      op = c.op()
+      or
+      exists(int j | c.isRepo() and qsDepR(v.getAnAccess(), c.arg(j)) and qsParamOpR(c.target(), j, op, qsInlineDepth() - 1))
+    )
+  )
+}
+
+predicate siteConstR(Expr s, string k) {
+  qsCandSite(s) and
+  exists(StringLiteral l | k = l.getValue() |
+    s.getAChildExpr*() = l
+    or
+    exists(QsCall c | (c = s or s.getAChildExpr+() = c) and c.isRepo() and l.getEnclosingCallable() = c.target())
+    or
+    exists(Field f, FieldAccess fa |
+      (s.getAChildExpr*() = fa or exists(QsCall c | (c = s or s.getAChildExpr+() = c) and c.isRepo() and fa.getEnclosingCallable() = c.target())) and
+      fa.getField() = f and l.getParent*() = f.getInitializer()
+    )
+  )
+}
+"""
+
 FACTS = {
     "delta": r"""
 from Callable c
@@ -211,21 +322,24 @@ select qsCallableName(c), c.getFile().getRelativePath(), c.getLocation().getStar
 string siteId(Expr s) { result = s.getFile().getRelativePath() + ":" + s.getLocation().getStartLine() + ":" + s.getLocation().getStartColumn() }
 
 from Expr s, string mode, string kind, string var, string val
-where siteMode(s, mode) and qsOnChanged(s) and not qsTestFile(s.getFile()) and
+where qsCandChecks(s) and siteMode(s, mode) and
   (
-    exists(Variable v | siteOp(s, v, val) and kind = "op" and var = v.getName())
+    exists(Variable v | siteOpR(s, v, val) and kind = "op" and var = v.getName())
     or
-    siteConst(s, val) and kind = "const" and var = ""
+    siteConstR(s, val) and kind = "const" and var = ""
   )
 select siteId(s), mode, kind, var, val, qsCallableName(s.getEnclosingCallable())
 """,
     "callables": r"""
+pragma[noinline]
+predicate qsApiCall(Call c, string api) { api = qsApiName(c) }
+
 from string api, string origin, int nargs, int sites
 where
-  exists(Call c | qsApiName(c) = api and not qsTestFile(c.getFile())) and
-  (if exists(Call c | qsApiName(c) = api and c.getCallee().fromSource()) then origin = "repo" else origin = "external") and
-  nargs = max(Call c | qsApiName(c) = api | c.getNumArgument()) and
-  sites = count(Call c | qsApiName(c) = api and not qsTestFile(c.getFile()))
+  qsApiCall(_, api) and
+  sites = count(Call c | qsApiCall(c, api) and not qsTestFile(c.getFile())) and sites > 0 and
+  (if exists(Call c | qsApiCall(c, api) and c.getCallee().fromSource()) then origin = "repo" else origin = "external") and
+  nargs = max(Call c | qsApiCall(c, api) | c.getNumArgument())
 select api, origin, nargs, sites
 """,
     "calls": r"""
@@ -239,12 +353,11 @@ select qsApiName(c), i, c.(Call).getNumArgument(), c.getFile().getRelativePath()
 string siteId(Expr s) { result = s.getFile().getRelativePath() + ":" + s.getLocation().getStartLine() + ":" + s.getLocation().getStartColumn() }
 
 from Expr s, string mode, string kind, string var, string val
-where siteMode(s, mode) and not qsTestFile(s.getFile()) and
-  exists(QsCall c | (c = s or s.getAChildExpr+() = c) and c.isRepo() and qsDeltaCallable(c.target())) and
+where qsCandDeltaChecks(s) and siteMode(s, mode) and
   (
-    exists(Variable v | siteOp(s, v, val) and kind = "op" and var = v.getName())
+    exists(Variable v | siteOpR(s, v, val) and kind = "op" and var = v.getName())
     or
-    siteConst(s, val) and kind = "const" and var = ""
+    siteConstR(s, val) and kind = "const" and var = ""
   )
 select siteId(s), mode, kind, var, val, qsCallableName(s.getEnclosingCallable())
 """,
@@ -277,10 +390,18 @@ where qsDeltaCallable(w.getEnclosingCallable())
 select w.getField().getName(), qsCallableName(w.getEnclosingCallable())
 """,
     "field_inits": r"""
-from Callable c, int i, FieldWrite w, AssignExpr a
-where c instanceof Constructor and
-  (qsDeltaCallable(c) or exists(Callable d | qsDeltaCallable(d) and d.getDeclaringType() = c.getDeclaringType())) and
-  a.getEnclosingCallable() = c and a.getDest() = w and qsDep(c.getParameter(i).getAnAccess(), a.getRhs())
+/** Constructors of the types that declare a changed callable. */
+predicate qsInitCtor(Constructor c) { c.fromSource() and exists(Callable d | qsDeltaCallable(d) and d.getDeclaringType() = c.getDeclaringType()) }
+
+/** Dependence from constructor parameters only (qsDepR would cover the whole scope around dV; on large
+    repositories that alone exceeded the Tier II limit). */
+predicate qsDepInit(Expr a, Expr b) {
+  exists(Constructor c | qsInitCtor(c) and a = c.getAParameter().getAnAccess()) and
+  (qsLt(a, b) or exists(QsCall k | qsDepInit(a, k.operand()) and qsLt(k, b)))
+}
+
+from Constructor c, int i, FieldWrite w, AssignExpr a
+where qsInitCtor(c) and a.getEnclosingCallable() = c and a.getDest() = w and qsDepInit(c.getParameter(i).getAnAccess(), a.getRhs())
 select qsCallableName(c), i, w.getField().getName()
 """,
 }
@@ -292,6 +413,7 @@ class JavaAdapter(Adapter):
     LIB_DELTA = LIB_DELTA
     FLOW = "DataFlow"
     FACT_QUERIES = FACTS
+    FACTS_LIB = FACTS_LIB
     SINK_APIS = SINK_APIS
     SITE_T = "Expr"
     VAR_T = "Variable"
