@@ -68692,5 +68692,84 @@
 "status": "accepted",
 "Success": true,
 "sec": 2371
+},
+{
+"job": "w9-fix287",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-53621",
+"run": "main_llm",
+"status": "accepted",
+"Success": true,
+"sec": 13106
+},
+{
+"job": "w9-fix288",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-53621",
+"run": "main_nollm",
+"status": "refused",
+"sec": 14961
+},
+{
+"job": "w9-fix289",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-7365",
+"run": "main_nollm",
+"status": "refused",
+"sec": 14129
+},
+{
+"job": "w9-fix290",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-1584",
+"run": "b5",
+"status": "accepted",
+"Success": true,
+"sec": 1101
+},
+{
+"job": "w9-fix291",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-24970",
+"run": "b5",
+"status": "accepted",
+"Success": false,
+"sec": 2785
+},
+{
+"job": "w9-fix292",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-25247",
+"run": "b5",
+"status": "accepted",
+"Success": true,
+"sec": 3815
+},
+{
+"job": "w9-fix293",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-27136",
+"run": "b5",
+"status": "accepted",
+"Success": false,
+"sec": 899
+},
+{
+"job": "w9-fix294",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-27497",
+"run": "b5",
+"status": "accepted",
+"Success": true,
+"sec": 3081
+},
+{
+"job": "w9-fix295",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-27508",
+"run": "b5",
+"status": "accepted",
+"Success": false,
+"sec": 975
 }
 ]

@@ -62,7 +62,7 @@
     "qlcoder_solved": 1
    },
    "cost (analyzer time limit)": {
-    "n": 62,
+    "n": 63,
     "qlcoder_solved": 31
    },
    "flagged (no analyzable source change)": {
@@ -187,9 +187,9 @@
   },
   "main_llm": {
    "both": 33,
-   "n": 159,
+   "n": 160,
    "only_qlcoder": 49,
-   "only_rgx": 11,
+   "only_rgx": 12,
    "only_rgx_cves": [
     "CVE-2014-7816",
     "CVE-2016-10006",
@@ -201,15 +201,16 @@
     "CVE-2022-23082",
     "CVE-2022-4244",
     "CVE-2025-22227",
-    "CVE-2025-26795"
+    "CVE-2025-26795",
+    "CVE-2025-53621"
    ],
    "qlcoder": 82,
-   "rgx": 44,
-   "union": 93
+   "rgx": 45,
+   "union": 94
   },
   "main_nollm": {
    "both": 29,
-   "n": 159,
+   "n": 160,
    "only_qlcoder": 53,
    "only_rgx": 9,
    "only_rgx_cves": [
@@ -229,12 +230,12 @@
   },
   "rgx_either": {
    "both": 37,
-   "n": 159,
+   "n": 160,
    "only_qlcoder": 45,
-   "only_rgx": 12,
+   "only_rgx": 13,
    "qlcoder": 82,
-   "rgx": 49,
-   "union": 94
+   "rgx": 50,
+   "union": 95
   }
  },
  "rq1_matched": {
@@ -515,28 +516,28 @@
    "success_rate": 0.176
   },
   "main_llm": {
-   "accepted": 51,
+   "accepted": 52,
    "false_accepts": 7,
    "flagged": 7,
    "invalid": 0,
-   "n": 159,
-   "precision": 0.863,
+   "n": 160,
+   "precision": 0.865,
    "qlcoder_success": 82,
    "refused": 101,
-   "success": 44,
-   "success_rate": 0.277
+   "success": 45,
+   "success_rate": 0.281
   },
   "main_nollm": {
    "accepted": 46,
    "false_accepts": 8,
    "flagged": 7,
    "invalid": 0,
-   "n": 159,
+   "n": 160,
    "precision": 0.826,
    "qlcoder_success": 82,
-   "refused": 106,
+   "refused": 107,
    "success": 38,
-   "success_rate": 0.239
+   "success_rate": 0.237
   },
   "x3_b10_nollm": {
    "accepted": 4,
@@ -577,30 +578,30 @@
  },
  "rq1_within_budget": {
   "main_llm": {
-   "accepted": 51,
+   "accepted": 52,
    "excluded_infra": 8,
    "false_accepts": 7,
    "flagged": 7,
    "invalid": 0,
-   "n": 151,
-   "precision": 0.863,
+   "n": 152,
+   "precision": 0.865,
    "qlcoder_success": 79,
    "refused": 93,
-   "success": 44,
-   "success_rate": 0.291
+   "success": 45,
+   "success_rate": 0.296
   },
   "main_nollm": {
    "accepted": 46,
-   "excluded_infra": 4,
+   "excluded_infra": 3,
    "false_accepts": 8,
    "flagged": 7,
    "invalid": 0,
-   "n": 155,
+   "n": 157,
    "precision": 0.826,
    "qlcoder_success": 80,
-   "refused": 102,
+   "refused": 104,
    "success": 38,
-   "success_rate": 0.245
+   "success_rate": 0.242
   }
  },
  "rq2_alerts": {
@@ -660,60 +661,60 @@
   },
   "main_llm_vs_CodeQL_accepted": {
    "CodeQL": {
-    "alerts_mean": 13.8,
+    "alerts_mean": 13.6,
     "alerts_median": 0.0,
-    "n": 44,
-    "precision_mean": 0.043,
+    "n": 45,
+    "precision_mean": 0.046,
     "precision_median": 0.0
    },
-   "cves": 44,
+   "cves": 45,
    "main_llm": {
     "alerts_mean": 3.1,
     "alerts_median": 2.0,
-    "fixed_alerts_mean": 0.93,
-    "fixed_silent": 34,
-    "n": 44,
-    "precision_mean": 0.734,
+    "fixed_alerts_mean": 0.91,
+    "fixed_silent": 35,
+    "n": 45,
+    "precision_mean": 0.729,
     "precision_median": 1.0
    }
   },
   "main_llm_vs_IRIS_accepted": {
    "IRIS": {
-    "alerts_mean": 183.0,
-    "alerts_median": 55.5,
-    "n": 44,
-    "precision_mean": 0.033,
+    "alerts_mean": 238.3,
+    "alerts_median": 58.0,
+    "n": 45,
+    "precision_mean": 0.032,
     "precision_median": 0.0
    },
-   "cves": 44,
+   "cves": 45,
    "main_llm": {
     "alerts_mean": 3.1,
     "alerts_median": 2.0,
-    "fixed_alerts_mean": 0.93,
-    "fixed_silent": 34,
-    "n": 44,
-    "precision_mean": 0.734,
+    "fixed_alerts_mean": 0.91,
+    "fixed_silent": 35,
+    "n": 45,
+    "precision_mean": 0.729,
     "precision_median": 1.0
    }
   },
   "main_llm_vs_QLCoder_accepted": {
    "QLCoder": {
-    "alerts_mean": 4.0,
-    "alerts_median": 1.0,
-    "fixed_alerts_mean": 1.67,
+    "alerts_mean": 4.2,
+    "alerts_median": 1.5,
+    "fixed_alerts_mean": 1.71,
     "fixed_silent": 34,
-    "n": 51,
-    "precision_mean": 0.694,
+    "n": 52,
+    "precision_mean": 0.695,
     "precision_median": 1.0
    },
-   "cves": 51,
+   "cves": 52,
    "main_llm": {
     "alerts_mean": 3.2,
     "alerts_median": 2.0,
-    "fixed_alerts_mean": 0.94,
-    "fixed_silent": 40,
-    "n": 51,
-    "precision_mean": 0.765,
+    "fixed_alerts_mean": 0.92,
+    "fixed_silent": 41,
+    "n": 52,
+    "precision_mean": 0.76,
     "precision_median": 1.0
    }
   },
@@ -881,15 +882,15 @@
    "success_location_anchored": 0
   },
   "main_llm": {
-   "accepted": 51,
+   "accepted": 52,
    "internal_names": 8,
    "location_anchored": 0,
-   "no_internal_atom": 30,
-   "success": 44,
+   "no_internal_atom": 31,
+   "success": 45,
    "success_internal_names": 6,
    "success_location_anchored": 0,
    "tiers": {
-    "T0": 50,
+    "T0": 51,
     "T1": 1
    },
    "with_barrier": 16
@@ -986,19 +987,19 @@
    "tokens_median_acc": 13410.5
   },
   "main_llm": {
-   "accepted": 51,
-   "min_median_acc": 52.6,
-   "n": 159,
-   "runs_median_acc": 11,
-   "runs_median_all": 9,
-   "tokens_median_acc": 138861
+   "accepted": 52,
+   "min_median_acc": 53.4,
+   "n": 160,
+   "runs_median_acc": 11.0,
+   "runs_median_all": 9.0,
+   "tokens_median_acc": 139570.5
   },
   "main_nollm": {
    "accepted": 46,
    "min_median_acc": 50.1,
-   "n": 159,
+   "n": 160,
    "runs_median_acc": 11.0,
-   "runs_median_all": 11,
+   "runs_median_all": 11.0,
    "tokens_median_acc": 0.0
   }
  },
@@ -1086,11 +1087,11 @@
   "b6": {
    "accepted": 38,
    "base": "main_llm",
-   "base_accepted": 50,
-   "base_runs_median": 9.0,
-   "base_success": 43,
-   "n": 152,
-   "runs_median": 11.0,
+   "base_accepted": 51,
+   "base_runs_median": 9,
+   "base_success": 44,
+   "n": 153,
+   "runs_median": 11,
    "success": 34
   },
   "b7_s1": {
@@ -1127,45 +1128,45 @@
  "rq5_llm": {
   "agree_success": 143,
   "llm": {
-   "accepted": 51,
+   "accepted": 52,
    "false_accepts": 7,
    "flagged": 7,
    "invalid": 0,
-   "n": 159,
-   "precision": 0.863,
+   "n": 160,
+   "precision": 0.865,
    "refused": 101,
-   "success": 44,
-   "success_rate": 0.277
+   "success": 45,
+   "success_rate": 0.281
   },
   "llm_cost": {
-   "accepted": 51,
-   "min_median_acc": 52.6,
-   "n": 159,
-   "runs_median_acc": 11,
-   "runs_median_all": 9,
-   "tokens_median_acc": 138861
+   "accepted": 52,
+   "min_median_acc": 53.4,
+   "n": 160,
+   "runs_median_acc": 11.0,
+   "runs_median_all": 9.0,
+   "tokens_median_acc": 139570.5
   },
-  "n": 159,
+  "n": 160,
   "nollm": {
    "accepted": 46,
    "false_accepts": 8,
    "flagged": 7,
    "invalid": 0,
-   "n": 159,
+   "n": 160,
    "precision": 0.826,
-   "refused": 106,
+   "refused": 107,
    "success": 38,
-   "success_rate": 0.239
+   "success_rate": 0.237
   },
   "nollm_cost": {
    "accepted": 46,
    "min_median_acc": 50.1,
-   "n": 159,
+   "n": 160,
    "runs_median_acc": 11.0,
-   "runs_median_all": 11,
+   "runs_median_all": 11.0,
    "tokens_median_acc": 0.0
   },
-  "only_llm": 11,
+  "only_llm": 12,
   "only_nollm": 5
  },
  "rq5_models": {

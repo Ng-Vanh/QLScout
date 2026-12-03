@@ -1,19 +1,19 @@
 {
  "hybrid_java": {
-  "n": 158,
-  "accepted": 126,
-  "success": 109,
+  "n": 159,
+  "accepted": 127,
+  "success": 110,
   "false_accepts": 17,
-  "precision": 0.865,
-  "success_rate": 0.69,
+  "precision": 0.866,
+  "success_rate": 0.692,
   "refused": 22,
   "flagged": 7,
   "invalid": 3,
   "qlcoder_success": 81,
   "both": 68,
-  "only_ours": 41,
+  "only_ours": 42,
   "only_qlc": 13,
-  "union": 122
+  "union": 123
  },
  "hybrid_java_missing": [
   "CVE-2020-8570"
@@ -93,9 +93,9 @@
   "b12b_tokens_sum": 26426471
  },
  "hybrid_cost": {
-  "tokens_median_all": 774753.0,
-  "tokens_mean_all": 814437.6075949367,
-  "main_llm_tokens_median_all": 171723.0,
+  "tokens_median_all": 754595,
+  "tokens_mean_all": 810948.2075471698,
+  "main_llm_tokens_median_all": 172578,
   "b12_fallback_runs_median": 12.5
  },
  "abl_c1": {

@@ -15,23 +15,34 @@ improves its answer monotonically, and its correctness does not depend on the la
 A two-stage combination, **QLScout+Agent**, keeps every answer of the search and hands only its refusals, with
 their certificates, to a language-model agent whose queries must pass the same acceptance constraints.
 
-Results reported in the accompanying paper (`../paper/QLScout-M4.pdf`):
+Results reported in the accompanying essay (`../paper/QLScout-M4.pdf`, Chapter 4). Every number comes from the JSON
+snapshots in [`qlscout/experiments/results/`](qlscout/experiments/results/) (see [§4.9](#49-result-snapshots)).
 
-| Method | Benchmark | CVEs solved | Correct among returned queries |
-|---|---|---|---|
-| QLScout+Agent | CWE-Bench-Java, CVEs with published QLCoder results | 69 % (QLCoder: 51 %) | 86.5 % |
-| QLScout+Agent | new Python benchmark, 50 CVEs | 74 % | > 86 % |
-| QLScout (search alone) | CWE-Bench-Java, 201 CVEs | 24–28 % | 86–94 % (depending on configuration) |
-| QLScout (search alone) | new Python benchmark, 50 CVEs | — | 100 % (no false accept) |
-| CodeQL security suite, patch signatures, LLM-written queries without a checker | same | — | 6–71 % |
+**Java (CWE-Bench-Java, the CVEs with published QLCoder results; QLCoder scored on exactly the same CVEs):**
+
+| Method | CVEs | Accepted | Success | Precision of acceptance | False accepts | QLCoder |
+|---|---|---|---|---|---|---|
+| **QLScout+Agent** | 159 | 79.9 % | **69.2 %** (110) | 86.6 % | 10.7 % | 50.9 % (81) |
+| **QLScout** | 160 | 32.5 % | 28.1 % | 86.5 % | 4.4 % | 51.3 % |
+| **QLScout-NoLLM** | 160 | 28.8 % | 23.8 % | 82.6 % | 5.0 % | 51.3 % |
+| CodeQL `security-extended` | 159 | 100 % | 5.7 % | 5.7 % | 94.3 % | 51.6 % |
+| Patch signature | 160 | 98.1 % | 54.4 % | 55.4 % | 43.8 % | 51.3 % |
+| LLM-Agent (49 CVEs) | 49 | 85.7 % | 61.2 % | 71.4 % | 24.5 % | 42.9 % |
+| LLM-Agent+Check (49 CVEs) | 49 | 75.5 % | 69.4 % | 91.9 % | 6.1 % | 42.9 % |
+
+**Python (new benchmark D-test-P, 50 CVEs):** QLScout+Agent solves 74 % (precision 92.5 %); the search alone solves
+46–48 % without a single false accept (precision 100 %); LLM-Agent solves 60 % with 26 % false accepts.
+
+**Generalization (D-test-J60 + D-test-P, queries that are a Success):** 27 of the 29 QLScout queries labelled H6 (no
+project-internal atom) remain a Success after every project identifier is renamed (93 %; 12/12 in Java), against
+3 of the 11 queries without the label (27 %). On a release about six months after the fix, 93–100 % of the queries
+of every method stay silent in the fixed methods.
 
 QLScout also runs without any language model; when it uses one, it needs about a fifth of the tokens of a
-query-writing agent. Supporting Python needed only a new language adapter. Its main limitation is the coverage of the
-search alone on large repositories, where CodeQL time limits cause many refusals; QLScout+Agent recovers most of
-them. The acceptance constraints alone raise the precision of a plain LLM agent from 71.4 % to 91.9 %.
-
-Result snapshots (JSON) behind every table of the paper are in
-[`qlscout/experiments/results/`](qlscout/experiments/results/).
+query-writing agent (median 140k against 721k–730k per solved case). Supporting Python needed only a new language
+adapter. Its main limitation is the coverage of the search alone on large repositories, where CodeQL time limits
+cause most refusals; QLScout+Agent recovers most of them. The acceptance constraints alone raise the precision of a
+plain LLM agent from 71.4 % to 91.9 % (Java) and cut its false accepts from 13 to 4 (Python).
 
 ---
 
@@ -120,7 +131,9 @@ The case files are already included in `qlscout/cases/`, so `datasets` is only n
 | `smoke_java.json` | smoke | 1 | Installation check |
 
 Ground truth for Java comes from QLCoder's `data/fix_info.csv` (fetched into `work/baselines/qlcoder`, or set
-`QLCODER_DIR`). The Python ground truth is in `qlscout/experiments/data/gt_python.csv`. Ground truth is read only in
+`QLCODER_DIR`). The Python ground truth is in `qlscout/experiments/data/gt_python.csv`; it is built by a deterministic rule
+that follows the Java convention (every non-test function changed by the fix, mapped with the code-structure tables of
+the two databases): `python -m qlscout.experiments.gt_python_build --write`. Ground truth is read only in
 `qlscout/eval.py` and `qlscout/experiments/gt.py`, and only after a method has finished.
 
 ### 4.2 Prepare databases
@@ -186,17 +199,30 @@ python -m qlscout.experiments.generalize x2b --runs main_llm b4 b10 --cve CVE-..
 python -m qlscout.experiments.generalize x2c --runs - --cve TARGET-CVE --sources CVE-A:main_llm CVE-B:b10  # other projects
 ```
 
-X2a renames every identifier declared in the repository and rebuilds the databases; X2b checks cleanliness on a
-release at least 6 months after the fix and regression on the first release with the fix reverted; X2c runs the
-query of one CVE on the vulnerable version of every other CVE with the same CWE. The G3 numbers in the paper are
-preliminary: a second run with the corrected renaming and release choice is in progress.
+* **X2a (renaming):** every identifier declared in the repository is renamed on the occurrences resolved by CodeQL
+  (declarations and references of types, methods, fields, parameters, locals); a name is kept only where a call is
+  bound to an external declaration or a method overrides an external one. Python module and export names are kept so
+  that imports still resolve. The databases are rebuilt and the query must still be a Success.
+* **X2b (time):** cleanliness on the first release at least 6 months after the fix (no alert in the ground-truth
+  methods, plus the alerts outside the ground truth), and regression on the first release that contains the fix with
+  the fix reverted (`git apply -R`; only clean reverts count).
+* **X2c (other projects):** the query of one CVE runs on the vulnerable version of every other CVE with the same CWE.
+
+Table 4.8 of the essay (only queries that are a Success, QLScout split by its H6 label, QLScout+Agent = the search
+query when the search accepts and the second-stage query otherwise):
+
+```bash
+python -m qlscout.experiments.g3_report          # -> qlscout/experiments/results/g3_final.json
+```
 
 ### 4.7 Tables and statistics
 
 ```bash
 python -m qlscout.experiments compare --runs main_llm main_nollm b6 b1 b5 b9 --set test   # McNemar + Holm vs the first run
 python -m qlscout.experiments compare-published --run main_llm --set test                 # against QLCoder, IRIS, Claude Code
-python -m qlscout.experiments.report                                                      # every number of the paper -> work/report/results.json
+python -m qlscout.experiments.report                                                      # Chapter 4 tables -> work/report/results.json
+python -m qlscout.experiments.report_extras                                               # QLScout+Agent, constraint/role ablations -> work/report/extras.json
+python -m qlscout.experiments.g3_report                                                   # generalization (Table 4.8)
 ```
 
 The statistics are exact McNemar tests with Holm correction, bootstrap confidence intervals, and Wilcoxon
@@ -208,6 +234,23 @@ To run on remote machines, `python -m qlscout.experiments job --spec SPEC.json` 
 and archives the databases of a shard of cases. A `run` job unpacks the databases and runs a list of configurations
 from `configs.py` on them. Outputs go to `$QLSCOUT_OUT` (default `work/jobs/out`), and inputs from earlier jobs are
 read from `$QLSCOUT_INPUTS` (default `work/jobs/in`).
+
+### 4.9 Result snapshots
+
+The evaluation ran as about 1,010 batch jobs (7,362 case runs, about 8,200 machine-hours) on 4-core machines. Their
+results are kept in `qlscout/experiments/results/`, so every table can be checked without rerunning anything:
+
+| File | Content | Produced by |
+|---|---|---|
+| `report_results.json` | all tables of Chapter 4 except the extras (RQ1–RQ6, refusals) | `python -m qlscout.experiments.report` |
+| `report_extras.json` | QLScout+Agent and its variant without certificate, constraint and LLM-role ablations, budget runs with the LLM | `python -m qlscout.experiments.report_extras` |
+| `g3_final.json` | generalization, Table 4.8 | `python -m qlscout.experiments.g3_report` |
+| `g3_units.json` | every X2a / X2b / X2c unit as scored on the job machines (`w2-*`: first run, its X2c rows are used; `w9-*`: final X2a / X2b) | batch jobs |
+| `kaggle_units.json` | every run unit of every batch job: job, code version, configuration, CVE, outcome, Success, seconds | batch jobs |
+| `phase0_report.json` | pre-flight acceptance report of the infrastructure | batch jobs |
+
+The report scripts read the per-case run directories (`work/qlscout/<CVE>/runs/<run>/`), which are produced by the
+commands above or unpacked from the batch-job outputs.
 
 ## 5. Configuration
 
@@ -270,7 +313,8 @@ code/
 │   ├── agents/           role agents (Analyst, Modeler, Proposer), tools, deterministic policy, LLM client
 │   ├── prompts/          prompts of the role agents
 │   ├── cases/            benchmark case files and the builder of the dev/test split
-│   └── experiments/      datasets, baselines, metrics, statistics, reports, batch jobs
+│   └── experiments/      datasets, baselines, metrics, statistics, reports, generalization, batch jobs,
+│                         results/ (JSON snapshots of the essay)
 └── tests/                unit tests and end-to-end tests on toy Java/Python repositories
 ```
 

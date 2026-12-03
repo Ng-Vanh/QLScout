@@ -35316,5 +35316,7381 @@
 }
 }
 }
+},
+{
+"job": "w9-x2a-296",
+"code_version": "18234adcab7e",
+"cve": "CVE-2011-4367",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 758,
+"result": {
+"cve": "CVE-2011-4367",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-296",
+"code_version": "18234adcab7e",
+"cve": "CVE-2014-3994",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 437,
+"result": {
+"cve": "CVE-2014-3994",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-296",
+"code_version": "18234adcab7e",
+"cve": "CVE-2016-1000001",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 393,
+"result": {
+"cve": "CVE-2016-1000001",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-296",
+"code_version": "18234adcab7e",
+"cve": "CVE-2017-1000487",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 634,
+"result": {
+"cve": "CVE-2017-1000487",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-297",
+"code_version": "18234adcab7e",
+"cve": "CVE-2018-1047",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 2176,
+"result": {
+"cve": "CVE-2018-1047",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-297",
+"code_version": "18234adcab7e",
+"cve": "CVE-2018-12036",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 772,
+"result": {
+"cve": "CVE-2018-12036",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-297",
+"code_version": "18234adcab7e",
+"cve": "CVE-2018-12542",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 510,
+"result": {
+"cve": "CVE-2018-12542",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-297",
+"code_version": "18234adcab7e",
+"cve": "CVE-2019-10219",
+"run": "x2a:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 699,
+"result": {
+"cve": "CVE-2019-10219",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-299",
+"code_version": "18234adcab7e",
+"cve": "CVE-2020-11998",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1518,
+"result": {
+"cve": "CVE-2020-11998",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-299",
+"code_version": "18234adcab7e",
+"cve": "CVE-2020-15141",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 363,
+"result": {
+"cve": "CVE-2020-15141",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-299",
+"code_version": "18234adcab7e",
+"cve": "CVE-2020-17519",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 3634,
+"result": {
+"cve": "CVE-2020-17519",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-299",
+"code_version": "18234adcab7e",
+"cve": "CVE-2021-21345",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 425,
+"result": {
+"cve": "CVE-2021-21345",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-300",
+"code_version": "18234adcab7e",
+"cve": "CVE-2021-22557",
+"run": "x2a:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 362,
+"result": {
+"cve": "CVE-2021-22557",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-300",
+"code_version": "18234adcab7e",
+"cve": "CVE-2021-41131",
+"run": "x2a:main_llm,main_nollm,b10,b12",
+"status": "ok",
+"sec": 394,
+"result": {
+"cve": "CVE-2021-41131",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-300",
+"code_version": "18234adcab7e",
+"cve": "CVE-2021-4118",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 501,
+"result": {
+"cve": "CVE-2021-4118",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-300",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-23531",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 321,
+"result": {
+"cve": "CVE-2022-23531",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-301",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-24840",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 266,
+"result": {
+"cve": "CVE-2022-24840",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-301",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-25175",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 334,
+"result": {
+"cve": "CVE-2022-25175",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-301",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-25842",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 635,
+"result": {
+"cve": "CVE-2022-25842",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-301",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-26884",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 729,
+"result": {
+"cve": "CVE-2022-26884",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b10": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b12": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-302",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-28367",
+"run": "x2a:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 554,
+"result": {
+"cve": "CVE-2022-28367",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-302",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-30284",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 129,
+"result": {
+"cve": "CVE-2022-30284",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-302",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-31192",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 798,
+"result": {
+"cve": "CVE-2022-31192",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-302",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-31194",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 816,
+"result": {
+"cve": "CVE-2022-31194",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-303",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-3355",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 353,
+"result": {
+"cve": "CVE-2022-3355",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-303",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-35411",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 240,
+"result": {
+"cve": "CVE-2022-35411",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-303",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-36007",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 792,
+"result": {
+"cve": "CVE-2022-36007",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-303",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-37422",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1859,
+"result": {
+"cve": "CVE-2022-37422",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-304",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-3782",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1610,
+"result": {
+"cve": "CVE-2022-3782",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-304",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-4065",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1127,
+"result": {
+"cve": "CVE-2022-4065",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-304",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-41892",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 582,
+"result": {
+"cve": "CVE-2022-41892",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-304",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-4244",
+"run": "x2a:main_llm,main_nollm,b10,b12",
+"status": "ok",
+"sec": 498,
+"result": {
+"cve": "CVE-2022-4244",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-305",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-4361",
+"run": "x2a:b4,b12",
+"status": "ok",
+"sec": 1585,
+"result": {
+"cve": "CVE-2022-4361",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-305",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-43985",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 700,
+"result": {
+"cve": "CVE-2022-43985",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-305",
+"code_version": "18234adcab7e",
+"cve": "CVE-2022-46166",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 951,
+"result": {
+"cve": "CVE-2022-46166",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-305",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-28465",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 6631,
+"result": {
+"cve": "CVE-2023-28465",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-306",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-32697",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 761,
+"result": {
+"cve": "CVE-2023-32697",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-306",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-33246",
+"run": "x2a:b10,b12",
+"status": "ok",
+"sec": 573,
+"result": {
+"cve": "CVE-2023-33246",
+"exp": "x2a",
+"runs": {
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-306",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-34468",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 2683,
+"result": {
+"cve": "CVE-2023-34468",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-306",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-36281",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 371,
+"result": {
+"cve": "CVE-2023-36281",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-307",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-36471",
+"run": "x2a:b4,b12",
+"status": "ok",
+"sec": 628,
+"result": {
+"cve": "CVE-2023-36471",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b12": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-307",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-37582",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 934,
+"result": {
+"cve": "CVE-2023-37582",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-307",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-37908",
+"run": "x2a:b4,b10",
+"status": "ok",
+"sec": 427,
+"result": {
+"cve": "CVE-2023-37908",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-307",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-38673",
+"run": "x2a:main_nollm,b10",
+"status": "ok",
+"sec": 1242,
+"result": {
+"cve": "CVE-2023-38673",
+"exp": "x2a",
+"runs": {
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-308",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-51982",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1377,
+"result": {
+"cve": "CVE-2023-51982",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-308",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-6015",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 545,
+"result": {
+"cve": "CVE-2023-6015",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-308",
+"code_version": "18234adcab7e",
+"cve": "CVE-2023-6730",
+"run": "x2a:b4,b10",
+"status": "ok",
+"sec": 1619,
+"result": {
+"cve": "CVE-2023-6730",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-308",
+"code_version": "18234adcab7e",
+"cve": "CVE-2024-23673",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 611,
+"result": {
+"cve": "CVE-2024-23673",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-309",
+"code_version": "18234adcab7e",
+"cve": "CVE-2024-26151",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 285,
+"result": {
+"cve": "CVE-2024-26151",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-309",
+"code_version": "18234adcab7e",
+"cve": "CVE-2024-46455",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 373,
+"result": {
+"cve": "CVE-2024-46455",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-309",
+"code_version": "18234adcab7e",
+"cve": "CVE-2024-48944",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 2806,
+"result": {
+"cve": "CVE-2024-48944",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-309",
+"code_version": "18234adcab7e",
+"cve": "CVE-2024-54000",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 326,
+"result": {
+"cve": "CVE-2024-54000",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-310",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-0851",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1094,
+"result": {
+"cve": "CVE-2025-0851",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-310",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-14009",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 624,
+"result": {
+"cve": "CVE-2025-14009",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-310",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-1750",
+"run": "x2a:main_llm,main_nollm,b4,b12",
+"status": "ok",
+"sec": 747,
+"result": {
+"cve": "CVE-2025-1750",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-310",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-23026",
+"run": "x2a:b4,b10",
+"status": "ok",
+"sec": 401,
+"result": {
+"cve": "CVE-2025-23026",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-311",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-25193",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 630,
+"result": {
+"cve": "CVE-2025-25193",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-311",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-26074",
+"run": "x2a:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 847,
+"result": {
+"cve": "CVE-2025-26074",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-311",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-26511",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 296,
+"result": {
+"cve": "CVE-2025-26511",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": null,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-311",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-27528",
+"run": "x2a:main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 2163,
+"result": {
+"cve": "CVE-2025-27528",
+"exp": "x2a",
+"runs": {
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-312",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-27818",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 1965,
+"result": {
+"cve": "CVE-2025-27818",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-312",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-32960",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 301,
+"result": {
+"cve": "CVE-2025-32960",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-312",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-32961",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 230,
+"result": {
+"cve": "CVE-2025-32961",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-312",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-3910",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1607,
+"result": {
+"cve": "CVE-2025-3910",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-313",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-46558",
+"run": "x2a:main_llm,main_nollm,b4,b12",
+"status": "ok",
+"sec": 497,
+"result": {
+"cve": "CVE-2025-46558",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b4": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-313",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-47293",
+"run": "x2a:b10,b12",
+"status": "ok",
+"sec": 882,
+"result": {
+"cve": "CVE-2025-47293",
+"exp": "x2a",
+"runs": {
+"b10": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-313",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-48059",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 669,
+"result": {
+"cve": "CVE-2025-48059",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-313",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-48795",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1725,
+"result": {
+"cve": "CVE-2025-48795",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b10": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b12": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-314",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-48976",
+"run": "x2a:b10,b12",
+"status": "ok",
+"sec": 379,
+"result": {
+"cve": "CVE-2025-48976",
+"exp": "x2a",
+"runs": {
+"b10": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-314",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-49009",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1788,
+"result": {
+"cve": "CVE-2025-49009",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-314",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-53003",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 2380,
+"result": {
+"cve": "CVE-2025-53003",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b10": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b12": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-314",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-53689",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1230,
+"result": {
+"cve": "CVE-2025-53689",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"main_nollm": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b4": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b10": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+},
+"b12": {
+"orig_success": false,
+"renamed_success": false,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-315",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-54380",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1082,
+"result": {
+"cve": "CVE-2025-54380",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": true,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": true,
+"renamed_success": true,
+"invariant": true
+}
+}
+}
+},
+{
+"job": "w9-x2a-315",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-54381",
+"run": "x2a:main_llm,main_nollm,b4,b12",
+"status": "ok",
+"sec": 506,
+"result": {
+"cve": "CVE-2025-54381",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-315",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-54886",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 288,
+"result": {
+"cve": "CVE-2025-54886",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-315",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-55156",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 356,
+"result": {
+"cve": "CVE-2025-55156",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-316",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-55214",
+"run": "x2a:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 434,
+"result": {
+"cve": "CVE-2025-55214",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-316",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-71378",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 226,
+"result": {
+"cve": "CVE-2025-71378",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-316",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-8709",
+"run": "x2a:main_nollm,b10,b12",
+"status": "ok",
+"sec": 475,
+"result": {
+"cve": "CVE-2025-8709",
+"exp": "x2a",
+"runs": {
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-316",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-105743",
+"run": "x2a:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 632,
+"result": {
+"cve": "CVE-2026-105743",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-317",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-110859",
+"run": "x2a:b4",
+"status": "ok",
+"sec": 188,
+"result": {
+"cve": "CVE-2026-110859",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-317",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-128138",
+"run": "x2a:main_llm,main_nollm,b10,b12",
+"status": "ok",
+"sec": 573,
+"result": {
+"cve": "CVE-2026-128138",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-317",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-24486",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 336,
+"result": {
+"cve": "CVE-2026-24486",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-317",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-28222",
+"run": "x2a:main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 646,
+"result": {
+"cve": "CVE-2026-28222",
+"exp": "x2a",
+"runs": {
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-318",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-34726",
+"run": "x2a:b4,b10",
+"status": "ok",
+"sec": 234,
+"result": {
+"cve": "CVE-2026-34726",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-318",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-40315",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1236,
+"result": {
+"cve": "CVE-2026-40315",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-318",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-40961",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1512,
+"result": {
+"cve": "CVE-2026-40961",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-318",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-44307",
+"run": "x2a:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 416,
+"result": {
+"cve": "CVE-2026-44307",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"main_nollm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-319",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-54549",
+"run": "x2a:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 408,
+"result": {
+"cve": "CVE-2026-54549",
+"exp": "x2a",
+"runs": {
+"main_llm": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-319",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-59216",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 409,
+"result": {
+"cve": "CVE-2026-59216",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-319",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-62675",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1635,
+"result": {
+"cve": "CVE-2026-62675",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2a-319",
+"code_version": "18234adcab7e",
+"cve": "CVE-2026-62677",
+"run": "x2a:b4,b10,b12",
+"status": "ok",
+"sec": 1684,
+"result": {
+"cve": "CVE-2026-62677",
+"exp": "x2a",
+"runs": {
+"b4": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b10": {
+"orig_success": null,
+"renamed_success": false,
+"invariant": false
+},
+"b12": {
+"orig_success": null,
+"renamed_success": true,
+"invariant": false
+}
+}
+}
+},
+{
+"job": "w9-x2b-321",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2011-4367",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 774,
+"result": {
+"cve": "CVE-2011-4367",
+"exp": "x2b",
+"tag": "myfaces-core-project-2.1.6",
+"release_tag": "myfaces-core-module-2.1.9",
+"release_age_days": 230,
+"runs": {
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 8,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 6,
+"release_alerts_outside_gt": 6,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 3,
+"release_alerts_outside_gt": 3,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-321",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2014-3994",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 539,
+"result": {
+"cve": "CVE-2014-3994",
+"exp": "x2b",
+"tag": "release-0.8.4",
+"release_tag": "release-0.8.14",
+"release_age_days": 213,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 4,
+"release_alerts_outside_gt": 3,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 2,
+"release_alerts_outside_gt": 1,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 4,
+"release_alerts_outside_gt": 3,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-321",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2016-1000001",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 444,
+"result": {
+"cve": "CVE-2016-1000001",
+"exp": "x2b",
+"tag": "1.0.0",
+"release_tag": "1.1.0",
+"release_age_days": 264,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-321",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2017-1000487",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 688,
+"result": {
+"cve": "CVE-2017-1000487",
+"exp": "x2b",
+"tag": "plexus-utils-3.0.16",
+"release_tag": "plexus-utils-3.0.18",
+"release_age_days": 338,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-322",
+"code_version": "18234adcab7e",
+"cve": "CVE-2018-1047",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 2617,
+"result": {
+"cve": "CVE-2018-1047",
+"exp": "x2b",
+"tag": "12.0.0.CR1",
+"release_tag": "14.0.0.Final",
+"release_age_days": 190,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 9,
+"release_alerts_outside_gt": 8,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 9,
+"release_alerts_outside_gt": 8,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-322",
+"code_version": "18234adcab7e",
+"cve": "CVE-2018-12036",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 843,
+"result": {
+"cve": "CVE-2018-12036",
+"exp": "x2b",
+"tag": "v3.2.0",
+"release_tag": "v4.0.0",
+"release_age_days": 198,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-322",
+"code_version": "18234adcab7e",
+"cve": "CVE-2018-12542",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 584,
+"result": {
+"cve": "CVE-2018-12542",
+"exp": "x2b",
+"tag": "3.5.4",
+"release_tag": "3.5.4",
+"release_age_days": 0,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-322",
+"code_version": "18234adcab7e",
+"cve": "CVE-2019-10219",
+"run": "x2b:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 749,
+"result": {
+"cve": "CVE-2019-10219",
+"exp": "x2b",
+"tag": "6.0.18.Final",
+"release_tag": "6.0.20.Final",
+"release_age_days": 200,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-323",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2019-17640",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 879,
+"result": {
+"cve": "CVE-2019-17640",
+"exp": "x2b",
+"tag": "3.9.4",
+"release_tag": "3.9.8",
+"release_age_days": 236,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-323",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2019-25095",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 547,
+"result": {
+"cve": "CVE-2019-25095",
+"exp": "x2b",
+"tag": "1.0.0",
+"release_tag": "1.1.1",
+"release_age_days": 41,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-323",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2019-6802",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 451,
+"result": {
+"cve": "CVE-2019-6802",
+"exp": "x2b",
+"tag": "v1.2.6",
+"release_tag": "v1.3.1",
+"release_age_days": 229,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-323",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2020-10799",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 454,
+"result": {
+"cve": "CVE-2020-10799",
+"exp": "x2b",
+"tag": "v1.0.0",
+"release_tag": "v1.1.0",
+"release_age_days": 383,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-324",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2020-11998",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 1611,
+"result": {
+"cve": "CVE-2020-11998",
+"exp": "x2b",
+"tag": "activemq-5.16.0",
+"release_tag": "activemq-5.16.1",
+"release_age_days": 237,
+"runs": {
+"b4": {
+"clean": false,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-324",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2020-15141",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 495,
+"result": {
+"cve": "CVE-2020-15141",
+"exp": "x2b",
+"tag": "v.0.5.3",
+"release_tag": "v.0.8.0",
+"release_age_days": 190,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-324",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2020-17519",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 4072,
+"result": {
+"cve": "CVE-2020-17519",
+"exp": "x2b",
+"tag": "release-1.12.0-rc2",
+"release_tag": "release-1.12.4",
+"release_age_days": 183,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-324",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2021-21345",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 729,
+"result": {
+"cve": "CVE-2021-21345",
+"exp": "x2b",
+"tag": "XSTREAM_1_4_16",
+"release_tag": "XSTREAM_1_4_19",
+"release_age_days": 325,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-325",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2021-22557",
+"run": "x2b:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 515,
+"result": {
+"cve": "CVE-2021-22557",
+"exp": "x2b",
+"tag": "v2.0.1",
+"release_tag": "v2.3.0",
+"release_age_days": 390,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-325",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2021-41131",
+"run": "x2b:main_llm,main_nollm,b10,b12",
+"status": "ok",
+"sec": 347,
+"result": {
+"cve": "CVE-2021-41131",
+"exp": "x2b",
+"tag": "v0.19.0",
+"release_tag": "v1.1.0",
+"release_age_days": 189,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-325",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2021-4118",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 507,
+"result": {
+"cve": "CVE-2021-4118",
+"exp": "x2b",
+"tag": "1.6.0rc0",
+"release_tag": "1.6.5",
+"release_age_days": 207,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-325",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-23531",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 354,
+"result": {
+"cve": "CVE-2022-23531",
+"exp": "x2b",
+"tag": "v0.1.5",
+"release_tag": "v1.2",
+"release_age_days": 215,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-326",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-24840",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 363,
+"result": {
+"cve": "CVE-2022-24840",
+"exp": "x2b",
+"tag": "5.5.1",
+"release_tag": "5.5.3",
+"release_age_days": 298,
+"runs": {
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-326",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-25175",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 404,
+"result": {
+"cve": "CVE-2022-25175",
+"exp": "x2b",
+"tag": "707.v71c3f0a_6ccdb_",
+"release_tag": "733.v109046189126",
+"release_age_days": 366,
+"runs": {
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 3,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-326",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-25842",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 10,
+"result": {
+"cve": "CVE-2022-25842",
+"exp": "x2b",
+"status": "no-release-tag"
+}
+},
+{
+"job": "w9-x2b-326",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-26884",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 883,
+"result": {
+"cve": "CVE-2022-26884",
+"exp": "x2b",
+"tag": "2.0.6",
+"release_tag": "2.0.7",
+"release_age_days": 219,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 5,
+"release_alerts_outside_gt": 5,
+"orig_success": false,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 16,
+"release_alerts_outside_gt": 16,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-327",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-28367",
+"run": "x2b:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 664,
+"result": {
+"cve": "CVE-2022-28367",
+"exp": "x2b",
+"tag": "v1.6.6",
+"release_tag": "v1.7.2",
+"release_age_days": 236,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 5,
+"release_alerts_outside_gt": 4,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 5,
+"release_alerts_outside_gt": 4,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-327",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-30284",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 232,
+"result": {
+"cve": "CVE-2022-30284",
+"exp": "x2b",
+"tag": "v0.7.3",
+"release_tag": "v0.7.3",
+"release_age_days": 0,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-327",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-31192",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 952,
+"result": {
+"cve": "CVE-2022-31192",
+"exp": "x2b",
+"tag": "dspace-6.4",
+"release_tag": "dspace-6.4",
+"release_age_days": 195,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 26,
+"release_alerts_outside_gt": 23,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-327",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-31194",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 861,
+"result": {
+"cve": "CVE-2022-31194",
+"exp": "x2b",
+"tag": "dspace-5.11",
+"release_tag": "dspace-5.11",
+"release_age_days": 2,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-328",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-3355",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 448,
+"result": {
+"cve": "CVE-2022-3355",
+"exp": "x2b",
+"tag": "0.9.0",
+"release_tag": "0.11.0",
+"release_age_days": 206,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-328",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-35411",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 6,
+"result": {
+"cve": "CVE-2022-35411",
+"exp": "x2b",
+"status": "no-release-tag"
+}
+},
+{
+"job": "w9-x2b-328",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-36007",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 801,
+"result": {
+"cve": "CVE-2022-36007",
+"exp": "x2b",
+"tag": "v1.10.17",
+"release_tag": "v1.10.34",
+"release_age_days": 255,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-328",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-37422",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 1747,
+"result": {
+"cve": "CVE-2022-37422",
+"exp": "x2b",
+"tag": "payara-server-6.2022.2",
+"release_tag": "payara-server-6.2023.6",
+"release_age_days": 188,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 2,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-329",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-3782",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 2078,
+"result": {
+"cve": "CVE-2022-3782",
+"exp": "x2b",
+"tag": "20.0.2",
+"release_tag": "20.0.5",
+"release_age_days": 69,
+"runs": {
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 2,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 6,
+"release_alerts_outside_gt": 5,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-329",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-4065",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1351,
+"result": {
+"cve": "CVE-2022-4065",
+"exp": "x2b",
+"tag": "7.7.0-rc1",
+"release_tag": "7.8.0-rc1",
+"release_age_days": 214,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 2,
+"release_alerts_outside_gt": 2,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 2,
+"release_alerts_outside_gt": 2,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-329",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-41892",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 725,
+"result": {
+"cve": "CVE-2022-41892",
+"exp": "x2b",
+"tag": "7.2.0",
+"release_tag": "7.4.0",
+"release_age_days": 224,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-329",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-4244",
+"run": "x2b:main_llm,main_nollm,b10,b12",
+"status": "ok",
+"sec": 587,
+"result": {
+"cve": "CVE-2022-4244",
+"exp": "x2b",
+"tag": "plexus-utils-3.0.24",
+"release_tag": "plexus-utils-3.1.0",
+"release_age_days": 452,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-330",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-4361",
+"run": "x2b:b4,b12",
+"status": "ok",
+"sec": 1720,
+"result": {
+"cve": "CVE-2022-4361",
+"exp": "x2b",
+"tag": "21.1.2",
+"release_tag": "21.1.2",
+"release_age_days": 0,
+"runs": {
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 2,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-330",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-43985",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 790,
+"result": {
+"cve": "CVE-2022-43985",
+"exp": "x2b",
+"tag": "2.4.2rc1",
+"release_tag": "2.4.3",
+"release_age_days": 25,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-330",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2022-46166",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1303,
+"result": {
+"cve": "CVE-2022-46166",
+"exp": "x2b",
+"tag": "2.6.10",
+"release_tag": "2.6.11",
+"release_age_days": 14,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-330",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-28465",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 5872,
+"result": {
+"cve": "CVE-2023-28465",
+"exp": "x2b",
+"tag": "5.6.106",
+"release_tag": "6.1.3",
+"release_age_days": 180,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-331",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-32697",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 629,
+"result": {
+"cve": "CVE-2023-32697",
+"exp": "x2b",
+"tag": "3.41.2.2",
+"release_tag": "3.44.1.0",
+"release_age_days": 191,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-331",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-33246",
+"run": "x2b:b10,b12",
+"status": "ok",
+"sec": 415,
+"result": {
+"cve": "CVE-2023-33246",
+"exp": "x2b",
+"tag": "rocketmq-all-4.9.6",
+"release_tag": "rocketmq-all-4.9.8",
+"release_age_days": 283,
+"runs": {
+"b10": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-331",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-34468",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 2302,
+"result": {
+"cve": "CVE-2023-34468",
+"exp": "x2b",
+"tag": "nifi-2.0.0-M1-RC1",
+"release_tag": "nifi-2.0.0-M2-RC1",
+"release_age_days": 227,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-331",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-36281",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 416,
+"result": {
+"cve": "CVE-2023-36281",
+"exp": "x2b",
+"tag": "v0.0.312",
+"release_tag": "v0.1.15",
+"release_age_days": 182,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-332",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-36471",
+"run": "x2b:b4,b12",
+"status": "ok",
+"sec": 712,
+"result": {
+"cve": "CVE-2023-36471",
+"exp": "x2b",
+"tag": "xwiki-commons-15.2-rc-1",
+"release_tag": "xwiki-commons-15.5.2",
+"release_age_days": 182,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-332",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-37582",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1185,
+"result": {
+"cve": "CVE-2023-37582",
+"exp": "x2b",
+"tag": "rocketmq-all-5.1.2",
+"release_tag": "rocketmq-all-5.2.0",
+"release_age_days": 255,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 10,
+"release_alerts_outside_gt": 10,
+"orig_success": false,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 10,
+"release_alerts_outside_gt": 10,
+"orig_success": false,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 10,
+"release_alerts_outside_gt": 10,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-332",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-37908",
+"run": "x2b:b4,b10",
+"status": "ok",
+"sec": 494,
+"result": {
+"cve": "CVE-2023-37908",
+"exp": "x2b",
+"tag": "xwiki-rendering-15.0-rc-1",
+"release_tag": "xwiki-rendering-15.6-rc-1",
+"release_age_days": 191,
+"runs": {
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 7,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-332",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-38673",
+"run": "x2b:main_nollm,b10",
+"status": "ok",
+"sec": 38,
+"result": {
+"cve": "CVE-2023-38673",
+"exp": "x2b",
+"status": "no-release-tag"
+}
+},
+{
+"job": "w9-x2b-333",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-51982",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 1587,
+"result": {
+"cve": "CVE-2023-51982",
+"exp": "x2b",
+"tag": "5.5.2",
+"release_tag": "5.5.4",
+"release_age_days": 39,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-333",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-6015",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 650,
+"result": {
+"cve": "CVE-2023-6015",
+"exp": "x2b",
+"tag": "v2.8.1",
+"release_tag": "v2.8.1",
+"release_age_days": 1,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-333",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2023-6730",
+"run": "x2b:b4,b10",
+"status": "ok",
+"sec": 1816,
+"result": {
+"cve": "CVE-2023-6730",
+"exp": "x2b",
+"tag": "v4.36.0",
+"release_tag": "v4.42.0",
+"release_age_days": 205,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 2,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 2,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-333",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2024-23673",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 685,
+"result": {
+"cve": "CVE-2024-23673",
+"exp": "x2b",
+"tag": "org.apache.sling.servlets.resolver-2.11.0",
+"release_tag": "org.apache.sling.servlets.resolver-2.11.4",
+"release_age_days": 284,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-334",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2024-26151",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 394,
+"result": {
+"cve": "CVE-2024-26151",
+"exp": "x2b",
+"tag": "v0.11.0",
+"release_tag": "v0.11.1",
+"release_age_days": 445,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 2,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-334",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2024-46455",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 408,
+"result": {
+"cve": "CVE-2024-46455",
+"exp": "x2b",
+"tag": "0.14.3",
+"release_tag": "0.16.6",
+"release_age_days": 182,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 9,
+"release_alerts_outside_gt": 9,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-334",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2024-48944",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 2859,
+"result": {
+"cve": "CVE-2024-48944",
+"exp": "x2b",
+"tag": "kylin-5.0.0-beta",
+"release_tag": "kylin-5.0.0",
+"release_age_days": 417,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-334",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2024-54000",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 434,
+"result": {
+"cve": "CVE-2024-54000",
+"exp": "x2b",
+"tag": "v3.9.7",
+"release_tag": "v4.0.7",
+"release_age_days": 200,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-335",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-0851",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 850,
+"result": {
+"cve": "CVE-2025-0851",
+"exp": "x2b",
+"tag": "v0.31.1",
+"release_tag": "v0.31.1",
+"release_age_days": 12,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-335",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-14009",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 538,
+"result": {
+"cve": "CVE-2025-14009",
+"exp": "x2b",
+"tag": "3.9.3",
+"release_tag": "v3.10.1-rc1",
+"release_age_days": 197,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 4,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 2,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-335",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-1750",
+"run": "x2b:main_llm,main_nollm,b4,b12",
+"status": "ok",
+"sec": 528,
+"result": {
+"cve": "CVE-2025-1750",
+"exp": "x2b",
+"tag": "v0.12.21",
+"release_tag": "v0.13.3.post1",
+"release_age_days": 182,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-335",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-23026",
+"run": "x2b:b4,b10",
+"status": "ok",
+"sec": 319,
+"result": {
+"cve": "CVE-2025-23026",
+"exp": "x2b",
+"tag": "3.1.16",
+"release_tag": "3.2.2",
+"release_age_days": 368,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-336",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-25193",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 949,
+"result": {
+"cve": "CVE-2025-25193",
+"exp": "x2b",
+"tag": "netty-4.1.118.Final",
+"release_tag": "netty-4.1.124.Final",
+"release_age_days": 183,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-336",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-26074",
+"run": "x2b:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 1212,
+"result": {
+"cve": "CVE-2025-26074",
+"exp": "x2b",
+"tag": "v3.21.13",
+"release_tag": "v3.21.20",
+"release_age_days": 208,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-336",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-26511",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 420,
+"result": {
+"cve": "CVE-2025-26511",
+"exp": "x2b",
+"tag": "cassandra-4.1.8-1.0.1",
+"release_tag": "cassandra-4.1.10-1.0.0",
+"release_age_days": 205,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-336",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-27528",
+"run": "x2b:main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 3109,
+"result": {
+"cve": "CVE-2025-27528",
+"exp": "x2b",
+"tag": "inlong-sdk/dataproxy-sdk-twins/dataproxy-sdk-golang/v1.0.1-rc.0",
+"release_tag": "inlong-sdk/dataproxy-sdk-twins/dataproxy-sdk-golang/v1.0.6",
+"release_age_days": 202,
+"runs": {
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-337",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-27818",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 1789,
+"result": {
+"cve": "CVE-2025-27818",
+"exp": "x2b",
+"tag": "3.9.1-rc0",
+"release_tag": "3.9.2-rc0",
+"release_age_days": 362,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-337",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-32960",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 362,
+"result": {
+"cve": "CVE-2025-32960",
+"exp": "x2b",
+"tag": "v7.2.7",
+"release_tag": "v7.2.7",
+"release_age_days": 21,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-337",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-32961",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 267,
+"result": {
+"cve": "CVE-2025-32961",
+"exp": "x2b",
+"tag": "v1.1.1",
+"release_tag": "v1.1.1",
+"release_age_days": 0,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-337",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-3910",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 1821,
+"result": {
+"cve": "CVE-2025-3910",
+"exp": "x2b",
+"tag": "26.3.0",
+"release_tag": "26.4.3",
+"release_age_days": 190,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-338",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-46558",
+"run": "x2b:main_llm,main_nollm,b4,b12",
+"status": "ok",
+"sec": 583,
+"result": {
+"cve": "CVE-2025-46558",
+"exp": "x2b",
+"tag": "syntax-markdown-8.9",
+"release_tag": "syntax-markdown-8.9.1",
+"release_age_days": 868,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 12,
+"release_alerts_outside_gt": 12,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-338",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-47293",
+"run": "x2b:b10,b12",
+"status": "ok",
+"sec": 952,
+"result": {
+"cve": "CVE-2025-47293",
+"exp": "x2b",
+"tag": "v6.8.0-RC1",
+"release_tag": "v7.1.1",
+"release_age_days": 207,
+"runs": {
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-338",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-48059",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 748,
+"result": {
+"cve": "CVE-2025-48059",
+"exp": "x2b",
+"tag": "v6.8.0-RC1",
+"release_tag": "v7.1.1",
+"release_age_days": 207,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-338",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-48795",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 1750,
+"result": {
+"cve": "CVE-2025-48795",
+"exp": "x2b",
+"tag": "cxf-4.1.1",
+"release_tag": "cxf-4.1.4",
+"release_age_days": 278,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-339",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-48976",
+"run": "x2b:b10,b12",
+"status": "ok",
+"sec": 405,
+"result": {
+"cve": "CVE-2025-48976",
+"exp": "x2b",
+"tag": "commons-fileupload-2.0.0-M4-RC1",
+"release_tag": "commons-fileupload-2.0.0-M5-RC1",
+"release_age_days": 240,
+"runs": {
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-339",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-49009",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1195,
+"result": {
+"cve": "CVE-2025-49009",
+"exp": "x2b",
+"tag": "v1.50.8",
+"release_tag": "v1.52.0",
+"release_age_days": 222,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-339",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-53003",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 2161,
+"result": {
+"cve": "CVE-2025-53003",
+"exp": "x2b",
+"tag": "v1.8.0",
+"release_tag": "v1.15.0",
+"release_age_days": 191,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 1,
+"orig_success": false,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": false,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-339",
+"code_version": "18234adcab7e",
+"cve": "CVE-2025-53689",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 13,
+"result": {
+"cve": "CVE-2025-53689",
+"exp": "x2b",
+"status": "no-release-tag"
+}
+},
+{
+"job": "w9-x2b-340",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-54380",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 1332,
+"result": {
+"cve": "CVE-2025-54380",
+"exp": "x2b",
+"tag": "17.6",
+"release_tag": "17.11",
+"release_age_days": 183,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": true,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-340",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-54381",
+"run": "x2b:main_llm,main_nollm,b4,b12",
+"status": "ok",
+"sec": 602,
+"result": {
+"cve": "CVE-2025-54381",
+"exp": "x2b",
+"tag": "v1.4.19",
+"release_tag": "v1.4.34",
+"release_age_days": 181,
+"runs": {
+"main_llm": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 2,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-340",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-54886",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 313,
+"result": {
+"cve": "CVE-2025-54886",
+"exp": "x2b",
+"tag": "v0.13.0",
+"release_tag": "v0.14",
+"release_age_days": 257,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-340",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-55156",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 8,
+"result": {
+"cve": "CVE-2025-55156",
+"exp": "x2b",
+"status": "no-release-tag"
+}
+},
+{
+"job": "w9-x2b-341",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-55214",
+"run": "x2b:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 443,
+"result": {
+"cve": "CVE-2025-55214",
+"exp": "x2b",
+"tag": "v9.9.1",
+"release_tag": "v9.12.0",
+"release_age_days": 187,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 3,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 3,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-341",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-71378",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 223,
+"result": {
+"cve": "CVE-2025-71378",
+"exp": "x2b",
+"tag": "v0.0.30",
+"release_tag": "v1.0.4",
+"release_age_days": 187,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-341",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2025-8709",
+"run": "x2b:main_nollm,b10,b12",
+"status": "ok",
+"sec": 415,
+"result": {
+"cve": "CVE-2025-8709",
+"exp": "x2b",
+"tag": "checkpointsqlite==2.0.11",
+"release_tag": "1.0.7",
+"release_age_days": 180,
+"runs": {
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-341",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-105743",
+"run": "x2b:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 608,
+"result": {
+"cve": "CVE-2026-105743",
+"exp": "x2b",
+"tag": "v2.132.0",
+"release_tag": "v2.156.0",
+"release_age_days": 63,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-342",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-110859",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 284,
+"result": {
+"cve": "CVE-2026-110859",
+"exp": "x2b",
+"tag": "3.2.0",
+"release_tag": "3.2.1",
+"release_age_days": 34,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-342",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-128138",
+"run": "x2b:main_llm,main_nollm,b10,b12",
+"status": "ok",
+"sec": 799,
+"result": {
+"cve": "CVE-2026-128138",
+"exp": "x2b",
+"tag": "v3.10.4-rc1",
+"release_tag": "v3.10.4",
+"release_age_days": 62,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 2,
+"release_alerts_outside_gt": 1,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-342",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-24486",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 373,
+"result": {
+"cve": "CVE-2026-24486",
+"exp": "x2b",
+"tag": "0.0.22",
+"release_tag": "0.0.33",
+"release_age_days": 279,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 4,
+"release_alerts_outside_gt": 1,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-342",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-28222",
+"run": "x2b:main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 670,
+"result": {
+"cve": "CVE-2026-28222",
+"exp": "x2b",
+"tag": "v7.2.3",
+"release_tag": "v7.2.3",
+"release_age_days": 0,
+"runs": {
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-343",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-34726",
+"run": "x2b:b4,b10",
+"status": "ok",
+"sec": 317,
+"result": {
+"cve": "CVE-2026-34726",
+"exp": "x2b",
+"tag": "v9.14.1",
+"release_tag": "v9.19.0",
+"release_age_days": 195,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-343",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-40315",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1490,
+"result": {
+"cve": "CVE-2026-40315",
+"exp": "x2b",
+"tag": "v4.5.133",
+"release_tag": "v4.7.13",
+"release_age_days": 180,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-343",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-40961",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 1190,
+"result": {
+"cve": "CVE-2026-40961",
+"exp": "x2b",
+"tag": "3.0.0b3",
+"release_tag": "providers/2025-09-09",
+"release_age_days": 181,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 2,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 2,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": false,
+"release_alerts": 2,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-343",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-44307",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 424,
+"result": {
+"cve": "CVE-2026-44307",
+"exp": "x2b",
+"tag": "rel_1_3_12",
+"release_tag": "rel_1_4_3",
+"release_age_days": 147,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-344",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-54549",
+"run": "x2b:main_llm,b4,b10,b12",
+"status": "ok",
+"sec": 511,
+"result": {
+"cve": "CVE-2026-54549",
+"exp": "x2b",
+"tag": "1.0.115",
+"release_tag": "1.0.128",
+"release_age_days": 109,
+"runs": {
+"main_llm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-344",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-59216",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 525,
+"result": {
+"cve": "CVE-2026-59216",
+"exp": "x2b",
+"tag": "v0.10.0",
+"release_tag": "v0.13.5",
+"release_age_days": 149,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 4,
+"release_alerts_outside_gt": 3,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-344",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-62675",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 1990,
+"result": {
+"cve": "CVE-2026-62675",
+"exp": "x2b",
+"tag": "v0.3.0rc1",
+"release_tag": "v0.25.0.dev20261203",
+"release_age_days": 159,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 47,
+"release_alerts_outside_gt": 47,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 4,
+"release_alerts_outside_gt": 4,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-344",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-62677",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 2103,
+"result": {
+"cve": "CVE-2026-62677",
+"exp": "x2b",
+"tag": "v0.3.0rc1",
+"release_tag": "v0.25.0.dev20261203",
+"release_age_days": 159,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 126,
+"release_alerts_outside_gt": 126,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 2,
+"release_alerts_outside_gt": 1,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": false,
+"regression_caught": false,
+"revert_clean": false,
+"release_alerts": 3,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-345",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-77332",
+"run": "x2b:b4",
+"status": "ok",
+"sec": 460,
+"result": {
+"cve": "CVE-2026-77332",
+"exp": "x2b",
+"tag": "v0.1.34",
+"release_tag": "v0.8.0",
+"release_age_days": 142,
+"runs": {
+"b4": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 10,
+"release_alerts_outside_gt": 9,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-345",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-87817",
+"run": "x2b:main_llm,main_nollm,b4,b10,b12",
+"status": "ok",
+"sec": 519,
+"result": {
+"cve": "CVE-2026-87817",
+"exp": "x2b",
+"tag": "3.1.60",
+"release_tag": "3.2.1",
+"release_age_days": 49,
+"runs": {
+"main_llm": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 3,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+},
+"main_nollm": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b4": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": false,
+"regression_caught": true,
+"revert_clean": true,
+"release_alerts": 3,
+"release_alerts_outside_gt": 2,
+"orig_success": null,
+"error": null
+}
+}
+}
+},
+{
+"job": "w9-x2b-345",
+"code_version": "83f0edbbcb5d",
+"cve": "CVE-2026-96620",
+"run": "x2b:b4,b10,b12",
+"status": "ok",
+"sec": 330,
+"result": {
+"cve": "CVE-2026-96620",
+"exp": "x2b",
+"tag": "v0.2.121",
+"release_tag": "v0.2.189",
+"release_age_days": 132,
+"runs": {
+"b4": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 1,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b10": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+},
+"b12": {
+"clean": true,
+"regression_caught": false,
+"revert_clean": true,
+"release_alerts": 0,
+"release_alerts_outside_gt": 0,
+"orig_success": null,
+"error": null
+}
+}
+}
 }
 ]

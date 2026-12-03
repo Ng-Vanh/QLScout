@@ -27,10 +27,14 @@ JAVA_FUNC_LOCS = JAVA_CLASS_LOCS.replace("RefType c", "Method c")
 # Python analogue (no published Python numbers exist; used for D-dev-P / D-test-P only).
 PY_CLASS_LOCS = """import python
 
-from Class c
-where exists(c.getLocation().getFile().getRelativePath())
+// the location of a Python class is its header line only: the end of the class is the last line of anything
+// inside it, so that a method of the class has an enclosing class (as with QLCoder's Java ranges)
+from Class c, int endLine
+where exists(c.getLocation().getFile().getRelativePath()) and
+  endLine = max(int l | l = c.getLocation().getEndLine() or
+    exists(AstNode n | n.getScope().getEnclosingScope*() = c and l = n.getLocation().getEndLine()) | l)
 select c.getName() as name, c.getLocation().getFile().getRelativePath() as file,
-  c.getLocation().getStartLine() as start_line, c.getLocation().getEndLine() as end_line
+  c.getLocation().getStartLine() as start_line, endLine as end_line
 """
 PY_FUNC_LOCS = """import python
 
@@ -64,7 +68,8 @@ def _run(args: list[str], timeout: int) -> subprocess.CompletedProcess:
 def _pack(lang: str) -> str:
     dep, cls, fn = PACKS[lang]
     d = os.path.join(config.WORK, "_eval_packs", lang)
-    if not os.path.isfile(os.path.join(d, "codeql-pack.lock.yml")):
+    if not os.path.isfile(os.path.join(d, "codeql-pack.lock.yml")) or \
+            not os.path.isfile(os.path.join(d, "ClassLocs.ql")) or open(os.path.join(d, "ClassLocs.ql")).read() != cls:
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, "qlpack.yml"), "w").write(f"name: qlscout/eval-{lang}\nversion: 0.0.1\ndependencies:\n  {dep}: \"*\"\n")
         open(os.path.join(d, "ClassLocs.ql"), "w").write(cls)
