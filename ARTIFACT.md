@@ -30,7 +30,7 @@ those logs, and a small reproduction package. License: MIT ([LICENSE](LICENSE)).
 | Level | Needs | Time |
 |---|---|---|
 | 1. Statistics from the logs | Python 3.11+, standard library; git and network once, to fetch QLCoder's published results | minutes |
-| 2. Run QLScout on five CVEs | Level 1, CodeQL 2.27.4, the archive `qlscout-repro.tar.gz` (68 MB, release asset / Zenodo); no API key | about 20 minutes |
+| 2. Run QLScout on five CVEs | Level 1, CodeQL 2.27.4, the archive `qlscout-repro.tar.gz` (68 MB, [release v1.0.0](https://github.com/Ng-Vanh/QLScout/releases/tag/v1.0.0)); no API key | about 20 minutes |
 | 3. Full re-run | CodeQL 2.27.4, JDK 17, network, an OpenAI-compatible LLM endpoint for the LLM variants | about 8,200 machine-hours |
 
 With Docker, `docker build -t qlscout code/` installs everything for Levels 1 and 2.

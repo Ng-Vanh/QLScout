@@ -27,7 +27,7 @@ They are development cases: they were used to design QLScout, not to evaluate it
 | `make_package.py` | how the archive was built (maintainers) |
 
 The archive `qlscout-repro.tar.gz` (CodeQL databases, 68 MB) is too large for git. It is attached to the
-GitHub release and to the Zenodo record of the artifact.
+GitHub release [v1.0.0](https://github.com/Ng-Vanh/QLScout/releases/tag/v1.0.0) (and will be in the Zenodo record).
 
 ## Use
 
