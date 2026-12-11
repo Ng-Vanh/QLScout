@@ -1,0 +1,868 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+Chapter~\ref{chapter:Related_works} identified a research gap and derived the requirements of Table~\ref{tab:requirements}. This chapter presents QLScout, the method that satisfies them. It is organized as follows:
+\begin{itemize}
+  \item Section~\ref{section:3.1} formalizes the problem: the hypothesis language, the acceptance constraints, the objective and the optimization problem;
+  \item Section~\ref{section:3.2} gives an overview of the framework;
+  \item Sections~\ref{section:3.3}--\ref{section:3.6} describe its components: the evidence tensor, exact exploitation of a region, residual-guided expansion of the hypothesis language, and candidate generation with scheduling;
+  \item Section~\ref{section:3.7} assembles them into the RGX algorithm, Section~\ref{section:3.8} states its formal properties, and Section~\ref{section:3.9} walks through two examples;
+  \item Section~\ref{section:3.10} combines QLScout with a free-form LLM agent that receives its refusal certificates.
+\end{itemize}
+
+\section{Problem formulation}
+\label{section:3.1}
+
+\subsection{Informal statement}
+\label{subsection:3.1.1}
+
+\textbf{Input.} A CVE case: a repository, its fix commits, a CWE identifier and an advisory. The CWE and the advisory may be wrong, and no ground truth, such as the list of vulnerable methods, is available.
+
+\textbf{Output.} Either a CodeQL taint query, or a refusal together with a structured reason.
+
+\textbf{Requirement on the query.} Figure~\ref{fig:problem} illustrates what the query must do:
+\begin{itemize}
+  \item on the vulnerable version, it must report a data-flow path that passes through the code changed by the fix;
+  \item on the fixed version, it must report no such path;
+  \item when the silence is due to a check added by the fix, the query must describe that check by its behaviour, so that the weaker check already present in the vulnerable version does not satisfy the description.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\noindent\input{Figure/fig_problem}
+\caption{The problem illustrated on a path traversal fix. One hypothesis is evaluated on both versions. Orange: callable changed by the fix; teal: checks, described by the public operations they apply; blue arrows: taint flow.}
+\label{fig:problem}
+\end{figure}
+
+\subsection{Programs, changed region and flows}
+\label{subsection:3.1.2}
+
+Let $\Pm$ and $\Pp$ be the source code of the vulnerable version (the parent of the first fix commit) and of the fixed version (the last fix commit), and let $\Dm$, $\Dp$ be their CodeQL databases. We write $D^{\sigma}$ with $\sigma\in\{-,+\}$ for one side. Let $\Delta$ be the diff from $\Pm$ to $\Pp$ without test files, and let $N_D$ be the set of data-flow nodes of $D$.
+
+\begin{definition}[Changed region]
+\label{def:delta}
+$\dV$ is the set of fully qualified names of callables whose bodies intersect the lines modified by $\Delta$: removed lines are located on $\Dm$, added lines on $\Dp$, and an insertion or deletion is anchored at the adjacent line on the other side. The same set $\dV$ is used for both databases.
+\end{definition}
+
+Using one set for both sides prevents a spurious success in which a callable ``leaves'' the changed region on the fixed side while the flow remains.
+
+\begin{definition}[Flow graph and propagation levels]
+\label{def:levels}
+For a level $T\in\Lcal=\{T_0<T_1<T_2\}$, the flow graph $G_T(D)=(N_D,E_T)$ contains value-flow steps and the default taint steps of the library ($T_0$); $T_1$ adds implicit reads of tainted fields at sinks; $T_2$ adds steps through calls to library methods without a model (arguments and receiver to return value). Hence $E_{T_0}\subseteq E_{T_1}\subseteq E_{T_2}$.
+\end{definition}
+
+\begin{definition}[Configuration and paths]
+\label{def:paths}
+A configuration $c=(Src,Snk,T,Bar)$ with $Src,Snk,Bar\subseteq N_D$ defines
+\begin{align*}
+\Paths(D,c)=\{(u,v,\pi)\mid{}& u\in Src,\ v\in Snk,\ \pi\cap Bar=\emptyset,\\
+& \pi \text{ is a feasible path } u\leadsto v \text{ in } G_T(D)\},
+\end{align*}
+where feasibility is that of the CodeQL solver (call/return matching, field sensitivity).
+\end{definition}
+
+\begin{definition}[Touch relations and alerts]
+\label{def:touch}
+For a set of paths $X$:
+\begin{itemize}
+  \item $\Touch_{\texttt{node}}(X)$ keeps the paths that contain a node inside a callable of $\dV$;
+  \item $\Touch_{\texttt{arg}}(X)$ also keeps the paths that contain an argument of a call to a callable of $\dV$, which covers fixes that only change the body of a validator;
+  \item $\Ends(X)=\{(u,v)\mid(u,v,\pi)\in X\}$ is the set of source--sink pairs, that is, the alerts reported by CodeQL.
+\end{itemize}
+The relations are ordered, $\texttt{node}\sqsubseteq\texttt{arg}$, and $\Touch_{\texttt{node}}(X)\subseteq\Touch_{\texttt{arg}}(X)$; a narrower relation is stronger evidence.
+\end{definition}
+
+\subsection{Hypothesis language}
+\label{subsection:3.1.3}
+
+\begin{definition}[Forms and atoms]
+\label{def:atoms}
+A \emph{form} $\varphi\in\Phi$ is a parameterized pattern with a role $slot(\varphi)\in\{\mathit{src},\mathit{snk},\mathit{bar}\}$. Examples are $\texttt{threat}(m)$ and $\texttt{param\_of}(c,i)$ for sources, $\texttt{kind}(k)$ and $\texttt{api\_arg}(sig,i)$ for sinks, and $\texttt{check}(mode,O,C,\beta)$ and $\texttt{validator\_call}(c)$ for barriers. An \emph{atom} $a=\varphi(\theta)$ is an instance; the language adapter translates it to QL, which gives its semantics $\sem{a}_D\subseteq N_D$. Each atom carries a flag $repo(a)\in\{0,1\}$, set when its parameters contain a project-internal name, and a generality rank $gen(a)\in\mathbb{N}$ (a sink kind is more general than a single API; a barrier with fewer operations is more general).
+\end{definition}
+
+\textbf{Behavioural barriers.} A check in $D$ is a triple $(site,v,mode)$ with $mode\in\{\texttt{cond},\texttt{call}\}$.
+\begin{itemize}
+  \item Its \emph{operations} $\ops(site,v)$ are the names of callables \emph{outside} the repository applied to values derived from $v$; callables of the repository are inlined into the operations of their bodies.
+  \item Its \emph{constants} $consts(site)$ are the string literals of the site.
+\end{itemize}
+The atom $\texttt{check}(mode,O,C,\beta)$ matches the uses of $v$ guarded by branch $\beta$ of a site (mode \texttt{cond}), or dominated by a site (mode \texttt{call}), with $\ops\supseteq O$ and $consts\supseteq C$. Therefore removing operations widens the match:
+\begin{equation}
+O'\subseteq O \;\Rightarrow\; \sem{\texttt{check}(\cdot,O',\cdot,\cdot)}\supseteq\sem{\texttt{check}(\cdot,O,\cdot,\cdot)}.
+\label{eq:barrier-mono}
+\end{equation}
+Describing a barrier by public operations instead of by the name of a project method is what makes queries independent of internal names (Proposition~\ref{prop:rename}).
+
+\begin{definition}[Language, tiers and universe]
+\label{def:language}
+A hypothesis language is $L=(\Phi,\Theta)$ with structural semantics $\Theta=\Lcal\times\Xcal$. Forms are generated by a grammar of base predicates over the database and monotone combinators:
+{\small
+\[
+\begin{array}{rcl}
+\mathit{Node} & ::= & \mathit{argOf}(\mathit{Call},i)\mid \mathit{retOf}(\mathit{Call})\mid \mathit{paramOf}(\mathit{Callable},i)\\
+ & \mid & \mathit{readOf}(\mathit{Field})\mid \mathit{operandOf}(\mathit{Check})\\
+\mathit{Call} & ::= & \mathit{callTo}(\mathit{Callable})\mid \mathit{callTo}(\mathit{api})\mid \mathit{inModule}(\dV)\mid \mathit{inScope}(\dV)\\
+\mathit{Set} & ::= & \mathit{Node}\mid \mathit{Set}\cup\mathit{Set}\mid \mathit{Set}\cap\mathit{Set}\\
+ & \mid & \mathit{controlledBy}(\mathit{Check},\beta,\mathit{Set})\mid \mathit{after}(\mathit{Call},\mathit{Set})\\
+\mathit{Form} & ::= & \mathit{source}(\mathit{Set})\mid \mathit{sink}(\mathit{Set})\mid \mathit{barrier}(\mathit{Set})
+\end{array}
+\]}
+$\Phi_d$ denotes the forms of derivation depth at most $d$, so $\Phi_0\subseteq\Phi_1\subseteq\cdots$. The \emph{universe} $\Ucal(\Phi)$ is the set of all instances of $\Phi$ whose parameters are taken from the facts of the two databases and from the knowledge base; it is finite for each case. The language grows through three \emph{tiers}, summarized in Table~\ref{tab:tiers}.
+\end{definition}
+
+\begin{table}[H]
+\centering
+\caption{Tiers of expansion of the hypothesis language.}
+\label{tab:tiers}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tier} & \textbf{What is added} & \textbf{Examples} \\
+\midrule
+I & new instances of existing forms & a new API sink, a new bug class, a new threat model, library mode \\
+II & new forms (a new grammar derivation) & \texttt{validator\_call}, \texttt{global\_config}, \texttt{field\_write}, \texttt{field\_of} \\
+III & new structural semantics & a higher propagation level $T$; the touch relation $\chi=\texttt{arg}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{definition}[Hypothesis]
+\label{def:hypothesis}
+A hypothesis is $h=(S,K,T,b,\chi)$ with source atoms $S$, sink atoms $K$, a level $T\in\Lcal$, a barrier $b$ (one atom or $\emptyset$), and a touch relation $\chi\in\Xcal$. Its configuration on $D$ and its paths are
+\[
+c_D(h)=\Big(\textstyle\bigcup_{a\in S}\sem{a}_D,\ \bigcup_{a\in K}\sem{a}_D,\ T,\ \sem{b}_D\Big),\qquad A^{\sigma}(h)=\Paths\big(D^{\sigma},c_{D^{\sigma}}(h)\big),
+\]
+with $\sem{\emptyset}=\emptyset$. We write $h[b{:=}\emptyset]$ for $h$ without its barrier, and $H(\Acal,\Theta)$ for the set of hypotheses whose atoms belong to a region $\Acal\subseteq\Ucal$ and whose $(T,\chi)\in\Theta$.
+\end{definition}
+
+\begin{definition}[Two orders]
+\label{def:orders}
+The \emph{reporting order} $h\preceq h'$ holds when $S\subseteq S'$, $K\subseteq K'$, $T\le T'$, $\sem{b}\supseteq\sem{b'}$ and $\chi=\chi'$; the right-hand side reports more. The \emph{generality order} $h\trianglelefteq h'$ holds when $S\subseteq S'$, $K\subseteq K'$ and the barrier of $h'$ uses fewer operations and constants ($O'\subseteq O$, $C'\subseteq C$).
+\end{definition}
+
+The two orders agree on $S$, $K$ and $T$ and disagree on the barrier. This is the tension between recall and precision that the constraints below keep in balance.
+
+\subsection{Acceptance constraints}
+\label{subsection:3.1.4}
+
+Table~\ref{tab:constraints} lists the constraints. Each rejects a specific kind of wrong query, and each is computed on the two databases only, without ground truth.
+
+\begin{table}[H]
+\centering
+\caption{Acceptance constraints. The last column gives the direction in which a constraint is closed (Proposition~\ref{prop:closure}).}
+\label{tab:constraints}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+& \textbf{Definition} & \textbf{Wrong query it rejects} & \textbf{Closed} \\
+\midrule
+H1 & the final query compiles & -- & -- \\
+H2 & $\Touch_\chi(A^-(h))\neq\emptyset$ & does not catch the flaw where it was fixed & upward in $\preceq$, $\chi$ \\
+H3 & $\Touch_\chi(A^+(h))=\emptyset$ & still reports on the fixed code, so it does not distinguish flaw from fix & downward in $\preceq$, $\chi$ \\
+H4 & $b\neq\emptyset\Rightarrow$\newline $\;\Touch_\chi(A^+(h[b{:=}\emptyset]))\neq\emptyset$ & passes H3 by coincidence (refactoring, broken flow), not because of the barrier & -- \\
+H5 & $\Ends(\Touch_\chi(A^-(h)))$\newline $\;=\Ends(\Touch_\chi(A^-(h[b{:=}\emptyset])))$ & barrier also matches the weak check of the vulnerable code, so it is blind to the flaw itself & upward in $O$ \\
+S1 & $|\Ends(A^-(h))|\le k_{S1}$ & too broad, too many alerts & downward in $\preceq$ \\
+H6 & no atom with $repo(a)=1$ (soft) & memorizes the repository & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+H6 is soft: it is not used to reject hypotheses, but it is the first component of the objective. The others are hard.
+
+The feasible region on the evidence tensor (Section~\ref{section:3.3}) and the really feasible region are
+\begin{align*}
+\Fcal(\Acal,\Theta)&=\{h\in H(\Acal,\Theta)\mid \text{H2}\wedge\text{H3}\wedge\text{H4}\wedge\text{H5}\wedge\text{S1}\},\\
+\Fcal^{real}(\Acal,\Theta)&=\{h\in\Fcal(\Acal,\Theta)\mid verify(h)\},
+\end{align*}
+where $verify(h)$ re-runs the query of $h$ on $\Dm$ and $\Dp$ without the tensor and checks H1--H5 and S1.
+
+Constraints H4 and H5 are stricter than the two-version criterion of prior work~\cite{wang2025qlcoder}:
+\begin{itemize}
+  \item \textbf{H4 requires a causal explanation}: if the barrier is removed, the flow on the fixed version must come back;
+  \item \textbf{H5 requires the barrier to discriminate}: it must not cut any touching flow on the vulnerable version, so it cannot be satisfied by the weak check that the fix replaced.
+\end{itemize}
+
+\subsection{Objective}
+\label{subsection:3.1.5}
+
+Feasible hypotheses are compared lexicographically by the vector $f(h)=(f_1,\dots,f_7)$:
+\begin{align*}
+f_1&=-\textstyle\sum_{a\in S\cup K\cup\{b\}}repo(a) && \text{fewer internal names (renaming invariance)}\\
+f_2&=[b\neq\emptyset] && \text{causal evidence through H4}\\
+f_3&=[\chi=\texttt{node}] && \text{narrower touch relation}\\
+f_4&=|\Ends(\Touch_\chi(A^-(h)))| && \text{explains more touching flows}\\
+f_5&=\textstyle\sum_{a\in S\cup K}gen(a) && \text{more general sources and sinks}\\
+f_6&=gen(b)\ \ (+\infty \text{ if } b=\emptyset) && \text{more general barrier (fewer operations)}\\
+f_7&=-|\Ends(A^-(h))| && \text{fewer alerts on the vulnerable version}
+\end{align*}
+where $[\cdot]$ is the indicator function. Two choices of the order deserve justification.
+\begin{itemize}
+  \item \textbf{$f_2$ precedes $f_4$} because a refactoring can also make a flow disappear. A solution with a barrier that satisfies H4 asserts a cause, whereas a solution with $b=\emptyset$ only records an effect.
+  \item \textbf{$f_4$ precedes $f_5$} because generalization must be supported by evidence. An atom is added during generalization only if it strictly increases $f_4$ (the \emph{support rule}).
+\end{itemize}
+
+\subsection{Optimization problem}
+\label{subsection:3.1.6}
+
+For a fixed language $L=(\Phi,\Theta)$ and a budget $B$ of CodeQL runs, the problem is
+\[
+(P_L)\qquad \max_{f}\ f(h)\quad \text{s.t.}\quad h\in\Fcal^{real}(\Ucal(\Phi),\Theta),\ \ \#\text{runs}\le B,
+\]
+where fact-extraction queries, which run once per database, are not counted. Over a growing chain of languages $L_0\subseteq L_1\subseteq\cdots\subseteq L_{\ell_{\max}}$ ordered by tiers, the problem prefers the smallest sufficient language, following the principle of parsimony:
+\[
+(P)\qquad \ell^*=\min\{\ell\mid \Fcal(\Ucal(L_\ell))\neq\emptyset\},\quad \text{then solve } (P_{L_{\ell^*}}).
+\]
+If no such $\ell\le\ell_{\max}$ exists, the method returns a refusal with a certificate.
+
+Since $\Ucal$ cannot be evaluated exhaustively, the method solves a sequence of problems on growing regions $(\Acal_0,\Theta_0)\subseteq(\Acal_1,\Theta_1)\subseteq\cdots$, in the manner of column generation~\cite{lubbecke2005column}:
+\begin{itemize}
+  \item exploitation over the current region is the \emph{master problem};
+  \item the search for an extension that repairs a violated constraint is the \emph{pricing problem};
+  \item the \emph{residuals} (Section~\ref{section:3.5}) play the role of dual information.
+\end{itemize}
+The unit of cost is one CodeQL run, with a timeout $\tau$ per run.
+
+\subsection{Assumptions}
+\label{subsection:3.1.7}
+
+
+The analysis relies on the assumptions in Table~\ref{tab:assumptions}. Each is either proved for the implemented procedures, checked by a real run, or measured by an experiment in Chapter~\ref{chapter:Experiment}.
+
+\begin{table}[H]
+\centering
+\caption{Assumptions of the formal analysis.}
+\label{tab:assumptions}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+& \textbf{Statement} & \textbf{Status} \\
+\midrule
+A1 & (a) $\Paths$ increases with $Src$, $Snk$, $T$ and decreases with $Bar$; (b) the paths between a pair $(u,v)$ do not depend on other sources and sinks of the configuration. & exact for reachability; approximate for CodeQL, so used only to \emph{select}; final decision by real verification; deviation measured \\
+A2 & An exploiting path passes through at least one callable of $\dV$. & fails for configuration-only fixes, which then yield refusals \\
+A3 & Same database, query and engine version give the same result. & enables caching and replay \\
+A4 & If $\Fcal(\Acal,\Theta)\neq\emptyset$, exploitation returns an element of it. & proved for $S,K$ (Prop.~\ref{prop:pairs}); for barriers under a coverage condition (Prop.~\ref{prop:exact}) \\
+A5 & The budget $B$ and iteration limit $I$ are not reached before the search stops. & otherwise Theorem~\ref{thm:rate} bounds the iterations needed \\
+A6 & A solution exists in some $L_{\ell}$ with $\ell\le\ell_{\max}$. & fails for implicit flows \\
+A7 & Whenever no incumbent exists, a missing component of a solution lies in the frontier of the current residuals. & assumption on the frontier enumerator, not on the LLM \\
+A8 & The runs needed to evaluate a solution finish within $\tau$. & otherwise completeness holds on the cheap universe only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Overview of the framework}
+\label{section:3.2}
+
+Figure~\ref{fig:framework} shows the framework of QLScout. It has three parts, described in the following subsections.
+
+\begin{figure}[!htbp]
+\centering
+\noindent\input{Figure/fig_framework}
+\caption{Overview of the framework. Preparation runs once per case. The RGX loop alternates exact exploitation (1) with residual analysis (2), candidate generation (3), scheduling (4) and expansion (5). Real verification (V) is the only component that can accept a query, and it maintains the incumbent.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Preparation}
+\label{subsection:3.2.1}
+
+Preparation runs once per case. The vulnerable and fixed versions are checked out and their CodeQL databases are built. The diff gives the changed region $\dV$ (Definition~\ref{def:delta}), and extraction queries collect \emph{facts}:
+\begin{itemize}
+  \item check sites with their operations and constants;
+  \item external calls, the call graph near $\dV$, and module-level calls;
+  \item parameters and fields read in $\dV$.
+\end{itemize}
+Facts are computed once and reused by every later step without further CodeQL runs.
+
+\subsection{Hypothesis language and seeding}
+\label{subsection:3.2.2}
+
+The knowledge base describes bug classes (associated CWEs, sink kinds, threat models) and the vocabulary of each language. The form grammar defines which atom forms exist and admits new ones only if they pass conditions C1--C6 (Table~\ref{tab:admission}).
+
+Two LLM agents seed the initial region $\Acal_0$. The \emph{Analyst} chooses bug classes and threat models, and the \emph{Modeler} selects external calls near $\dV$ that act as sinks or sources. Both choose among identifiers present in the facts.
+
+\subsection{The RGX loop}
+\label{subsection:3.2.3}
+
+Each iteration of the loop performs five steps:
+\begin{enumerate}
+  \item exploit the current region exactly through the evidence tensor (Section~\ref{section:3.4});
+  \item analyze which constraints remain violated and where (Section~\ref{section:3.5});
+  \item generate candidate extensions from the frontier of the changed region, from rules and from an LLM \emph{Proposer} (Section~\ref{section:3.6});
+  \item prune provably useless candidates and select a batch under the iteration budget;
+  \item expand the region.
+\end{enumerate}
+Real verification accepts or rejects the best solutions of each exploitation and maintains the incumbent $\inc$. The output is an accepted query pack or a refusal certificate.
+
+\subsection{Language independence}
+\label{subsection:3.2.4}
+
+The search core never refers to a programming language. A language adapter provides the QL library that implements the shared predicates (changed-region membership, check operations, barrier and propagation steps), the extraction queries, and the translation of atoms into QL; the knowledge base provides the vocabulary. Adding a language therefore does not modify the search (requirement NFR6).
+
+\section{Fact extraction and the evidence tensor}
+\label{section:3.3}
+
+The most expensive operation is a CodeQL run. The key to efficiency is that, under assumption A1, the paths of a union of atoms are the union of the paths of the atoms.
+
+\subsection{Exact union of paths}
+\label{subsection:3.3.1}
+
+\begin{proposition}[Exact union]
+\label{prop:union}
+Under A1(b), for every $D$, $T$ and $b$,
+\[
+\Paths\big(D,c(S,K,T,b)\big)=\bigcup_{s\in S}\bigcup_{k\in K}\Paths\big(D,c(\{s\},\{k\},T,b)\big).
+\]
+\end{proposition}
+\begin{proof}
+($\supseteq$) A path of the right-hand side goes from $\sem{s}\subseteq Src$ to $\sem{k}\subseteq Snk$ in the same graph $G_T$ and avoids the same barrier. ($\subseteq$) For $(u,v,\pi)$ on the left, there are $s\in S$ with $u\in\sem{s}$ and $k\in K$ with $v\in\sem{k}$; by A1(b), $\pi$ is also a path of $(\{s\},\{k\},T,b)$.
+\end{proof}
+
+\subsection{The evidence tensor}
+\label{subsection:3.3.2}
+
+\begin{corollary}[Evidence tensor]
+\label{cor:tensor}
+Run one query whose sources are $\bigcup\Acal_{src}$ and whose sinks are $\bigcup\Acal_{snk}$, and tag each result with every atom that contains its endpoints and with its two touch flags. This yields the tensor
+\[
+E[\sigma,T,b]:(s,k)\mapsto\{(u,v,\mathit{touch}_{\texttt{node}},\mathit{touch}_{\texttt{arg}},\mathit{units})\},
+\]
+where \emph{units} are the callables of $\dV$ that the path touches. By Proposition~\ref{prop:union}, $A^\sigma(h)$, $\Touch_\chi$ and $\Ends$ of \emph{every} hypothesis with the same $(T,b)$ are unions over $E$. One run therefore evaluates $(2^{|\Acal_{src}|}-1)(2^{|\Acal_{snk}|}-1)\cdot|\Xcal|$ hypotheses exactly, and a query containing several barrier configurations yields a whole slice of the tensor along $b$.
+\end{corollary}
+
+Figure~\ref{fig:tensor} illustrates the corollary on three source atoms and three sink atoms. Two runs, one per database, fill every cell; any hypothesis is then evaluated by a union of cells, and a violated constraint prunes all hypotheses above it.
+
+\begin{figure}[H]
+\centering
+\noindent\input{Figure/fig_tensor}
+\caption{The evidence tensor. Each cell stores the touching alerts of one (source, sink) pair on $\Dm$ and $\Dp$. A hypothesis is evaluated by a union of cells, without running CodeQL again.}
+\label{fig:tensor}
+\end{figure}
+
+\subsection{Storage and reproducibility}
+\label{subsection:3.3.3}
+
+The tensor is stored together with the query hash and the engine version. This has two consequences:
+\begin{itemize}
+  \item all later decisions are set operations on stored data, so changing the search strategy does not require re-running CodeQL, and every result can be rebuilt from the stored evidence (requirement NFR7);
+  \item when the region grows, only the new atoms are evaluated; the evidence of old atoms remains valid by admission condition C4.
+\end{itemize}
+
+\section{Exact exploitation of a region}
+\label{section:3.4}
+
+Exploitation finds the best feasible hypotheses of the current region. It relies on the closure properties of the constraints.
+
+\subsection{Closure of the constraints and safe pruning}
+\label{subsection:3.4.1}
+
+\begin{proposition}[Closure of the constraints]
+\label{prop:closure}
+Under A1(a): (i) H2 is closed upward in $\preceq$ and in $\chi$; (ii) H3 and S1 are closed downward in $\preceq$, and H3 is closed downward in $\chi$; (iii) for fixed $(S,K,T,\chi)$ and barrier site, H3 is closed downward and H5 upward in the operation set $O$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+$h\preceq h'$ implies $A^\sigma(h)\subseteq A^\sigma(h')$ by A1(a); $\Touch$ and $\Ends$ preserve inclusion because one is a filter and the other a projection; a subset of an empty set is empty and has no more elements. For (iii), $O'\subseteq O$ implies a larger barrier by~\eqref{eq:barrier-mono}, hence fewer paths on $\Dp$. The right-hand side of H5 does not depend on $O$ while its left-hand side grows with $O$ and is always included in the right-hand side, so equality at $O$ implies equality at every $O'\supseteq O$.
+\end{proof}
+
+\begin{corollary}[Safe pruning]
+\label{cor:prune}
+If $h$ violates H2, so does every $h'\preceq h$. If $h$ violates H3 or S1, so does every $h'\succeq h$. If a barrier with operations $O$ violates H5, so does every barrier with $O'\subseteq O$. Discarding these hypotheses never loses an element of $\Fcal$.
+\end{corollary}
+
+Figure~\ref{fig:lattice}(a) depicts the resulting geometry: H2 holds on an up-set, H3 and S1 hold on a down-set, and the feasible hypotheses form the band between them.
+
+\begin{figure}[H]
+\centering
+\noindent\input{Figure/fig_lattice}
+\caption{(a) The feasible hypotheses form a convex band between the up-set of H2 and the down-set of H3 and S1; \emph{generalize} climbs from a single pair to a maximal element. (b) Operation sets of the barrier site of Figure~\ref{fig:problem}: sets without $g$ or $t$ match the old check and fail H5; the minimal feasible barriers are the minimal hitting sets $\{g\}$ and $\{t\}$.}
+\label{fig:lattice}
+\end{figure}
+
+\subsection{Viable pairs and the fix mechanism}
+\label{subsection:3.4.2}
+
+Exploitation starts with all pairs $(s,k)$ without a barrier. A pair is \emph{viable} if it satisfies H2. The tensor then reveals how the fix works, without any syntactic classifier of patches.
+
+\begin{proposition}[Trichotomy of fix mechanisms]
+\label{prop:mechanism}
+Fix $(S,K,T,\chi)$ satisfying H2 with $b=\emptyset$. Exactly one of the following holds:
+\begin{itemize}
+  \item[(R)] $\Touch_\chi(A^+(\emptyset))=\emptyset$: the fix \emph{removes the flow}, and the solution has $b=\emptyset$;
+  \item[(G)] some $b\neq\emptyset$ satisfies H3, H4 and H5: the fix \emph{adds or strengthens a check}, and $b$ describes it;
+  \item[(U)] no barrier of the region works: the fix is \emph{unexplained} in the current region.
+\end{itemize}
+\end{proposition}
+
+Case (U) is not a failure: it produces a residual (Section~\ref{section:3.5}) that directs the expansion of the language.
+
+\begin{proposition}[Single pairs suffice]
+\label{prop:pairs}
+If $h=(S,K,T,b,\chi)\in\Fcal$, then there exist $s\in S$, $k\in K$ such that $(\{s\},\{k\},T,b,\chi)\in\Fcal$ or $(\{s\},\{k\},T,\emptyset,\chi)\in\Fcal$. Hence, since exploitation examines every viable pair, assumption A4 holds for $S$ and $K$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+H2 gives a touching path of $h$ on $\Dm$, which by Proposition~\ref{prop:union} belongs to some pair $(s,k)$; let $h_{sk}\preceq h$ be the corresponding single-pair hypothesis. H2 holds for $h_{sk}$ through that path; H3 and S1 hold by downward closure; H5 holds because, by A1(b), the paths between two endpoints do not depend on which atoms contain them. If H4 fails for $h_{sk}$, then $h_{sk}[b{:=}\emptyset]$ satisfies H3 without a barrier and H4, H5 hold trivially, so the barrier-free pair is feasible.
+\end{proof}
+
+\subsection{Barrier discovery}
+\label{subsection:3.4.3}
+
+For each pair in case (G) or (U), candidate barriers are built from the check sites of $\Dp$, with their full operation sets. A full barrier may fail H3 (it matches too little) or H5 (it matches the old check too). Fix a site and let $U_5=\{O\mid \text{H5}\}$, closed upward, and $D_3=\{O\mid\text{H3}\}$, closed downward, so that the feasible operation sets are $F_O=U_5\cap D_3$.
+
+\begin{lemma}[Structure of feasible barriers]
+\label{lem:barrier}
+$\min(F_O)=\min(U_5)\cap D_3$, and $F_O\neq\emptyset$ if and only if some $m\in\min(U_5)$ satisfies H3.
+\end{lemma}
+
+Thus it suffices to test H3 on the minimal elements of $U_5$, the smallest operation sets that the old check does not match.
+
+A barrier with item set $O$ (operations and constants) matches an old site $j$ when $O\subseteq items(j)$; it matches no old site if and only if $O$ intersects every set $O_{full}\setminus items(j)$. The minimal elements of $U_5$ are therefore the \emph{minimal hitting sets}~\cite{reiter1987diagnosis} of this family. With a single old site, they are the singletons $\{d\}$ with $d\in O_{new}\setminus O_{old}$: the minimal barrier is one operation that the fix added.
+
+\begin{proposition}[Exact minimal discriminators]
+\label{prop:exact}
+Assume that the checks of the vulnerable version that can cut a touching flow lie on modified lines, and that the number of minimal hitting sets does not exceed the limit $\mathit{exact}_{\max}$. Then enumerating the minimal hitting sets by increasing size and testing them on the tensor in one batch finds a feasible barrier if and only if one exists for the site. Hence A4 holds for barriers.
+\end{proposition}
+
+Two greedy procedures complement the exact enumeration:
+\begin{itemize}
+  \item \textbf{descend} is used when the first assumption fails: from a barrier that violates H3 but satisfies H5, it repeatedly removes an operation while H5 still holds, and it stops at an element of $\min(U_5)$;
+  \item \textbf{relax} simplifies a feasible barrier by removing operations while the barrier remains feasible.
+\end{itemize}
+
+\subsection{Generalization and verification}
+\label{subsection:3.4.4}
+
+
+\begin{proposition}[Convexity and greedy extremality]
+\label{prop:convex}
+For fixed $(T,b,\chi)$, the set $\{(S,K)\mid \text{H2}\wedge\text{H3}\wedge\text{S1}\}$ is convex in the lattice $2^{\Acal_{src}}\times2^{\Acal_{snk}}$, being the intersection of an up-set and a down-set; the same holds for $F_O$ in $2^{\ops(site)}$. Consequently, \emph{relax} stops at an inclusion-minimal element of $F_O$ after at most $|O|$ steps, and \emph{generalize} (add an atom while feasible) stops at a maximal element.
+\end{proposition}
+
+In the implementation, \emph{generalize} adds an atom only if it strictly increases $f_4$ (support rule), so its result is maximal among the feasible extensions that are supported by additional evidence.
+
+The solutions of the region are sorted by $f$. Only those with $f$ greater than that of the incumbent are verified by a real run on both databases, with caching. The first that passes becomes a candidate incumbent, and $\inc$ is replaced only if $f$ strictly increases.
+
+In summary, exploitation consists of six steps:
+\begin{enumerate}
+  \item \textbf{pairs}: evaluate every (source, sink) pair without a barrier and keep the viable ones;
+  \item \textbf{refine}: turn kind-level sinks into API-level sinks at the touching locations;
+  \item \textbf{mechanism}: split viable pairs into removal and guard cases (Proposition~\ref{prop:mechanism});
+  \item \textbf{barriers}: exact minimal discriminators, then descend and relax;
+  \item \textbf{solve and generalize}: build solutions and extend them under the support rule;
+  \item \textbf{select and verify}: verify the best solutions by real runs and update $\inc$.
+\end{enumerate}
+
+\section{Residual-guided expansion of the hypothesis language}
+\label{section:3.5}
+
+When exploitation does not produce a satisfactory incumbent, the method must decide how to extend the region. It does so from \emph{residuals}: violated constraints together with their location in the code.
+
+\subsection{Residuals}
+\label{subsection:3.5.1}
+
+\begin{definition}[Residuals]
+\label{def:residuals}
+After exploitation at iteration $t$, $R_t$ contains the residuals of Table~\ref{tab:residuals}. Each residual has a location and a size.
+\end{definition}
+
+\begin{table}[H]
+\centering
+\caption{Residuals and their location.}
+\label{tab:residuals}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Residual} & \textbf{Open when} & \textbf{Location and size} \\
+\midrule
+$R_2$ & no incumbent and no viable pair & callables of $\dV$ touched by no path \\
+$R_{2f}$ & as $R_2$, and some pair has flows on $\Dm$ that do not touch $\dV$ & those pairs, their flows, a representative sink \\
+$R_3$ & no incumbent, and a guard pair has no solution & flows surviving on $\Dp$, failed barrier constraints, cost flags \\
+$R_5$ & a barrier fails H5 and there is no solution & number of failures \\
+$R_{S1}$ & a removal pair fails S1 & the pairs and their alert counts \\
+$R_V$ & a tensor solution fails real verification & -- \\
+$R_q$ & an incumbent exists but has quality issues (internal atoms, too many alerts, \dots) & the issues \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{lemma}[No residual implies a solution]
+\label{lem:noresidual}
+If $R_t=\emptyset$, then $\inc_t\neq\bot$.
+\end{lemma}
+
+\subsection{Frontier of the changed region}
+\label{subsection:3.5.2}
+
+For each residual, the frontier $\Bcal_{\rho,\ell}(R)$ is a finite set of concrete candidates computed from stored facts, at radius $\rho$ on the call graph around $\dV$ and up to tier $\ell$ (Figure~\ref{fig:expansion}). For example, for $R_2$:
+\begin{itemize}
+  \item at tier I, the frontier contains the external calls inside $\dV$ as sinks ($\rho=0$), those in callees at distance one ($\rho=1$), and the parameters of callables of $\dV$ as sources;
+  \item at tier II, it contains the grammar forms that can repair $R_2$, such as a check in a modified validator;
+  \item at tier III, it contains the switch $\chi{:=}\texttt{arg}$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\noindent\input{Figure/fig_expansion}
+\caption{Residual-guided expansion. (a) Candidates are enumerated by call-graph radius around the changed region. (b) The hypothesis language grows by tiers, and a higher tier is opened only when the lower one is exhausted.}
+\label{fig:expansion}
+\end{figure}
+
+Frontiers are nested: $\Bcal_{\rho,\ell}\subseteq\Bcal_{\rho+1,\ell}$ and $\Bcal_{\rho,\ell}\subseteq\Bcal_{\rho,\ell+1}$. Each candidate receives a relevance $rel=1, 0.5, 0.25$ at radius $0,1,2$. Candidates from rules or the LLM inherit the relevance of the frontier if their atom is in it, and $rel=0.2$ otherwise. A candidate that contains only existing atoms is discarded (novelty).
+
+\subsection{Admission of new forms}
+\label{subsection:3.5.3}
+
+A new form (tier II) or semantics (tier III) is admitted only if it satisfies the conditions of Table~\ref{tab:admission}, which are checked automatically. They are exactly the conditions under which the results of this chapter remain valid for the extended language.
+
+\begin{table}[H]
+\centering
+\caption{Admission conditions for a new form or semantics.}
+\label{tab:admission}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+& \textbf{Condition} & \textbf{Result it preserves} \\
+\midrule
+C1 & \emph{Grounding}: every instance is determined by entities present in the facts. & finite universe (Thm.~\ref{thm:termination}); no invented names (Prop.~\ref{prop:llm}) \\
+C2 & \emph{Monotonicity}: the semantics is a node set built with $\cup$, $\cap$, $\exists$, without negation over searched sets. & Props.~\ref{prop:union}, \ref{prop:closure}, \ref{prop:convex} \\
+C3 & \emph{Generality order}: the form has a generality order and one-step neighbours. & relax, descend \\
+C4 & \emph{Conservation}: the evidence of existing atoms is unchanged. & tensor reuse; anytime property \\
+C5 & \emph{Name neutrality}: parameters contain only external APIs, public operations and literals; otherwise $repo=1$. & Prop.~\ref{prop:rename} \\
+C6 & \emph{Translatability}: the adapter compiles it to QL, or declares it inapplicable. & H1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Tier climbing and certificates}
+\label{subsection:3.5.4}
+
+A new touch relation is added as an ordered coordinate $\chi$ of the hypothesis rather than as a redefinition of $\Touch$, so that solutions found with the old relation remain valid and $f_3$ still prefers the narrower one.
+
+\begin{definition}[Tier-exhaustion certificate]
+\label{def:certificate}
+Tier $\ell$ is \emph{exhausted} for $R$ when $\Bcal_{\rho_{\max},\ell}(R)$, after removing non-novel candidates, contains no candidate of tier at most $\ell$. A refusal issued after tier $\ell_{\max}$ is exhausted carries a certificate stating that the residuals $R$ remain open after all tiers up to $\ell_{\max}$ were exhausted. This is the formal definition of a \emph{specification gap}.
+\end{definition}
+
+Tier I expansion is always allowed while a residual is open. The search moves to tier $\ell+1$ only at radius $\rho_{\max}$ and with a certificate that tier $\ell$ is exhausted, or after $k_{stag}$ iterations without progress when the current tier is exhausted.
+
+\subsection{Provable pruning}
+\label{subsection:3.5.5}
+
+Only three propositions, together with novelty, are allowed to \emph{remove} candidates; all other knowledge is used to \emph{rank} them. This restriction is what preserves completeness (Theorem~\ref{thm:completeness}).
+
+\begin{proposition}[Useless expansions]
+\label{prop:useless}
+For fixed $\Acal$ and $\chi$: (a) raising $T$ can create a new feasible hypothesis only if $R_2\cup R_{2f}\cup R_V\neq\emptyset$; (b) switching $\chi$ from \texttt{node} to \texttt{arg} can create a new feasible hypothesis only if $R_2\neq\emptyset$; (c) removing operations from a barrier that violates H5 never makes it satisfy H5.
+\end{proposition}
+\begin{proof}[Proof sketch]
+(a) A hypothesis at a higher level is above the same hypothesis at a lower level in $\preceq$. If the lower one violates H3 or S1, so does the higher one (Corollary~\ref{cor:prune}); if it is already feasible, nothing new appears. Only hypotheses that violate H2 remain, and when $R_2$ and $R_{2f}$ are closed every flow already touches $\dV$. $R_V$ is the exception because there the tensor and the real run disagree. (b) H3 is closed downward in $\chi$, so only H2 failures can be repaired, which is the case $R_2$. (c) is Corollary~\ref{cor:prune}.
+\end{proof}
+
+\section{Candidate generation and scheduling}
+\label{section:3.6}
+
+\subsection{Generators and the role of LLM agents}
+\label{subsection:3.6.1}
+
+All generators return candidates of the same type, with a family (\emph{atom}, \emph{class}, \emph{source}, \emph{library\_mode}, \emph{form}, $T$, \emph{touch}), a tier, the residual it targets and an estimated cost. Four generators exist:
+\begin{itemize}
+  \item the \textbf{frontier enumerator}, which is complete with respect to assumption A7;
+  \item \textbf{rules} over residuals;
+  \item the \textbf{grammar}, which proposes admitted forms and structural changes;
+  \item the \textbf{LLM Proposer}.
+\end{itemize}
+
+LLM agents are confined to proposing vocabulary; their configuration is summarized in Table~\ref{tab:agents}. Three mechanisms keep them in this role:
+\begin{itemize}
+  \item each agent works in a ReAct-style loop~\cite{yao2023react} with read-only tools organized by data layer (case, facts, knowledge, evidence);
+  \item its output must match a schema; invalid output is retried with feedback and, if it remains invalid, replaced by a deterministic policy;
+  \item every identifier it proposes must refer to an entity in the facts, such as an existing call identifier; otherwise it is discarded.
+\end{itemize}
+No agent writes QL, and no agent decides acceptance.
+
+\begin{table}[H]
+\centering
+\caption{LLM agents and their constrained outputs.}
+\label{tab:agents}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Agent} & \textbf{Input} & \textbf{Output (validated)} \\
+\midrule
+Analyst & advisory, CWE, summary of facts (changed callables, added checks, removed calls) & bug classes present in the knowledge base, threat models, library mode \\
+Modeler & bug classes, external calls in and near $\dV$ listed by a tool & source/sink atoms chosen \emph{by identifier} from the listed calls \\
+Proposer & located residuals, frontier, incumbent, history, mode & $k$ distinct proposals, each targeting a residual, grounded in facts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Scoring, batch selection and modes}
+\label{subsection:3.6.2}
+
+Each candidate $o$ receives the score
+\[
+score(o)=\frac{rel(o)\cdot\Big(prior(fam(o),R)+c\sqrt{\dfrac{\ln(N+1)}{1+n_{fam(o)}}}\Big)}{cost(o)},
+\]
+where:
+\begin{itemize}
+  \item $prior$ is the rate at which the family repaired residuals of the same type, learned on the development set with Laplace smoothing (default 0.5);
+  \item $N$ is the number of attempts in the case, $n_{fam}$ the number of attempts of the family, and $c$ the exploration constant; the exploration term follows UCB1~\cite{auer2002ucb}.
+\end{itemize}
+The cost estimates the number of CodeQL runs: atoms of one batch share one evaluation by Proposition~\ref{prop:union} ($0.5+0.1$ per atom), a new bug class, source or library mode costs 2, a barrier form 2, a level change 2 plus the barrier runs, and a touch change 0.5 plus half of the barrier runs.
+
+The batch is chosen by a greedy knapsack on the score: total cost at most the iteration share $B_t$, at most $\mathit{max\_new\_atoms}$ new atoms and $\mathit{max\_batch}$ candidates. Candidates of the families $T$ and \emph{touch} change the whole tensor and are selected alone. The search mode is computed from the state, not chosen by the LLM:
+\begin{itemize}
+  \item \textbf{EXPLORE} when there is no incumbent: frontiers of $R_2$, $R_{2f}$, $R_3$; the LLM proposes $k$ distinct directions.
+  \item \textbf{INTENSIFY} when an incumbent exists: the frontier of the incumbent ($R_q$), for example a public callee instead of an internal sink; the LLM proposes local replacements.
+  \item \textbf{DIVERSIFY} after $k_{stag}$ iterations without progress: the least tried families are moved to the front of the batch.
+\end{itemize}
+After the next exploitation, each candidate receives reward 1 if the residual it targeted closed or shrank, or if its atom entered the incumbent, and 0 otherwise; rewards update the family statistics.
+
+\subsection{Budget and timeouts}
+\label{subsection:3.6.3}
+
+The budget is a ledger. The search stops when the number of runs reaches $B$ minus a reserve that only verification may use. Each iteration receives the share
+\[
+B_t=\max\Big(\mathit{iter}_{\min},\ \Big\lfloor\frac{B-\mathit{reserve}-\mathit{used}}{I-t}\Big\rfloor\Big),
+\]
+so that no phase consumes the budget of the others.
+
+A timeout is treated as a \emph{cost of the candidate that caused it}, not as a failure of the case:
+\begin{itemize}
+  \item a barrier timeout marks only the pairs of its group as \emph{costly};
+  \item a timeout after an expansion \emph{rolls back} the batch, marks its atoms as \emph{dead} and gives each candidate reward 0;
+  \item only a timeout on the initial atoms at the lowest level stops the case with reason \emph{cost}.
+\end{itemize}
+
+\section{The RGX algorithm}
+\label{section:3.7}
+
+Algorithm~\ref{alg:rgx} assembles the components. The state of the search is
+\[
+\sigma_t=\big(\Acal_t,\Phi_t,T_t,\chi_t,\rho_t,\ell_t,\inc_t,\ \mathit{Stats}_t,\mathit{ledger}_t,\mathit{dead}_t,\mathit{costly}_t,\mathit{pending}_t\big).
+\]
+It is stored after each iteration, so a case can be resumed with a larger budget without recomputing evidence.
+
+\begin{algorithm}[H]
+\caption{RGX: Residual-Guided eXpand-and-exploit}
+\label{alg:rgx}
+\small
+\DontPrintSemicolon
+\KwIn{CVE case; budget $B$; iteration limit $I$}
+\KwOut{\textsc{accepted}$(\inc)$ or \textsc{refused}(certificate)}
+$\mathit{facts}\gets\textsc{Facts}(\Dm,\Dp)$ \tcp*{once, not counted in $B$}
+$\Acal\gets\textsc{Seed}(\text{Analyst},\text{Modeler},\text{knowledge})$; $T\gets T_0$; $\chi\gets\texttt{node}$; $\rho\gets0$; $\ell\gets1$; $\inc\gets\bot$\;
+\For{$t=0$ \KwTo $I-1$}{
+  $B_t\gets$ share of the remaining budget\;
+  $X\gets\textsc{Exploit}(\Acal,T,\chi,B_t)$ \tcp*{\S\ref{section:3.4}; may update $\inc$}
+  \lIf{timeout}{\textsc{Rollback}(pending) or lower the cap on $T$; \textbf{continue}}
+  $R\gets\textsc{Residuals}(X,\inc)$\;
+  \lIf{pending $\neq\emptyset$}{\textsc{Credit}(pending, $R$)}
+  \lIf{$R=\emptyset$ \textbf{or} improvement rounds exhausted}{\textbf{break}}
+  $\mathit{mode}\gets\textsc{Mode}(\inc,\mathit{stagnation})$\;
+  \Repeat{a batch is chosen or the search is exhausted}{
+    $O\gets\Bcal_{\rho,\ell}(R)\cup\textsc{Rules}(R)\cup\textsc{Proposer}(R,\Bcal,\inc,\mathit{mode},k)$\;
+    $O\gets\textsc{HardPrune}(O,R)$ \tcp*{Prop.~\ref{prop:useless} and novelty only}
+    \uIf{$O\neq\emptyset$}{$\Delta_t\gets\textsc{Knapsack}(O,score,B_t)$}
+    \uElseIf{$\rho<\rho_{\max}$}{$\rho\gets\rho+1$}
+    \uElseIf{$\ell<\ell_{\max}$ \textbf{and} tier $\ell$ exhausted}{$\ell\gets\ell+1$; $\rho\gets0$}
+    \Else{$\Delta_t\gets\emptyset$}
+  }
+  \lIf{$\Delta_t=\emptyset$}{\textbf{break}}
+  \textsc{Apply}$(\Delta_t)$ \tcp*{add atoms/forms, or $T\gets T+1$, or $\chi\gets\texttt{arg}$}
+  pending $\gets\Delta_t$\;
+}
+\eIf{$\inc\neq\bot$}{\Return \textsc{accepted}$(\inc)$}{\Return \textsc{refused}$(R,\ell,\text{exhausted})$}
+\end{algorithm}
+
+The algorithm separates \emph{what may be removed} (only by proven propositions and novelty) from \emph{what is tried first} (by score). Heuristics, including the LLM, can only change the order in which candidates are evaluated; they cannot hide a candidate from the search.
+
+\section{Theoretical properties}
+\label{section:3.8}
+
+This section states the guarantees of RGX. Proofs are given in condensed form.
+
+\subsection{Correctness of the results}
+\label{subsection:3.8.1}
+
+\begin{proposition}[Anytime monotone improvement]
+\label{prop:anytime}
+For every $t$,
+\[
+H(\Acal_t,\Theta_t)\setminus\mathit{dead}\subseteq H(\Acal_{t+1},\Theta_{t+1})\qquad\text{and}\qquad f(\inc_{t+1})\ge_{lex}f(\inc_t).
+\]
+Stopping at any iteration returns the best verified hypothesis found so far.
+\end{proposition}
+\begin{proof}[Proof sketch]
+\textsc{Apply} only adds atoms, forms, levels or $\chi$, and C4 keeps old evidence valid. \textsc{Rollback} removes only atoms of the batch just added, which cannot belong to $\inc$ because $\inc$ consists of successfully evaluated atoms. The incumbent is replaced only by a verified hypothesis with strictly larger $f$.
+\end{proof}
+
+\begin{proposition}[Correctness with respect to the checker, for any LLM output]
+\label{prop:llm}
+Every accepted query has been run on $\Dm$ and $\Dp$ and satisfies H1--H5 and S1. Every atom proposed by an LLM is grounded in the facts or discarded. Therefore, for any output of the LLM, the accepted set is contained in the set of queries that pass the checker; an LLM error can affect recall and cost, but not correctness with respect to the checker.
+\end{proposition}
+The proposition concerns the checker, not the ground truth: a query that passes H1--H5 and S1 can still miss the vulnerable method of the benchmark. Chapter~\ref{chapter:Experiment} measures this gap as the false accepts of QLScout (7 of 52 accepted Java queries).
+\begin{proof}
+By the control flow: the incumbent is set only when $verify(h)$ succeeds, and $verify$ receives a hypothesis, never LLM text.
+\end{proof}
+
+\begin{proposition}[Invariance under renaming]
+\label{prop:rename}
+Let $\rho$ be a consistent, injective renaming of all identifiers declared in the repository that does not touch library identifiers or string literals, and let $q$ be a query without atoms of $repo(a)=1$. Then $\Ends(\Paths(\rho(D),q))=\rho(\Ends(\Paths(D,q)))$.
+\end{proposition}
+\begin{proof}[Proof sketch]
+Source and sink atoms refer only to external APIs, library sink kinds or structural groups, all invariant under $\rho$. Barrier operations are external callables, and internal functions enter only through inlining along the call graph. The call graph and $G_T$ of $\rho(D)$ are isomorphic to those of $D$ via $\rho$, so every $\sem{a}$ and every path correspond one to one.
+\end{proof}
+
+\subsection{Termination and completeness}
+\label{subsection:3.8.2}
+
+\begin{theorem}[Termination]
+\label{thm:termination}
+Even with $I=\infty$ and $B=\infty$, RGX stops after at most
+\[
+N_{\max}=2\,\big(|\Ucal(\Phi_{\ell_{\max}})|+|\Lcal|+|\Xcal|+n_{flag}\big)+|\Lcal|+\mathit{improve\_rounds}+2
+\]
+iterations, where $n_{flag}$ is the number of one-way flags (bug classes, threat models, library mode).
+\end{theorem}
+\begin{proof}[Proof sketch]
+The potential
+\[
+\Psi_t=|\Ucal(\Phi_{\ell_{\max}})\setminus\Acal_t|+(|\Lcal|-idx(T_t))+[\chi_t=\texttt{node}]+\#\text{flags not yet set}
+\]
+is a non-negative integer, finite by C1. Every iteration that applies a batch decreases $\Psi$ by at least one, because after pruning every candidate is novel. Each rollback iteration follows an applying iteration; timeouts without a pending batch lower the cap on $T$ at most $|\Lcal|-1$ times; after an incumbent exists at most $\mathit{improve\_rounds}$ iterations follow; and the inner loop over radius and tier is bounded by $\rho_{\max}+\ell_{\max}$.
+\end{proof}
+
+\begin{theorem}[Relative completeness]
+\label{thm:completeness}
+Under assumptions A1 and A4--A8 and conditions C1--C6 for every added form, RGX terminates with \textsc{accepted}, and the returned query is the $f$-maximal verified hypothesis among those proposed by exploitation during the run.
+\end{theorem}
+\begin{proof}[Proof sketch]
+No component of a solution $h^*$ is permanently removed: hard pruning uses only Proposition~\ref{prop:useless}, which removes only steps that cannot create a feasible hypothesis, and by A8 components of $h^*$ never time out. By Theorem~\ref{thm:termination} and A5, the search stops because $R=\emptyset$, because the improvement rounds are exhausted, or because no batch exists at $(\rho_{\max},\ell_{\max})$. In the last case with $\inc=\bot$: if a component of $h^*$ is missing, A7 places it in the frontier, where it is not pruned and has positive relevance, so a batch exists, a contradiction; if no component is missing, $h^*$ lies in the region, A4 returns a feasible solution and A1 makes its verification succeed, again a contradiction. Lemma~\ref{lem:noresidual} covers the case $R=\emptyset$, and Proposition~\ref{prop:anytime} gives maximality.
+\end{proof}
+
+\subsection{Speed of convergence}
+\label{subsection:3.8.3}
+
+The next result explains why guidance matters. Let $D_t$ be the number of components of a solution $h^*$ still missing at iteration $t$, and $m=D_0$. The generators are \emph{$\varepsilon$-directed} if, at every iteration with $D_t>0$ and no incumbent, the chosen batch contains at least one missing component with conditional probability at least $\varepsilon$.
+
+\begin{theorem}[Iterations independent of the size of the space]
+\label{thm:rate}
+Under A1, A4 and A8, let $\tau^*$ be the first iteration with an incumbent. With $\varepsilon$-directed generators,
+\[
+\mathbb{E}[\tau^*]\le\frac{m}{\varepsilon}+1,\qquad \Pr(\tau^*>n+1)\le\exp\!\Big(-\frac{(n\varepsilon-m)^2}{2n\varepsilon}\Big)\quad\text{for } n>m/\varepsilon.
+\]
+Neither bound depends on $|\Ucal|$.
+\end{theorem}
+\begin{proof}[Proof sketch]
+$D_t$ never increases and decreases with conditional probability at least $\varepsilon$ while positive, so each of the $m$ levels lasts at most $1/\varepsilon$ iterations in expectation; once $D=0$, the next exploitation yields an incumbent. The tail bound follows from a coupling with independent Bernoulli($\varepsilon$) trials and a Chernoff bound.
+\end{proof}
+
+\begin{corollary}[Blind generators]
+\label{cor:blind}
+A generator that picks $k$ of $N$ frontier candidates uniformly has $\varepsilon_j\approx kj/N$ when $j$ components are missing, hence $\mathbb{E}[\tau^*]\approx(N/k)H_m$, where $H_m$ is the $m$-th harmonic number: the number of iterations grows linearly with $N$.
+\end{corollary}
+
+Finally, if each family of generators is viewed as an arm with Bernoulli reward, UCB1 selects a suboptimal family $i$ at most $8\ln n/\Delta_i^2+1+\pi^2/3$ times in expectation~\cite{auer2002ucb}, so the number of iterations needed is $m/\mu^*+O(\sum_i\ln n/\Delta_i^2)$ without knowing in advance which family is well directed. The implementation uses a weighted, batched variant with a proxy reward, so this result is a principled design guide rather than a tight guarantee.
+
+\begin{corollary}[Role of the LLM]
+\label{cor:llm}
+Completeness (Theorem~\ref{thm:completeness}) requires the frontier, not the LLM; correctness with respect to the checker (Proposition~\ref{prop:llm}) does not depend on the LLM; and the LLM affects only $\varepsilon$, hence only speed (Theorem~\ref{thm:rate}). The LLM decides how fast the search proceeds, not where it can arrive or whether its result is correct.
+\end{corollary}
+
+This corollary is directly testable: the cases accepted with the LLM should be a subset of those accepted with the frontier alone under a large budget, and the false accepts should not change with the LLM. Its premises are A7 (every missing component lies in the frontier) and A8 (no component times out), and the evaluation runs under a wall-clock limit. Section~\ref{section:4.7} confronts the prediction with the data: the false accepts do not change, but the prediction about coverage is violated twice: some CVEs solved with the LLM are not solved by the frontier alone even with twice the budget, because the LLM supplied a component outside the frontier (A7 fails), and some CVEs solved without the LLM are lost with it, because the LLM run reached the wall-clock limit (A8 fails).
+
+\subsection{What is not guaranteed}
+\label{subsection:3.8.4}
+
+The guarantees above have the following limits.
+\begin{itemize}
+  \item \textbf{Target language.} The method does not go beyond its target language: fixes that require implicit flows yield a refusal with an exhaustion certificate, not a guess.
+  \item \textbf{Approximate monotonicity.} Assumption A1 is only approximate for the CodeQL solver. The theorems hold on the tensor, real verification decides acceptance, and the residual $R_V$ records disagreements.
+  \item \textbf{Frontier coverage.} Assumption A7 concerns the frontier enumerator, whose radius is one call-graph step; components further away rely on rules or the LLM.
+  \item \textbf{Optimality across tiers.} Optimality holds within a tier, not across tiers.
+  \item \textbf{Semantic sufficiency.} A barrier is a behavioural description of a check; the method does not prove that the check blocks every payload.
+  \item \textbf{Agreement with the ground truth.} All guarantees are stated with respect to the checker (H1--H5, S1). A query that satisfies them may still report a method that a benchmark does not list as vulnerable, or miss the one it lists.
+\end{itemize}
+
+\section{Illustrative examples}
+\label{section:3.9}
+
+\subsection{A fix that strengthens an existing check}
+\label{subsection:3.9.1}
+
+CVE-2022-25173 concerns the Pipeline: Groovy plugin of Jenkins. The fix changes a single method, \texttt{CpsScmFlowDefinition.create}, which therefore forms the changed region $\dV$. The two versions contain the following checks on the value \texttt{scriptFile}:
+
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, caption={Checks on \texttt{scriptFile} (here \texttt{f}) before and after the fix of CVE-2022-25173, simplified.}, label={lst:cve25173}]
+// vulnerable: ops = {absolutize, getRemote, replace, startsWith}
+if (!f.absolutize().getRemote().replace('\\', '/').startsWith(dir))
+// fixed: ops = {getRemote, File, getCanonicalFile, toPath, startsWith}
+if (!new File(f.getRemote()).getCanonicalFile().toPath().startsWith(dir))
+\end{lstlisting}
+
+The search proceeds as follows.
+\begin{enumerate}
+  \item Without a barrier, the pair (remote source, \texttt{kind(path-injection)}) has touching flows on both versions, so the case is (G) or (U) in Proposition~\ref{prop:mechanism}.
+  \item The full new check satisfies H3, H4 and H5.
+  \item The minimal hitting sets of $\{O_{full}\setminus items(old)\}$ are singletons of operations added by the fix, such as $\{\texttt{getCanonicalFile}\}$ or $\{\texttt{toPath}\}$ (Figure~\ref{fig:lattice}(b)).
+  \item A barrier such as $\texttt{check(cond},\{\texttt{toPath}\},\emptyset,\texttt{true)}$ is minimal: it expresses exactly what the fix added, and it mentions no name of the project.
+\end{enumerate}
+
+\subsection{A fix that removes the flow}
+\label{subsection:3.9.2}
+
+CVE-2021-41269 concerns the cron-utils library. The fix replaces the argument \texttt{e.getMessage()} of the method \texttt{buildConstraintViolationWithTemplate} by a constant message.
+\begin{itemize}
+  \item With the sink kind for bean-validation templates, the tensor shows $\Touch(A^-)\neq\emptyset$ and $\Touch(A^+)=\emptyset$: this is case (R) of Proposition~\ref{prop:mechanism}.
+  \item No barrier is needed, and no classifier of fix types is involved: the mechanism is read from the evidence.
+\end{itemize}
+
+\section{Combination with a certificate-guided agent}
+\label{section:3.10}
+
+RGX is designed to refuse rather than guess. A refusal is the right answer when the fix lies outside the hypothesis language $\mathcal{L}_{\ell_{\max}}$, for example when it adds an authorization check, changes control flow without a data flow, or rewrites a structural pattern (Section~\ref{subsection:3.8.4}). For a user who needs a detector for every CVE, however, a refusal leaves the case unsolved. This section describes \textbf{QLScout+Agent}, a two-stage combination that keeps every answer of QLScout and hands only its refusals to a free-form LLM agent. The refusal certificate (Definition~\ref{def:certificate}) is the interface between the two stages.
+
+\subsection{Design}
+\label{subsection:3.10.1}
+
+The combination runs QLScout first and decides from its outcome:
+\begin{itemize}
+  \item \textbf{accepted}: the query of QLScout is returned unchanged. No further cost is spent, and the guarantees of Section~\ref{section:3.8} hold for this answer.
+  \item \textbf{flagged}: the case is not analyzable (for example, a fix without a source change); the flag is returned.
+  \item \textbf{refused}: a second stage starts. An LLM agent writes a CodeQL query directly, with tools to read the diff and the code, to compile a query, and to run it on both versions. Every submission of the agent is validated by the same acceptance checker as RGX: H2--H5 and S1 of Table~\ref{tab:constraints}, evaluated on real analyzer runs. The agent's answer is accepted only if its last submission passes the checker; otherwise the case is refused.
+\end{itemize}
+
+The second stage receives a CodeQL budget of $\max(12,\; B - b_1)$ runs, where $B$ is the budget of QLScout and $b_1$ the runs QLScout already spent, so that a refused case still has enough runs for the agent to compile, test and repair its queries. The agent works under the same anti-overfitting instructions as the LLM baselines of Chapter~\ref{chapter:Experiment}: its query must describe the vulnerability with taint tracking, without hard-coded file paths, line numbers or project-internal class and method names.
+
+\subsection{The refusal certificate as input}
+\label{subsection:3.10.2}
+
+A refusal of RGX is not an empty answer: it records what was searched and why no hypothesis was accepted. The second stage receives this record as structured text:
+\begin{itemize}
+  \item the reason of the refusal (exhausted tiers, budget, time limit);
+  \item the bug classes, propagation levels and touch relations that were searched;
+  \item the open residuals: changed code that no flow reaches ($R_2$), and flows that survive every barrier that was tried on $P^+$ ($R_3$), with their locations;
+  \item the candidate hypotheses that were verified and rejected, and the evidence of the best source--sink pairs.
+\end{itemize}
+The agent is told to use the certificate to avoid what was already excluded, and to look for what the taint language could not express: implicit flows, logic or authorization checks and structural patterns. A variant without the certificate, \textbf{QLScout+Agent-NoCert}, runs the same agent on the refused cases with no information from the first stage; it isolates the contribution of the certificate.
+
+\subsection{Properties}
+\label{subsection:3.10.3}
+
+\begin{proposition}[Properties of the combination]
+\label{prop:combination}
+(a) \emph{Monotone coverage}: every CVE solved by QLScout is solved by QLScout+Agent, with the same query. (b) \emph{Preserved guarantees}: the answers of the first stage keep the guarantees of Propositions~\ref{prop:llm} and~\ref{prop:rename}. (c) \emph{Checked answers}: every answer of the second stage satisfies H2--H5 and S1 on real analyzer runs. (d) \emph{Cost}: the second stage costs nothing on accepted and flagged cases, and at most $\max(12, B-b_1)$ CodeQL runs on a refused case.
+\end{proposition}
+\begin{proof}[Proof sketch]
+(a) and (d) follow from the decision rule, which returns the first-stage answer unchanged whenever it exists. (b) holds because the first-stage answer is not modified. (c) holds because the agent's final submission is accepted only after the checker has validated it on both versions.
+\end{proof}
+
+What the combination does \emph{not} guarantee is equally important. A second-stage query is not built from the hypothesis language: it may name project-internal APIs (no H6), its silence on $P^+$ is not explained by a barrier verified by H4 and H5 in the sense of RGX, and its correctness depends on the LLM. QLScout+Agent therefore labels every answer with its \emph{provenance}: a query from the search, with the guarantees of this chapter, or a query from the agent, checked by the acceptance constraints only. A user can thus decide how much to trust each detector.
+
+\section*{Chapter summary}
+
+In summary, this chapter formalized patch-based query synthesis as the maximization of a lexicographic objective over a growing lattice of taint specifications, under acceptance constraints that need no ground truth and that reject coincidental and over-broad explanations. The evidence tensor makes the exploitation of a region exact and cheap, minimal hitting sets yield minimal discriminating barriers, and residuals with their frontier guide the expansion of the language by tiers. The RGX algorithm combines these elements with provable pruning and a cost-aware bandit score, and it guarantees termination, anytime improvement, correctness with respect to the checker whatever the LLM outputs, renaming invariance and relative completeness, with an iteration bound that does not depend on the size of the space. Finally, QLScout+Agent hands the refusals of RGX, together with their certificates, to a checked LLM agent, which raises coverage without changing any answer of the search. Chapter~\ref{chapter:Experiment} describes the implementation of QLScout and evaluates these claims empirically.
+
+\end{document}

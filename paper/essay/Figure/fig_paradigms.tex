@@ -1,0 +1,28 @@
+% Chapter 1: two paradigms for query synthesis (natural width ~14.8 cm).
+\begin{tikzpicture}[
+  st/.style={box=#1, text width=2.4cm, minimum height=1.45cm, font=\scriptsize},
+]
+\def\dx{3.72}
+% ------------------------------ (a) prior work
+\node[ttl=qsRed, anchor=west] at (-0.1,1.35) {(a) Prior work: the LLM writes the query};
+\node[st=qsGray]   (a1) at (1.4,0)        {\textbf{CVE data}\\advisory, diff};
+\node[st=qsRed]    (a2) at (1.4+\dx,0)    {\textbf{LLM agent}\\writes the full\\QL query text};
+\node[st=qsGray]   (a3) at (1.4+2*\dx,0)  {\textbf{compile, run}\\on $\Pm$ and $\Pp$};
+\node[st=qsGray]   (a4) at (1.4+3*\dx,0)  {\textbf{accept}\\if the run passes};
+\draw[flow] (a1) -- (a2); \draw[flow] (a2) -- (a3); \draw[flow] (a3) -- (a4);
+\draw[flow=qsRed, rounded corners=6pt] (a3.south) -- ++(0,-0.4) -| node[lab, pos=0.25, below]{errors and results} (a2.south);
+\node[anchor=north, font=\scriptsize\itshape, text=qsRed, text width=14.4cm, align=center] at (6.98,-1.45)
+  {correctness rests on generated text $\cdot$ no stated guarantee $\cdot$ one candidate per run $\cdot$ silent failure};
+
+% ------------------------------ (b) this essay
+\def\yb{-3.9}
+\node[ttl=qsTeal, anchor=west] at (-0.1,\yb+1.35) {(b) This essay: the LLM proposes, the search and the checker decide};
+\node[st=qsGray]   (b1) at (1.4,\yb)        {\textbf{CVE data}\\facts of $\Dm$, $\Dp$};
+\node[st=qsPurple] (b2) at (1.4+\dx,\yb)    {\textbf{generators}\\frontier, rules, LLM:\\grounded atoms};
+\node[st=qsBlue]   (b3) at (1.4+2*\dx,\yb)  {\textbf{structured search}\\evidence tensor,\\provable pruning};
+\node[st=qsTeal]   (b4) at (1.4+3*\dx,\yb)  {\textbf{real verification}\\H1--H5, S1 $\rightarrow$\\query or certificate};
+\draw[flow] (b1) -- (b2); \draw[flow] (b2) -- (b3); \draw[flow] (b3) -- (b4);
+\draw[flow=qsOrange, rounded corners=6pt] (b3.south) -- ++(0,-0.4) -| node[lab, pos=0.25, below]{located residuals} (b2.south);
+\node[anchor=north, font=\scriptsize\itshape, text=qsTeal, text width=14.4cm, align=center] at (6.98,\yb-1.45)
+  {LLM errors affect speed only $\cdot$ formal guarantees $\cdot$ many hypotheses per run $\cdot$ refusal with a certificate};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Chapter 2: CodeQL workflow (natural width ~14.8 cm).
+\begin{tikzpicture}[
+  st/.style={box=#1, text width=2.15cm, minimum height=1.5cm, font=\scriptsize},
+]
+\def\dx{3.0}
+\node[st=qsGray]   (sc) at (1.25,0)        {\textbf{source code}\\one version};
+\node[st=qsGray]   (ex) at (1.25+\dx,0)    {\textbf{extractor}\\build / parse};
+\node[st=qsBlue]   (db) at (1.25+2*\dx,0)  {\textbf{database}\\relational facts};
+\node[st=qsPurple] (ev) at (1.25+3*\dx,0)  {\textbf{evaluation}\\QL engine};
+\node[st=qsRed]    (al) at (1.25+4*\dx,0)  {\textbf{alerts}\\paths found};
+\draw[flow] (sc) -- (ex); \draw[flow] (ex) -- (db); \draw[flow] (db) -- (ev); \draw[flow] (ev) -- (al);
+% query and models
+\node[box=qsPurple, text width=4.1cm, align=left, font=\scriptsize, anchor=south] (q) at (1.25+3*\dx+0.6,1.35) {%
+  {\bfseries\color{qsPurple}taint query (configuration)}\\
+  \texttt{isSource}, \texttt{isSink},\\
+  \texttt{isBarrier},\\ \texttt{isAdditionalFlowStep}};
+\node[box=qsOrange, text width=3.3cm, align=left, font=\scriptsize, anchor=south] (m) at (1.25+1.15*\dx,1.6) {%
+  {\bfseries\color{qsOrange}library models (MaD)}\\
+  sink kinds, threat models,\\ summaries of library APIs};
+\draw[flow=qsPurple] ([xshift=4mm]q.south -| ev.north) -- ([xshift=4mm]ev.north);
+\draw[flow=qsOrange, rounded corners=5pt] (m.south) -- (m.south |- 0,1.05) -| ([xshift=-6mm]ev.north);
+% annotations
+\node[lab, anchor=north, text width=2.6cm] at (db.south) {built once\\per version};
+\node[lab, anchor=north, text width=2.6cm] at (ev.south) {run many times:\\the dominant cost};
+\end{tikzpicture}

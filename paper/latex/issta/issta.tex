@@ -1,0 +1,32 @@
+% ISSTA 2027 research paper (PACMSE). Format of the call: acmsmall, review, screen, anonymous;
+% 18 pages including appendix, excluding the Data Availability section and references.
+% Build (from this folder): latexmk -pdf issta.tex
+\documentclass[acmsmall,screen,review,anonymous]{acmart}
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\acmJournal{PACMSE}
+\acmVolume{4}
+\acmNumber{ISSTA}
+\acmYear{2027}
+\makeatletter\def\input@path{{../}{./}}\makeatother
+\input{preamble}
+% single column: let floats share pages with text
+\renewcommand{\topfraction}{0.85}\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
+
+\begin{document}
+\title{QLScout: Verified, Explainable Synthesis of CodeQL Taint Queries from Security Fixes}
+\author{Anonymous Author(s)}
+\input{abstract}
+\keywords{static analysis, CodeQL, query synthesis, taint analysis, security fixes, large language models}
+\maketitle
+
+\input{issta/body}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{../refs}
+
+\appendix
+\input{issta/appendix}
+\end{document}

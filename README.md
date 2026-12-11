@@ -12,9 +12,10 @@ agent checked by the same constraints.
 |---|---|
 | [`code/`](code/) | Source code, benchmarks, released results, tests, Dockerfile and reproduction instructions ([code/README.md](code/README.md)) |
 | [`code/repro/`](code/repro/) | Small reproduction package: five CVEs with their CodeQL databases |
-| [`paper/`](paper/) | Submission (`QLScout-submission.pdf`, anonymous), long version with proofs (`QLScout-arxiv.pdf`), LaTeX sources (`latex/`), course essay (`QLScout-M4.pdf`) |
-| [`slides/`](slides/) | Defense slides (`QLScout_defense_final`) |
+| [`paper/`](paper/) | Paper ([paper/README.md](paper/README.md)): submission (`QLScout-submission.pdf`, anonymous), long version with proofs (`QLScout-arxiv.pdf`), ISSTA 2027 version (`QLScout-ISSTA2027.pdf`), LaTeX sources (`latex/`), course essay (`QLScout-M4.pdf`) |
+| [`slides/`](slides/) | Defense slides (`QLScout_defense_final`) and their generator (`source/`) |
 | [`reference/`](reference/) | Directly compared works |
+| [`REVIEW_RESPONSE.md`](REVIEW_RESPONSE.md) | How each item of the lecturer's review was addressed (in Vietnamese) |
 | [`ARTIFACT.md`](ARTIFACT.md) | How to check the results: statistics from the logs, QLScout on five CVEs, full re-run |
 
 License: MIT. Citation: [CITATION.cff](CITATION.cff).

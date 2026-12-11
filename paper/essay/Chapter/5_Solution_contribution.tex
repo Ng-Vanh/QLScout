@@ -1,0 +1,91 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+This chapter presents the four contributions of the essay (Section~\ref{subsection:1.3.4}). For each, it states the problem, the solution adopted in QLScout and the result, with the strength of the evidence. Technical details and the full numbers are in Chapters~\ref{chapter:Methodology} and~\ref{chapter:Experiment}; Table~\ref{tab:contrib-summary} at the end of the chapter summarizes them.
+
+\section{C1: Causal acceptance constraints without ground truth}
+\label{section:5.1}
+
+\subsection{Problem}
+
+Prior work accepts a synthesized query when it reports on the vulnerable version and is silent on the fixed version~\cite{wang2025qlcoder}. This criterion is too weak, in two ways:
+\begin{itemize}
+  \item a query can satisfy it by coincidence, because a refactoring broke the flow rather than because the fix blocked it;
+  \item a query can satisfy it by memorizing the project, for example by naming its internal methods.
+\end{itemize}
+A stricter criterion must still be computable without ground truth, because at synthesis time nobody knows which methods are vulnerable.
+
+\subsection{Solution}
+
+QLScout replaces the two-version criterion by the constraints of Table~\ref{tab:constraints}, all computed on the two databases only. H2 and H3 keep the two-version requirement, restricted to flows that touch the patched code. H4 is an interventional test: if the barrier is removed, the flow on the fixed version must come back. H5 requires the barrier to discriminate the weak check that the fix replaced. S1 bounds the number of alerts, and H6 labels the queries that use no project-internal name. Each constraint is monotone in one direction of the specification lattice (Proposition~\ref{prop:closure}), so they can be used inside a search and not only as a final filter.
+
+\subsection{Result}
+
+Given to an LLM agent that does not use the search, the constraints reduce its false accepts from 12 to 3 on Java, a significant reduction, without lowering its success (Section~\ref{subsection:4.4.1}). The H6 label predicts which queries survive a renaming of the project's identifiers (93\% against 27\%, significant). The individual effect of H4, H5 and S1 on the T1 score could not be shown on the ablation sample of 49 CVEs; their role is to make an accepted barrier a causal explanation, which T1 does not measure.
+
+\section{C2: RGX, a residual-guided search with guarantees}
+\label{section:5.2}
+
+\subsection{Problem}
+
+Each candidate of an agent-based system costs at least one compilation and one execution per program version, and the LLM writes the query, so the correctness of the result depends on the LLM. A fixed specification space cannot express many real fixes, and an open space cannot be enumerated.
+
+\subsection{Solution}
+
+One CodeQL run per database computes an evidence tensor, from which the constraints of every combination of the current atoms are read (Section~\ref{section:3.3}); minimal hitting sets of the operations added by the fix give the minimal discriminating barriers (Section~\ref{section:3.4}). The hypothesis language grows by tiers from located residuals, with candidates from the frontier of the residuals, from rules and optionally from an LLM, and only provably useless candidates are removed (Sections~\ref{section:3.5}--\ref{section:3.6}). The LLM never writes the accepted query: every accepted query has passed a real analyzer run on both versions. RGX terminates, improves monotonically, is correct with respect to its checker for any LLM output, gives renaming-invariant queries when H6 holds, and needs a number of iterations that does not depend on the size of the space (Section~\ref{section:3.8}). When no query is found, it returns a refusal certificate.
+
+\subsection{Result}
+
+On Java, 86--94\% of the queries QLScout accepts are correct, against 6--71\% for the methods without a checker; alone, however, it solves significantly fewer CVEs than QLCoder's published results, mostly because of time limits (Sections~\ref{section:4.3} and~\ref{section:4.9}). A solved case needs a median of 11 CodeQL runs, no token without the LLM and about a fifth of the tokens of a query-writing agent with it (Section~\ref{section:4.5}). Removing the expansion loop or the frontier generator loses 85--87\% of the solved cases (Section~\ref{section:4.6}). The LLM does not change the false accepts; its net gain of seven CVEs is not significant, and the prediction that it affects only speed fails in eight cases whose causes, frontier reach and time limit, are identified (Section~\ref{section:4.7}). The search carries over to Python with a new adapter only (Section~\ref{section:4.8}).
+
+\section{C3: A two-stage combination with provenance}
+\label{section:5.3}
+
+\subsection{Problem}
+
+A method that refuses rather than guesses is reliable but leaves many CVEs unsolved. Free-form LLM agents solve more cases but return wrong queries as if they were correct, and their answers carry no guarantee.
+
+\subsection{Solution}
+
+QLScout+Agent runs QLScout first and keeps its answer whenever it accepts or flags a case. Only a refused case goes to an LLM agent that receives the refusal certificate and whose submissions must pass the same constraints H2--H5 and S1 (Section~\ref{section:3.10}). Every answer is labelled with its provenance, so that the user knows which queries carry the guarantees of the search.
+
+\subsection{Result}
+
+On the 159 Java CVEs with published QLCoder results, QLScout+Agent solves 110 (69.2\%) against 81 (50.9\%) in QLCoder's published results, $+18.3$ percentage points; 45 of its Successes (41\%) come from the search and 65 from the agent stage (Section~\ref{subsection:4.3.4}). Against an agent of the same model with the same checker it solves the same number of CVEs, so its gain over the published numbers comes mainly from the model, the CodeQL version and the checker. Its value lies in the guarantees, H6 labels and provenance of the search answers, at a lower cost on the cases the search solves. The certificate did not change the number of cases the agent solves.
+
+\section{C4: An empirical study and open resources}
+\label{section:5.4}
+
+\subsection{Problem}
+
+Query synthesis methods are usually built for one language, and their evaluation is hard to reproduce: it depends on a specific model, on manual steps and on databases that are expensive to build, and it rarely reports statistical tests.
+
+\subsection{Solution}
+
+QLScout separates a language-independent core from small language adapters (Section~\ref{section:4.1}). The evaluation builds the CodeQL databases of each case once and shares them, with the extracted facts, between all methods; it retries only infrastructure failures, scores every run with QLCoder's own location queries, and computes every number and every statistical test by script from the stored evidence. A Python benchmark of 50 CVEs was selected with a fixed seed before any run.
+
+\subsection{Result}
+
+The evaluation covers 251 test CVEs, thirteen methods and variants, three groups of ablations and three generalization checks, in about 8{,}200 machine-hours, with paired tests and confidence intervals for every main comparison and an explicit discussion of the threats to validity (Section~\ref{section:4.10}). Its main limitation is the Python ground truth, which is derived from the fix by a published rule and is therefore not independent of the acceptance constraints.
+
+\section*{Summary}
+
+\begin{table}[H]
+\centering
+\caption{Contributions, main results and strength of the evidence.}
+\label{tab:contrib-summary}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+\textbf{Contribution} & \textbf{Main result} & \textbf{Evidence} \\
+\midrule
+C1 constraints & false accepts of an LLM agent 12 $\to$ 3; H6 predicts renaming invariance (93\% vs.\ 27\%) & significant on Java; H4, H5, S1 alone inconclusive \\
+C2 RGX & precision 86--94\% (Java); median 11 runs, 0 or 140k tokens; expansion and frontier essential & significant; coverage alone below published QLCoder \\
+C3 combination & 69.2\% vs.\ 50.9\% published QLCoder; 41\% of Successes from the search & significant vs.\ published only; equal to checked agent \\
+C4 study & 251 CVEs, 13 methods, tests and CIs, all evidence and scripts & Python ground truth not independent \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

@@ -1,0 +1,674 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+This chapter describes how QLScout is implemented and evaluates it against the research questions of Section~\ref{subsection:1.2.4}. It is organized as follows:
+\begin{itemize}
+  \item Section~\ref{section:4.1} summarizes the implementation;
+  \item Section~\ref{section:4.2} describes the experimental setup: datasets, compared methods, metrics, environment and protocol;
+  \item Sections~\ref{section:4.3}--\ref{section:4.8} answer RQ1 to RQ6;
+  \item Section~\ref{section:4.9} analyzes the refusals;
+  \item Section~\ref{section:4.10} discusses the threats to validity and summarizes which hypotheses of Table~\ref{tab:hypotheses} the data support.
+\end{itemize}
+All numbers in this chapter are computed by scripts (\texttt{experiments/report.py}, \texttt{report\_extras.py} and, for the statistical tests, \texttt{stats\_report.py} in the QLScout repository) from the run directories, from the per-run log of the evaluation and from the per-CVE results published by QLCoder~\cite{wang2025qlcoder}; no number is entered by hand.
+
+\section{Implementation}
+\label{section:4.1}
+
+QLScout is written in Python and drives the CodeQL command-line tools. Its packages follow the framework of Figure~\ref{fig:framework}:
+\begin{itemize}
+  \item \textbf{core}: hypothesis language, acceptance constraints, evidence tensor, exploitation, expansion, scheduling and the \gls{RGX} loop (Chapter~\ref{chapter:Methodology}); this part does not depend on the programming language;
+  \item \textbf{language adapters} for Java and Python: the QL vocabulary of atoms, the fact queries, the test-file filter and the rendering of a hypothesis into a CodeQL query;
+  \item \textbf{agents}: the three LLM roles (analyst, modeler, proposer) with structured, validated outputs; the search runs unchanged when they are disabled;
+  \item \textbf{combination}: the two-stage QLScout+Agent of Section~\ref{section:3.10}, which reuses the run of QLScout and passes its refusal certificate to a checked LLM agent;
+  \item \textbf{experiments}: datasets, baselines, scoring, metrics, the generalization checks and the distributed runner used in this chapter.
+\end{itemize}
+
+\section{Experimental setup}
+\label{section:4.2}
+
+\subsection{Datasets}
+\label{subsection:4.2.1}
+
+Table~\ref{tab:datasets} lists the datasets. The Java test set is CWE-Bench-Java~\cite{li2025iris}, the benchmark used by IRIS and QLCoder. Each case gives a repository, the vulnerable commit, the fix commits, a CWE and an advisory. The vulnerable version $P^-$ is the benchmark's vulnerable commit and the fixed version $P^+$ is the last fix commit, as in QLCoder.
+
+\textbf{Origin of the 201 Java cases.} The case list is the CWE-Bench-Java metadata distributed with the QLCoder repository (\texttt{data/project\_info.csv}, commit \texttt{b879ac2}), which has 216 cases. The 14 development cases and one smoke-test case are removed, which leaves the 201 cases of D-test-J. QLCoder's paper reports results on 176 of the 216 cases; the 161 test cases among them form D-QLC. All comparisons with QLCoder are restricted to D-QLC.
+
+\begin{table}[H]
+\centering
+\caption{Datasets. ``DB'' is the number of cases for which both CodeQL databases could be built.}
+\label{tab:datasets}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xrr@{}}
+\toprule
+\textbf{Dataset} & \textbf{Content and use} & \textbf{Cases} & \textbf{DB} \\
+\midrule
+D-dev-J & Java development cases; the only cases used to design and tune the method & 14 & 14 \\
+D-dev-P & Python development cases & 6 & 6 \\
+D-test-J & CWE-Bench-Java test cases; main test set & 201 & 192 \\
+D-QLC & the subset of D-test-J with published QLCoder results & 161 & 160 \\
+D-test-J60 & 60 cases of D-test-J stratified by CWE (fixed seed); used for the costly baselines, the ablations and the generalization checks & 60 & 57 \\
+D-test-P & Python CVEs selected from OSV/GHSA with a fixed seed before any run & 50 & 50 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nine Java cases have no databases: seven have no vulnerable commit in the benchmark, and two could not be built.
+
+\textbf{D-test-P.} No Python benchmark with method-level ground truth exists for this task, so a new one was built. It starts from the OSV PyPI advisories that have a CVE alias, a taint CWE and a GitHub fix commit, which gives 1{,}422 candidates. Development and Java CVEs are removed, and at most two advisories are kept per repository. The candidates are then shuffled with a fixed seed and accepted in order when the fix changes one to fifteen files, at least one of them non-test Python code. The resulting 50 cases come from 44 repositories.
+
+The ground truth of D-test-P follows the convention of the Java ground truth (QLCoder's \texttt{fix\_info}): it lists \emph{every non-test function that the fix changes}. It is built by a deterministic rule rather than by an annotator's judgement: each changed line of the fix diff (blank and comment-only lines ignored) is mapped to its enclosing class and function with the code-structure tables of the two databases, which are the tables the scorer itself uses; test code (test directories and modules) is excluded. A fix that changes no function at all gives a file-level entry; this happens for two cases, whose changes are module-level tables (a serializer registry and a list of unsafe pickle globals). The resulting 227 entries cover all 50 cases and agree with the candidate list extracted before the runs on 225 entries; the differences are four test functions removed and the two file-level entries added. Every entry is marked as reviewed by this rule, and the rule, not a manual choice, is published with the benchmark. Since Success requires a hit in a ground-truth \emph{function} (as in QLCoder's scoring), the two module-level cases cannot be solved by any method.
+
+\textbf{Limitation of this ground truth.} The rule makes the Python ground truth almost identical to the changed region $\dV$ that the acceptance constraints use: H2 requires a flow through a callable changed by the fix on $P^-$, H3 forbids it on $P^+$, and Success requires an alert in a changed non-test function on $P^-$ and none on $P^+$. A query accepted by the QLScout checker is therefore a Success on Python almost by construction. The Python precision of QLScout and of the checked agent is reported for completeness, but it is \emph{not} independent evidence of their reliability (Section~\ref{section:4.10}). The Java ground truth, curated by the benchmark authors, does not have this problem to the same degree, although it also lists the changed functions and is biased in the same direction.
+
+\textbf{No tuning on test data.} All design decisions and parameters were fixed on D-dev before the test runs. Nothing in the method refers to a specific CVE, and the ground truth is read only by the scoring step, never by the search or by the agents.
+
+\subsection{Compared methods}
+\label{subsection:4.2.2}
+
+Table~\ref{tab:baselines} lists the compared methods. They cover the three families of Chapter~\ref{chapter:Related_works}: standard analysis (CodeQL-SE), patch signatures (PatchSig), and LLM-written queries (LLM-OneShot, LLM-Agent, QLCoder). Internal controls isolate parts of QLScout, and two combinations evaluate the method of Section~\ref{section:3.10}.
+
+\begin{table}[H]
+\centering
+\caption{Compared methods. All LLM-based methods use the same model (DeepSeek-V4-Flash) unless stated otherwise.}
+\label{tab:baselines}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Method} & \textbf{Description} \\
+\midrule
+\textbf{QLScout} & proposed method: full search with the LLM agents; budget of 40 CodeQL runs \\
+\textbf{QLScout-NoLLM} & proposed method without any LLM; same search and budget \\
+\textbf{QLScout+Agent} & proposed combination (Section~\ref{section:3.10}): QLScout, then a checked LLM agent on its refusals, given the refusal certificate \\
+QLScout+Agent-NoCert & the same combination without the certificate \\
+\midrule
+QLCoder~\cite{wang2025qlcoder} & LLM agent (Claude) with a CodeQL language server and an oracle in the loop; per-CVE results \emph{published} by the authors (CodeQL 2.22.2, 2025), not re-run in this essay \\
+CodeQL-SE & standard CodeQL \texttt{security-extended} suite on both versions, alerts of the rules tagged with the case CWE \\
+PatchSig & patch signature: callables named as the changed ones that contain the calls the fix removed and lack the calls it introduced, in the spirit of MVP~\cite{xiao2020mvp} and Patch2QL~\cite{wang2024patch2ql}; no LLM \\
+LLM-OneShot & one LLM call writes the query from the CVE and the diff, without tools \\
+LLM-Agent & LLM agent that reads the diff and the code, compiles and runs queries on both versions \\
+LLM-Agent+Check & LLM-Agent, but every submission is validated by the acceptance constraints of QLScout (H2--H5, S1); this is also the second stage of QLScout+Agent-NoCert \\
+\midrule
+QLScout-Min & QLScout with one tier, one proposal per step, no frontier, no proven pruning and no descent \\
+QLScout-OneShot & one LLM specification followed by exact exploitation, without the expansion loop \\
+QLScout-Random & QLScout-NoLLM with uniform random selection of candidates instead of the guided scheduler (3 seeds) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All LLM agents have the same limits: at most 30 agent steps, 40 CodeQL runs, 110 minutes per case, tool results cut at 4{,}000 characters, and the same anti-overfitting instructions (no file paths, line numbers or project-internal names).
+
+\subsection{Metrics}
+\label{subsection:4.2.3}
+
+\textbf{T1: QLCoder-compatible success.} A case is a \emph{Success} when the produced query reports a path in a ground-truth vulnerable method on $P^-$ and none on $P^+$. Scoring reuses QLCoder's location queries, path variants and test-file filter unchanged. On three calibration CVEs it reproduces QLCoder's published labels exactly, and on the CodeQL baseline it agrees with QLCoder's published recall on 82 of 90 cases.
+
+\textbf{Outcomes.} Each run ends in one of four outcomes: \emph{accepted} (a query is returned), \emph{refused} (no query, with a structured reason), \emph{flagged} (the case cannot be analyzed, for example a fix without source changes) or \emph{invalid} (the returned query does not compile). From these we report:
+\begin{itemize}
+  \item \textbf{Success rate}: Success / cases with a final outcome;
+  \item \textbf{Precision of acceptance}: Success / accepted, that is, how often a returned query is correct;
+  \item \textbf{False accepts}: accepted queries that are not a Success. A false accept is the most harmful outcome for a user, who receives a wrong query presented as correct.
+\end{itemize}
+
+\textbf{Statistical analysis.} Rates are reported with Wilson 95\% intervals. Two methods are compared on the same CVEs with the exact McNemar test on their discordant pairs, for Success and for false accepts, and the Holm correction is applied inside each family of comparisons (methods against QLCoder and the agents; ablations; budget and LLM roles). The Python per-CVE scores are not stored in the run log, so Python comparisons use Fisher's exact test on the counts. Reported $p$-values are two-sided; ``$p_H$'' denotes a Holm-adjusted value.
+
+\textbf{Quality, generalization and cost.} We count queries that compare a file path or a line number with a literal (location anchoring) and queries that name a package of the analyzed project (internal names). Generalization is measured by three checks: renaming of the project's identifiers (X2a), later releases and reverted fixes (X2b), and other projects with the same CWE (X2c). We also report CodeQL runs, wall-clock time and LLM tokens.
+
+\subsection{Environment and protocol}
+\label{subsection:4.2.4}
+
+All runs use CodeQL 2.27.4 and DeepSeek-V4-Flash (DeepSeek-V4-Pro for the model-sensitivity study). They ran on Kaggle machines with 4 CPU cores and 30\,GB of memory, with two cases in parallel per machine, two CodeQL threads per case and a 12-hour session limit. The evaluation used 11 accounts and about 1{,}010 sessions, which executed 7{,}362 case runs in about 8{,}200 machine-hours.
+
+The limits are the same for every case:
+\begin{itemize}
+  \item fact extraction runs once per case and may take up to 4 hours (30 minutes for the second-tier tables), so that no case loses its facts to a time limit;
+  \item the search has a wall-clock limit of 115 minutes, enforced as an absolute deadline on every CodeQL query, and every query a limit of 20 minutes;
+  \item the baselines have a limit of 110 minutes per case, and every run is stopped by the runner at 140 minutes.
+\end{itemize}
+
+The two databases of each case are built once and shared by all methods and configurations, and facts are extracted once and shared between configurations. A run that fails for an infrastructure reason (lost session, out-of-memory, a locked database) is retried; a method's own outcomes (accepted, refused, flagged, invalid) are final.
+
+\textbf{Coverage.} The main configurations have a final outcome on (almost) every case of D-QLC, and the costly baselines on the 49 cases of D-test-J60 that have both databases and a published QLCoder result. Every comparison is made on \emph{matched} CVEs: the caption of each table gives the number of CVEs behind it, and QLCoder is always scored on exactly the same CVEs.
+
+\textbf{Comparison with QLCoder.} QLCoder was not re-run. Its numbers are the per-CVE results published by its authors, obtained with Claude, CodeQL 2.22.2 and an oracle in the loop in 2025, whereas every method of this essay uses DeepSeek-V4-Flash and CodeQL 2.27.4 in 2026. A difference with QLCoder therefore mixes the effect of the method with the effects of the model, of the CodeQL version and of the checker; it is reported as a comparison \emph{with published results}. The comparison that isolates the method is the one with LLM-Agent and LLM-Agent+Check, which use the same model, the same CodeQL version and the same limits.
+
+\section{RQ1: Effectiveness}
+\label{section:4.3}
+
+\subsection{Overall results}
+\label{subsection:4.3.1}
+
+Table~\ref{tab:rq1} reports each method on the D-test-J cases where it has a final outcome, next to QLCoder on the same cases.
+
+\begin{table}[H]
+\centering
+\caption{Effectiveness on D-test-J (T1). Each method is evaluated on the D-QLC CVEs where it has a final outcome (159--160 for the main configurations, 153--160 for the cheap baselines, 129 for LLM-OneShot, 49 for the agents), and QLCoder's \emph{published} success is computed on exactly the same CVEs. Accept: share of cases with a returned query; Prec.: precision of acceptance; FA: false accepts as a share of the cases. Brackets: Wilson 95\% intervals.}
+\label{tab:rq1}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{CVEs} & \textbf{Accept} & \textbf{Success} & \textbf{Prec.} & \textbf{FA} & \textbf{QLCoder (publ.)} \\
+\midrule
+\textbf{QLScout+Agent} & 159 & 79.9\% & \textbf{69.2} {\scriptsize[62, 76]} & 86.6 {\scriptsize[80, 91]} & 10.7\% & 50.9\% \\
+\textbf{QLScout}       & 160 & 32.5\% & 28.1 {\scriptsize[22, 36]} & 86.5 {\scriptsize[75, 93]} & 4.4\% & 51.3\% \\
+\textbf{QLScout-NoLLM} & 160 & 28.8\% & 23.8 {\scriptsize[18, 31]} & 82.6 {\scriptsize[69, 91]} & 5.0\% & 51.3\% \\
+QLScout-Min     & 153 & 24.8\% & 22.2 {\scriptsize[16, 29]} & \textbf{89.5} {\scriptsize[76, 96]} & \textbf{2.6\%} & 51.0\% \\
+\midrule
+CodeQL-SE       & 159 & 100\%  & 5.7 {\scriptsize[3, 10]}  & 5.7 {\scriptsize[3, 10]}  & 94.3\% & 51.6\% \\
+PatchSig        & 160 & 98.1\% & 54.4 {\scriptsize[47, 62]} & 55.4 {\scriptsize[48, 63]} & 43.8\% & 51.3\% \\
+LLM-OneShot     & 129 & 24.8\% & 10.9 {\scriptsize[7, 17]} & 43.8 {\scriptsize[28, 61]} & 14.0\% & 51.2\% \\
+LLM-Agent       & 49  & 85.7\% & 61.2 {\scriptsize[47, 74]} & 71.4 {\scriptsize[56, 83]} & 24.5\% & 42.9\% \\
+LLM-Agent+Check & 49  & 75.5\% & 69.4 {\scriptsize[55, 80]} & 91.9 {\scriptsize[79, 97]} & 6.1\%  & 42.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four observations follow.
+\begin{itemize}
+  \item \textbf{QLScout returns correct queries.} 86.5\% of the queries QLScout accepts are a Success (95\% CI 75--93\%), with 7 false accepts on 160 CVEs. The methods that always return a query have far lower precision: CodeQL-SE is correct on 5.7\% of the cases (150 false accepts) and PatchSig on 55.4\% (70 false accepts; McNemar on false accepts against QLScout, $p<10^{-15}$). The intervals of QLScout and of the unchecked LLM agent overlap on the 49 CVEs where both ran (Table~\ref{tab:rq1common}); the difference in false accepts there is significant (1 against 12, $p_H=0.014$).
+  \item \textbf{Weakness of the search alone: coverage.} QLScout alone refuses or flags about two thirds of the Java cases, so its success rate (24--28\%) is clearly below QLCoder's published rate on the same CVEs (51\%; 12 against 49 discordant CVEs, $p_H<10^{-4}$). This is the price of a design that refuses rather than guesses, and the reason for the combination. More than half of these refusals are time limits of the 4-core evaluation machine (Section~\ref{section:4.9}), so this row measures the infrastructure as well as the method.
+  \item \textbf{The combination solves more CVEs than QLCoder's published results, mostly through its agent stage.} QLScout+Agent solves 110 of the 159 matched CVEs (69.2\%) against 81 (50.9\%) in QLCoder's published results, that is $+18.3$ percentage points (42 against 13 discordant CVEs, $p_H<0.001$). Of these 110 Successes, 45 (41\%) come from the search and 65 from the agent stage. The comparison with published results does not isolate the method: on D-test-J60 our own LLM-Agent, without any checker, also solves more CVEs than QLCoder's published results (30 against 21; $p=0.023$, $p_H=0.07$), and QLScout+Agent solves exactly as many CVEs as LLM-Agent+Check (34 each, 3 against 3 discordant, $p=1$). Most of the gap with QLCoder is therefore due to the newer model and CodeQL version and to the checker, not to RGX; what the search adds is that 41\% of the answers carry its guarantees and its H6 label, at a lower token cost.
+  \item \textbf{The QLScout checker makes an LLM agent more reliable.} On D-test-J60, LLM-Agent reaches 61.2\%, but one in four of its accepted queries is wrong (71.4\% precision). With the QLScout checker (LLM-Agent+Check), its false accepts fall from 12 to 3 ($p_H=0.035$), while its success does not decrease (34 against 30 CVEs; $p=0.34$, not significant). The acceptance constraints of QLScout are thus valuable outside its search.
+\end{itemize}
+
+\subsection{Comparison on a common set}
+\label{subsection:4.3.2}
+
+Table~\ref{tab:rq1common} compares all methods on the 49 CVEs of D-test-J60 on which every method has a final outcome.
+
+\begin{table}[H]
+\centering
+\caption{All methods on the same 49 CVEs of D-test-J60. FA: false accepts as a share of the cases. ``Only QLCoder'': CVEs solved by QLCoder (published results) and not by the method.}
+\label{tab:rq1common}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Accept} & \textbf{Success} & \textbf{Precision} & \textbf{FA} & \textbf{Only QLCoder} \\
+\midrule
+\textbf{QLScout+Agent}        & 77.6\% & \textbf{69.4\%} & 89.5\% & 8.2\% & \textbf{1} \\
+QLScout+Agent-NoCert          & 77.6\% & \textbf{69.4\%} & 89.5\% & 8.2\% & \textbf{1} \\
+\textbf{QLScout}              & 32.7\% & 30.6\% & \textbf{93.8\%} & \textbf{2.0\%} & 10 \\
+\textbf{QLScout-NoLLM}        & 28.6\% & 26.5\% & 92.9\% & \textbf{2.0\%} & -- \\
+QLCoder (published)           & --     & 42.9\% & --     & --     & -- \\
+\midrule
+CodeQL-SE       & 100\%  & 6.1\%  & 6.1\%  & 93.9\% & -- \\
+PatchSig        & 98.0\% & 51.0\% & 52.1\% & 46.9\% & -- \\
+LLM-OneShot     & 18.4\% & 10.2\% & 55.6\% & 8.2\%  & -- \\
+LLM-Agent       & 85.7\% & 61.2\% & 71.4\% & 24.5\% & -- \\
+LLM-Agent+Check & 75.5\% & \textbf{69.4\%} & 91.9\% & 6.1\% & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On this set QLScout+Agent solves 34 CVEs against 21 in QLCoder's published results ($p_H=0.005$); of the 21 solved by QLCoder, it misses only one. QLScout alone has the highest precision of all methods (one false accept), and its accepted queries are kept unchanged by the combination. The combination solves the same number of CVEs as LLM-Agent+Check (no significant difference, $p=1$) while answering 15 of its 34 Successes with a query of the search, which carries the guarantees of Chapter~\ref{chapter:Methodology}. With only six discordant CVEs out of 49 the test has little power, so this equality is an absence of evidence of a difference, not a proof of equivalence.
+
+\subsection{Complementarity with QLCoder}
+\label{subsection:4.3.3}
+
+QLScout and QLCoder do not solve the same cases. Table~\ref{tab:h2h} gives the overlap on matched CVEs.
+
+\begin{table}[H]
+\centering
+\caption{Overlap of solved CVEs with QLCoder, as a share of the matched CVEs (160; 159 for QLScout+Agent). ``QLScout (either)'': solved by at least one of the two configurations of the search.}
+\label{tab:h2h}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Ours} & \textbf{QLCoder} & \textbf{Both} & \textbf{Only ours} & \textbf{Union} \\
+\midrule
+QLScout          & 28.1\% & 51.3\% & 20.6\% & 7.5\% & 58.8\% \\
+QLScout-NoLLM    & 23.8\% & 51.3\% & 18.1\% & 5.6\% & 56.9\% \\
+QLScout (either) & 31.3\% & 51.3\% & 23.1\% & 8.1\% & 59.4\% \\
+\textbf{QLScout+Agent} & \textbf{69.2\%} & 50.9\% & 42.8\% & \textbf{26.4\%} & \textbf{77.4\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The search alone solves 12 CVEs that QLCoder's published results do not solve, among them CVE-2016-10006, CVE-2018-12036, CVE-2019-10219, CVE-2022-4244 and CVE-2025-26795. QLScout+Agent solves 42 CVEs that QLCoder misses and misses only 13 of the 81 that QLCoder solves; together the two methods cover 77\% of the CVEs.
+
+\subsection{The two stages of the combination}
+\label{subsection:4.3.4}
+
+The two stages of QLScout+Agent contribute differently. On the 159 matched CVEs, the first stage answers 52 cases (45 Successes) at the cost of QLScout alone; the second stage runs on the 100 refusals and adds 65 Successes, with a median of 12.5 further CodeQL runs. Its false accepts (17 in total, 7 from the first stage) are lower than those of every method that always answers.
+
+\textbf{The certificate.} On the 30 refused cases of D-test-J60, the agent solves 19 cases with the certificate and 19 without it; the two variants differ on a few cases but not in number. The certificate lowers the median cost of a refused case (831k against 880k tokens) but not the total (28.4M against 26.4M tokens). On this sample the certificate therefore does not change the result; its value is in the explanation it gives the user, and possibly in a stronger agent that can exploit the residual locations.
+
+\textbf{Answer to RQ1.} QLScout alone is the most reliable method of the comparison: 86--94\% of the queries it returns are correct, against 6--71\% for the methods without a checker. Its weakness is coverage: alone, it solves significantly fewer CVEs than QLCoder's published results. Combined with a checked agent on its refusals, QLScout+Agent solves 69\% of the Java CVEs against 51\% in QLCoder's published results on the same CVEs ($+18.3$ points, $p_H<0.001$), but it does not solve more than an agent of the same model with the same checker (RH1a holds as ``no fewer''; RH1b holds against the published numbers, which do not control for model and CodeQL version). Its contribution is that 41\% of its answers come from the search, with guarantees, provenance and H6 labels, and that every answer of the search is kept unchanged.
+
+\section{RQ2: Quality of the queries}
+\label{section:4.4}
+
+\subsection{Precision and the role of the acceptance constraints}
+\label{subsection:4.4.1}
+
+The acceptance constraints H2--H5 and S1 (Table~\ref{tab:constraints}) are the first contribution of this essay. LLM-Agent and LLM-Agent+Check measure their effect in isolation: they use the same LLM agent with the same tools, and differ only in that every LLM-Agent+Check submission must pass the QLScout checker. On the 49 CVEs of Table~\ref{tab:rq1common}:
+\begin{itemize}
+  \item the false accepts of the agent drop from 12 to 3, and its precision rises from 71.4\% to 91.9\%;
+  \item this reduction is significant (10 against 1 discordant CVEs, $p_H=0.035$), while its success does not decrease (30 to 34, not significant).
+\end{itemize}
+The same direction appears on Python (Section~\ref{section:4.8}), where the false accepts of the agent fall from 13 to 4 with the checker (Fisher, $p=0.031$); because of the construction of the Python ground truth this second result is partly expected (Section~\ref{subsection:4.2.1}). The constraints thus improve the precision of an LLM agent that does not use the QLScout search at all, which supports their value as a general acceptance criterion and is what makes the second stage of QLScout+Agent reliable.
+
+\subsection{Structure of the accepted queries}
+\label{subsection:4.4.2}
+
+Table~\ref{tab:rq2} describes the accepted queries.
+
+\begin{table}[H]
+\centering
+\caption{Structure of the accepted queries on D-test-J, as a share of each method's accepted queries. Location: compares a file path or a line number with a literal. Internal names: names a package of the analyzed project in a string. Last two columns: QLScout's own verified H6 (no internal atom) and queries with a behavioural barrier.}
+\label{tab:rq2}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Location} & \textbf{Internal names} & \textbf{H6 verified} & \textbf{Barrier} \\
+\midrule
+QLScout         & 0\% & 15.4\% & 59.6\% & 30.8\% \\
+QLScout-NoLLM   & 0\% & 21.7\% & 47.8\% & 30.4\% \\
+QLScout-Min     & 0\% & 15.8\% & 42.1\% & 31.6\% \\
+LLM-Agent       & 0\% & 0\%    & -- & -- \\
+LLM-Agent+Check & 0\% & 0\%    & -- & -- \\
+LLM-OneShot     & 3.1\% & 0\%  & -- & -- \\
+PatchSig        & 0\% & 15.9\% & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{No QLScout query refers to a location.} By construction, every QLScout query is built from sources, sinks and barriers described by APIs and behaviour; the patch is used only to score hypotheses, never inside the query.
+  \item \textbf{QLScout knows which of its queries depend on the project.} Each solution records whether it satisfies H6 (no project-internal atom): 31 of the 52 QLScout queries do. By Proposition~\ref{prop:rename}, these queries report the same paths under any consistent renaming of the project's identifiers. For the others, the user is told that the query uses project APIs and may not transfer to other projects. The agents' queries carry no such information; the string test of the table does not see project classes and methods named in type tests and method-name predicates, which is how they usually depend on the project (Section~\ref{subsection:4.4.4}).
+  \item \textbf{Causal explanations.} 16 QLScout queries contain a barrier that H4 verified as the cause of the silence on the fixed version, and H5 verified as discriminating against the weak check of the vulnerable version. For the remaining queries the flow disappears because the fix removed it, and QLScout reports this explicitly as weaker causal evidence.
+\end{itemize}
+
+\subsection{Alert burden}
+\label{subsection:4.4.3}
+
+A detector is useful only if its alerts can be reviewed. Table~\ref{tab:x2d} compares the alerts of QLScout with the per-CVE results published for QLCoder, IRIS and the standard CodeQL queries, computed with the same scoring. Three metrics are used:
+\begin{itemize}
+  \item \textbf{alerts on $P^-$} (M6): the number of results a developer must inspect on the vulnerable version;
+  \item \textbf{alert precision}: the fraction of these results located in a ground-truth vulnerable method, as defined by QLCoder;
+  \item \textbf{alerts left on $P^+$}: results that remain on the fixed version, which a developer would see as false alarms after the fix.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Alert burden (means per CVE; QLCoder, IRIS and CodeQL from their published results). ``Solved by both'': the 33 CVEs that both QLScout and QLCoder solve; ``QLScout accepts'': the CVEs where QLScout returns a query and the other method has a published result (45--52 CVEs); the last rows are the accepted queries of the agents on D-test-J60.}
+\label{tab:x2d}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{CVE set} & \textbf{Method} & \textbf{Alerts on $P^-$} & \textbf{Alert precision} & \textbf{Alerts left on $P^+$} \\
+\midrule
+\multirow{2}{*}{solved by both} & \textbf{QLScout} & \textbf{3.0} & \textbf{90.6\%} & \textbf{0.67} \\
+                                & QLCoder          & 3.9 & 88.6\% & 0.94 \\
+\midrule
+\multirow{2}{*}{QLScout accepts} & \textbf{QLScout} & \textbf{3.2} & \textbf{76.0\%} & \textbf{0.92} \\
+                                 & QLCoder          & 4.2 & 69.5\% & 1.71 \\
+\midrule
+\multirow{2}{*}{QLScout accepts} & \textbf{QLScout} & \textbf{3.1} & \textbf{72.9\%} & -- \\
+                                 & IRIS             & 238.3 & 3.2\% & -- \\
+\midrule
+\multirow{2}{*}{QLScout accepts} & \textbf{QLScout} & \textbf{3.1} & \textbf{72.9\%} & -- \\
+                                 & CodeQL (standard) & 13.6 & 4.6\% & -- \\
+\midrule
+\multirow{2}{*}{agents accept}   & LLM-Agent        & 3.5 & 75.1\% & 1.36 \\
+                                 & LLM-Agent+Check  & 2.8 & 80.4\% & 0.46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Fewer and more precise alerts than QLCoder.} On the 33 CVEs that both methods solve, a QLScout query produces 3.0 alerts on average against 3.9 for QLCoder, with a higher alert precision (90.6\% against 88.6\%), and leaves fewer alerts on the fixed version (0.67 against 0.94). On all accepted CVEs the gap is larger: 76.0\% against 69.5\% alert precision, and 0.92 against 1.71 alerts left after the fix.
+  \item \textbf{Two orders of magnitude fewer alerts than IRIS.} On the same 45 CVEs, IRIS reports 238 alerts per CVE with a precision of 3.2\%, and the standard CodeQL queries 13.6 alerts with 4.6\%; a QLScout query reports about 3, three quarters of which are in a vulnerable method.
+  \item \textbf{The checker reduces the alerts of the agent.} The checked agent leaves 0.46 alerts on $P^+$ against 1.36 for the unchecked one, which is the effect of H3 and S1.
+\end{itemize}
+
+\subsection{Generalization}
+\label{subsection:4.4.4}
+
+T1 rewards a query that separates $P^-$ from $P^+$, which a query fitted to the changed code can also do. Three checks test whether the accepted queries describe the vulnerability rather than the commit. They run the accepted queries of D-test-J60 and D-test-P unchanged:
+\begin{itemize}
+  \item \textbf{X2a (renaming)}: every identifier declared in the project is renamed consistently, the databases are rebuilt, and the query must still be a Success;
+  \item \textbf{X2b (time)}: on a later release the query must stay silent in the fixed methods (cleanliness), and on that release with the fix reverted it must find the vulnerability again (regression);
+  \item \textbf{X2c (other projects)}: the query is run on the vulnerable version of every other case with the same CWE, counting hits in that case's vulnerable methods.
+\end{itemize}
+
+\textbf{Protocol.} The checks are restricted to queries that are a Success on the original case. X2a renames on the occurrences resolved by CodeQL (declarations and references of project types, methods, fields, parameters and locals); a name is kept only where a call is bound to an external declaration or where a method overrides an external one, so project methods that share a name with a library method are renamed. In Python, module and export names are kept so that imports still resolve. The QLScout queries are split by their H6 label. X2b measures cleanliness on the first release created at least six months after the fix (the median age is 195 days; when no such release exists, the latest release is used; cases without any release after the fix are skipped), and reports the alerts outside the ground-truth methods; the regression check reverts the fix (\texttt{git apply -R}) on the first release that contains it and counts only the reverts that apply cleanly. X2c is unchanged. QLScout+Agent uses the QLScout query when the search accepts and the second-stage query otherwise.
+
+\textbf{Two runs and a rescoring.} The checks were run twice. X2a and X2b are taken from the second run, which corrected the renaming (names shared with libraries are now renamed) and the choice of release; X2c is taken from the first run, which the correction does not affect. After the second run, 61 Python X2a units (12 of QLScout, 9 of QLScout-NoLLM, 7 of the agent stage of QLScout+Agent, 15 of LLM-Agent and 18 of LLM-Agent+Check) were rescored locally with corrected class ranges in the code-structure tables of the renamed databases; all 61 changed from ``not invariant'' to ``invariant''. The correction applies to every method in the same way, and the scores before the correction are kept in the result snapshot.
+
+\begin{table}[H]
+\centering
+\caption{Generalization of the accepted queries that are a Success (D-test-J60 and D-test-P). X2a and X2b from the second run of the checks (Python X2a rescored, see the protocol), X2c from the first run. X2a: still a Success after renaming. X2b: no alert in the fixed methods of a release $\geq$6 months after the fix, mean number of alerts outside the ground truth on that release, and vulnerability found again on the reverted release (clean reverts only). X2c: hits in the vulnerable methods of other projects with the same CWE, and alerts per pair.}
+\label{tab:g3}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \textbf{X2a} & \multicolumn{3}{c}{\textbf{X2b}} & \multicolumn{2}{c}{\textbf{X2c}} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}\cmidrule(l){6-7}
+\textbf{Method} & \textbf{invariant} & \textbf{clean} & \textbf{outside} & \textbf{regression} & \textbf{hits} & \textbf{alerts/pair} \\
+\midrule
+QLScout                 & 30/40 (75\%) & 37/39 & 0.54 & 23/29 & \textbf{39/569 (6.9\%)} & 5.5 \\
+\quad H6 = true         & \textbf{27/29 (93\%)} & 26/28 & 0.75 & 16/20 & -- & -- \\
+\quad H6 = false        & 3/11 (27\%)  & 11/11 & 0.00 & 7/9   & -- & -- \\
+QLScout-NoLLM           & 20/37 (54\%) & 35/35 & 0.09 & 22/26 & -- & -- \\
+QLScout+Agent           & 51/74 (69\%) & 67/72 & 0.61 & 42/54 & 63/1281 (4.9\%) & 3.2 \\
+LLM-Agent               & 46/63 (73\%) & 61/62 & 1.37 & 38/49 & 52/1378 (3.8\%) & 6.4 \\
+LLM-Agent+Check         & 48/74 (65\%) & 68/71 & 0.28 & 44/54 & 60/1252 (4.8\%) & 0.6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{H6 predicts renaming invariance.} 27 of the 29 QLScout queries labelled H6 (no project-internal atom) remain a Success after renaming (93\%, CI 78--98\%; 12/12 in Java, 15/17 in Python), against 3 of the 11 queries without the label (27\%, CI 10--57\%; 0/4 in Java); Fisher's exact test gives $p<10^{-4}$ (odds ratio 27; Java alone $p<0.001$). This is the behaviour stated by Proposition~\ref{prop:rename}, observed without exception in Java; the proposition assumes a renaming of every project identifier, which the Python renaming does not fully achieve since it keeps module and export names. No other method can tell in advance which of its queries will survive renaming.
+  \item \textbf{Renaming.} Overall, 75\% of the QLScout queries survive renaming, against 73\% for LLM-Agent and 65\% for LLM-Agent+Check; the queries of the search without LLM depend most on project names (54\%, and 5/14 in Java). The first run of this check, which left project names shared with libraries untouched, had reported 91\% for LLM-Agent; with the corrected renaming the advantage disappears.
+  \item \textbf{Time.} On a release about six months after the fix, 93--100\% of the queries of every method stay silent in the fixed methods, and 78--85\% find the vulnerability again when the fix is reverted cleanly. The queries of the search raise few alerts outside the ground truth on the later release (0.09 without LLM, 0.54 with), fewer than LLM-Agent (1.37); the checked agent raises 0.28.
+  \item \textbf{Cross-project transfer.} The queries of QLScout find the vulnerable method of another project with the same CWE in 6.9\% of the pairs, the highest rate of all methods; they are, however, noisier than the checked agent on other projects (5.5 alerts per pair against 0.6).
+\end{itemize}
+
+\textbf{Answer to RQ2.} The queries accepted by QLScout are correct in 86--94\% of the Java cases (CI of the main configuration 75--93\%), never anchored to locations, and labelled with their dependence on project-internal names: 60\% of them carry no internal atom. They produce fewer alerts than QLCoder with a higher alert precision, fewer alerts left on the fixed version, and two orders of magnitude fewer alerts than IRIS; they transfer to other projects with the same CWE more often than the agents' queries. The acceptance constraints alone raise the precision of a plain LLM agent from 71.4\% to 91.9\% and cut its false accepts significantly. Their H6 label predicts which of them survive renaming (93\% against 27\%, $p<10^{-4}$), and on a release six months after the fix nearly all of them stay silent in the fixed methods. Hypotheses RH2a--RH2c are supported on Java; on Python the same numbers are subject to the limitation of the ground truth.
+
+\section{RQ3: Cost}
+\label{section:4.5}
+
+Table~\ref{tab:rq3} reports the median cost of an accepted case.
+
+\begin{table}[H]
+\centering
+\caption{Median cost per accepted case (D-test-J; agents on D-test-J60). For QLScout+Agent, the median over all cases (accepted or not) is given, since its cost depends on the outcome of the first stage.}
+\label{tab:rq3}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Method} & \textbf{CodeQL runs} & \textbf{Time (min)} & \textbf{LLM tokens} \\
+\midrule
+QLScout-NoLLM   & 11   & 50.1 & \textbf{0} \\
+QLScout         & 11   & 53.4 & 140k \\
+QLScout+Agent (all cases) & -- & -- & 755k \\
+QLScout-Min     & 13   & 43.3 & 361k \\
+QLScout-OneShot & 6    & 27.2 & 43k \\
+LLM-Agent       & 11   & 34.0 & 721k \\
+LLM-Agent+Check & 9    & 32.9 & 730k \\
+LLM-OneShot     & 0    & 2.1  & 13k \\
+PatchSig        & 3    & 4.2  & 0 \\
+CodeQL-SE       & 2    & 4.4  & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{QLScout works without any LLM.} QLScout-NoLLM solves 38 Java CVEs with zero tokens. Its cost is analyzer time only, which is predictable and runs locally, with no source code sent to an external service.
+  \item \textbf{A five times cheaper LLM use.} With the LLM, a solved case costs a median of 140k tokens, against 721k--730k for the LLM agents that write queries. The LLM of QLScout answers a few structured questions on prefetched context, while an agent resends its whole conversation, including every query it wrote and every analyzer result, at each step.
+  \item \textbf{One run evaluates many hypotheses.} A median of 11 CodeQL runs is far below the size of the explored hypothesis space, because the evidence tensor evaluates all combinations of the current atoms in one run per database (Section~\ref{section:3.3}).
+  \item \textbf{The combination pays only for refusals.} QLScout+Agent spends a median of 173k tokens on the cases answered by the search and adds the cost of an agent on the refused ones, for a median of 755k tokens over all cases.
+  \item \textbf{Weakness: wall-clock time.} A solved case takes a median of 50--53 minutes, about 1.5 times the time of the agents (33--34 minutes), mostly fact extraction on large repositories, which is shared between configurations and could be cached across CVEs of the same project.
+\end{itemize}
+
+\textbf{Budget sensitivity.} Table~\ref{tab:x3} varies the CodeQL budget on the 49 CVEs of D-test-J60.
+
+\begin{table}[H]
+\centering
+\caption{Solved CVEs under different CodeQL budgets, on the 49 CVEs of D-test-J60 (default budget: 40 runs).}
+\label{tab:x3}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{10 runs} & \textbf{20 runs} & \textbf{40 runs} & \textbf{80 runs} \\
+\midrule
+QLScout-NoLLM & 4 & 12 & 13 & 15 \\
+QLScout       & 9 & 15 & 15 & 15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A budget of 10 runs loses about half of the solved cases (without the LLM 4 against 13, $p_H=0.035$; with the LLM 9 against 15, not significant after correction); 20 runs match the default with the LLM and come within one case of it without; doubling the budget to 80 adds two cases without the LLM and none with it (not significant). This is consistent with the anytime property (Proposition~\ref{prop:anytime}): the solved cases are found early in the search, and the LLM moves them even earlier.
+
+\textbf{Answer to RQ3.} QLScout needs a median of 11 CodeQL runs per solved Java case, no LLM tokens in its no-LLM configuration and about a fifth of the tokens of an LLM agent with the LLM. Its success saturates at a budget of about 20 runs.
+
+\section{RQ4: Ablation}
+\label{section:4.6}
+
+Table~\ref{tab:rq4} removes one component at a time and compares each variant with the full configuration on the same 49 CVEs of D-test-J60.
+
+\begin{table}[H]
+\centering
+\caption{Ablations on the 49 CVEs of D-test-J60 (16--17 CVEs for the tier-2 and R3-source rows; 153 for QLScout-Min). Solved CVEs and false accepts of the variant and of the full method (QLScout-NoLLM unless stated), with the median number of CodeQL runs. Bold: difference significant after Holm correction over the 17 ablation rows (exact McNemar on paired CVEs).}
+\label{tab:rq4}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{Variant} & \textbf{Removed component} & \textbf{Variant} & \textbf{Full} & \textbf{Runs} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Search components}} \\
+w/o Frontier  & frontier generator (Section~\ref{section:3.6}) & \textbf{2} & 13 & 11 / 13 \\
+w/o Batch     & batch selection ($k{=}1$, batch of 1) & 5 & 13 & 16 / 13 \\
+Tier~1 only   & open language, first tier only & 11 & 13 & 11 / 13 \\
+w/o Descent   & greedy and exact descent & 12 & 13 & 13 / 13 \\
+w/o Pruning   & proven pruning & 13 & 13 & 13 / 13 \\
+Tiers~1--2    & open language, without the last tier & 3 & 4 & 15 / 15.5 \\
+w/o R3-sources & sources from R3 residuals & 4 & 6 & 8 / 11 \\
+QLScout-Random & guided scheduler (3 seeds) & 13 / 15 / 12 & 13 & 12 / 13 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Acceptance constraints (solved / false accepts)}} \\
+w/o H4        & causal barrier check & 12 / 1 & 13 / 1 & -- \\
+w/o H5        & discriminating barrier check & 14 / 1 & 13 / 1 & -- \\
+w/o S1        & bound on the number of alerts & 15 / \textbf{3} & 13 / 1 & -- \\
+w/o verification & real verification of the tensor's solutions & 14 / 1 & 13 / 1 & -- \\
+w/o composite barriers & composite and comparison barriers & 14 / 1 & 13 / 1 & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{LLM-based search (vs.\ QLScout)}} \\
+QLScout-OneShot & expansion loop & \textbf{2} & 15 & 2 / 9 \\
+QLScout-Min     & all search components (153 CVEs) & 34 & 44 & 11 / 9 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Residual-guided expansion is the core of the method.} Without the expansion loop, a single LLM specification followed by exact exploitation (QLScout-OneShot) solves 2 cases instead of 15 ($p_H=0.004$). Without the frontier generator, which proposes candidates from the code near located residuals, the no-LLM search solves 2 cases instead of 13 ($p_H=0.016$). These are the only two ablations that are significant after correction. Without batch selection the search solves 5 cases instead of 13 ($p=0.008$, but $p_H=0.12$ after correction over the 17 rows), which points in the same direction without being conclusive.
+  \item \textbf{S1 and precision.} Removing the bound on the number of alerts gives 3 false accepts instead of 1 for two more Successes. This is the direction the design intends, but on 49 CVEs it is not significant ($p=0.5$).
+  \item \textbf{Limitation: effects not visible on a small sample.} Removing H4, H5, real verification, proven pruning, descent or the composite barriers, or replacing the guided scheduler by random selection, changed the solved cases by at most two on these 49 CVEs, and did not add false accepts. On this sample these components neither help nor hurt measurably; H4 and H5 are needed for the causal explanation of an accepted barrier (Section~\ref{subsection:4.4.2}) more than for T1, and their effect on precision needs cases with weak checks on $P^-$, which are rare in the sample.
+\end{itemize}
+
+\textbf{Answer to RQ4.} The residual-guided expansion loop and the frontier generator are what make QLScout work: removing either loses 85--87\% of the solved cases, and both effects are significant after correction (RH4 supported for them). Removing batch selection loses 62\% of the solved cases, which is not significant after correction. The other components, including S1, H4 and H5, did not change the result measurably on samples of 16--49 CVEs; for them RQ4 remains inconclusive.
+
+\section{RQ5: Role of the LLM}
+\label{section:4.7}
+
+Proposition~\ref{prop:llm} states that the correctness of an accepted query \emph{with respect to the checker} does not depend on the LLM, because every query is verified by a real analyzer run, and Corollary~\ref{cor:llm} predicts that the LLM changes only speed. Table~\ref{tab:rq5} tests this on the 160 Java CVEs where both configurations have a final outcome.
+
+\begin{table}[H]
+\centering
+\caption{QLScout with and without LLM agents on the same 160 Java CVEs. FA: false accepts as a share of the cases.}
+\label{tab:rq5}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Accept} & \textbf{Success} & \textbf{FA} & \textbf{Precision} & \textbf{Tokens (median)} \\
+\midrule
+QLScout-NoLLM & 28.8\% & 23.8\% & 5.0\% & 82.6\% & 0 \\
+QLScout       & 32.5\% & 28.1\% & 4.4\% & 86.5\% & 140k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{The LLM does not change correctness; its effect on coverage is not significant.} With the LLM, QLScout solves 12 CVEs that it does not solve without and loses 5 that it does, a net gain of 7 that is not significant ($p=0.14$). The false accepts are 7 against 8 ($p=1$). The two configurations agree on 143 of the 160 cases. On Python neither configuration has a false accept (Section~\ref{section:4.8}). RH5a is supported; the claim that the LLM adds solved cases is not.
+  \item \textbf{Which role helps.} Table~\ref{tab:roles} enables one LLM role at a time on D-test-J60. The proposer, which suggests extensions of the hypothesis language from the residuals, solves the most cases (17 against 15 for all roles together), at a median of 101k tokens; the analyst and the modeler alone cost 17k--37k tokens and solve fewer cases. None of these differences is significant ($p\ge0.13$). All variants keep a precision of 85--90\%.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{One LLM role at a time, on the 49 CVEs of D-test-J60 (QLScout with all roles: 15 solved, 1 false accept).}
+\label{tab:roles}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{LLM roles} & \textbf{Solved} & \textbf{False accepts} & \textbf{Precision} & \textbf{Tokens (median)} \\
+\midrule
+analyst only  & 11 & 2 & 84.6\% & 17k \\
+modeler only  & 12 & 2 & 85.7\% & 37k \\
+proposer only & \textbf{17} & 2 & 89.5\% & 101k \\
+all roles     & 15 & 1 & 93.8\% & 140k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Corollary~\ref{cor:llm} confronted with the data.} The corollary predicts that the CVEs solved with the LLM are also solved by the frontier alone under a large budget. The data contradict it in two ways.
+\begin{itemize}
+  \item \emph{CVEs gained with the LLM.} Three of the 12 CVEs gained with the LLM were also run without the LLM at twice the default budget (80 CodeQL runs): CVE-2019-10219, CVE-2022-28367 and CVE-2025-26074. None of them is solved without the LLM. Here the LLM supplied a component that the frontier, whose radius is one call-graph step, does not reach: assumption A7 does not hold for these cases, and the LLM changed where the search can arrive, not only how fast.
+  \item \emph{CVEs lost with the LLM.} In all five CVEs solved without the LLM and lost with it (CVE-2019-17572, CVE-2023-41044, CVE-2025-24790, CVE-2025-27528, CVE-2025-53622), the run with the LLM was refused at the wall-clock limit of the search; in CVE-2025-24790 the run without the LLM had finished in 49 minutes. The LLM calls and the larger language they produce consume time, and under a time limit a slower search can end before it reaches the solution: assumption A8 does not hold.
+\end{itemize}
+The part of the corollary about correctness holds; the part about coverage holds only under its assumptions, which the evaluation setting violates in 8 of 160 CVEs. A precise statement is therefore: under A7 and A8 the LLM changes only speed; in practice it can also extend the reach of the frontier, and it can cost a case under a wall-clock limit.
+
+\textbf{Model sensitivity and stability.} Each LLM configuration was run three times, with DeepSeek-V4-Flash on 30 CVEs and DeepSeek-V4-Pro on 26 CVEs; 25 CVEs are common to both. With Flash, the three runs solved 7, 7 and 8 of its 30 cases and gave the same outcome on 27 of 30 CVEs; with Pro, 6, 5 and 5 of its 26 cases, with identical outcomes on 25 of 26 CVEs. On the 25 common CVEs, Flash solves 5, 6 and 6 cases and Pro 6, 5 and 5, and the majority outcome over the three runs is identical for every CVE. Outcomes are thus stable across repeated runs. With 25 CVEs and no discordant case, the data show no difference between the two models, but they are far too few to conclude that a stronger model would not solve more cases.
+
+\textbf{Answer to RQ5.} The LLM does not change whether an accepted query is correct (no change in false accepts). Its net effect on coverage, $+7$ CVEs, is not significant, and Corollary~\ref{cor:llm} is violated in 8 cases whose explanation (frontier reach and time limit) is given above. Outcomes are stable across repeated runs; the comparison of two models is inconclusive.
+
+\section{RQ6: Language independence}
+\label{section:4.8}
+
+QLScout was ported to Python by writing a new language adapter (vocabulary of atoms, fact queries, test-file filter and query rendering). The search core, the acceptance constraints and all parameters are unchanged. Table~\ref{tab:rq6} reports all methods on the 50 cases of D-test-P with the ground truth of Section~\ref{subsection:4.2.1}.
+
+\begin{table}[H]
+\centering
+\caption{Effectiveness on D-test-P (Python, 50 CVEs; every method has a final outcome on every CVE). FA: false accepts as a share of the cases.}
+\label{tab:rq6}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Accept} & \textbf{Success} & \textbf{Precision} & \textbf{FA} \\
+\midrule
+\textbf{QLScout+Agent}   & 80\% & \textbf{74\%} & 92.5\% & 6\% \\
+QLScout+Agent-NoCert     & 86\% & 78\% & 90.7\% & 8\% \\
+\textbf{QLScout}         & 48\% & 48\% & \textbf{100\%} & \textbf{0\%} \\
+\textbf{QLScout-NoLLM}   & 46\% & 46\% & \textbf{100\%} & \textbf{0\%} \\
+QLScout-Min              & 40\% & 40\% & \textbf{100\%} & \textbf{0\%} \\
+QLScout-OneShot          & 26\% & 24\% & 92.3\% & 2\% \\
+\midrule
+CodeQL-SE                & 100\% & 6\%  & 6.0\%  & 94\% \\
+PatchSig                 & 100\% & 64\% & 64.0\% & 36\% \\
+LLM-OneShot              & 26\% & 14\% & 53.8\% & 12\% \\
+LLM-Agent                & 86\% & 60\% & 69.8\% & 26\% \\
+LLM-Agent+Check          & 82\% & 74\% & 90.2\% & 8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{The method transfers without changes to the core.} On a language with different syntax, typing and libraries, QLScout reaches 46--48\% success with the same search and parameters that were designed on Java, about 1.7 times its Java success rate (48\% against 28.1\%), mainly because far fewer Python cases hit the time limits.
+  \item \textbf{No false accept in any search configuration, but by construction.} Every one of the 24 (QLScout), 23 (QLScout-NoLLM) and 20 (QLScout-Min) Python queries accepted by the search is a Success. With 24 queries, a precision of 100\% only bounds the true precision below by 86\% (Wilson 95\% interval). More importantly, the Python ground truth is the set of functions changed by the fix, which is also the region that H2 and H3 use (Section~\ref{subsection:4.2.1}); an accepted query is therefore a Success almost by construction. The difference with the unchecked methods (54--70\%; against LLM-Agent, Fisher $p=0.003$) shows that those methods do not satisfy the two-version criterion on the changed functions, but it is not independent evidence of the reliability of the acceptance constraints. That evidence comes from Java, whose ground truth was curated by the benchmark authors.
+  \item \textbf{The combination keeps the precision high.} QLScout+Agent solves 37 of the 50 CVEs (74\%) with 3 false accepts, the same success as LLM-Agent+Check with one false accept fewer; here the variant without certificate solves two more cases with one more false accept.
+\end{itemize}
+
+\textbf{Answer to RQ6.} QLScout carries over to Python with only a new adapter: with the same core and parameters it solves 46--48\% of the 50 Python CVEs, and QLScout+Agent solves 74\% with a precision of 92.5\%. The precision results on Python (RH6) are consistent with Java but, because of how the ground truth was built, they do not test the acceptance constraints independently.
+
+\section{Analysis of refusals}
+\label{section:4.9}
+
+A refusal of QLScout comes with a structured reason. Table~\ref{tab:refusals} groups the Java refusals.
+
+\begin{table}[H]
+\centering
+\caption{Refusals and flags of QLScout on D-test-J: share of each reason among all refusals and flags (114 and 108 cases), and share of the CVEs with that reason that QLCoder solves.}
+\label{tab:refusals}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{QLScout-NoLLM}} & \multicolumn{2}{c}{\textbf{QLScout}} \\
+\textbf{Reason} & \textbf{Share} & \textbf{QLCoder} & \textbf{Share} & \textbf{QLCoder} \\
+\midrule
+cost: the search reached its time limit & 55.3\% & 49.2\% & 63.0\% & 50.0\% \\
+unexplained: flows reach the patch on $P^+$ and no barrier satisfies H3--H5 & 24.6\% & 50.0\% & 17.6\% & 42.1\% \\
+spec-gap: no source-sink pair of the language reaches the patch on $P^-$ & 12.3\% & 21.4\% & 9.3\% & 20.0\% \\
+flagged: no analyzable source change & 6.1\% & 14.3\% & 6.5\% & 14.3\% \\
+budget exhausted & 0.9\% & 100\% & 1.9\% & 100\% \\
+other & 0.9\% & 0\% & 1.9\% & 0\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Most refusals are time limits.} Since fact extraction is now complete on every case, the largest group comes from the 115-minute limit of the search on large repositories, where single CodeQL queries take many minutes on a 4-core machine. These cases are not evidence against the method, and they contain half of the CVEs that QLCoder solves and QLScout does not; conversely, the success rate of QLScout alone in RQ1 measures the evaluation machine as well as the search. A larger machine, or caching the queries of a repository across its CVEs, is the most direct way to raise the success rate of the search alone; the combination of Section~\ref{section:3.10} already recovers most of these cases.
+  \item \textbf{The remaining refusals are informative.} An \emph{unexplained} refusal states that the fix silences the flow but no barrier of the language explains it causally; a \emph{spec-gap} states that no source and sink of the language reach the patch. Both point to the part of the language that is missing, which is exactly the input that Section~\ref{section:3.5} uses to grow the language and that the certificate passes to the agent of QLScout+Agent.
+  \item \textbf{Flags are benchmark limitations.} The seven flagged cases have no analyzable source change in the fix, and QLCoder solves only one of them.
+\end{itemize}
+
+\section{Threats to validity and summary of the hypotheses}
+\label{section:4.10}
+
+This section follows the classification of Wohlin et al.~\cite{wohlin2012experimentation}.
+
+\subsection{Internal validity}
+
+\begin{itemize}
+  \item \textbf{Scoring.} A bug in the scoring would bias every number. The scorer reuses QLCoder's location queries, path variants and test-file filter; it reproduces QLCoder's labels on three calibration CVEs and agrees with QLCoder's published recall for the CodeQL baseline on 82 of 90 cases.
+  \item \textbf{Non-determinism of the LLM.} Each LLM configuration of the main comparison was run once per CVE. The stability study (three runs on 25--30 CVEs, 27/30 and 25/26 identical outcomes) suggests that single runs are representative, but on small differences a second run could change the conclusion.
+  \item \textbf{Time limits.} 55--63\% of the refusals of the search are time limits on a 4-core machine (Section~\ref{section:4.9}), and five CVEs were lost with the LLM because of the time limit (Section~\ref{section:4.7}). The search-alone rows of RQ1 therefore mix the method with the infrastructure. The combination and the agents have the same limits, so the comparisons among them are not affected in the same way.
+  \item \textbf{Two runs of the generalization checks and a rescoring.} X2c comes from the first run of the checks, X2a and X2b from the second, and 61 Python X2a units were rescored after the run (Section~\ref{subsection:4.4.4}). The rescoring applies to every method in the same way, and the earlier scores are kept.
+\end{itemize}
+
+\subsection{Construct validity}
+
+\begin{itemize}
+  \item \textbf{Python ground truth.} The Python ground truth is the set of non-test functions changed by the fix, which is also the region $\dV$ of H2 and H3. A query accepted by the checker is therefore a Success almost by construction, and the 100\% precision of QLScout on Python is not independent evidence of reliability (Section~\ref{section:4.8}). An independent ground truth, from the functions named in the advisories or from two annotators with a measured agreement, is the most important item of future work.
+  \item \textbf{T1 rewards fitting the fix.} Success under T1 can be met by a query that describes the commit rather than the vulnerability. The three generalization checks (X2a--X2c) and the H6 label measure this directly.
+  \item \textbf{Java ground truth.} The CWE-Bench-Java ground truth also lists the changed methods, so the bias of the Python ground truth exists on Java in a weaker form.
+\end{itemize}
+
+\subsection{External validity}
+
+\begin{itemize}
+  \item \textbf{Scope.} Only Java and Python, only taint-style vulnerabilities, and one version of CodeQL (2.27.4) were evaluated.
+  \item \textbf{Comparison with QLCoder.} QLCoder was not re-run; its numbers are the published ones, obtained with another model, another CodeQL version and an oracle. Differences with QLCoder are differences with published results (Section~\ref{subsection:4.2.4}); the comparisons that control for the model are those with LLM-Agent and LLM-Agent+Check.
+  \item \textbf{Training-data contamination.} Most CVEs were published before 2025 and may be in the training data of DeepSeek-V4~\cite{roberts2023contamination}; we could not establish a documented training cut-off date that would separate the CVEs, so contamination cannot be excluded. Three observations limit its effect. First, QLScout-NoLLM uses no language model and is free of contamination; its precision (82.6\%) is close to that of QLScout. Second, the LLM inside QLScout only proposes vocabulary, which is checked against the databases. Third, the results do not drop on recent CVEs: on the 61 matched CVEs published in 2025, QLScout+Agent solves 70.5\% against 68.4\% on the 98 earlier CVEs (Fisher $p=0.86$), and 43 against 26 for QLCoder's published results on the 2025 CVEs ($p<0.001$).
+\end{itemize}
+
+\subsection{Conclusion validity}
+
+All comparisons are paired on the same CVEs and tested with the exact McNemar test, with the Holm correction inside each family; proportions carry Wilson intervals. The ablation, budget and model samples have 16--49 CVEs, so the tests have little power: a non-significant result is reported as inconclusive, never as an absence of effect.
+
+\subsection{Summary of the hypotheses}
+
+Table~\ref{tab:hyp-summary} summarizes the outcome of the hypotheses of Table~\ref{tab:hypotheses}.
+
+\begin{table}[H]
+\centering
+\caption{Outcome of the hypotheses. ``Supported'': significant in the predicted direction; ``inconclusive'': not significant.}
+\label{tab:hyp-summary}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+\textbf{Hyp.} & \textbf{Evidence} & \textbf{Outcome} \\
+\midrule
+RH1a & QLScout+Agent 34 vs.\ LLM-Agent+Check 34 on 49 CVEs, $p=1$ & not rejected (no fewer); no gain shown \\
+RH1b & 110 vs.\ 81 of 159 against published QLCoder, $p_H<0.001$ & supported, against published results only \\
+RH2a & QLScout precision 86.5\% [75, 93] vs.\ PatchSig 55.4\%, CodeQL-SE 5.7\%; vs.\ LLM-Agent false accepts 1 vs.\ 12, $p_H=0.014$ & supported \\
+RH2b & false accepts of the agent 12 $\to$ 3, $p_H=0.035$ (Java); 13 $\to$ 4, $p=0.031$ (Python) & supported (Java); Python partly by construction \\
+RH2c & renaming invariance 27/29 vs.\ 3/11, $p<10^{-4}$ & supported \\
+RH3 & 140k vs.\ 721k--730k median tokens per solved case & supported \\
+RH4 & expansion loop $p_H=0.004$, frontier $p_H=0.016$; batch $p_H=0.12$; others $p\ge0.11$ & supported for expansion and frontier; inconclusive otherwise \\
+RH5a & false accepts 7 vs.\ 8, $p=1$ & not rejected \\
+RH5b & 3 CVEs gained with the LLM not solved by the frontier at 80 runs; 5 CVEs lost at the time limit & rejected under the evaluation's limits \\
+RH6 & precision 100\% [86, 100] vs.\ 69.8\% for LLM-Agent, $p=0.003$ & supported, but not independent of the ground-truth construction \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}

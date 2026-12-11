@@ -1,0 +1,37 @@
+{
+  "CVE-2016-5394": {
+    "lang": "java",
+    "cwe": "CWE-79",
+    "status": "accepted",
+    "codeql_runs": 32,
+    "query_sha256_16": "d578337bb48af391"
+  },
+  "CVE-2021-41269": {
+    "lang": "java",
+    "cwe": "CWE-94",
+    "status": "accepted",
+    "codeql_runs": 27,
+    "query_sha256_16": "4914ac3d086aba6e"
+  },
+  "CVE-2022-25173": {
+    "lang": "java",
+    "cwe": "CWE-78",
+    "status": "refused",
+    "codeql_runs": 24,
+    "query_sha256_16": ""
+  },
+  "CVE-2022-4963": {
+    "lang": "java",
+    "cwe": "CWE-89",
+    "status": "accepted",
+    "codeql_runs": 27,
+    "query_sha256_16": "56b82aefa90d67ff"
+  },
+  "CVE-2024-23334": {
+    "lang": "python",
+    "cwe": "CWE-22",
+    "status": "accepted",
+    "codeql_runs": 29,
+    "query_sha256_16": "84473cf60e8dcc49"
+  }
+}

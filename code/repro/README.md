@@ -3,13 +3,16 @@
 Five development CVEs with their CodeQL databases and extracted facts. With them, QLScout can be run end to end
 in its deterministic mode without cloning any repository, building any database, network access or an API key.
 
-| CVE | Language | CWE | Project |
-|---|---|---|---|
-| CVE-2016-5394 | Java | CWE-79 (XSS) | apache/sling-org-apache-sling-xss |
-| CVE-2021-41269 | Java | CWE-94 (code injection) | jmrozanec/cron-utils |
-| CVE-2022-25173 | Java | CWE-78 (OS command injection), the motivating example of the paper | jenkinsci/workflow-cps-plugin |
-| CVE-2022-4963 | Java | CWE-89 (SQL injection) | folio-org/spring-module-core |
-| CVE-2024-23334 | Python | CWE-22 (path traversal) | aio-libs/aiohttp |
+| CVE | Language | CWE | Project | Expected outcome (`--no-llm`) |
+|---|---|---|---|---|
+| CVE-2016-5394 | Java | CWE-79 (XSS) | apache/sling-org-apache-sling-xss | accepted (removal), 32 CodeQL runs |
+| CVE-2021-41269 | Java | CWE-94 (code injection) | jmrozanec/cron-utils | accepted (removal), 27 runs |
+| CVE-2022-25173 | Java | CWE-78 (OS command injection) | jenkinsci/workflow-cps-plugin | refused: every candidate pair violates S1 (too many alerts on the vulnerable version), 24 runs |
+| CVE-2022-4963 | Java | CWE-89 (SQL injection) | folio-org/spring-module-core | accepted (removal), 27 runs |
+| CVE-2024-23334 | Python | CWE-22 (path traversal) | aio-libs/aiohttp | accepted (guard, barrier `normpath`), 29 runs |
+
+The refused case shows a refusal with its certificate (`result.json`, `residuals_open`). Each run took 2.5 to 5 minutes
+on an Apple M-series laptop with CodeQL limited to one thread.
 
 They are development cases: they were used to design QLScout, not to evaluate it, and are not in any test set.
 
@@ -23,7 +26,7 @@ They are development cases: they were used to design QLScout, not to evaluate it
 | `SHA256SUMS` | checksum of the archive |
 | `make_package.py` | how the archive was built (maintainers) |
 
-The archive `qlscout-repro.tar.gz` (CodeQL databases, about 0.2 GB) is too large for git. It is attached to the
+The archive `qlscout-repro.tar.gz` (CodeQL databases, 68 MB) is too large for git. It is attached to the
 GitHub release and to the Zenodo record of the artifact.
 
 ## Use
@@ -31,7 +34,7 @@ GitHub release and to the Zenodo record of the artifact.
 ```bash
 cd code
 python repro/install.py --archive /path/to/qlscout-repro.tar.gz   # checksum, then unpack into work/qlscout
-python -m qlscout run --cases repro/cases.json --no-llm           # about 5-20 minutes per case on 4 cores
+python -m qlscout run --cases repro/cases.json --no-llm           # a few minutes per case
 python repro/install.py --check                                   # outcomes against expected.json
 python -m qlscout report --cases repro/cases.json                 # status, query, cost
 ```

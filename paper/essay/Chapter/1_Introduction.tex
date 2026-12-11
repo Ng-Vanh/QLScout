@@ -1,0 +1,253 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Motivation}
+\label{section:1.1}
+
+\subsection{The growing burden of software vulnerabilities}
+\label{subsection:1.1.1}
+
+Software vulnerabilities are disclosed at a rate that manual security review cannot follow. The \gls{CVE} Program published more than 40{,}000 new records in 2024, the highest yearly count since the program began~\cite{cvemetrics}.
+
+The consequences of a single unremediated flaw can be severe. The 2017 Equifax breach exposed personal data of more than 145 million people, and it started from a known and already patched vulnerability in the Apache Struts framework~\cite{gao2018equifax}. The Log4Shell vulnerability (CVE-2021-44228) in the Log4j logging library affected a large share of the Java ecosystem within days of its disclosure~\cite{nvdlog4shell}.
+
+In both cases the root cause was a \emph{taint-style} weakness: data controlled by an attacker reached a security-sensitive operation without adequate validation. This class of weakness, which includes injection, path traversal and server-side request forgery, is the subject of this essay.
+
+\subsection{Static taint analysis and its specification bottleneck}
+\label{subsection:1.1.2}
+
+Static taint analysis is the standard technique for detecting taint-style weaknesses before deployment~\cite{livshits2005finding, tripp2009taj, arzt2014flowdroid}. An analyzer tracks how values flow from \emph{sources}, such as HTTP parameters, to \emph{sinks}, such as file or command APIs, and it reports flows that do not pass through a \emph{sanitizer}.
+
+Industrial engines such as CodeQL~\cite{avgustinov2016ql, codeqldocs} expose this capability through a declarative query language. A security analyst encodes a vulnerability pattern as a query and runs it over entire code bases.
+
+The effectiveness of such tools is bounded by the quality of their queries and specifications:
+\begin{itemize}
+  \item generic query suites miss vulnerabilities whose sources, sinks or sanitizers are specific to a library;
+  \item over-broad specifications produce false positives, which erode developers' trust in the tool~\cite{bessey2010billion, johnson2013why, christakis2016what}.
+\end{itemize}
+On the CWE-Bench-Java benchmark, the standard CodeQL queries detect only 27 of its 120 manually validated vulnerabilities~\cite{li2025iris}.
+
+\subsection{Security fixes as a source of queries}
+\label{subsection:1.1.3}
+
+A security fix is a rich but under-used source of knowledge for writing better queries. When a project releases a patch for a CVE, the vulnerable version, the fixed version and the diff between them describe together what the flaw was and how it was removed.
+
+A query that \emph{reports the flaw on the vulnerable version and stays silent on the fixed version} captures that knowledge in executable form. As Figure~\ref{fig:task} shows, such a query has three practical uses:
+\begin{itemize}
+  \item \textbf{regression detection}: it prevents the flaw from returning unnoticed;
+  \item \textbf{variant analysis}: it finds the same mistake elsewhere in the project or in other projects;
+  \item \textbf{query suites}: it adds a reviewed, reusable detector to the team's analysis.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\noindent\input{Figure/fig_task}
+\caption{The task addressed in this essay: turning the security fix of a CVE into a CodeQL query that distinguishes the vulnerable version from the fixed one, without ground truth and without a human in the loop.}
+\label{fig:task}
+\end{figure}
+
+Writing such a query by hand requires expertise in both the vulnerable code base and the query language, and it takes hours to days per vulnerability. Automating this step would let security teams turn the stream of published fixes into a growing suite of precise detectors.
+
+\subsection{Promise and limits of large language models}
+\label{subsection:1.1.4}
+
+\glspl{LLM} make this automation look attainable, because they can read advisories, diffs and code, and they can write code in many languages. Recent systems use LLMs to write CodeQL queries directly from CVE data, with feedback from compilation and execution~\cite{wang2025qlcoder, irsan2026query, wang2026cqllm, hu2025qlpro}.
+
+Three properties of LLMs, however, limit what such systems can guarantee.
+\begin{enumerate}
+  \item \textbf{Hallucination.} LLMs produce fluent but incorrect output~\cite{ji2023hallucination}. Their ability to reason about vulnerabilities also remains limited under rigorous evaluation~\cite{ding2025primevul, ullah2024llmsec}.
+  \item \textbf{Plausible but wrong artifacts.} A query that compiles and passes a coarse check is not necessarily correct. LLM-generated checkers often compile yet encode the wrong semantics~\cite{yi2026semweaver}, and generated queries tend to produce many false positives~\cite{irsan2026query}.
+  \item \textbf{Cost and opacity.} The cost of these systems grows with the number of LLM iterations, and when they fail they usually fail silently, without explaining why no query was found.
+\end{enumerate}
+
+\subsection{Problem statement}
+\label{subsection:1.1.5}
+
+The problem addressed by this essay can be stated as follows.
+
+\begin{center}
+\noindent\fcolorbox{qsBlue}{qsBlueL}{\begin{minipage}{0.92\textwidth}
+\vspace{2pt}
+\textbf{Problem.} Given only the public information about a fixed vulnerability (repository, fix commit, CWE identifier and advisory), automatically synthesize a static analysis query that (i) provably distinguishes the vulnerable version from the fixed one, (ii) generalizes beyond the names used in the project, and (iii) is accepted only when real analyzer runs confirm it, so that its correctness \emph{with respect to this check} does not depend on the correctness of any LLM.
+\vspace{2pt}
+\end{minipage}}
+\end{center}
+
+Solving this problem would benefit security teams that maintain query suites, open-source maintainers who want regression detectors for their own CVEs, and researchers who need reproducible, explainable detectors. The same formulation also applies to other analyzers whose results are monotone in their specifications, and to other programming languages.
+
+\section{Objectives and scope of the essay}
+\label{section:1.2}
+
+\subsection{Overview of existing research}
+\label{subsection:1.2.1}
+
+Research on this problem falls into four groups, which are surveyed in detail in Chapter~\ref{chapter:Related_works}.
+\begin{itemize}
+  \item \textbf{LLM-based query and checker synthesis} asks an LLM, usually inside an agent loop, to write the full query or checker. QLCoder~\cite{wang2025qlcoder} synthesizes CodeQL queries from CVE metadata and reports correct queries for 53.4\% of 176 Java CVEs, against about 10\% for a general-purpose coding agent alone. KNighter~\cite{yang2025knighter} synthesizes checkers from Linux kernel patches, and MoCQ~\cite{li2025mocq} learns vulnerability patterns for web applications.
+  \item \textbf{Taint specification inference} uses LLMs~\cite{li2025iris, wang2024llmdfa} or probabilistic and optimization models~\cite{livshits2009merlin, chibotaru2019seldon, dutta2022inspectjs} to label APIs as sources, sinks or sanitizers, and then runs a fixed analysis.
+  \item \textbf{Patch-derived signatures}, such as MVP~\cite{xiao2020mvp} and MOVERY~\cite{woo2022movery}, compare the vulnerable and fixed code syntactically to detect recurring vulnerable code.
+  \item \textbf{Program synthesis from examples} synthesizes analyses from positive and negative examples given by a user~\cite{si2018alps, raghothaman2020prosynth}.
+\end{itemize}
+
+\subsection{Limitations of existing approaches}
+\label{subsection:1.2.2}
+
+Comparing these approaches reveals five limitations that motivate this work.
+\begin{enumerate}[label=(L\arabic*), leftmargin=1.2cm]
+  \item \textbf{Correctness depends on the LLM.} When the LLM writes the query text, an error of the LLM becomes an error of the result. None of the LLM-based systems states a guarantee about the query it returns.
+  \item \textbf{Weak acceptance criteria.} The criterion ``reports on the vulnerable version and is silent on the fixed version'' can be met by queries that hard-code identifiers of the project, or that become silent because of an unrelated refactoring rather than because of the fix.
+  \item \textbf{Fixed or unstructured hypothesis spaces.} Specification inference considers only sources and sinks, and patch signatures only syntactic templates. Free-text generation has no structure that a search could exploit.
+  \item \textbf{Cost grows with the number of iterations.} Each candidate query costs at least one compilation and one execution on each program version, and agent loops evaluate one candidate at a time.
+  \item \textbf{Silent failure.} Unsolved cases are reported without a structured reason, so it is unclear whether more budget, more knowledge, or a more expressive query language is needed.
+\end{enumerate}
+
+\subsection{Objectives}
+\label{subsection:1.2.3}
+
+The essay aims to design, implement and evaluate a method, named \textbf{QLScout}, that addresses these limitations. Given a CVE case, QLScout must:
+\begin{enumerate}[label=(O\arabic*), leftmargin=1.2cm]
+  \item synthesize a CodeQL taint-tracking query that flags at least one data-flow path through the patched code on the vulnerable version and none on the fixed version, using \emph{no ground truth} during the search;
+  \item enforce stricter acceptance criteria than prior work: a barrier must be the \emph{cause} of the silence on the fixed version, it must not match a weak check already present in the vulnerable version, and the query should avoid project-internal names;
+  \item accept a query only after a real run of the analyzer on both versions, so that LLM errors cannot make a result incorrect with respect to the acceptance check;
+  \item bound and reduce cost, measured in CodeQL runs, and return the best verified query found so far at any time;
+  \item return a structured \emph{refusal certificate} when no query exists within the hypothesis language;
+  \item keep the search core independent of the programming language, so that a new language only requires an adapter;
+  \item raise coverage without giving up these guarantees, by handing only the refused cases, with their certificates, to a checked LLM agent.
+\end{enumerate}
+
+\subsection{Research questions}
+\label{subsection:1.2.4}
+
+The evaluation in Chapter~\ref{chapter:Experiment} answers the following research questions.
+\begin{description}[leftmargin=1.4cm, labelwidth=1.1cm, font=\bfseries]
+  \item[RQ1] \emph{Effectiveness.} How many CVEs does the method solve compared with representative baselines under the same budget, alone and combined with an LLM agent on its refusals?
+  \item[RQ2] \emph{Quality.} Are the accepted queries correct, and do they generalize, for example under renaming of internal identifiers?
+  \item[RQ3] \emph{Cost.} How many analyzer runs and LLM tokens are needed?
+  \item[RQ4] \emph{Ablation.} What does each component of the search contribute?
+  \item[RQ5] \emph{Role of the LLM.} Does the LLM change \emph{whether} a case is solved correctly, or only \emph{how fast}?
+  \item[RQ6] \emph{Language independence.} Does the method carry over to a second language, Python, without changing its search core?
+\end{description}
+
+Each research question is tied to a hypothesis that the data can reject (Table~\ref{tab:hypotheses}). Paired comparisons on the same CVEs use the exact McNemar test~\cite{mcnemar1947note}, with the Holm correction~\cite{holm1979simple} inside each family of comparisons; proportions are reported with Wilson 95\% intervals~\cite{wilson1927probable}; unpaired counts use Fisher's exact test. A hypothesis is rejected when the observed difference goes the other way or when its test is not significant at $\alpha=0.05$ after correction; a non-significant result is reported as \emph{inconclusive}, not as an equality. This follows the guidelines of Arcuri and Briand for randomized algorithms in software engineering~\cite{arcuri2011practical}.
+
+\begin{table}[H]
+\centering
+\caption{Research questions, the hypotheses tested and the tests used. Section~\ref{section:4.10} summarizes which hypotheses the data support.}
+\label{tab:hypotheses}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+\textbf{RQ} & \textbf{Research hypothesis (rejection criterion in brackets)} & \textbf{Test} \\
+\midrule
+RQ1 & RH1a: QLScout+Agent solves no fewer CVEs than a checked LLM agent of the same model [fewer, significant]. RH1b: QLScout+Agent solves more CVEs than the \emph{published} results of QLCoder [not significant]. & McNemar, Holm; Wilson CI \\
+RQ2 & RH2a: the precision of acceptance of QLScout exceeds that of every method that always answers [lower, or overlapping CIs]. RH2b: the QLScout checker reduces the false accepts of an LLM agent [not significant]. RH2c: queries labelled H6 survive renaming more often than the others [not significant]. & McNemar on false accepts; Fisher; Wilson CI \\
+RQ3 & RH3: QLScout uses fewer LLM tokens than a query-writing agent per solved case [more tokens]. & medians \\
+RQ4 & RH4: removing the expansion loop, the frontier generator or batch selection lowers the solved cases [not significant]. & McNemar, Holm \\
+RQ5 & H5a (Corollary~\ref{cor:llm}): the LLM does not change the false accepts [significant change]. RH5b: CVEs solved with the LLM are solved by the frontier alone under a larger budget [a counterexample]. & McNemar; case list \\
+RQ6 & RH6: on Python the precision of QLScout exceeds that of an unchecked LLM agent [not significant]. & Fisher; Wilson CI \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Scope}
+\label{subsection:1.2.5}
+
+The scope of the essay is delimited along three dimensions.
+\begin{itemize}
+  \item \textbf{Vulnerability classes.} The essay targets taint-style vulnerabilities, that is, weaknesses that can be explained by an explicit data flow from a source to a sink, with or without a sanitizing check: path traversal, injection, server-side request forgery, XML external entity processing and information exposure~\cite{mitrecwe}.
+  \item \textbf{Languages and tools.} The primary language is Java, evaluated on CWE-Bench-Java~\cite{li2025iris}; Python is used to test language independence. The query language is CodeQL.
+  \item \textbf{Out of scope.} Vulnerabilities that require implicit flows~\cite{sabelfeld2003language}, business logic or authorization reasoning, and fixes that only change configuration files or dependency versions. For these cases the expected output is a refusal with a certificate, not a query.
+\end{itemize}
+
+\section{Tentative solution}
+\label{section:1.3}
+
+\subsection{Research direction}
+\label{subsection:1.3.1}
+
+The essay approaches query synthesis as a \emph{search problem over a structured hypothesis space}, in the tradition of version spaces~\cite{mitchell1982generalization} and example-guided synthesis~\cite{solarlezama2006sketching, raghothaman2020prosynth}, rather than as free-text generation. Figure~\ref{fig:paradigms} contrasts the two paradigms.
+
+\begin{figure}[H]
+\centering
+\noindent\input{Figure/fig_paradigms}
+\caption{Two paradigms for query synthesis. (a) In prior work the LLM writes the query and a validator checks it. (b) In this essay the LLM only proposes grounded vocabulary; a structured search and a real verification decide what is accepted.}
+\label{fig:paradigms}
+\end{figure}
+
+Two observations justify this direction.
+\begin{itemize}
+  \item \textbf{The fix provides examples for free.} A correct query must report a flow through the patched code on the vulnerable version (a positive example) and must not report one on the fixed version (a negative example).
+  \item \textbf{Taint reachability is monotone.} More sources or sinks give more paths, and a stronger barrier gives fewer. Each acceptance constraint is therefore closed in one direction of a lattice of specifications, which allows many hypotheses to be evaluated at once and useless ones to be pruned safely.
+\end{itemize}
+
+\subsection{Overview of the proposed method}
+\label{subsection:1.3.2}
+
+\textbf{QLScout.} The proposed method is named \textbf{QLScout}, for \emph{CodeQL query scout}. The name reflects how it works. Like a scout, it does not guess the answer in one step: it explores a structured space of hypotheses step by step, tests each promising hypothesis with a real run of the CodeQL analyzer, and reports back either a query whose behaviour it has verified on both program versions or a structured account of why no such query exists. Unlike QLCoder~\cite{wang2025qlcoder}, which lets an LLM \emph{code} the query, QLScout lets the LLM only \emph{suggest where to look}; what is accepted is decided by the search and the analyzer.
+
+A hypothesis is a tuple $h=(S,K,T,b,\chi)$ of sources, sinks, a propagation level, a behavioural barrier, and a touch relation with the patched code. The core of QLScout is the search algorithm \gls{RGX}, which alternates two kinds of steps.
+\begin{itemize}
+  \item \textbf{Exploitation.} A single CodeQL run per database evaluates every combination of the current atoms through an \emph{evidence tensor}; the best hypothesis that satisfies all constraints is then verified by a real run.
+  \item \textbf{Expansion.} The algorithm measures which constraint is still violated and where (the \emph{residuals}), generates candidate extensions from the code near the patch, from rules and from an LLM, removes only provably useless candidates, and selects a batch by a cost-aware upper-confidence score.
+\end{itemize}
+The hypothesis language grows by tiers, from new atoms to new atom forms to new structural semantics, so that the smallest language that explains the fix is preferred. The full framework is shown in Figure~\ref{fig:framework} of Chapter~\ref{chapter:Methodology}.
+
+\subsection{Research philosophy and methodology}
+\label{subsection:1.3.3}
+
+The essay follows a post-positivist stance and the cycle of design science~\cite{hevner2004design}: a problem is identified from the limitations of earlier work, an artefact is designed, its properties are proved, and it is then tested by a controlled experiment. Five principles guided every design and evaluation choice.
+\begin{enumerate}[label=(P\arabic*), leftmargin=1.2cm]
+  \item \textbf{Separate proposal from judgement.} The LLM is a source of hypotheses, not a referee; only a real run of the static analyzer decides acceptance. This is the principle of counterexample-guided synthesis~\cite{solarlezama2006sketching} and of the LLM-Modulo frameworks~\cite{kambhampati2024llmmodulo}.
+  \item \textbf{Causal rather than correlational explanation.} A query explains a fix only if an intervention (removing its barrier) brings the phenomenon (the flow on the fixed version) back, in the interventional sense of causality~\cite{pearl2009causality}. This is constraint H4.
+  \item \textbf{Parsimony.} The smallest hypothesis language that explains the fix is preferred and, within a language, minimal barriers and the most general atoms with evidence.
+  \item \textbf{Falsifiability.} Each theorem yields a prediction that the data can contradict~\cite{popper1959logic}, for example that the LLM affects speed and not correctness (Corollary~\ref{cor:llm}). Violated predictions and negative results are reported, not removed (Sections~\ref{section:4.7} and~\ref{section:4.10}).
+  \item \textbf{Refuse with a reason rather than guess.} For a security tool, a wrong query presented as correct does more harm than a refusal with a certificate. Precision of acceptance and false accepts are therefore reported next to the success rate.
+\end{enumerate}
+On the measurement side, development data are separated from test data, seeds are fixed, all comparisons are made on paired CVEs with the tests of Section~\ref{subsection:1.2.4}, every number is computed by a script from stored evidence, and the threats to validity are discussed explicitly (Section~\ref{section:4.10}).
+
+\textbf{Positioning.} The method is not designed to solve the largest number of CVEs; on its own, it solves fewer than an LLM agent. It is designed to be \emph{reliable} (an accepted query is rarely wrong, and the user knows which queries depend on project names), \emph{explainable} (an accepted barrier comes with a causal check, and a refusal with a certificate) and \emph{cheap} (it works without any LLM, and with one it uses a fraction of the tokens of an agent). Coverage is obtained by the two-stage combination of Section~\ref{section:3.10}, whose answers are labelled with their provenance.
+
+\subsection{Contributions}
+\label{subsection:1.3.4}
+
+The main contributions of the essay are the following.
+\begin{enumerate}[label=(C\arabic*), leftmargin=1.2cm]
+  \item \textbf{Causal acceptance constraints without ground truth.} Beyond the two-version criterion, H4 requires the barrier to cause the silence on the fixed version (an interventional test), H5 requires it to discriminate the weak check it replaced, S1 bounds the number of alerts, and H6 labels the queries that use no project-internal name. Used as the checker of an LLM agent that does not use the search at all, they reduce its false accepts from 12 to 3 on Java ($p=0.035$ after Holm correction) and from 13 to 4 on Python.
+  \item \textbf{RGX, a residual-guided search with guarantees.} An evidence tensor evaluates every combination of the current atoms with one analyzer run per version, minimal hitting sets give the minimal discriminating barriers, and the hypothesis language grows by tiers from located residuals. RGX terminates, improves monotonically, is correct \emph{with respect to its checker} whatever the LLM outputs, yields renaming-invariant queries when H6 holds, and needs a number of iterations that does not depend on the size of the space.
+  \item \textbf{A two-stage combination with provenance.} QLScout+Agent keeps every answer of the search and passes only its refusals, with their certificates, to an LLM agent checked by the same constraints; every query states whether it comes from the search (with the guarantees of C2) or from the agent (checked only).
+  \item \textbf{An empirical study and open resources.} An implementation for Java and Python with a language-independent core; an evaluation on 251 CVEs against the \emph{published} results of QLCoder, five baselines and four internal controls, with ablations, three generalization checks and statistical tests; a Python benchmark of 50 CVEs; and all evidence and scripts that produce the reported numbers.
+\end{enumerate}
+
+Table~\ref{tab:trace} traces each contribution to the limitation it addresses, the research question that evaluates it and the evidence.
+
+\begin{table}[H]
+\centering
+\caption{Traceability of the contributions.}
+\label{tab:trace}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Contribution} & \textbf{Limitation} & \textbf{RQ} & \textbf{Main evidence} \\
+\midrule
+C1 constraints & L1, L2 & RQ2, RQ4 & Tables~\ref{tab:rq1common}, \ref{tab:g3}, \ref{tab:rq4}: false accepts of a checked agent, H6 and renaming \\
+C2 RGX & L1, L3, L4, L5 & RQ1, RQ3--RQ5 & Tables~\ref{tab:rq1}, \ref{tab:rq3}, \ref{tab:rq4}, \ref{tab:rq5}, \ref{tab:refusals}: precision, cost, ablation, role of the LLM, refusal reasons \\
+C3 combination & L5 & RQ1 & Tables~\ref{tab:rq1}, \ref{tab:rq1common}, \ref{tab:h2h}: coverage, stages, overlap \\
+C4 study and resources & -- & RQ1--RQ6 & Chapter~\ref{chapter:Experiment}, Table~\ref{tab:rq6}, Section~\ref{section:4.10} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Essay organization}
+\label{section:1.4}
+
+The remainder of this essay is organized as follows.
+
+Chapter~\ref{chapter:Related_works} presents the background needed to read the essay: security vulnerabilities and their fixes, static taint analysis, the CodeQL engine and LLM-based agents. It then surveys related work in five groups, namely LLM-based query and checker synthesis, taint specification inference, patch-derived vulnerability signatures, program synthesis from examples, and the search techniques this work builds on. The chapter ends with a comparative analysis that identifies the research gap and derives the requirements of the proposed method.
+
+Chapter~\ref{chapter:Methodology} presents the proposed method. It first formalizes the problem, including the hypothesis language, the acceptance constraints and the lexicographic objective. It then describes the framework and each of its components: fact extraction and the evidence tensor, exact exploitation of a region, residual-guided expansion of the hypothesis language, and scheduling with the restricted role of LLM agents. The chapter closes with the RGX algorithm, its formal properties, and QLScout+Agent, the combination of the search with a checked LLM agent on its refusals.
+
+Chapter~\ref{chapter:Experiment} describes the implementation of QLScout and reports the experimental evaluation against the research questions of Section~\ref{subsection:1.2.4}. Chapter~\ref{chapter:SolutionAndContribution} summarizes the solutions and contributions of the essay in relation to the limitations identified above. Chapter~\ref{chapter:conclusion} concludes the essay and discusses future work.
+
+\end{document}

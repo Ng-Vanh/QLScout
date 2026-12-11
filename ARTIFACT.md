@@ -21,7 +21,7 @@ those logs, and a small reproduction package. License: MIT ([LICENSE](LICENSE)).
 | `code/repro/` | small reproduction package: five CVEs, installer, expected outcomes ([README](code/repro/README.md)) |
 | `code/tests/` | unit tests (no CodeQL) and end-to-end tests on toy repositories (need CodeQL) |
 | `code/Dockerfile` | Python 3.12, CodeQL 2.27.4 (the version of every experiment), QLCoder's published results at the pinned commit |
-| `paper/` | submission (`QLScout-submission.pdf`, anonymous, 11 pages), long version with proofs (`QLScout-arxiv.pdf`), LaTeX sources (`latex/`), course essay (`QLScout-M4.pdf`) |
+| `paper/` | submission (`QLScout-submission.pdf`, anonymous, 11 pages), long version with proofs (`QLScout-arxiv.pdf`), ISSTA 2027 version (`QLScout-ISSTA2027.pdf`), LaTeX sources (`latex/`), course essay (`QLScout-M4.pdf`) |
 | `slides/` | defense slides |
 | `reference/` | PDFs of the directly compared works ([README](reference/README.md)) |
 
@@ -30,7 +30,7 @@ those logs, and a small reproduction package. License: MIT ([LICENSE](LICENSE)).
 | Level | Needs | Time |
 |---|---|---|
 | 1. Statistics from the logs | Python 3.11+, standard library; git and network once, to fetch QLCoder's published results | minutes |
-| 2. Run QLScout on five CVEs | Level 1, CodeQL 2.27.4, the archive `qlscout-repro.tar.gz` (release asset / Zenodo); no API key | about 1 hour on 4 cores |
+| 2. Run QLScout on five CVEs | Level 1, CodeQL 2.27.4, the archive `qlscout-repro.tar.gz` (68 MB, release asset / Zenodo); no API key | about 20 minutes |
 | 3. Full re-run | CodeQL 2.27.4, JDK 17, network, an OpenAI-compatible LLM endpoint for the LLM variants | about 8,200 machine-hours |
 
 With Docker, `docker build -t qlscout code/` installs everything for Levels 1 and 2.

@@ -1,0 +1,539 @@
+% Body shared by paper.tex (10-12 pages, ACM sigconf) and arxiv.tex (same body + appendix).
+% Every number comes from experiments/results/{report_results,report_extras,g3_final,stats}.json.
+
+\section{Introduction}
+\label{sec:intro}
+
+Vulnerabilities are disclosed faster than security teams can write detectors for them: more than 40{,}000 CVE records were published in 2024 alone~\cite{cvemetrics}. A security fix is a natural source of a detector, because it contains both the vulnerable and the fixed version of the code. A static analysis query that reports the flaw on the vulnerable version and stays silent on the fixed one turns the fix into an executable check that prevents regressions, finds variants and extends a team's query suite (Figure~\ref{fig:task}). Writing it by hand requires expertise in both the code base and the query language and takes hours to days per vulnerability.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.58\textwidth}{!}{\input{fig/fig_task}}
+\caption{The task: turning the security fix of a CVE into a CodeQL query that distinguishes the vulnerable version from the fixed one, without ground truth and without a human in the loop.}
+\label{fig:task}
+\end{figure*}
+
+Recent systems let a large language model (LLM) write such queries. QLCoder~\cite{wang2025qlcoder} runs a coding agent with a CodeQL language server and reports correct queries for 53.4\% of 176 Java CVEs; related systems generate CodeQL queries from vulnerability data~\cite{irsan2026query, wang2026cqllm, hu2025qlpro}, or checkers for other analyzers from patches~\cite{yang2025knighter, yi2026semweaver}. In all of them the LLM writes the query. This has three consequences. (i) The correctness of the result depends on the model, whose reasoning about vulnerabilities is known to be fragile~\cite{ding2025primevul, ullah2024llmsec}. (ii) The acceptance criterion, ``reports on the vulnerable version, silent on the fixed version'', can be met by a query that names the project's own methods, or that falls silent because a refactoring broke the flow rather than because the fix blocked it. (iii) A failure is silent: the user does not learn whether more budget, more knowledge or a more expressive query language would have helped.
+
+We present \tool, which treats query synthesis as a \emph{search} over a structured, growing lattice of taint specifications, in the spirit of version spaces and counterexample-guided synthesis~\cite{mitchell1982generalization, solarlezama2006sketching} and of LLM-Modulo frameworks~\cite{kambhampati2024llmmodulo}: the LLM only proposes grounded vocabulary, and real analyzer runs decide what is accepted. \tool is not designed to solve the largest number of CVEs. It is designed to be \emph{reliable} (an accepted query is rarely wrong, and the user knows which queries depend on project names), \emph{explainable} (an accepted barrier comes with a causal check, a refusal with a certificate) and \emph{cheap} (it works without any LLM). Coverage comes from a two-stage combination that labels every answer with its provenance.
+
+\paragraph{Key ideas.} Two observations make a search possible. First, the fix provides examples for free: a correct query must report a flow through the patched code on the vulnerable version and none on the fixed version. Second, taint reachability is monotone: more sources or sinks give more paths and a stronger barrier gives fewer. Every acceptance constraint is therefore closed in one direction of a lattice of specifications, so many hypotheses can be evaluated with one analyzer run and useless ones can be pruned with a proof. When the current language cannot explain the fix, the violated constraints and their locations in the code (\emph{residuals}) tell the search what to add, from the code around the patch, from rules or from an LLM; when nothing can be added, the residuals become a refusal certificate.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{C1: causal acceptance constraints without ground truth.} Beyond the two-version criterion, H4 requires the barrier to \emph{cause} the silence on the fixed version (an interventional test), H5 requires it to discriminate the weak check it replaced, S1 bounds the alerts, and H6 labels queries free of project-internal names (\S\ref{sec:problem}).
+  \item \textbf{C2: RGX, a residual-guided search with guarantees.} An evidence tensor evaluates every combination of the current atoms with one analyzer run per version; minimal hitting sets give minimal discriminating barriers; the language grows by tiers from located residuals. RGX terminates, improves monotonically, is correct \emph{with respect to its checker} whatever the LLM outputs, and yields renaming-invariant queries when H6 holds (\S\ref{sec:rgx}).
+  \item \textbf{C3: a two-stage combination with provenance.} Every answer of the search is kept; only its refusals, with their certificates, go to an LLM agent checked by the same constraints (\combo, \S\ref{sec:combo}).
+  \item \textbf{C4: an empirical study.} 251 Java and Python CVEs, 13 methods and variants, ablations and three generalization checks, with paired tests, confidence intervals and all evidence released (\S\ref{sec:eval}).
+\end{itemize}
+
+\section{Motivating example}
+\label{sec:example}
+
+CVE-2022-25173 is a path traversal in the Pipeline: Groovy plugin of Jenkins. The fix changes one method, which strengthens a check on a user-controlled script path:
+
+\begin{lstlisting}
+// vulnerable: ops = {absolutize, getRemote, replace, startsWith}
+if (!f.absolutize().getRemote().replace('\\','/').startsWith(dir))
+// fixed: ops = {getRemote, File, getCanonicalFile, toPath, startsWith}
+if (!new File(f.getRemote()).getCanonicalFile().toPath().startsWith(dir))
+\end{lstlisting}
+
+Without a barrier, a remote source reaches a path-injection sink through the changed method on \emph{both} versions, since the fix keeps the flow and only changes the check. The two-version criterion admits two kinds of wrong queries here. A query whose barrier is ``any call to \texttt{startsWith}'' silences the fixed version, but it also silences the vulnerable one, so it never reports the flaw; a query that names the method \texttt{CpsScmFlowDefinition.create} passes the criterion but describes the commit, not the weakness. \tool requires the barrier to cut every touching flow on the fixed version (H3), to bring the flow back when removed (H4), and to cut none on the vulnerable version (H5). The minimal barriers that satisfy H3--H5 are the minimal hitting sets of the operations the fix added, such as $\{\texttt{getCanonicalFile}\}$ or $\{\texttt{toPath}\}$: the accepted query states exactly what the fix added and mentions no name of the project, so it carries the H6 label. Figure~\ref{fig:problem} shows the evaluation of one such hypothesis on both versions.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.62\textwidth}{!}{\input{fig/fig_problem}}
+\caption{One hypothesis evaluated on the vulnerable and the fixed version of a path traversal fix. Orange: callable changed by the fix; teal: checks, described by the public operations they apply; blue arrows: taint flow.}
+\label{fig:problem}
+\end{figure*}
+
+Not every fix adds a check. In CVE-2021-41269 (cron-utils), the fix replaces a user-controlled message in a bean-validation template by a constant: the touching flow exists on $\Pm$ and disappears on $\Pp$, and the accepted query has no barrier. \tool reads this mechanism from the analyzer's evidence, not from a patch classifier (Proposition~\ref{prop:mechanism}), and reports a barrier-free query as weaker causal evidence, since a refactoring can also remove a flow.
+
+\section{Problem formulation}
+\label{sec:problem}
+
+Let $\Pm,\Pp$ be the vulnerable version (parent of the first fix commit) and the fixed version (last fix commit), and $\Dm,\Dp$ their CodeQL databases; $D^\sigma$ with $\sigma\in\{-,+\}$ denotes one side.
+
+\begin{definition}[Changed region, levels, paths, touch]
+\label{def:basic}
+The \emph{changed region} $\dV$ is the set of callables whose bodies intersect the lines modified by the fix, tests excluded; removed lines are located on $\Dm$, added lines on $\Dp$, and the same set is used on both sides, which prevents a callable from ``leaving'' the region while the flow remains. For a level $T\in\{T_0<T_1<T_2\}$ the flow graph $G_T(D)$ contains value-flow and default taint steps ($T_0$), implicit field reads at sinks ($T_1$), and steps through unmodelled library calls ($T_2$), so $E_{T_0}\subseteq E_{T_1}\subseteq E_{T_2}$. A configuration $c=(Src,Snk,T,Bar)$ defines $\Paths(D,c)$, the feasible paths from $Src$ to $Snk$ in $G_T(D)$ that avoid $Bar$. $\Touch_{\texttt{node}}(X)$ keeps the paths with a node in a callable of $\dV$; $\Touch_{\texttt{arg}}(X)$ also keeps those passing an argument to such a callable, which covers fixes that only change a validator; $\Ends(X)$ maps paths to their (source, sink) alerts.
+\end{definition}
+
+\paragraph{Atoms and hypotheses.} A \emph{form} $\varphi$ is a parameterized pattern with a role (source, sink or barrier), e.g.\ $\texttt{threat}(m)$ and $\texttt{param\_of}(c,i)$ for sources, $\texttt{kind}(k)$ and $\texttt{api\_arg}(sig,i)$ for sinks, and $\texttt{check}(mode,O,C,\beta)$ and $\texttt{validator\_call}(c)$ for barriers. An \emph{atom} $a=\varphi(\theta)$ is an instance; the language adapter translates it to QL, which gives its semantics $\sem{a}_D$, a set of nodes. A flag $repo(a)$ marks atoms whose parameters name project-internal code, and a rank $gen(a)$ orders atoms by generality. The barrier $\texttt{check}(mode,O,C,\beta)$ is \emph{behavioural}: it matches uses of a value guarded (mode \texttt{cond}) or dominated (mode \texttt{call}) by a check whose \emph{operations}, the external callables applied to the value, include $O$ and whose literals include $C$; repository callables are inlined into their bodies' operations. Removing operations widens the match, and describing a check by public operations instead of by the name of a project method is what makes a query independent of internal names.
+
+A \emph{hypothesis} $h=(S,K,T,b,\chi)$ has source atoms $S$, sink atoms $K$, a level $T$, a barrier $b$ (one atom or none) and a touch relation $\chi\in\{\texttt{node}\sqsubseteq\texttt{arg}\}$. Its paths on $D^\sigma$ are
+\[A^\sigma(h)=\Paths\big(D^\sigma,(\textstyle\bigcup_{a\in S}\sem{a},\ \bigcup_{a\in K}\sem{a},\ T,\ \sem{b})\big),\]
+and $h[b{:=}\emptyset]$ is $h$ without its barrier. The \emph{reporting order} $h\preceq h'$ holds when $S\subseteq S'$, $K\subseteq K'$, $T\le T'$, $\sem{b}\supseteq\sem{b'}$ and $\chi=\chi'$: the right-hand side reports more.
+
+\paragraph{Languages and tiers.} A hypothesis language is a set of forms with structural semantics (levels and touch relations), generated by a grammar of base predicates over the database and monotone combinators (union, intersection, ``controlled by a check'', ``after a call''). Its \emph{universe} $\Ucal$, all instances whose parameters come from the facts of the two databases and a knowledge base, is finite for each case. The language grows by three \emph{tiers}: new instances of existing forms (a new API sink, bug class or threat model); new forms (e.g.\ $\texttt{validator\_call}$, $\texttt{field\_write}$); and new structural semantics (a higher level $T$, the relation $\chi=\texttt{arg}$).
+
+\paragraph{Acceptance constraints.} Table~\ref{tab:constraints} lists them. All are computed on the two databases only. H2 and H3 are the two-version criterion restricted to the changed region. H4 and H5 are new: H4 is an intervention~\cite{pearl2009causality}, H5 a discrimination test. H1 (the query compiles) is implicit.
+
+\begin{table}[t]
+\caption{Acceptance constraints (no ground truth). Closed: direction of closure (Proposition~\ref{prop:closure}).}
+\label{tab:constraints}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.1cm}@{}}
+\toprule
+& \textbf{Definition} & \textbf{Wrong query it rejects} & \textbf{Closed} \\
+\midrule
+H2 & $\Touch_\chi(A^-(h))\neq\emptyset$ & misses the flaw where it was fixed & up in $\preceq$ \\
+H3 & $\Touch_\chi(A^+(h))=\emptyset$ & still reports on the fixed code & down in $\preceq$ \\
+H4 & $b\neq\emptyset\Rightarrow\Touch_\chi(A^+(h[b{:=}\emptyset]))\neq\emptyset$ & silent on $\Pp$ by coincidence, not because of the barrier & -- \\
+H5 & $\Ends(\Touch_\chi(A^-(h)))={}$\newline $\ \Ends(\Touch_\chi(A^-(h[b{:=}\emptyset])))$ & barrier also matches the weak check of $\Pm$ & up in $O$ \\
+S1 & $|\Ends(A^-(h))|\le k_{S1}$ & too broad & down in $\preceq$ \\
+H6 & no atom with $repo(a)=1$ (soft) & memorizes the repository & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Objective and problem.} Feasible hypotheses $\Fcal$ (H2--H5 and S1 on the evidence) are verified by a real run ($\Fcal^{real}$) and compared lexicographically by
+\begin{align*}
+f(h)=\Big(&-\textstyle\sum_{a}repo(a),\ [b\neq\emptyset],\ [\chi=\texttt{node}],\\
+&|\Ends(\Touch_\chi(A^-(h)))|,\ \textstyle\sum_{a\in S\cup K}gen(a),\\
+&gen(b),\ -|\Ends(A^-(h))|\Big):
+\end{align*}
+fewer internal names first (renaming invariance), then causal evidence through H4, the narrower touch relation, more touching alerts explained, more general atoms and barrier, and fewer alerts. Causal evidence precedes explanatory power because a refactoring can also remove a flow; and an atom is added during generalization only if it explains more touching alerts (\emph{support rule}). For a language $L$ and a budget $B$ of CodeQL runs, the problem is
+\[
+(P_L)\quad \max_{lex} f(h)\ \ \text{s.t.}\ \ h\in\Fcal^{real}(\Ucal(L)),\ \#\text{runs}\le B,
+\]
+and over the chain of languages $L_0\subseteq L_1\subseteq\dots\subseteq L_{\ell_{\max}}$ the smallest language with a feasible hypothesis is preferred (parsimony); if none exists, the answer is a refusal with a certificate. Fact extraction runs once per database and is not counted in $B$.
+
+\section{The RGX algorithm}
+\label{sec:rgx}
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.6\textwidth}{!}{\input{fig/fig_framework}}
+\caption{Framework of \tool. Facts are extracted once; RGX alternates exact exploitation of the current region with residual-guided expansion; the LLM only proposes vocabulary that is grounded in the facts; every accepted query is verified by real runs.}
+\label{fig:framework}
+\end{figure*}
+
+Figure~\ref{fig:framework} shows the framework. RGX (Residual-Guided eXpand-and-exploit) alternates two steps, in the manner of column generation~\cite{lubbecke2005column}: exploitation of the current region of atoms plays the master problem, and the search for an extension that repairs a violated constraint plays the pricing problem.
+
+\subsection{Evidence tensor}
+
+\begin{proposition}[Exact union]
+\label{prop:union}
+For every $D$, $T$ and $b$,
+\[\Paths(D,c(S,K,T,b))=\textstyle\bigcup_{s\in S}\bigcup_{k\in K}\Paths(D,c(\{s\},\{k\},T,b)).\]
+\end{proposition}
+
+A path depends only on its two end nodes, the graph and the barrier, hence the union. Consequently, one query whose sources and sinks are the unions of all current atoms, with every result tagged by the atoms that contain its end nodes and by its touch flags, yields a tensor $E[\sigma,T,b]:(s,k)\mapsto$ touching alerts. The paths, touched callables and alerts of \emph{every} hypothesis with the same $(T,b)$ are unions of cells: one run per database evaluates $(2^{|\Acal_{src}|}-1)(2^{|\Acal_{snk}|}-1)|\Xcal|$ hypotheses exactly (Figure~\ref{fig:tensor}). The tensor is stored with the query hash and the engine version, so every later decision is a set operation on stored evidence and every result can be rebuilt without re-running CodeQL.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.5\textwidth}{!}{\input{fig/fig_tensor}}
+\caption{The evidence tensor. Each cell stores the touching alerts of one (source, sink) pair on $\Dm$ and $\Dp$; a hypothesis is evaluated by a union of cells, without running CodeQL again.}
+\label{fig:tensor}
+\end{figure*}
+
+\subsection{Exact exploitation of a region}
+\label{sec:exploit}
+
+\begin{proposition}[Closure and safe pruning]
+\label{prop:closure}
+H2 is closed upward in $\preceq$ and in $\chi$; H3 and S1 are closed downward; for a fixed barrier site, H3 is closed downward and H5 upward in the operation set $O$. Hence if $h$ violates H2 so does every $h'\preceq h$, if it violates H3 or S1 so does every $h'\succeq h$, and discarding these hypotheses never loses a feasible one.
+\end{proposition}
+
+Feasible hypotheses thus form a convex band between the up-set of H2 and the down-set of H3 and S1 (Figure~\ref{fig:lattice}a). Exploitation evaluates every (source, sink) pair without a barrier; a pair is \emph{viable} if it satisfies H2, and every feasible hypothesis contains a feasible single pair, so examining pairs loses nothing.
+
+\begin{proposition}[Trichotomy of fix mechanisms]
+\label{prop:mechanism}
+For a viable pair, exactly one holds: (R) $\Touch_\chi(A^+)=\emptyset$, the fix removes the flow and the solution has no barrier; (G) some barrier satisfies H3, H4 and H5, the fix adds or strengthens a check; (U) no barrier of the region works, which yields a residual.
+\end{proposition}
+
+\paragraph{Minimal discriminating barriers.} For a check site on $\Dp$, let $U_5$ be the operation sets that satisfy H5 (an up-set) and $D_3$ those that satisfy H3 (a down-set). The minimal feasible sets are $\min(U_5)\cap D_3$, so H3 only needs to be tested on the minimal elements of $U_5$. A barrier with items $O$ matches an old site $j$ iff $O\subseteq items(j)$, so it matches no old check iff $O$ intersects every $O_{full}\setminus items(j)$: the minimal elements of $U_5$ are the \emph{minimal hitting sets}~\cite{reiter1987diagnosis} of this family. With one old site they are the single operations the fix added (Figure~\ref{fig:lattice}b). Enumerating them by increasing size and testing them on the tensor in one batch finds a feasible barrier whenever one exists for the site; two greedy procedures, \emph{descend} and \emph{relax}, handle sites outside this assumption and simplify feasible barriers. Solutions are then generalized under the support rule, sorted by $f$, and the best ones are verified by a real run on both databases; the incumbent changes only if $f$ strictly increases.
+
+\begin{figure}[t]
+\centering
+\resizebox{0.6\textwidth}{!}{\input{fig/fig_lattice}}
+\caption{(a) Feasible hypotheses form a band between the up-set of H2 and the down-set of H3 and S1. (b) Operation sets of the barrier site of Figure~\ref{fig:problem}: the minimal feasible barriers are the minimal hitting sets $\{g\}$ and $\{t\}$.}
+\label{fig:lattice}
+\end{figure}
+
+\subsection{Residual-guided expansion}
+
+When exploitation leaves a constraint violated, RGX records \emph{residuals} with their location (Table~\ref{tab:residuals}). For each residual, the \emph{frontier} $\Bcal_{\rho,\ell}(R)$ is a finite set of concrete candidates computed from stored facts, at call-graph radius $\rho$ around $\dV$ and up to tier $\ell$ (Figure~\ref{fig:expansion}): for $R_2$, the external calls inside $\dV$ and in its callees as sinks and the parameters of changed callables as sources at tier I, grammar forms such as a check in a modified validator at tier II, and $\chi{:=}\texttt{arg}$ at tier III. A higher tier opens only when the lower one is exhausted, which yields the smallest sufficient language.
+
+\begin{table}[t]
+\caption{Residuals and their location.}
+\label{tab:residuals}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Open when} & \textbf{Location} \\
+\midrule
+$R_2$ & no incumbent, no viable pair & callables of $\dV$ reached by no path \\
+$R_{2f}$ & flows on $\Dm$ miss $\dV$ & those pairs and flows \\
+$R_3$ & a guard pair has no barrier & flows surviving on $\Dp$ \\
+$R_5$ & a barrier fails H5 & number of failures \\
+$R_{S1}$ & a removal pair fails S1 & pairs and alert counts \\
+$R_V$ & tensor and real run disagree & -- \\
+$R_q$ & incumbent with quality issues & internal atoms, many alerts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{0.6\textwidth}{!}{\input{fig/fig_expansion}}
+\caption{Residual-guided expansion: (a) candidates by call-graph radius around the changed region; (b) tiers of the hypothesis language.}
+\label{fig:expansion}
+\end{figure}
+
+\paragraph{Admission and pruning.} A new form or semantics is admitted only if it is \emph{grounded} (every instance is determined by entities in the facts, so the universe stays finite and no name is invented), \emph{monotone} (built with $\cup$, $\cap$, $\exists$, without negation over searched sets), equipped with a generality order, \emph{conservative} (old evidence stays valid), \emph{name-neutral} or flagged with $repo=1$, and translatable to QL. These are exactly the conditions under which the propositions above and the guarantees below survive the extension. Only proven propositions and novelty remove candidates: raising $T$ can help only if $R_2$, $R_{2f}$ or $R_V$ is open; switching to $\chi=\texttt{arg}$ only if $R_2$ is open; and removing operations from a barrier that fails H5 never helps. Everything else, including the LLM, only ranks candidates.
+
+\begin{definition}[Refusal certificate]
+Tier $\ell$ is exhausted for $R$ when the frontier at the largest radius contains no novel candidate of tier at most $\ell$. A refusal after tier $\ell_{\max}$ is exhausted carries the open residuals, the searched classes, levels and touch relations, and the rejected candidates; this is the formal notion of a \emph{specification gap}.
+\end{definition}
+
+\subsection{Generators and scheduling}
+
+Candidates come from the frontier enumerator, rules over residuals, the grammar, and an LLM. Three LLM roles are confined to vocabulary: the \emph{analyst} maps the advisory and the facts to bug classes, threat models and library mode present in the knowledge base; the \emph{modeler} chooses source and sink atoms \emph{by identifier} among the external calls listed by a tool; the \emph{proposer} suggests $k$ distinct extensions, each targeting a residual. Outputs must match a schema and every identifier must exist in the facts, otherwise it is discarded; no agent writes QL or decides acceptance. A candidate $o$ is scored
+\[
+score(o)=\frac{rel(o)\big(prior(fam(o),R)+c\sqrt{\ln(N{+}1)/(1+n_{fam(o)})}\big)}{cost(o)},
+\]
+with a relevance from the frontier radius, a family prior learned on the development cases, a UCB1 exploration term~\cite{auer2002ucb} and the expected number of CodeQL runs; a greedy knapsack selects a batch within the iteration's budget share. Rewards are 1 when the targeted residual closes or shrinks. A timeout is a cost of the candidate that caused it: the batch is rolled back and its atoms are marked dead, and only a timeout on the initial atoms stops the case with reason \emph{cost}.
+
+\subsection{Algorithm and guarantees}
+
+\begin{algorithm}[t]
+\caption{RGX (condensed)}
+\label{alg:rgx}
+\small
+\DontPrintSemicolon
+\KwIn{CVE case; budget $B$ of CodeQL runs}
+\KwOut{\textsc{accepted}$(\inc)$ or \textsc{refused}(certificate)}
+$\mathit{facts}\gets\textsc{Facts}(\Dm,\Dp)$; $\Acal\gets\textsc{Seed}()$; $\inc\gets\bot$\;
+\While{budget left}{
+  $X\gets\textsc{Tensor}(\Acal)$; $h\gets\arg\max_f\{h\in\Fcal(X)\}$\tcp*{exact, H2--H5, S1}
+  \lIf{$\textsc{Verify}(h)$ \textbf{and} $f(h)>f(\inc)$}{$\inc\gets h$}
+  $R\gets\textsc{Residuals}(X,\inc)$; \lIf{$R=\emptyset$}{\textbf{break}}
+  $O\gets\textsc{Frontier}(R)\cup\textsc{Rules}(R)\cup\textsc{LLM}(R)$; $O\gets\textsc{ProvenPrune}(O)$\;
+  \lIf{$O=\emptyset$}{open the next radius or tier, or \textbf{break}}
+  $\Acal\gets\Acal\cup\textsc{UCBBatch}(O)$\;
+}
+\Return $\inc\neq\bot$ ? \textsc{accepted}$(\inc)$ : \textsc{refused}$(R,\text{tier},\text{reason})$\;
+\end{algorithm}
+
+Algorithm~\ref{alg:rgx} summarizes the loop. The state is stored after each iteration, so a case can be resumed with a larger budget without recomputing evidence.
+
+We state the main result; proofs are in Appendix~\ref{app:proofs}.
+
+\begin{theorem}[Guarantees of RGX]
+\label{thm:main}
+Let the hypothesis language satisfy the admission conditions.
+(a) \emph{Termination and anytime improvement:} RGX stops after a number of iterations bounded by the size of the finite universe of grounded atoms, levels, touch relations and flags, and $f(\inc_{t+1})\ge_{lex}f(\inc_t)$.
+(b) \emph{Correctness with respect to the checker:} for any output of the LLM, every accepted query has been run on $\Dm$ and $\Dp$ and satisfies H1--H5 and S1.
+(c) \emph{Renaming invariance:} if $q$ has no atom with $repo(a)=1$ and $\rho$ is a consistent injective renaming of the repository's identifiers, then $\Ends(\Paths(\rho(D),q))=\rho(\Ends(\Paths(D,q)))$.
+(d) \emph{Relative completeness and rate:} under approximate monotonicity of the solver, frontier coverage and no timeout of solution components, RGX accepts whenever the language contains a solution, and if each batch contains a missing component with probability at least $\varepsilon$, the expected number of iterations to the first incumbent is at most $m/\varepsilon+1$, independent of the size of the space.
+\end{theorem}
+Part (b) is not agreement with a ground truth, which we measure in \S\ref{sec:eval}. These results yield a testable prediction: the LLM affects only $\varepsilon$, hence speed, not where the search can arrive or whether the result passes the checker. We confront it with the data in \S\ref{sec:rq4}.
+
+\section{Combination with a checked agent}
+\label{sec:combo}
+
+RGX refuses rather than guesses, which leaves cases outside its language unsolved (authorization logic, implicit flows, structural rewrites). \combo runs \tool first and returns its answer unchanged when it accepts or flags a case. A refused case goes to an LLM agent that writes CodeQL directly, with tools to read the diff and code and to compile and run queries, a CodeQL budget of $\max(12,B-b_1)$ runs, and the refusal certificate (open residuals, searched classes and levels, rejected candidates). Every submission of the agent must pass H2--H5 and S1 on real runs. Each answer is labelled with its \emph{provenance}: a search answer keeps the guarantees of \S\ref{sec:rgx}; an agent answer is only checked, may name project APIs and depends on the LLM.
+
+\begin{proposition}[Properties of the combination]
+\label{prop:combo}
+(a) Every CVE solved by \tool is solved by \combo with the same query. (b) First-stage answers keep Theorem~\ref{thm:main}(b)--(c). (c) Every second-stage answer satisfies H2--H5 and S1 on real runs. (d) The second stage costs nothing on accepted and flagged cases and at most $\max(12,B-b_1)$ runs on a refused one.
+\end{proposition}
+All four follow from the decision rule, which returns the first-stage answer unchanged whenever it exists, and from the checker on the agent's final submission.
+
+\section{Evaluation}
+\label{sec:eval}
+
+We ask four research questions, each with hypotheses that the data can reject.
+\textbf{RQ1 (reliability):} are the queries \tool accepts correct, and do its constraints reduce the false accepts of another synthesizer?
+\textbf{RQ2 (coverage):} how many CVEs do \tool and \combo solve, against published QLCoder results and against agents of the same model?
+\textbf{RQ3 (generalization):} does the H6 label predict invariance under renaming, time and project?
+\textbf{RQ4 (mechanism, LLM and cost):} which components produce the result, does the LLM change correctness or only speed, and what does a solution cost?
+
+\subsection{Setup}
+
+\paragraph{Datasets.} \emph{D-test-J}: the 201 Java cases of the CWE-Bench-Java metadata~\cite{li2025iris} distributed with QLCoder (216 cases), minus 14 development cases and one smoke-test case. \emph{D-QLC}: the 161 of them with published QLCoder results (160 with databases). \emph{D-test-J60}: 60 cases stratified by CWE with a fixed seed, 49 of which have databases, published results and an outcome of every method; it is used for the costly baselines and ablations. \emph{D-test-P}: 50 Python CVEs from 44 repositories, selected from OSV with a fixed seed before any run. All design choices were fixed on the development cases.
+
+\paragraph{Ground truth and metric.} A case is a \emph{Success} (T1) when the query reports a path in a ground-truth vulnerable method on $\Pm$ and none on $\Pp$, scored with QLCoder's own location queries; the scorer reproduces QLCoder's labels on three calibration CVEs. Each run ends \emph{accepted}, \emph{refused}, \emph{flagged} or \emph{invalid}. We report success rate, \emph{precision of acceptance} (Success/accepted) and \emph{false accepts}. The Java ground truth is curated by the benchmark. The Python ground truth is the set of non-test functions changed by the fix, built by a published rule. This rule nearly coincides with the region $\dV$ used by H2--H3, so on Python an accepted query is a Success almost by construction; we report Python precision but do not treat it as independent evidence (\S\ref{sec:threats}).
+
+\paragraph{Methods.} \tool (budget 40 CodeQL runs, DeepSeek-V4-Flash), \tool-NoLLM, \tool-Min (one tier, no frontier, no pruning, no descent), \combo and its variant without certificate; CodeQL's \texttt{security-extended} suite (CodeQL-SE); PatchSig, a patch signature in the spirit of MVP and Patch2QL~\cite{xiao2020mvp, wang2024patch2ql}; LLM-OneShot; LLM-Agent, an agent that reads the code and compiles and runs queries; and LLM-Agent+Check, the same agent whose submissions must pass H2--H5 and S1. All LLM methods use the same model, CodeQL 2.27.4, and the same limits.
+
+\paragraph{Use of LLMs in the method.} LLMs are a component of the method and of the baselines, never of the scoring. All LLM calls go to DeepSeek-V4-Flash through its OpenAI-compatible API with temperature 0 and at most 8,000 output tokens per call (DeepSeek-V4-Pro for the model comparison only). In \tool, the analyst and the modeler each run one session per case and the proposer at most three sessions per case, at most one per iteration. A session is a short tool-using dialogue; an answer that does not match its JSON schema or names an identifier absent from the extracted facts is returned with the errors for a retry, and discarded if it still fails. The agent stage of \combo and the LLM baselines write CodeQL directly with tools to read the diff and the code and to compile and run queries. Ground truth is never shown to any model. All prompts, tool definitions and per-call token counts are in the artifact; LLM-dependent configurations were run three times to measure variation (\S\ref{sec:rq4}). \textbf{QLCoder is not re-run}: we compare with its per-CVE results \emph{as published}, obtained with Claude, CodeQL 2.22.2 and an oracle in the loop. Differences with QLCoder therefore mix method, model and analyzer version; the comparison with LLM-Agent(+Check) controls for model and analyzer.
+
+\begin{table}[t]
+\caption{Compared methods (same model, CodeQL 2.27.4 and limits for all LLM-based methods: 30 agent steps, 40 runs, 110 minutes).}
+\label{tab:methods}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\tool & full search with LLM roles, budget 40 runs \\
+\tool-NoLLM & the same search without any LLM \\
+\tool-Min & one tier, one proposal per step, no frontier, pruning or descent \\
+\combo & \tool, then a checked agent on refusals \\
+QLCoder (publ.) & published per-CVE results; Claude, CodeQL 2.22.2, oracle; not re-run \\
+CodeQL-SE & \texttt{security-extended} suite, rules of the case CWE \\
+PatchSig & changed-name callables with the removed calls and without the added ones \\
+LLM-OneShot & one LLM call writes the query \\
+LLM-Agent & agent reads code, compiles and runs queries \\
+LLM-Agent+Check & LLM-Agent, submissions must pass H2--H5, S1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Environment and statistics.} Runs used Kaggle machines with 4 cores and 30\,GB, two cases in parallel, a 115-minute search limit, about 1{,}010 sessions and 8{,}200 machine-hours. Infrastructure failures were retried; method outcomes are final. Proportions carry Wilson 95\% intervals~\cite{wilson1927probable}; paired comparisons use the exact McNemar test~\cite{mcnemar1947note} with Holm correction~\cite{holm1979simple} within each family ($p_H$); unpaired Python counts use Fisher's exact test~\cite{arcuri2011practical}. A non-significant difference is reported as inconclusive.
+
+\subsection{RQ1: Reliability}
+
+\emph{Method.} Hypotheses: RH1a, the precision of acceptance of \tool exceeds that of every method that always answers; RH1b, adding \tool's checker to an LLM agent reduces its false accepts. Precision with Wilson intervals on D-QLC; McNemar on paired false accepts on the 49 common CVEs; Fisher on Python counts.
+
+\begin{table}[t]
+\caption{Java, D-QLC (top) and the 49 common CVEs of D-test-J60 (bottom). Succ.\ and Prec.\ in \% with Wilson 95\% intervals; FA: false accepts (count).}
+\label{tab:rq1}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{$n$} & \textbf{Acc.} & \textbf{Succ.} & \textbf{Prec.} & \textbf{FA} \\
+\midrule
+\tool         & 160 & 52  & 28.1 \ci{22}{36} & 86.5 \ci{75}{93} & 7 \\
+\tool-NoLLM   & 160 & 46  & 23.8 \ci{18}{31} & 82.6 \ci{69}{91} & 8 \\
+\tool-Min     & 153 & 38  & 22.2 \ci{16}{29} & 89.5 \ci{76}{96} & 4 \\
+CodeQL-SE     & 159 & 159 & 5.7 \ci{3}{10}   & 5.7 \ci{3}{10}   & 150 \\
+PatchSig      & 160 & 157 & 54.4 \ci{47}{62} & 55.4 \ci{48}{63} & 70 \\
+LLM-OneShot   & 129 & 32  & 10.9 \ci{7}{17}  & 43.8 \ci{28}{61} & 18 \\
+\combo        & 159 & 127 & 69.2 \ci{62}{76} & 86.6 \ci{80}{91} & 17 \\
+QLCoder (published) & 159 & -- & 50.9 \ci{43}{59} & -- & -- \\
+\midrule
+\tool           & 49 & 16 & 30.6 \ci{20}{45} & 93.8 \ci{72}{99} & 1 \\
+LLM-Agent       & 49 & 42 & 61.2 \ci{47}{74} & 71.4 \ci{56}{83} & 12 \\
+LLM-Agent+Check & 49 & 37 & 69.4 \ci{55}{80} & 91.9 \ci{79}{97} & 3 \\
+\combo          & 49 & 38 & 69.4 \ci{55}{80} & 89.5 \ci{76}{96} & 4 \\
+QLCoder (published) & 49 & -- & 42.9 \ci{30}{57} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rq1} shows that \tool returns correct queries: 86.5\% of its accepted Java queries are a Success, with 7 false accepts on 160 CVEs, against 150 for CodeQL-SE and 70 for PatchSig (McNemar on false accepts, $p<10^{-15}$). On the 49 common CVEs it has one false accept, against 12 for LLM-Agent ($p_H=0.014$).
+
+\paragraph{The constraints as a checker.} LLM-Agent and LLM-Agent+Check differ only in that every submission of the latter must pass H2--H5 and S1. The checker reduces the agent's false accepts from 12 to 3 (10 against 1 discordant CVEs, $p_H=0.035$) and raises its precision from 71.4\% to 91.9\%, while its success does not decrease (34 vs.\ 30, $p=0.34$). This effect does not involve the search: the constraints are reusable as an acceptance oracle for any query synthesizer.
+
+\paragraph{Python.} Table~\ref{tab:py}: the search accepts 24 (\tool), 23 (NoLLM) and 20 (Min) queries, all of them Successes (Wilson lower bound 86\%); LLM-Agent has 13 false accepts out of 43 accepted, LLM-Agent+Check 4 of 41 (Fisher $p=0.031$), PatchSig 18 of 50, and CodeQL-SE 47 of 50. With the same core and parameters as on Java, the search solves 46--48\% of the Python CVEs, 1.7 times its Java rate, mainly because fewer cases hit the time limit.
+
+\begin{table}[t]
+\caption{Python, D-test-P (50 CVEs). Precision with Wilson intervals; not independent evidence (see text).}
+\label{tab:py}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Acc.} & \textbf{Succ.} & \textbf{Prec.} & \textbf{FA} \\
+\midrule
+\tool           & 24 & 24 & 100 \ci{86}{100} & 0 \\
+\tool-NoLLM     & 23 & 23 & 100 \ci{86}{100} & 0 \\
+CodeQL-SE       & 50 & 3  & 6.0 \ci{2}{16}  & 47 \\
+PatchSig        & 50 & 32 & 64.0 \ci{50}{76} & 18 \\
+LLM-Agent       & 43 & 30 & 69.8 \ci{55}{81} & 13 \\
+LLM-Agent+Check & 41 & 37 & 90.2 \ci{77}{96} & 4 \\
+\combo          & 40 & 37 & 92.5 \ci{80}{97} & 3 \\
+\bottomrule
+\end{tabular}
+\end{table} Because the Python ground truth is the changed region itself, these numbers mostly show that the unchecked methods do not satisfy the two-version criterion on the changed functions; they do not test the constraints independently.
+
+\textbf{Answer to RQ1.} On Java, \tool's precision of acceptance (86.5\%, CI 75--93\%) exceeds that of every method that always answers, and its constraints significantly reduce the false accepts of an LLM agent of the same model (RH1a, RH1b supported).
+\emph{Threats specific to RQ1:} the Java ground truth also lists changed methods, which favours checkers based on the changed region; on Python this bias is strong enough that we do not count Python as evidence.
+
+\subsection{RQ2: Coverage}
+
+\emph{Method.} Hypothesis RH2: \combo solves no fewer CVEs than LLM-Agent+Check of the same model, at a lower token cost for the cases the search answers. Paired McNemar against the checked agent (same model, analyzer and limits) and against QLCoder's published results, with Holm correction over the nine comparisons of this family; stage split of the Successes.
+
+\paragraph{Search alone.} \tool refuses or flags two thirds of the Java cases and solves fewer CVEs than QLCoder's published results on the same CVEs (45 vs.\ 82 of 160; 12 vs.\ 49 discordant, $p_H<10^{-4}$). 55--63\% of its refusals are time limits of the 4-core machine on large repositories, so this row measures the infrastructure as well as the method; the other refusals carry a reason: \emph{unexplained} (flows reach the patch on $\Pp$ and no barrier satisfies H3--H5, 18--25\%) and \emph{spec-gap} (no source--sink pair of the language reaches the patch, 9--12\%).
+
+\paragraph{Combination.} \combo solves 110 of the 159 matched CVEs (69.2\%) against 81 (50.9\%) in QLCoder's published results, $+18.3$ percentage points (42 vs.\ 13 discordant, $p_H<0.001$); the two together cover 77.4\% of the CVEs. Of the 110 Successes, 45 (41\%) come from the search and 65 from the agent stage; the false accepts are 7 and 10. This comparison does not isolate the method. Our own LLM-Agent, without any checker, also exceeds QLCoder's published results on the 49 common CVEs (30 vs.\ 21; $p=0.023$, $p_H=0.07$), and \combo solves exactly as many CVEs as LLM-Agent+Check (34 each, 3 vs.\ 3 discordant, $p=1$). Most of the gap with the published QLCoder numbers therefore comes from the newer model and analyzer and from the checker, not from RGX. What the search adds is that 41\% of the answers carry its guarantees and H6 label, at a median of 173k tokens instead of an agent's 721k. The refusal certificate did not change the number of cases the agent solves (19 vs.\ 19 of 30 refused cases).
+
+\textbf{Answer to RQ2.} Alone, \tool trades coverage for reliability. \combo solves significantly more CVEs than QLCoder's published results, but not more than a checked agent of the same model (RH2 not rejected; no gain shown); its contribution is guaranteed, labelled answers for 41\% of its Successes.
+\emph{Threats specific to RQ2:} QLCoder was not re-run under the same model and analyzer; the equality with the checked agent rests on six discordant CVEs and is not a proof of equivalence; time limits inflate the refusals of the search.
+
+\subsection{RQ3: Generalization}
+
+\emph{Method.} Hypothesis RH3: queries labelled H6 survive renaming more often than unlabelled ones (Fisher, odds ratio). Descriptive comparison of all methods on X2a--X2c.
+
+T1 can be met by a query fitted to the commit. Three checks run the accepted Successes of D-test-J60 and D-test-P unchanged: \emph{X2a} renames every identifier declared in the project, rebuilds the databases and requires a Success; \emph{X2b} requires silence in the fixed methods on a release $\geq$6 months after the fix and detection on that release with the fix reverted; \emph{X2c} runs the query on the vulnerable version of every other case with the same CWE. X2a and X2b come from a second run with a corrected renaming; 61 Python X2a units of all methods were rescored after that run with corrected class ranges (all from ``not invariant'' to ``invariant''); X2c comes from the first run.
+
+\begin{table}[t]
+\caption{Generalization of accepted Successes (D-test-J60 and D-test-P).}
+\label{tab:g3}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{X2a inv.} & \textbf{X2b clean} & \textbf{X2b regr.} & \textbf{X2c hits} \\
+\midrule
+\tool              & 30/40 & 37/39 & 23/29 & 39/569 (6.9\%) \\
+\quad H6 = true    & \textbf{27/29} & 26/28 & 16/20 & -- \\
+\quad H6 = false   & 3/11  & 11/11 & 7/9   & -- \\
+\tool-NoLLM        & 20/37 & 35/35 & 22/26 & -- \\
+\combo             & 51/74 & 67/72 & 42/54 & 63/1281 (4.9\%) \\
+LLM-Agent          & 46/63 & 61/62 & 38/49 & 52/1378 (3.8\%) \\
+LLM-Agent+Check    & 48/74 & 68/71 & 44/54 & 60/1252 (4.8\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:g3} shows that the H6 label predicts renaming invariance: 27 of 29 labelled queries survive (93\%, CI 78--98\%; 12/12 in Java) against 3 of 11 unlabelled ones (27\%, CI 10--57\%; 0/4 in Java), Fisher $p<10^{-4}$, odds ratio 27. Taken as a whole, \tool's queries are not more invariant than the agents' (75\% vs.\ 65--73\%); the value lies in knowing \emph{in advance} which queries transfer, which no other method reports. On a later release, 93--100\% of every method's queries stay silent in the fixed methods; \tool's queries raise fewer alerts outside the ground truth than LLM-Agent (0.54 vs.\ 1.37 per query) and find the vulnerable method of another project with the same CWE most often (6.9\% of pairs), although with more alerts per pair than the checked agent (5.5 vs.\ 0.6).
+
+\paragraph{Alert burden.} A detector is useful only if its alerts can be reviewed. Table~\ref{tab:alerts} compares alerts on $\Pm$, alert precision (share of alerts in a ground-truth method, as defined by QLCoder) and alerts left on $\Pp$ with the published results of QLCoder, IRIS and the standard CodeQL queries.
+
+\begin{table}[t]
+\caption{Alert burden (means per CVE): alerts on $\Pm$, alert precision, alerts left on $\Pp$. Published results for QLCoder, IRIS and CodeQL.}
+\label{tab:alerts}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{CVEs} & \textbf{Method} & \textbf{$\Pm$} & \textbf{Prec.} & \textbf{$\Pp$} \\
+\midrule
+both solve (33) & \tool & 3.0 & 90.6\% & 0.67 \\
+                & QLCoder & 3.9 & 88.6\% & 0.94 \\
+accepted (45--52) & \tool & 3.2 & 76.0\% & 0.92 \\
+                & QLCoder & 4.2 & 69.5\% & 1.71 \\
+accepted (45) & IRIS & 238.3 & 3.2\% & -- \\
+                & CodeQL & 13.6 & 4.6\% & -- \\
+agents accept   & LLM-Agent & 3.5 & 75.1\% & 1.36 \\
+                & LLM-Agent+Check & 2.8 & 80.4\% & 0.46 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\tool's queries produce fewer, more precise alerts than QLCoder's published queries and leave fewer alerts after the fix; IRIS reports two orders of magnitude more alerts. The checker also reduces the alerts an agent leaves on the fixed version (0.46 vs.\ 1.36).
+
+\textbf{Answer to RQ3.} H6 significantly predicts which queries survive renaming (RH3 supported); temporal and cross-project behaviour is similar to the agents', with fewer stray alerts than the unchecked agent.
+\emph{Threats specific to RQ3:} the Python renaming keeps module and export names, which the invariance theorem does not cover; the Python X2a rescoring changed 61 units of all methods in the same direction.
+
+\subsection{RQ4: Mechanism, role of the LLM, and cost}
+\label{sec:rq4}
+
+\emph{Method.} Hypotheses: RH4a, removing the expansion loop, the frontier or batch selection lowers the solved cases; RH4b (\S\ref{sec:rgx}), the LLM does not change the false accepts, and CVEs solved with the LLM are solved by the frontier alone under a larger budget. Paired McNemar with Holm correction over the 17 ablation rows; list of the cases that violate RH4b; median runs, minutes and tokens per solved case.
+
+\begin{table}[t]
+\caption{Ablations on the 49 CVEs of D-test-J60 (solved CVEs; full method in parentheses). Exact McNemar, Holm over 17 rows.}
+\label{tab:abl}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Variant} & \textbf{Solved} & \textbf{$p_H$} \\
+\midrule
+no expansion, one LLM spec.\ (vs.\ \tool) & 2 (15) & 0.004 \\
+w/o frontier generator & 2 (13) & 0.016 \\
+w/o batch selection    & 5 (13) & 0.12 \\
+tier 1 only / no descent / no pruning & 11/12/13 (13) & 1 \\
+random scheduler (3 seeds) & 13/15/12 (13) & 1 \\
+w/o H4 / H5 / S1 & 12/14/15 (13) & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Components.} Table~\ref{tab:abl}: removing the expansion loop or the frontier generator loses 85--87\% of the solved cases, both significant after correction. Removing batch selection loses 62\% ($p=0.008$, not significant after correction). Other components, including H4, H5 and S1, have no measurable effect on T1 on 49 CVEs (S1 removal: 3 false accepts instead of 1, $p=0.5$); their role is to make an accepted barrier a causal explanation, which T1 does not measure.
+
+\paragraph{Role of the LLM.} With the LLM, \tool solves 12 CVEs it does not solve without and loses 5 (net $+7$, $p=0.14$); false accepts are 7 vs.\ 8 ($p=1$). The prediction of \S\ref{sec:rgx} holds for correctness but fails for coverage in eight cases. Three CVEs solved only with the LLM and run without it at twice the budget (CVE-2019-10219, CVE-2022-28367, CVE-2025-26074) remain unsolved: the LLM supplied a component outside the frontier, which violates the frontier-coverage assumption. In all five lost CVEs, the run with the LLM was refused at the wall-clock limit, which violates the no-timeout assumption. Repeated runs are stable (27/30 and 25/26 identical outcomes over three runs); DeepSeek-V4-Flash and -Pro give identical majority outcomes on their 25 common CVEs, a sample too small to conclude about stronger models.
+
+\paragraph{Cost.} Table~\ref{tab:cost}: a solved Java case needs a median of 11 CodeQL runs, far fewer than the hypotheses the tensor evaluates, with 0 tokens without the LLM and 140k with it, against 721k--730k for the agents, which resend their whole conversation at each step. The agents are 1.5 times faster in wall-clock time, mostly because of fact extraction on large repositories, which is shared between configurations. A budget of 10 runs loses about half of the solved cases (NoLLM 4 vs.\ 13, $p_H=0.035$), 20 runs come within one case of the default, and 80 runs add at most two, which is consistent with anytime improvement.
+
+\begin{table}[t]
+\caption{Median cost per accepted case (Java; agents on D-test-J60).}
+\label{tab:cost}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Method} & \textbf{CodeQL runs} & \textbf{Minutes} & \textbf{Tokens} \\
+\midrule
+\tool-NoLLM     & 11 & 50.1 & 0 \\
+\tool           & 11 & 53.4 & 140k \\
+\tool-OneShot   & 6  & 27.2 & 43k \\
+LLM-Agent       & 11 & 34.0 & 721k \\
+LLM-Agent+Check & 9  & 32.9 & 730k \\
+PatchSig        & 3  & 4.2  & 0 \\
+CodeQL-SE       & 2  & 4.4  & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Answer to RQ4.} Residual-guided expansion and the frontier are the core of the method (RH4a supported for them, inconclusive for batch selection). The LLM does not change correctness, but RH4b is rejected for coverage: the LLM can both extend the frontier's reach and cost a case under a time limit.
+\emph{Threats specific to RQ4:} ablations use 16--49 CVEs, so components without a significant effect are untested rather than useless.
+
+\subsection{Summary}
+
+\begin{table}[t]
+\caption{Outcome of the research hypotheses.}
+\label{tab:hyp}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.1cm}@{}}
+\toprule
+\textbf{Hyp.} & \textbf{Evidence} & \textbf{Outcome} \\
+\midrule
+RH1a & precision 86.5\% [75, 93]; FA 1 vs.\ 12 against LLM-Agent, $p_H=0.014$ & supported \\
+RH1b & checker: FA 12 $\to$ 3, $p_H=0.035$ & supported (Java) \\
+RH2 & 34 = 34 vs.\ checked agent, $p=1$; 110 vs.\ 81 vs.\ published QLCoder & not rejected; no gain shown \\
+RH3 & 27/29 vs.\ 3/11, $p<10^{-4}$ & supported \\
+RH4a & expansion $p_H=0.004$, frontier $0.016$, batch $0.12$ & supported for 2 of 3 \\
+RH4b & FA 7 vs.\ 8; 8 coverage counterexamples & correctness kept; coverage rejected \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:hyp} summarizes the evidence. The data support the reliability and explainability claims and the role of the core mechanisms; they do not support a claim that \tool solves more CVEs than an agent of the same model with the same checker, nor that the LLM affects only speed.
+
+\section{Threats to validity}
+\label{sec:threats}
+
+\emph{Construct.} The Python ground truth is derived from the fix and nearly coincides with $\dV$, so Python precision is not independent evidence; the Java ground truth lists changed methods too, which biases it in the same direction to a lesser degree. T1 can reward commit-fitted queries, which X2a--X2c measure.
+\emph{Internal.} Scoring errors are bounded by calibration against QLCoder's labels. LLM configurations ran once per CVE in the main comparison; the stability study suggests this is representative. Time limits affect the search-alone results. X2a/X2b and X2c come from two runs, and 61 Python X2a units were rescored uniformly across methods.
+\emph{External.} Only Java and Python, taint-style vulnerabilities and one CodeQL version were studied. QLCoder was not re-run, so differences with it are differences with published results. Most CVEs predate 2025 and may be in the model's training data~\cite{roberts2023contamination}; we could not establish a documented cut-off. However, \tool-NoLLM uses no model and reaches a similar precision (82.6\%), and \combo does not degrade on the 61 CVEs of 2025 (70.5\% vs.\ 68.4\% before; Fisher $p=0.86$).
+\emph{Conclusion.} Ablation and model samples are small (16--49 CVEs); non-significant results are reported as inconclusive.
+
+\section{Related work}
+\label{sec:related}
+
+\begin{table}[t]
+\caption{Related approaches. G.: stated guarantee on the result; B.: many hypotheses per analyzer run; R.: structured explanation of refusals.}
+\label{tab:related}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.6cm}ccc@{}}
+\toprule
+\textbf{Approach} & \textbf{LLM role} & \textbf{Acceptance} & \textbf{G.} & \textbf{B.} & \textbf{R.} \\
+\midrule
+QLCoder, Irsan et al., CQLLM, QLPro & writes query & two versions / run & -- & -- & -- \\
+KNighter, SemWeaver, MoCQ & writes checker & validation & -- & -- & -- \\
+IRIS & labels APIs & none per fix & -- & $\sim$ & -- \\
+Merlin, Seldon, InspectJS & none & soft constraints & $\sim$ & \checkmark & -- \\
+MVP, MOVERY, Patch2QL, Getafix & none & signature match & -- & \checkmark & -- \\
+ALPS, ProSynth & none & user examples & \checkmark & \checkmark & $\sim$ \\
+LLift & answers questions & analyzer, checks & $\sim$ & -- & -- \\
+\midrule
+\textbf{\tool} & proposes atoms & H2--H5, S1 & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:related} summarizes the comparison.
+
+\emph{LLM-written queries and checkers.} QLCoder~\cite{wang2025qlcoder} established the task and the two-version criterion; Irsan et al.~\cite{irsan2026query}, CQLLM~\cite{wang2026cqllm} and QLPro~\cite{hu2025qlpro} generate CodeQL from vulnerability data or project APIs; KNighter~\cite{yang2025knighter} and SemWeaver~\cite{yi2026semweaver} synthesize and refine checkers from patches; MoCQ~\cite{li2025mocq} learns patterns with analyzer feedback. In all of them the LLM writes the artifact and acceptance checks behaviour on the two versions; \tool searches a structured space, adds causal and discrimination constraints, and explains refusals.
+\emph{Specification inference.} IRIS~\cite{li2025iris} labels sources and sinks with an LLM; Merlin, Seldon and InspectJS~\cite{livshits2009merlin, chibotaru2019seldon, dutta2022inspectjs} infer specifications from many programs. \tool adopts their unknowns but constrains them with one fix and grows the space beyond labels.
+\emph{Patches.} MVP, MOVERY and Patch2QL~\cite{xiao2020mvp, woo2022movery, wang2024patch2ql} derive syntactic signatures from patches; Getafix~\cite{bader2019getafix} learns abstract fix patterns. \tool's barriers are behavioural and name-neutral, which gives renaming invariance.
+\emph{Verifier-in-the-loop.} CEGIS, ProSynth and version spaces~\cite{solarlezama2006sketching, raghothaman2020prosynth, mitchell1982generalization} search ordered spaces under a checker; LLift~\cite{li2024llift} and LLM-Modulo~\cite{kambhampati2024llmmodulo} let an LLM propose while a symbolic component decides. \tool applies this to query synthesis with examples generated from the fix.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+\tool synthesizes CodeQL taint queries from security fixes by a residual-guided search whose acceptance needs no ground truth and does not trust the LLM. Its accepted queries are reliable, labelled and explained, it works without a model, and its constraints improve any agent they check. The comparison with QLCoder is with published results; an independent Python ground truth, a re-run of QLCoder under the same model, and larger ablations are the next steps.
+
+\section*{Data Availability}
+The artifact is available anonymously at \url{https://anonymous.4open.science/r/QLScout-ISSTA27} and will be archived on Zenodo with a DOI after review. It contains the implementation (Python, no third-party dependency besides the CodeQL CLI), the case files of the four datasets including the new Python benchmark, the per-run log of every method (6,811 run units), the aggregated results, the scripts that compute every number and statistical test of this paper from these logs, a Dockerfile pinning CodeQL 2.27.4, and five CVEs with their CodeQL databases on which \tool runs end to end without network access or an API key. The per-run directories with all CodeQL databases (about 44\,GB) are not distributed; they are regenerated by the provided scripts. QLCoder's results are those published in its repository at commit \texttt{b879ac2}.

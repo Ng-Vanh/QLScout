@@ -1,0 +1,25 @@
+% Chapter 2: static taint analysis on a small example (natural width ~14.6 cm).
+\begin{tikzpicture}[
+  nd/.style={wbox=#1, text width=3.0cm, minimum height=1.2cm, font=\scriptsize},
+  tf/.style={->, line width=1.0pt, color=qsBlue},
+  sf/.style={->, line width=1.0pt, color=qsGray!60, dashed},
+]
+\node[nd=qsBlue, fill=qsBlueL] (src) at (1.6,0)  {\textbf{source}\\\mbox{\tts{getParameter("f")}}};
+\node[nd=qsGray]               (pth) at (6.35,0)   {\textbf{propagation}\\\mbox{\tts{path = root + "/" + f}}};
+\node[nd=qsRed, fill=qsRedL]   (k1)  at (11.1,0) {\textbf{sink}\\\mbox{\tts{new FileReader(path)}}};
+\node[nd=qsTeal, fill=qsTealL] (san) at (6.35,-2.3) {\textbf{sanitizer (barrier)}\\canonical-path check\\\tts{c.startsWith(root)}};
+\node[nd=qsRed, fill=qsRedL!40, draw=qsRed!45] (k2) at (11.1,-2.3) {\textbf{sink}\\\tts{Files.lines(c)}};
+\draw[tf] (src) -- (pth);
+\draw[tf] (pth) -- (k1);
+\draw[tf] (pth) -- (san);
+\draw[sf] (san) -- (k2);
+\node[draw=qsRed, fill=white, rounded corners=2pt, font=\scriptsize\bfseries, text=qsRed, inner sep=2.5pt, anchor=west]
+   at ([xshift=4mm]k1.east) {alert};
+\node[font=\scriptsize\itshape, text=qsGray, anchor=west, align=left] at ([xshift=4mm]k2.east) {no alert:\\sanitized};
+% legend
+\begin{scope}[yshift=-3.75cm]
+  \draw[tf] (0.1,0) -- (0.9,0); \node[anchor=west, font=\scriptsize] at (1.0,0) {tainted flow};
+  \draw[sf] (3.3,0) -- (4.1,0); \node[anchor=west, font=\scriptsize] at (4.2,0) {flow past a barrier (not reported)};
+  \node[anchor=west, font=\scriptsize, text=qsGray] at (9.3,0) {more sources or sinks $\Rightarrow$ more alerts};
+\end{scope}
+\end{tikzpicture}

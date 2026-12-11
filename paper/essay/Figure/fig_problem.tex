@@ -1,0 +1,48 @@
+% The problem: one hypothesis evaluated on the vulnerable and the fixed version (natural width ~14.6 cm).
+\begin{tikzpicture}[
+    nd/.style={wbox=#1, minimum width=2.55cm, minimum height=8.5mm, font=\scriptsize},
+    chk/.style={draw=qsTeal, fill=qsTealL, chamfered rectangle, chamfered rectangle xsep=2pt,
+                line width=0.8pt, align=center, font=\scriptsize, text width=2.85cm, inner sep=2.5pt},
+    tf/.style={->, line width=1pt, color=qsBlue},
+    cut/.style={->, line width=1pt, color=qsGray!60, dashed},
+]
+\foreach \side/\dx/\title in {m/0/{Vulnerable version $\Pm$ on $\Dm$}, p/7.55/{Fixed version $\Pp$ (after fix $\Delta$) on $\Dp$}}{
+  \begin{scope}[xshift=\dx cm]
+    \node[nd=qsBlue, fill=qsBlueL] (s\side) at (1.3,0)     {source\\\texttt{request parameter}};
+    \node[nd=qsGray]               (r\side) at (1.3,-1.45) {\texttt{resolve(name)}};
+    \node[nd=qsOrange, fill=qsOrangeL, line width=1.1pt] (d\side) at (1.3,-2.9) {\texttt{create(path)}\\changed callable $\in\dV$};
+    \node[nd=qsRed, fill=qsRedL]   (k\side) at (1.3,-4.35) {sink\\\texttt{new File(path)}};
+    \draw[tf] (s\side) -- (r\side);
+    \draw[tf] (r\side) -- (d\side);
+    \node[anchor=south west, ttl=qsGray] at (-0.2,0.75) {\title};
+  \end{scope}
+}
+% vulnerable side: weak check, flow reaches the sink
+\node[chk] (cm) at (4.7,-2.9) {\textbf{weak check}\\ ops: \texttt{startsWith}};
+\draw[qsTeal, densely dotted, line width=0.8pt] (cm.west) -- (dm.east);
+\draw[tf] (dm) -- (km);
+% fixed side: added check, flow is cut
+\node[chk, text width=3.0cm] (cp) at (12.2,-2.9) {\textbf{added check}, ops:\\ \texttt{getCanonicalFile},\\ \texttt{toPath}, \texttt{startsWith}};
+\draw[qsTeal, line width=1pt] (cp.west) -- (dp.east);
+\draw[cut] (dp) -- (kp);
+\node[draw=qsRed, circle, fill=white, line width=0.9pt, inner sep=0.6pt, text=qsRed, font=\scriptsize\bfseries]
+     at ($(dp.south)!0.5!(kp.north)$) {$\times$};
+
+% panels and captions
+\begin{scope}[on background layer]
+  \node[draw=qsGray!50, fill=qsGrayL, rounded corners=4pt, fit=(sm)(km)(cm), inner xsep=7pt, inner ysep=8pt] (pm) {};
+  \node[draw=qsGray!50, fill=qsGrayL, rounded corners=4pt, fit=(sp)(kp)(cp), inner xsep=7pt, inner ysep=8pt] (pp) {};
+\end{scope}
+\node[anchor=north, text width=6.4cm, align=center, font=\scriptsize\itshape, text=qsBlue] at ([yshift=-2pt]pm.south)
+  {a source-to-sink path passes through $\dV$:\\ the query must report it (H2)};
+\node[anchor=north, text width=6.4cm, align=center, font=\scriptsize\itshape, text=qsRed] at ([yshift=-2pt]pp.south)
+  {the added check blocks every such path:\\ the query must be silent (H3)};
+
+% hypothesis
+\node[box=qsPurple, text width=13.6cm, align=left, anchor=north, font=\scriptsize] at ($(pm.south)!0.5!(pp.south)+(0,-1.25)$) {%
+  {\footnotesize\bfseries\color{qsPurple}A solution $h=(S,K,T,b,\chi)$}\\[2pt]
+  \textcolor{qsBlue}{sources $S=\{$\texttt{threat(remote)}$\}$};\quad
+  \textcolor{qsRed}{sinks $K=\{$\texttt{kind(path-injection)}$\}$};\quad $T=T_0$;\quad $\chi=\texttt{node}$\\
+  \textcolor{qsTeal}{barrier $b=$ \texttt{check(cond, \{getCanonicalFile\}, $\emptyset$, true)}}\\
+  Removing $b$ brings the flow back on $\Dp$ (H4), and $b$ does not match the weak check of $\Dm$ (H5).};
+\end{tikzpicture}
