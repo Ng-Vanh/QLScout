@@ -53,8 +53,11 @@ The decision rule returns the first-stage answer unchanged whenever \tool accept
 \section{Compared methods}
 \label{app:methods}
 
-\begin{table}[h]
-\caption{Compared methods. All LLM-based methods use DeepSeek-V4-Flash and CodeQL 2.27.4 with at most 30 agent steps, 40 CodeQL runs and 110 minutes per case.}
+Table~\ref{tab:app-methods} lists the methods compared in the evaluation, with their budgets.
+
+
+\begin{table}[H]
+\caption{Compared methods. All LLM-based methods use DeepSeek-V4-Flash and CodeQL 2.27.4 with at most 30 agent steps, 40 CodeQL runs and 110 minutes per case.}\label{tab:app-methods}
 \small
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
@@ -77,8 +80,11 @@ LLM-Agent+Check & LLM-Agent whose submissions must pass H2--H5 and S1 \\
 \section{Summary of the hypotheses}
 \label{app:hyp}
 
-\begin{table}[h]
-\caption{Outcome of the research hypotheses (``inconclusive'': not significant at $\alpha=0.05$ after Holm correction).}
+Table~\ref{tab:app-hyp} gives the outcome of each research hypothesis with the evidence and the Holm-corrected test behind it.
+
+
+\begin{table}[H]
+\caption{Outcome of the research hypotheses (``inconclusive'': not significant at $\alpha=0.05$ after Holm correction).}\label{tab:app-hyp}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}@{}}
@@ -98,8 +104,11 @@ RH4b & false accepts 7 vs.\ 8, $p=1$; 8 coverage counterexamples & correctness k
 \section{Additional results}
 \label{app:extra}
 
-\begin{table}[h]
-\caption{Python, D-test-P (50 CVEs). Precision is not independent evidence (\S\ref{sec:threats}).}
+Table~\ref{tab:app-python} gives the results on the Python benchmark, Table~\ref{tab:app-refusal} the reasons for which the search refuses a CVE, and Table~\ref{tab:app-budget} the effect of the budget, the cost of each LLM role and the results by CVE year.
+
+
+\begin{table}[H]
+\caption{Python, D-test-P (50 CVEs). Precision is not independent evidence (\S\ref{sec:threats}).}\label{tab:app-python}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
@@ -119,8 +128,8 @@ LLM-Agent+Check & 41 & 37 & 90.2 & 4 \\
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
-\caption{Refusal reasons of the search on D-test-J (share of refusals and flags; share of those CVEs that QLCoder's published results solve).}
+\begin{table}[H]
+\caption{Refusal reasons of the search on D-test-J (share of refusals and flags; share of those CVEs that QLCoder's published results solve).}\label{tab:app-refusal}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
@@ -137,8 +146,8 @@ other / budget & 1.8 & -- & 3.8 & -- \\
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
-\caption{Budget, LLM roles and CVE year (D-test-J60, 49 CVEs, unless stated).}
+\begin{table}[H]
+\caption{Budget, LLM roles and CVE year (D-test-J60, 49 CVEs, unless stated).}\label{tab:app-budget}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
