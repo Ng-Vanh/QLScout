@@ -12,3 +12,7 @@ Final snapshot of 2026-12-03 (all Kaggle jobs harvested), produced by the Kaggle
   renaming and release choice (X2a / X2b of the essay).
 - `g3_final.json`: Table 4.8 of the essay (`python -m qlscout.experiments.g3_report`): orig_success from the local
   scoring, Python X2a rescored locally with the corrected class ranges, QLScout split by H6.
+- `stats.json`: every statistical test and confidence interval of the paper and of the revised essay
+  (`python -m qlscout.experiments.stats_report`): exact McNemar with Holm correction on paired Java outcomes, Wilson
+  95% intervals, Fisher tests for Python and H6, the check of the LLM-role corollary, the ablations and the split by
+  CVE year. Computed from `kaggle_units.json`, `report_results.json`, `g3_final.json` and QLCoder's published results.

@@ -1,0 +1,164 @@
+% Appendix of the long (arXiv) version. Proofs are condensed from Chapter 3 of the essay.
+
+\section{Proofs}
+\label{app:proofs}
+
+We write $H(\Acal,\Theta)$ for the hypotheses over a region $\Acal$ of atoms and structural semantics $\Theta$, $\Ucal$ for the finite universe of grounded atoms, and $\inc_t$ for the incumbent at iteration $t$.
+
+Each result of the body is proved below under its own number. We use the reporting order $\preceq$ ($h\preceq h'$ when $h'$ has more sources, sinks and propagation levels and fewer barrier operations), the monotonicity of $\Touch_\chi$ and $\Ends$ in the set of paths, and the following assumption on the analyzer (A1): for a fixed graph $G_T(D)$ and barrier, whether a path exists between two nodes does not depend on which atoms select these nodes.
+
+\begin{proof}[Proof of Proposition~\ref{prop:union}]
+A path of $c(S,K,T,b)$ is a feasible path in $G_T(D)$ from a node selected by some $s\in S$ to a node selected by some $k\in K$ that avoids the barrier nodes of $b$. By A1 its existence depends only on its two end nodes, $T$ and $b$, so it is a path of $c(\{s\},\{k\},T,b)$; conversely every path of a single pair is a path of the union. Taking the union over $s$ and $k$ gives the equality.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:closure}]
+If $h\preceq h'$, every path of $h$ is a path of $h'$: more sources and sinks add end nodes, a higher level adds propagation edges, and fewer barrier operations make the barrier match fewer nodes, so it cuts fewer paths. $\Touch_\chi$ and $\Ends$ are monotone in the set of paths, and $\Touch_{\texttt{node}}\subseteq\Touch_{\texttt{arg}}$. Hence H2 ($\Touch\neq\emptyset$ on $\Dm$) is preserved upward, and H3 ($\Touch=\emptyset$ on $\Dp$) and S1 (a bound on $|\Ends|$) are preserved downward. For a fixed barrier site, a check atom with operation set $O$ matches every check whose operations include $O$, so enlarging $O$ shrinks the set of matched checks: the barrier cuts fewer paths on $\Dp$ (H3 closed downward in $O$) and matches fewer old checks on $\Dm$, so if the endpoints on $\Dm$ are unchanged for $O$ they remain unchanged for every $O'\supseteq O$ (H5 closed upward). The pruning statement is the contrapositive of each closure.
+\end{proof}
+
+\paragraph{Single pairs suffice.} The body uses that every feasible hypothesis contains a feasible single pair. Let $h=(S,K,T,b,\chi)$ be feasible. H2 gives a touching path on $\Dm$, which by Proposition~\ref{prop:union} belongs to some pair $(s,k)$; let $h_{sk}\preceq h$ be the hypothesis with $S=\{s\}$, $K=\{k\}$ and the same $T,b,\chi$. H2 holds for $h_{sk}$ through that path, H3 and S1 hold by downward closure, and H5 holds because, by A1, the paths between two end nodes do not depend on which atoms select them. If H4 fails for $h_{sk}$, then $h_{sk}[b{:=}\emptyset]$ already satisfies H3, while H4 and H5 hold trivially without a barrier, so the barrier-free pair is feasible. In both cases some single pair is feasible, and exploitation, which examines every viable pair, finds it.
+
+\begin{proof}[Proof of Proposition~\ref{prop:mechanism}]
+Fix a viable pair, so H2 holds with $b=\emptyset$. If $\Touch_\chi(A^+(\emptyset))=\emptyset$, the pair satisfies H3 without a barrier and (R) holds. No barrier can then satisfy H4, which requires $\Touch_\chi(A^+(h[b{:=}\emptyset]))\neq\emptyset$, so (G) is excluded. Otherwise H3 fails without a barrier, and a solution for this pair needs $b\neq\emptyset$; either some barrier of the current region satisfies H3, H4 and H5, which is (G), or none does, which is (U). (G) and (U) are complementary by definition, so exactly one case holds.
+\end{proof}
+
+\paragraph{Minimal discriminating barriers.} We prove the two claims of \S\ref{sec:exploit}. Fix a check site on $\Dp$ and let $F_O=U_5\cap D_3$ be the feasible operation sets, with $U_5$ an up-set and $D_3$ a down-set (Proposition~\ref{prop:closure}).
+
+\emph{Claim 1: $\min(F_O)=\min(U_5)\cap D_3$, and $F_O\neq\emptyset$ iff some $m\in\min(U_5)$ satisfies H3.} Let $m\in\min(U_5)\cap D_3$. Then $m\in F_O$, and an $O'\subsetneq m$ in $F_O$ would lie in $U_5$, contradicting the minimality of $m$ in $U_5$. Conversely, let $O\in\min(F_O)$. Since $O\in U_5$, some $m\in\min(U_5)$ has $m\subseteq O$; since $D_3$ is a down-set and $O\in D_3$, $m\in D_3$, so $m\in F_O$ and the minimality of $O$ gives $m=O$. The second part follows because every non-empty finite family has a minimal element.
+
+\emph{Claim 2: under the assumption that the old checks able to cut a touching flow lie on modified lines and that the minimal hitting sets do not exceed $\mathit{exact}_{\max}$, the enumeration finds a feasible barrier iff one exists for the site.} Under the assumption, H5 holds for $O$ iff the barrier matches none of the old sites $j$. It matches $j$ iff $O\subseteq items(j)$, that is iff $O\cap(O_{full}\setminus items(j))=\emptyset$. So H5 holds iff $O$ hits every set $O_{full}\setminus items(j)$, and $\min(U_5)$ is exactly the family of minimal hitting sets. The enumeration lists all of them, and H3 is evaluated exactly on the tensor (Proposition~\ref{prop:union}). By Claim 1 it therefore returns a feasible barrier iff $F_O\neq\emptyset$. With a single old site the family has one set, $O_{full}\setminus items(j)=O_{new}\setminus O_{old}$, whose minimal hitting sets are its singletons.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+\textsc{Apply} only adds atoms, forms, levels or the touch relation, and the conservation condition keeps old evidence valid; a rollback removes only atoms of the batch just added, which cannot belong to $\inc$. The incumbent changes only to a verified hypothesis with strictly larger $f$, so $f(\inc_t)$ is non-decreasing. For termination, consider $\Psi_t=|\Ucal\setminus\Acal_t|+(|\Lcal|-idx(T_t))+[\chi_t=\texttt{node}]+\#\text{flags not yet set}$, a non-negative integer, finite by grounding. Every iteration that applies a batch decreases $\Psi$ by at least one, because after pruning every candidate is novel; rollbacks follow applying iterations; timeouts without a pending batch lower the cap on $T$ at most $|\Lcal|-1$ times; and at most a fixed number of improvement rounds follow the first incumbent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+By the control flow: the incumbent is set only when \textsc{Verify}$(h)$ succeeds, \textsc{Verify} runs the rendered query of a hypothesis (never LLM text) on both databases and checks H1--H5 and S1, and LLM proposals enter the region only after being grounded in the facts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+Without internal atoms, source and sink atoms refer only to external APIs, library sink kinds or structural groups, and barrier operations are external callables (repository callables are inlined into their bodies' operations); all are invariant under $\rho$. The call graph and $G_T$ of $\rho(D)$ are isomorphic to those of $D$ via $\rho$, so every atom's semantics and every path correspond one to one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(d), sketch]
+\emph{Completeness.} No component of a solution $h^*$ is removed permanently: hard pruning removes only steps that provably cannot create a feasible hypothesis, and by assumption components of $h^*$ never time out. If the search stopped with no incumbent and no batch at the largest radius and tier, either a component of $h^*$ is missing, and frontier coverage places it in the frontier with positive relevance, so a batch exists; or none is missing, and exact exploitation over the region returns a feasible hypothesis whose verification succeeds by approximate monotonicity. Both contradict the stopping condition.
+\emph{Rate.} Let $D_t$ be the number of components of $h^*$ still missing. $D_t$ never increases and decreases with conditional probability at least $\varepsilon$ while positive, so each of the $m$ levels lasts at most $1/\varepsilon$ iterations in expectation; once $D=0$, the next exploitation yields an incumbent. A Chernoff bound on a coupling with Bernoulli($\varepsilon$) trials gives the tail bound $\Pr(\tau^*>n+1)\le\exp(-(n\varepsilon-m)^2/(2n\varepsilon))$ for $n>m/\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:combo}]
+The decision rule returns the first-stage answer unchanged whenever \tool accepts or flags the case. Hence (a): the same query is returned on every case \tool solves. (b): a first-stage answer is a query of RGX, so Theorem~\ref{thm:main}(b)--(c) apply to it. (d): the agent is not called on accepted or flagged cases, and on a refused case its CodeQL budget is $\max(12,B-b_1)$ runs. (c): the agent's final submission is returned only if the checker, which runs it on $\Dm$ and $\Dp$, validates H2--H5 and S1; otherwise the case stays refused.
+\end{proof}
+
+\paragraph{The prediction tested in RQ4.} Theorem~\ref{thm:main}(b) holds for any output of the LLM. The premises of (d), frontier coverage (A7) and no timeout of solution components (A8), do not mention the LLM; the LLM only changes the probability $\varepsilon$ that a batch contains a missing component. Under A7 and A8, therefore, (i) the CVEs accepted with the LLM are accepted by the frontier alone given enough budget, and (ii) the false accepts do not depend on the LLM. Prediction (ii) is consistent with the data (7 vs 8 false accepts, $p=1$). Prediction (i) is violated in both directions, and each violation is a failed premise rather than a failed proof: three CVEs solved with the LLM are not solved by the frontier alone even at 80 runs, because the LLM supplied a component outside the frontier (A7 fails); five CVEs solved without the LLM are lost with it, all at the wall-clock limit (A8 fails).
+
+\section{Compared methods}
+\label{app:methods}
+
+\begin{table}[h]
+\caption{Compared methods. All LLM-based methods use DeepSeek-V4-Flash and CodeQL 2.27.4 with at most 30 agent steps, 40 CodeQL runs and 110 minutes per case.}
+\small
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\tool & full search with the LLM roles; budget 40 CodeQL runs \\
+\tool-NoLLM & the same search without any LLM \\
+\tool-Min & one tier, one proposal per step, no frontier, no pruning, no descent \\
+\tool-OneShot & one LLM specification followed by exact exploitation, no expansion \\
+\combo & \tool, then a checked agent with the certificate on refusals \\
+\combo-NoCert & the same without the certificate \\
+QLCoder (published) & per-CVE results published by its authors (Claude, CodeQL 2.22.2, oracle in the loop); not re-run \\
+CodeQL-SE & \texttt{security-extended} suite, rules tagged with the case CWE \\
+PatchSig & callables named as the changed ones that contain the calls the fix removed and lack those it added \\
+LLM-OneShot & one LLM call writes the query from the CVE and the diff \\
+LLM-Agent & agent that reads the code, compiles and runs queries on both versions \\
+LLM-Agent+Check & LLM-Agent whose submissions must pass H2--H5 and S1 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Summary of the hypotheses}
+\label{app:hyp}
+
+\begin{table}[h]
+\caption{Outcome of the research hypotheses (``inconclusive'': not significant at $\alpha=0.05$ after Holm correction).}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+\textbf{Hyp.} & \textbf{Evidence} & \textbf{Outcome} \\
+\midrule
+RH1a & precision 86.5\% [75, 93] vs.\ 55.4\% (PatchSig), 5.7\% (CodeQL-SE); false accepts 1 vs.\ 12 against LLM-Agent, $p_H=0.014$ & supported \\
+RH1b & false accepts 12 $\to$ 3 with the checker, $p_H=0.035$ & supported (Java) \\
+RH2 & 34 vs.\ 34 against LLM-Agent+Check, $p=1$; 110 vs.\ 81 against published QLCoder, $p_H<0.001$ & not rejected; no gain over the checked agent \\
+RH3 & 27/29 vs.\ 3/11 under renaming, $p<10^{-4}$ & supported \\
+RH4a & expansion $p_H=0.004$; frontier $p_H=0.016$; batch $p_H=0.12$ & supported for two of three \\
+RH4b & false accepts 7 vs.\ 8, $p=1$; 8 coverage counterexamples & correctness kept; coverage rejected \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Additional results}
+\label{app:extra}
+
+\begin{table}[h]
+\caption{Python, D-test-P (50 CVEs). Precision is not independent evidence (\S\ref{sec:threats}).}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Method} & \textbf{Acc.} & \textbf{Succ.} & \textbf{Prec.} & \textbf{FA} \\
+\midrule
+\combo          & 40 & 37 & 92.5 & 3 \\
+\tool           & 24 & 24 & 100 \ci{86}{100} & 0 \\
+\tool-NoLLM     & 23 & 23 & 100 \ci{86}{100} & 0 \\
+\tool-Min       & 20 & 20 & 100 \ci{84}{100} & 0 \\
+CodeQL-SE       & 50 & 3  & 6.0  & 47 \\
+PatchSig        & 50 & 32 & 64.0 & 18 \\
+LLM-OneShot     & 13 & 7  & 53.8 & 6 \\
+LLM-Agent       & 43 & 30 & 69.8 & 13 \\
+LLM-Agent+Check & 41 & 37 & 90.2 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Refusal reasons of the search on D-test-J (share of refusals and flags; share of those CVEs that QLCoder's published results solve).}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{NoLLM}} & \multicolumn{2}{c}{\textbf{\tool}} \\
+\textbf{Reason} & \textbf{Share} & \textbf{QLC} & \textbf{Share} & \textbf{QLC} \\
+\midrule
+cost (time limit) & 55.3 & 49.2 & 63.0 & 50.0 \\
+unexplained & 24.6 & 50.0 & 17.6 & 42.1 \\
+spec-gap & 12.3 & 21.4 & 9.3 & 20.0 \\
+flagged & 6.1 & 14.3 & 6.5 & 14.3 \\
+other / budget & 1.8 & -- & 3.8 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{Budget, LLM roles and CVE year (D-test-J60, 49 CVEs, unless stated).}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{CodeQL budget} & \textbf{10} & \textbf{20} & \textbf{40} & \textbf{80} \\
+\midrule
+\tool-NoLLM & 4 & 12 & 13 & 15 \\
+\tool & 9 & 15 & 15 & 15 \\
+\midrule
+\textbf{LLM roles} & analyst & modeler & proposer & all \\
+solved (tokens) & 11 (17k) & 12 (37k) & 17 (101k) & 15 (140k) \\
+\midrule
+\textbf{D-QLC by year} & $\le$2023 & 2024 & 2025 & \\
+CVEs & 96 & 2 & 61 & \\
+\combo / QLCoder (publ.) & 65 / 53 & 2 / 2 & 43 / 26 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Artifact}
+\label{app:artifact}
+
+The artifact contains the implementation (Python, no third-party dependency besides the CodeQL CLI), a Dockerfile pinning CodeQL 2.27.4, the per-run log of the evaluation (\texttt{kaggle\_units.json}), the aggregated results produced by \texttt{report.py}, \texttt{report\_extras.py} and \texttt{g3\_report.py} from the run directories, and \texttt{stats\_report.py}, which recomputes every statistical test of this paper from the released log alone and reproduces the released \texttt{stats.json} exactly. \texttt{ARTIFACT.md} describes how to reproduce the tables without re-running the analyzer, and how to run \tool on a case.

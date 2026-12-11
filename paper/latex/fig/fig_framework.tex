@@ -1,0 +1,103 @@
+% Overall framework of qlsearch and the RGX loop (natural width = 15 cm).
+\begin{tikzpicture}[
+    card/.style={draw=#1, fill=#1!7, rounded corners=4pt, line width=0.85pt,
+                 align=left, text width=3.95cm, inner sep=4pt, anchor=north,
+                 font=\scriptsize},
+    cardA/.style={card=#1, minimum height=2.35cm},
+    cardL/.style={card=#1, minimum height=2.75cm, fill=white},
+]
+\def\xa{2.95}\def\xb{7.65}\def\xc{12.35}
+\def\yA{0}\def\yB{-3.45}\def\yC{-7.40}
+
+%------------------------------ Band A ------------------------------
+\node[cardA=qsGray] (inp) at (\xa,\yA) {%
+  {\footnotesize\bfseries\color{qsGray}Input: one CVE case}\\[2pt]
+  $\bullet$ repository and fix commits\\
+  $\bullet$ CWE, advisory \emph{(noisy)}\\
+  $\bullet$ \textcolor{qsRed}{\textbf{no ground truth}}};
+\node[cardA=qsBlue] (prep) at (\xb,\yA) {%
+  {\footnotesize\bfseries\color{qsBlue}Preparation (once)}\\[2pt]
+  $\bullet$ databases $\Dm$, $\Dp$\\
+  $\bullet$ diff $\Delta\rightarrow$ region $\dV$\\
+  $\bullet$ facts of both versions};
+\node[cardA=qsPurple] (lang) at (\xc,\yA) {%
+  {\footnotesize\bfseries\color{qsPurple}Hypothesis language}\\[2pt]
+  $\bullet$ $L=(\Phi,\Theta)$, checks C1--C6\\
+  $\bullet$ knowledge of bug classes\\
+  $\bullet$ LLM agents seed $\Acal_0$};
+\draw[flow] (inp.east) -- (prep.west);
+\draw[flow] (prep.east) -- (lang.west);
+
+%------------------------------ RGX loop ------------------------------
+\node[cardL=qsBlue] (exp) at (\xa,\yB) {%
+  {\footnotesize\bfseries\color{qsBlue}Exact exploitation}\\[2pt]
+  $\bullet$ evidence tensor $E$: one run\\ \phantom{$\bullet$} scores all $(S,K)$ subsets\\
+  $\bullet$ mechanism: removal / guard\\
+  $\bullet$ minimal barriers, generalize};
+\node[cardL=qsOrange] (res) at (\xb,\yB) {%
+  {\footnotesize\bfseries\color{qsOrange}Residual analysis}\\[2pt]
+  $\bullet$ located residuals $R_t$\\ \phantom{$\bullet$} ($R_2$, $R_3$, $R_5$, $R_{S1}$, $R_q$, \dots)\\
+  $\bullet$ frontier $\Bcal_{\rho,\ell}(R_t)$ from facts\\
+  $\bullet$ tier-exhaustion certificate};
+\node[cardL=qsPurple] (gen) at (\xc,\yB) {%
+  {\footnotesize\bfseries\color{qsPurple}Candidate generators}\\[2pt]
+  $\bullet$ frontier enumerator\\
+  $\bullet$ rules over residuals\\
+  $\bullet$ LLM Proposer (grounded)\\
+  $\bullet$ grammar: new forms, $T$, $\chi$};
+\node[cardL=qsTeal] (ver) at (\xa,\yC) {%
+  {\footnotesize\bfseries\color{qsTeal}Real verification}\\[2pt]
+  $\bullet$ run the query on $\Dm$, $\Dp$\\
+  $\bullet$ check H1--H5 and S1\\
+  $\bullet$ keep the best: incumbent $\inc$\\
+  $\bullet$ only step that accepts};
+\node[cardL=qsBlue] (expd) at (\xb,\yC) {%
+  {\footnotesize\bfseries\color{qsBlue}Expand region}\\[2pt]
+  $\bullet$ add atoms or forms\\
+  $\bullet$ raise $T$ or switch $\chi$\\
+  $\bullet$ credit the generators\\
+  $\bullet$ roll back on timeout};
+\node[cardL=qsRed] (sch) at (\xc,\yC) {%
+  {\footnotesize\bfseries\color{qsRed}Scheduler}\\[2pt]
+  $\bullet$ provable pruning only\\
+  $\bullet$ UCB score per unit cost\\
+  $\bullet$ knapsack under share $B_t$\\
+  $\bullet$ explore / intensify / diversify};
+
+\node[badge=qsBlue]   at (exp.north west)  {1};
+\node[badge=qsOrange] at (res.north west)  {2};
+\node[badge=qsPurple] at (gen.north west)  {3};
+\node[badge=qsRed]    at (sch.north west)  {4};
+\node[badge=qsBlue]   at (expd.north west) {5};
+\node[badge=qsTeal]   at (ver.north west)  {V};
+
+\node[draw=qsGray!80, fill=qsGrayL, rounded corners=2pt, text width=7.4cm, align=center, inner sep=3pt,
+      font=\scriptsize, anchor=north] (bud) at (\xb,\yC-3.15)
+  {\textbf{Budget}: $B$ runs $\cdot$ share $B_t$ $\cdot$ verification reserve $\cdot$ timeout $\tau$};
+
+\begin{scope}[on background layer]
+  \node[group, fit=(exp)(gen)(ver)(sch)(bud), inner xsep=8pt, inner ysep=9pt] (loop) {};
+\end{scope}
+\node[rotate=90, font=\footnotesize\bfseries, text=qsGray, anchor=south] at (loop.west) {RGX loop};
+
+% loop arrows
+\draw[flow=qsBlue]   (exp.east) -- node[lab, above]{$X_t$} (res.west);
+\draw[flow=qsOrange] (res.east) -- node[lab, above]{$R_t$} (gen.west);
+\draw[flow=qsPurple] (gen.south) -- node[lab, right]{candidates} (sch.north);
+\draw[flow=qsRed]    (sch.west) -- node[lab, above]{$\Delta_t$} (expd.east);
+\draw[flow=qsBlue]   ([xshift=9mm]expd.north west) -- node[lab, sloped, above]{new atoms} ([xshift=-5mm]exp.south east);
+\draw[flow=qsTeal]   (exp.south) -- node[lab, right]{best $f$} (ver.north);
+
+% from band A into the loop
+\draw[flow=qsBlue] (prep.south) -- node[lab, right]{facts} (res.north);
+\draw[flow=qsBlue, rounded corners=4pt] ([xshift=-14mm]prep.south) -- ++(0,-0.45) -| ([xshift=6mm]exp.north);
+\draw[flow=qsPurple] (lang.south) -- node[lab, right]{$\Acal_0$} (gen.north);
+
+%------------------------------ Outputs ------------------------------
+\node[box=qsTeal, text width=6.0cm, align=left, anchor=north, font=\scriptsize] (acc) at (3.75,\yC-4.55) {%
+  {\footnotesize\bfseries\textcolor{qsTeal}{accepted}}: a CodeQL query that reports the flaw on $\Dm$ and is silent on $\Dp$, with the provenance of every atom};
+\node[box=qsRed, text width=6.0cm, align=left, anchor=north, font=\scriptsize] (ref) at (11.3,\yC-4.55) {%
+  {\footnotesize\bfseries\textcolor{qsRed}{refused}}: a certificate of open residuals and exhausted tiers (a \emph{specification gap}), never a guess};
+\draw[flow=qsTeal] ([xshift=9mm]ver.south west) -- ([xshift=9mm]ver.south west |- acc.north);
+\draw[flow=qsRed]  ([xshift=-9mm]sch.south east) -- node[lab, left, pos=0.55]{no batch left} ([xshift=-9mm]sch.south east |- ref.north);
+\end{tikzpicture}

@@ -1,0 +1,39 @@
+% Chapter 1: the task. From a security fix to a reusable query (natural width ~14.8 cm).
+\begin{tikzpicture}[
+  code/.style={font=\fontsize{7.2}{9}\selectfont\ttfamily, align=left, inner sep=0pt},
+]
+% ---- security fix
+\node[box=qsOrange, text width=4.75cm, align=left, anchor=north west, minimum height=3.55cm] (fix) at (0,0) {%
+  {\footnotesize\bfseries\color{qsOrange}Security fix of a CVE}\\[3pt]
+  \textcolor{qsRed}{{\fontsize{7.2}{9}\selectfont\ttfamily - if (!p.startsWith(r))}}\\[1pt]
+  \textcolor{qsTeal}{{\fontsize{7.2}{9}\selectfont\ttfamily + Path c = new File(p)}}\\
+  \textcolor{qsTeal}{\mbox{\fontsize{7.2}{9}\selectfont\ttfamily +\hphantom{xx}.getCanonicalFile().toPath();}}\\
+  \textcolor{qsTeal}{{\fontsize{7.2}{9}\selectfont\ttfamily + if (!c.startsWith(r))}}\\[4pt]
+  {\scriptsize CWE-22 \,$\cdot$\, advisory \,$\cdot$\, fix commit}};
+% ---- synthesizer
+\node[box=qsPurple, line width=1.3pt, text width=2.5cm, minimum height=3.55cm, anchor=north west] (syn) at (5.95,0) {%
+  {\footnotesize\bfseries\color{qsPurple}Query}\\{\footnotesize\bfseries\color{qsPurple}synthesizer}\\[4pt]
+  {\scriptsize no ground truth,\\ no human in\\ the loop}};
+% ---- query
+\node[box=qsBlue, text width=4.55cm, align=left, anchor=north west, minimum height=3.55cm] (q) at (9.65,0) {%
+  {\footnotesize\bfseries\color{qsBlue}CodeQL taint query}\\[3pt]
+  {\scriptsize\texttt{isSource}: remote input}\\
+  {\scriptsize\texttt{isSink}: path-injection sink}\\
+  {\scriptsize\texttt{isBarrier}: canonical check}\\[4pt]
+  {\scriptsize\textcolor{qsTeal}{$\checkmark$} reports the flaw on $\Pm$}\\
+  {\scriptsize\textcolor{qsTeal}{$\checkmark$} silent on the fixed $\Pp$}};
+\draw[flow=qsOrange, line width=1.2pt] (fix.east) -- (syn.west);
+\draw[flow=qsPurple, line width=1.2pt] (syn.east) -- (q.west);
+% ---- uses
+\def\yu{-4.75}
+\foreach \x/\nm/\t/\d in {2.35/u1/Regression detection/{the flaw cannot return\\ unnoticed in the project},
+                          7.2/u2/Variant analysis/{the same mistake is found\\ in other code and projects},
+                          12.05/u3/Query suite/{a reviewed, reusable\\ detector for the team}}{
+  \node[box=qsTeal, text width=4.25cm, anchor=north, minimum height=1.35cm] (\nm) at (\x,\yu)
+     {{\footnotesize\bfseries\color{qsTeal}\t}\\[1pt]{\scriptsize\d}};
+}
+\draw[line width=0.9pt, qsGray] (q.south) -- ++(0,-0.55) coordinate (bus);
+\draw[line width=0.9pt, qsGray] (u1.north |- bus) -- (u3.north |- bus);
+\foreach \nm in {u1,u2,u3}{ \draw[flow] (\nm.north |- bus) -- (\nm.north); }
+\node[lab, fill=white, anchor=south] at ($(u2.north |- bus)+(0,0.05)$) {uses of the synthesized query};
+\end{tikzpicture}

@@ -10,15 +10,25 @@ real CodeQL runs on both versions.
 
 The search algorithm, **RGX** (residual-guided expand-and-exploit), returns either a verified query or a structured
 refusal certificate that explains why no query in the current hypothesis language explains the fix. RGX terminates,
-improves its answer monotonically, and its correctness does not depend on the language model.
+improves its answer monotonically, and every query it accepts is correct with respect to its checker (real CodeQL runs
+on both versions, constraints H1–H5 and S1) whatever the language model outputs. This is not agreement with a ground
+truth, which the evaluation measures.
+
+QLScout is designed to be **reliable** (an accepted query is rarely wrong), **explainable** (an accepted barrier comes
+with a causal check, a refusal with a certificate) and **cheap** (it works without any LLM; with one, it uses a fifth
+of the tokens of a query-writing agent). It is not designed to solve the largest number of CVEs: alone it solves
+fewer CVEs than QLCoder, and most of the coverage of QLScout+Agent comes from its agent stage.
 
 A two-stage combination, **QLScout+Agent**, keeps every answer of the search and hands only its refusals, with
 their certificates, to a language-model agent whose queries must pass the same acceptance constraints.
 
-Results reported in the accompanying essay (`../paper/QLScout-M4.pdf`, Chapter 4). Every number comes from the JSON
-snapshots in [`qlscout/experiments/results/`](qlscout/experiments/results/) (see [§4.9](#49-result-snapshots)).
+Results are reported in the paper (`../paper/QLScout-submission.pdf`; long version with proofs
+`../paper/QLScout-arxiv.pdf`) and in the essay (`../paper/QLScout-M4.pdf`, Chapter 4). Every number comes from the JSON snapshots in
+[`qlscout/experiments/results/`](qlscout/experiments/results/) (see [§4.9](#49-result-snapshots)); every statistical
+test and confidence interval is recomputed by `python -m qlscout.experiments.stats_report` (see [§4.7](#47-tables-and-statistics)).
 
-**Java (CWE-Bench-Java, the CVEs with published QLCoder results; QLCoder scored on exactly the same CVEs):**
+**Java (CWE-Bench-Java, the CVEs with published QLCoder results).** The QLCoder column is QLCoder's **published**
+per-CVE result on the same CVEs (Claude, CodeQL 2.22.2); QLCoder was not re-run with our model and CodeQL 2.27.4.
 
 | Method | CVEs | Accepted | Success | Precision of acceptance | False accepts | QLCoder |
 |---|---|---|---|---|---|---|
@@ -30,19 +40,31 @@ snapshots in [`qlscout/experiments/results/`](qlscout/experiments/results/) (see
 | LLM-Agent (49 CVEs) | 49 | 85.7 % | 61.2 % | 71.4 % | 24.5 % | 42.9 % |
 | LLM-Agent+Check (49 CVEs) | 49 | 75.5 % | 69.4 % | 91.9 % | 6.1 % | 42.9 % |
 
+95 % Wilson intervals and paired tests (exact McNemar, Holm-corrected): QLScout+Agent 69.2 % [61.6, 75.8] against
+50.9 % [43.2, 58.6] published for QLCoder (42 vs 13 discordant CVEs, p_Holm < 0.001); precision of QLScout 86.5 %
+[74.7, 93.3]. QLScout alone solves fewer CVEs than QLCoder (28.1 % vs 51.3 %, p_Holm < 0.001). Of the 110 CVEs solved by
+QLScout+Agent, 45 come from the search and 65 from the agent stage. QLScout+Agent solves exactly as many CVEs as an
+LLM agent checked by the same constraints on D-test-J60 (34 vs 34), with provenance labels on every answer.
+
 **Python (new benchmark D-test-P, 50 CVEs):** QLScout+Agent solves 74 % (precision 92.5 %); the search alone solves
-46–48 % without a single false accept (precision 100 %); LLM-Agent solves 60 % with 26 % false accepts.
+46–48 % without a single false accept (precision 100 %, 95 % CI [86, 100]); LLM-Agent solves 60 % with 26 % false
+accepts. *Caveat:* the Python ground truth is the set of non-test functions changed by the fix, built by a rule that
+nearly coincides with the changed region used by the acceptance constraints, so on Python an accepted query is a
+Success almost by construction. Python precision is therefore not independent evidence; only the Java numbers use a
+curated ground truth. Python comparisons use unpaired Fisher tests (per-CVE Python outcomes are not in the logs).
 
 **Generalization (D-test-J60 + D-test-P, queries that are a Success):** 27 of the 29 QLScout queries labelled H6 (no
 project-internal atom) remain a Success after every project identifier is renamed (93 %; 12/12 in Java), against
-3 of the 11 queries without the label (27 %). On a release about six months after the fix, 93–100 % of the queries
+3 of the 11 queries without the label (27 %; Fisher p < 0.001). On a release about six months after the fix, 93–100 % of the queries
 of every method stay silent in the fixed methods.
 
 QLScout also runs without any language model; when it uses one, it needs about a fifth of the tokens of a
 query-writing agent (median 140k against 721k–730k per solved case). Supporting Python needed only a new language
 adapter. Its main limitation is the coverage of the search alone on large repositories, where CodeQL time limits
 cause most refusals; QLScout+Agent recovers most of them. The acceptance constraints alone raise the precision of a
-plain LLM agent from 71.4 % to 91.9 % (Java) and cut its false accepts from 13 to 4 (Python).
+plain LLM agent from 71.4 % to 91.9 % and cut its false accepts from 12 to 3 on D-test-J60 (p_Holm = 0.035), and from
+13 to 4 on Python (Fisher p = 0.031). The language model does not change the false accepts (7 vs 8); the gain in
+coverage it brings (+12 / −5 CVEs) is not statistically significant (p = 0.14).
 
 ---
 
@@ -104,6 +126,13 @@ The final query is in `work/qlscout/CVE-2018-9159/query/Query.ql`. To score it a
 ```bash
 python -m qlscout.eval --cases smoke_java.json --gt
 ```
+
+**Without cloning or building anything.** [`repro/`](repro/) ships five CVEs (four Java, one Python) with their
+CodeQL databases and facts; `python repro/install.py --archive qlscout-repro.tar.gz`, then
+`python -m qlscout run --cases repro/cases.json --no-llm` and `python repro/install.py --check`.
+
+**Docker.** `docker build -t qlscout .` (from `code/`) installs Python 3.12, CodeQL 2.27.4 and QLCoder's published
+results; `docker run --rm qlscout` recomputes every statistical test of the paper. See [`../ARTIFACT.md`](../ARTIFACT.md).
 
 ## 4. Reproducing the experiments
 
@@ -223,10 +252,15 @@ python -m qlscout.experiments compare-published --run main_llm --set test       
 python -m qlscout.experiments.report                                                      # Chapter 4 tables -> work/report/results.json
 python -m qlscout.experiments.report_extras                                               # QLScout+Agent, constraint/role ablations -> work/report/extras.json
 python -m qlscout.experiments.g3_report                                                   # generalization (Table 4.8)
+python -m qlscout.experiments.stats_report                                                # every test and CI of the paper -> results/stats.json
 ```
 
-The statistics are exact McNemar tests with Holm correction, bootstrap confidence intervals, and Wilcoxon
-signed-rank tests (`qlscout/experiments/stats.py`). Missing results count as failures.
+`stats_report` needs no run directory and no CodeQL: it rebuilds the per-CVE Java outcome of every run from
+`results/kaggle_units.json` (last final outcome of each run and CVE, which reproduces the counts of
+`report_results.json` and `report_extras.json` exactly) and reads QLCoder's published results from
+`work/baselines/qlcoder` (`fetch-baselines`, or `QLCODER_DIR`). It computes exact McNemar tests with Holm correction
+within each family of comparisons, 95 % Wilson intervals, and Fisher tests where outcomes are not paired (Python,
+H6). The primitives are in `qlscout/experiments/stats.py`. Missing results count as failures.
 
 ### 4.8 Batch jobs
 
@@ -248,6 +282,7 @@ results are kept in `qlscout/experiments/results/`, so every table can be checke
 | `g3_units.json` | every X2a / X2b / X2c unit as scored on the job machines (`w2-*`: first run, its X2c rows are used; `w9-*`: final X2a / X2b) | batch jobs |
 | `kaggle_units.json` | every run unit of every batch job: job, code version, configuration, CVE, outcome, Success, seconds | batch jobs |
 | `phase0_report.json` | pre-flight acceptance report of the infrastructure | batch jobs |
+| `stats.json` | every statistical test and confidence interval of the paper | `python -m qlscout.experiments.stats_report` |
 
 The report scripts read the per-case run directories (`work/qlscout/<CVE>/runs/<run>/`), which are produced by the
 commands above or unpacked from the batch-job outputs.
@@ -345,9 +380,9 @@ They are skipped when CodeQL is not found.
 
 ```bibtex
 @misc{qlscout2026,
-  title  = {{QLScout}: Verified Synthesis of {CodeQL} Taint Queries from Security Fixes by Residual-Guided Search},
+  title  = {{QLScout}: Verified, Explainable Synthesis of {CodeQL} Taint Queries from Security Fixes},
   author = {Nguyen, Viet Anh and Luong, Manh Tu and Nguyen, Quang Huy and Trinh, Van Hau and
-            Trinh, Quoc Vuong and Nguyen, Dinh Hieu and Vo, Nguyen Hoang},
+            Trinh, Quoc Vuong and Nguyen, Dinh Hieu and Vo, Nguyen Hoang and Huynh, Quyet Thang},
   year   = {2026},
   note   = {Hanoi University of Science and Technology}
 }

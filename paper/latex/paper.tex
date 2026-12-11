@@ -1,0 +1,20 @@
+% Conference version (10-12 pages incl. references, ACM sigconf, double-blind).
+% Build: latexmk -pdf paper.tex
+\documentclass[sigconf,review,anonymous]{acmart}
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\acmConference[Submission]{}{}{}
+\input{preamble}
+
+\begin{document}
+\title{QLScout: Verified, Explainable Synthesis of CodeQL Taint Queries from Security Fixes}
+\input{authors}
+\input{abstract}
+\keywords{static analysis, CodeQL, query synthesis, taint analysis, security fixes, large language models}
+\maketitle
+
+\input{body}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+\end{document}

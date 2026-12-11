@@ -1,0 +1,22 @@
+% Long version for arXiv (cs.CR primary; cs.SE, cs.PL cross-list): same body, named authors, full appendix.
+% Build: latexmk -pdf arxiv.tex
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\input{preamble}
+
+\begin{document}
+\title{QLScout: Verified, Explainable Synthesis of CodeQL Taint Queries from Security Fixes}
+\input{authors}
+\input{abstract}
+\keywords{static analysis, CodeQL, query synthesis, taint analysis, security fixes, large language models}
+\maketitle
+
+\input{body}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+\input{appendix}
+\end{document}

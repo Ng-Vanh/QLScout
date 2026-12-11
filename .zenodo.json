@@ -1,0 +1,49 @@
+{
+  "title": "QLScout: Verified, Explainable Synthesis of CodeQL Taint Queries from Security Fixes (artifact)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Source code of QLScout (RGX residual-guided search and the QLScout+Agent combination), the case files of D-test-J, D-QLC, D-test-J60 and D-test-P, the released per-run logs of every method, the scripts that rebuild every table and statistical test of the paper, and a small reproduction package (five CVEs with their CodeQL databases and facts). See ARTIFACT.md.",
+  "creators": [
+    {
+      "name": "Nguyen, Viet Anh",
+      "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Luong, Manh Tu",
+      "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Nguyen, Quang Huy",
+      "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Trinh, Van Hau",
+      "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Trinh, Quoc Vuong",
+      "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Nguyen, Dinh Hieu",
+      "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Vo, Nguyen Hoang",
+      "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    },
+    {
+      "name": "Huynh, Quyet Thang",
+      "affiliation": "School of Information and Communications Technology, Hanoi University of Science and Technology"
+    }
+  ],
+  "keywords": [
+    "static analysis",
+    "CodeQL",
+    "query synthesis",
+    "taint analysis",
+    "security fixes",
+    "large language models"
+  ]
+}

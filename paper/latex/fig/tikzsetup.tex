@@ -1,0 +1,41 @@
+% Shared colours and TikZ styles for all figures of the essay.
+\definecolor{qsBlue}{HTML}{2F5D8A}
+\definecolor{qsBlueL}{HTML}{E6EEF6}
+\definecolor{qsTeal}{HTML}{1F7A70}
+\definecolor{qsTealL}{HTML}{E3F2EF}
+\definecolor{qsOrange}{HTML}{C0642B}
+\definecolor{qsOrangeL}{HTML}{FBEDE3}
+\definecolor{qsPurple}{HTML}{6A4C93}
+\definecolor{qsPurpleL}{HTML}{EFEAF6}
+\definecolor{qsRed}{HTML}{B23A48}
+\definecolor{qsRedL}{HTML}{F8E6E8}
+\definecolor{qsGray}{HTML}{5A6270}
+\definecolor{qsGrayL}{HTML}{F2F3F5}
+
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  % a rounded box filled with the light tint of colour #1
+  box/.style={draw=#1, fill=#1!9, rounded corners=3pt, line width=0.8pt, align=center,
+              inner sep=4pt, font=\footnotesize},
+  box/.default=qsGray,
+  % same, white fill
+  wbox/.style={draw=#1, fill=white, rounded corners=3pt, line width=0.8pt, align=center,
+               inner sep=4pt, font=\footnotesize},
+  wbox/.default=qsGray,
+  % flow arrow
+  flow/.style={->, line width=0.9pt, color=#1},
+  flow/.default=qsGray,
+  % small italic arrow label
+  lab/.style={font=\scriptsize\itshape, text=qsGray, align=center, inner sep=1.5pt},
+  % section title above a group
+  ttl/.style={font=\footnotesize\bfseries, text=#1},
+  ttl/.default=qsGray,
+  % numbered badge
+  badge/.style={circle, fill=#1, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=4.6mm},
+  % dashed group frame
+  group/.style={draw=#1!70, dashed, rounded corners=5pt, line width=0.8pt, fill=#1!3},
+  group/.default=qsGray,
+}
+
+% small typewriter text for code inside figures
+\newcommand{\tts}[1]{{\fontsize{7.5}{9}\selectfont\ttfamily #1}}

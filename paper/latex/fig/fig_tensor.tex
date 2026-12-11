@@ -1,0 +1,47 @@
+% Chapter 3: the evidence tensor (natural width ~14.8 cm).
+\begin{tikzpicture}[
+  cell/.style={draw=qsGray!60, minimum width=1.55cm, minimum height=0.85cm, font=\scriptsize, inner sep=0pt},
+  ok/.style={cell, fill=qsTeal!22, draw=qsTeal, line width=1.1pt},
+  bad/.style={cell, fill=qsRed!12},
+  nil/.style={cell, fill=qsGrayL, text=qsGray},
+  hd/.style={font=\scriptsize\bfseries, inner sep=1pt},
+]
+\def\cw{1.55}\def\ch{0.85}
+% headers
+\foreach \j/\k in {1/k_1,2/k_2,3/k_3}{ \node[hd, text=qsRed] at (1.1+\j*\cw, 0.3) {$\k$}; }
+\foreach \i/\s in {1/s_1,2/s_2,3/s_3}{ \node[hd, text=qsBlue] at (1.6, -\i*\ch+0.425) {$\s$}; }
+% cells: (touching alerts on D-) / (on D+)
+\foreach \i/\j/\v/\st in {1/1/{3 \,/\, 0}/ok, 1/2/{2 \,/\, 0}/ok, 1/3/{0 \,/\, 0}/nil,
+                          2/1/{1 \,/\, 1}/bad, 2/2/{1 \,/\, 1}/bad, 2/3/{0 \,/\, 0}/nil,
+                          3/1/{0 \,/\, 0}/nil, 3/2/{0 \,/\, 0}/nil, 3/3/{0 \,/\, 0}/nil}{
+  \node[\st] at (1.1+\j*\cw, -\i*\ch+0.425) {$\v$};
+}
+\node[font=\scriptsize\itshape, text=qsGray, anchor=north, align=center] at (1.1+2*\cw,-2.65)
+  {cell $(s,k)$: touching alerts on $\Dm$ / on $\Dp$};
+\node[ttl=qsBlue, anchor=south] at (1.1+2*\cw, 1.0) {tensor slice $E[\sigma,T_0,\emptyset]$};
+% legend of atoms
+\node[box=qsGray, text width=4.1cm, align=left, anchor=north west, font=\scriptsize] (leg) at (-0.1,-3.35) {%
+  \textcolor{qsBlue}{$s_1$} \texttt{threat(remote)}\\
+  \textcolor{qsBlue}{$s_2$} \texttt{param\_of(c,0)}\\
+  \textcolor{qsBlue}{$s_3$} \texttt{api\_ret(read)}\\[2pt]
+  \textcolor{qsRed}{$k_1$} \texttt{kind(path-injection)}\\
+  \textcolor{qsRed}{$k_2$} \texttt{api\_arg(File,0)}\\
+  \textcolor{qsRed}{$k_3$} \texttt{kind(ssrf)}};
+% one run
+\node[box=qsBlue, text width=2.6cm, font=\scriptsize, anchor=north west] (run) at (4.45,-3.35) {%
+  \textbf{2 CodeQL runs}\\(one per database)\\ fill every cell};
+% the hypothesis
+\node[box=qsTeal, text width=6.4cm, align=left, anchor=north west, font=\scriptsize] (h) at (7.95,0.95) {%
+  {\footnotesize\bfseries\color{qsTeal}Evaluating a hypothesis by set union}\\[3pt]
+  $h=(\{s_1\},\{k_1,k_2\},T_0,\emptyset,\texttt{node})$\\[2pt]
+  $\Touch(A^-(h))$: $3+2=5$ alerts $\neq\emptyset$ \hfill H2 $\checkmark$\\
+  $\Touch(A^+(h))$: $0+0=0$ alerts \hfill H3 $\checkmark$\\[3pt]
+  adding $s_2$ gives $1+1>0$ on $\Dp$ \hfill H3 $\times$\\
+  so every $h'\succeq(\{s_1,s_2\},\cdot)$ is pruned};
+\node[box=qsPurple, text width=6.4cm, align=left, anchor=north west, font=\scriptsize] (cnt) at (7.95,-2.35) {%
+  {\footnotesize\bfseries\color{qsPurple}Many hypotheses, constant cost}\\[3pt]
+  hypotheses scored exactly by the same 2 runs:\\
+  $(2^{3}-1)\cdot(2^{3}-1)\cdot|\Xcal| = 7\cdot7\cdot2 = 98$\\[2pt]
+  a new atom adds one row or column; old cells stay valid (C4)};
+\draw[flow=qsTeal] (6.6,-0.425) -- (h.west |- 6.6,-0.425);
+\end{tikzpicture}

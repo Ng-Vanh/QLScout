@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use QLScout or its evaluation data, please cite it as below."
+title: "QLScout: Verified, Explainable Synthesis of CodeQL Taint Queries from Security Fixes"
+type: software
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-11"
+authors:
+  - family-names: Nguyen
+    given-names: Viet Anh
+  - family-names: Luong
+    given-names: Manh Tu
+  - family-names: Nguyen
+    given-names: Quang Huy
+  - family-names: Trinh
+    given-names: Van Hau
+  - family-names: Trinh
+    given-names: Quoc Vuong
+  - family-names: Nguyen
+    given-names: Dinh Hieu
+  - family-names: Vo
+    given-names: Nguyen Hoang
+  - family-names: Huynh
+    given-names: Quyet Thang
+affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
+keywords:
+  - static analysis
+  - CodeQL
+  - query synthesis
+  - taint analysis
+  - security fixes
+  - large language models
+repository-code: "https://github.com/Ng-Vanh/QLScout"
+# doi: add the Zenodo DOI here once the archive is published

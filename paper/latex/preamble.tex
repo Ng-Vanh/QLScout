@@ -1,0 +1,40 @@
+% Shared preamble of the conference version (paper.tex) and the long arXiv version (arxiv.tex).
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{xspace}
+\usepackage{enumitem}
+\usepackage[ruled,vlined,linesnumbered]{algorithm2e}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,backgrounds,arrows.meta,calc,shapes.geometric,shapes.misc,decorations.pathreplacing}
+\input{fig/tikzsetup}
+
+\lstset{basicstyle=\ttfamily\footnotesize, columns=fullflexible, breaklines=true, frame=single, xleftmargin=2pt, xrightmargin=2pt}
+
+\newcommand{\Dm}{D^{-}}
+\newcommand{\Dp}{D^{+}}
+\newcommand{\Pm}{P^{-}}
+\newcommand{\Pp}{P^{+}}
+\newcommand{\dV}{\Delta V}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\newcommand{\Paths}{\mathit{Paths}}
+\newcommand{\Touch}{\mathit{Touch}}
+\newcommand{\Ends}{\mathit{Ends}}
+\newcommand{\Ucal}{\mathcal{U}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\Xcal}{\mathcal{X}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\inc}{h^{\circ}}
+\newcommand{\Bcal}{\mathfrak{B}}
+\newcommand{\ops}{\mathit{ops}}
+\newcommand{\tool}{QLScout\xspace}
+\newcommand{\combo}{QLScout+Agent\xspace}
+\newcommand{\ci}[2]{{\scriptsize[#1,\,#2]}}
+
+% acmart provides theorem, proposition, corollary and definition environments
+
+% allow slightly looser lines instead of overfull boxes with long inline math and identifiers
+\setlength{\emergencystretch}{2em}
