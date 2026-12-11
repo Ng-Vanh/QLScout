@@ -42,7 +42,7 @@ with `latexmk -pdf <file>.tex` (TeX Live or TinyTeX with `acmart`).
 |---|---|
 | `paper.tex` | conference wrapper: `sigconf,review,anonymous`, anonymous author block, no appendix |
 | `arxiv.tex` | arXiv wrapper: `sigconf,nonacm`, named authors, appendix |
-| `authors.tex` | author block of the arXiv version: seven students and the corresponding author, Assoc. Prof. Dr. Huynh Quyet Thang (his e-mail is still a TODO) |
+| `authors.tex` | author block of the arXiv version: seven students and the corresponding author, Assoc. Prof. Dr. Huynh Quyet Thang and the e-mails of all authors |
 | `abstract.tex` | abstract, following the template of the review, with the measured numbers |
 | `body.tex` | body: introduction, motivating example, problem formulation, RGX, combination, evaluation (RQ1–RQ4 with p-values and Wilson intervals), threats to validity, related work, conclusion |
 | `appendix.tex` | arXiv appendix: proofs of every result of the body, compared methods, research hypotheses, Python results, refusal reasons, budgets and roles, artifact |

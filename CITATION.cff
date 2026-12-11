@@ -8,20 +8,28 @@ date-released: "2026-12-11"
 authors:
   - family-names: Nguyen
     given-names: Viet Anh
+    email: anh.nv262438m@sis.hust.edu.vn
   - family-names: Luong
     given-names: Manh Tu
+    email: Tu.LM262086M@sis.hust.edu.vn
   - family-names: Nguyen
     given-names: Quang Huy
+    email: Huy.NQ262084M@sis.hust.edu.vn
   - family-names: Trinh
     given-names: Van Hau
+    email: Hau.TV261126M@sis.hust.edu.vn
   - family-names: Trinh
     given-names: Quoc Vuong
+    email: Vuong.TQ261224M@sis.hust.edu.vn
   - family-names: Nguyen
     given-names: Dinh Hieu
+    email: Hieu.ND261223M@sis.hust.edu.vn
   - family-names: Vo
     given-names: Nguyen Hoang
+    email: Hoang.VN261091M@sis.hust.edu.vn
   - family-names: Huynh
     given-names: Quyet Thang
+    email: thanghq@soict.hust.edu.vn
 affiliation: "School of Information and Communications Technology, Hanoi University of Science and Technology"
 keywords:
   - static analysis
