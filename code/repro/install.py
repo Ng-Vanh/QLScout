@@ -45,7 +45,10 @@ def install(archive: str, work: str) -> None:
             dest = os.path.realpath(os.path.join(work, m.name))
             if not dest.startswith(root + os.sep) or m.issym() or m.islnk():
                 raise SystemExit(f"unsafe path in archive: {m.name}")
-        tar.extractall(work)
+        if hasattr(tarfile, "data_filter"):  # Python 3.12+: refuse unsafe members
+            tar.extractall(work, filter="data")
+        else:
+            tar.extractall(work)
     for c in json.load(open(os.path.join(HERE, "cases.json"))):
         p = os.path.join(work, c["cve"], "prepared.json")
         meta = json.load(open(p))
