@@ -686,7 +686,8 @@ def build():
     ], title="Hai hướng tiếp cận")
 
     # ================================================================ 2. related work
-    split(prs, "Nghiên cứu liên quan", ["Phân tích taint tĩnh", "Bộ máy CodeQL", "Phân loại các hướng liên quan"],
+    split(prs, "Nghiên cứu liên quan", ["Phân tích taint tĩnh", "Bộ máy CodeQL", "Khảo sát theo PRISMA 2020",
+                                       "Phân loại các hướng liên quan"],
           big="Phần 2")
 
     s = content(prs, "Phân tích taint tĩnh",
@@ -704,14 +705,25 @@ def build():
     stat(s, 4.8, 4.85, 3.7, "1 run", "= 1 lần đánh giá query\n(đơn vị chi phí trong đồ án)", vsize=34)
     stat(s, 8.9, 4.85, 3.7, "MaD", "mô tả source / sink\ntheo sink kind, threat model", vsize=34)
 
+    s = content(prs, "Khảo sát tài liệu theo PRISMA 2020",
+                notes="Hình 2.3: tìm 1–13/12/2026 trên OpenAlex (gồm ACM, IEEE, USENIX) và arXiv. Tác giả sàng lọc với sự hỗ trợ của LLM: "
+                      "LLM đề xuất quyết định cho từng title/abstract và báo cáo toàn văn; tác giả đặt tiêu chí, quy tắc, quyết định ca biên và danh sách cuối.")
+    picture(s, "fig_prisma", 0.4, 1.1, 8.4, 5.4)
+    comment(s, 9.1, 1.25, 3.75, 5.1, [
+        ("Nguồn: ", "OpenAlex (ACM, IEEE, USENIX) + arXiv, 1–13/12/2026."),
+        ("Quy tắc tự động: ", "loại trùng, ngoài lĩnh vực, không có bản truy cập mở."),
+        ("Sàng lọc: ", "LLM đề xuất, tác giả đặt tiêu chí và chốt danh sách."),
+        ("Kết quả: ", "7.208 bản ghi → 48 công trình (42 tìm kiếm + 6 trích dẫn)."),
+    ], title="Quy trình")
+
     s = content(prs, "Phân loại các hướng liên quan",
-                notes="Hình 2.3: mỗi nhóm đóng góp một thành phần cho QLScout.")
+                notes="Hình 2.4: mỗi nhóm đóng góp một thành phần cho QLScout. VulFix2Rule (2026) là công trình gần nhất.")
     picture(s, "fig_taxonomy", 0.35, 1.1, 8.9, 5.35)
     comment(s, 9.45, 1.25, 3.4, 5.1, [
         ("LLM viết query: ", "đúng sai phụ thuộc LLM, chấp nhận lỏng."),
+        ("Fix làm phép kiểm: ", "VulFix2Rule có đảm bảo, nhưng chỉ rule cú pháp trong một hàm."),
         ("Suy luận đặc tả: ", "IRIS ~238 cảnh báo / CVE, precision 3.2%."),
-        ("Chữ ký bản vá: ", "không khái quát qua dự án."),
-        ("Khoảng trống: ", "chưa có tìm kiếm có hệ thống, kiểm chứng thật, độc lập LLM."),
+        ("Khoảng trống: ", "với query taint liên thủ tục: chưa có tìm kiếm có cấu trúc, ràng buộc nhân quả, giải thích từ chối."),
     ], title="Khoảng trống")
 
     # ================================================================ 3. method
@@ -935,7 +947,8 @@ def build():
 
     # ---- RQ2 checker
     s = content(prs, "RQ2 · Bộ ràng buộc làm cả agent LLM chính xác hơn",
-                notes="LLM-Agent vs LLM-Agent+Check trên cùng 49 CVE (Bảng 4.4); cấu trúc query (Bảng 4.6).")
+                notes="LLM-Agent vs LLM-Agent+Check trên cùng 49 CVE (Bảng 4.4); cấu trúc query (Bảng 4.6). "
+                      "Cùng chiều với VulFix2Rule: rule của LLM phải qua phép kiểm thì cảnh báo trên code chưa thấy giảm 8,6 → 0,9 / fix (đại lượng khác, không so trực tiếp).")
     ag, ck = T44["LLM-Agent"], T44["LLM-Agent+Check"]
     bar_chart(s, 0.4, 1.1, 6.0, 4.25, ["Accept sai", "Success", "Precision"],
               [("LLM-Agent", [ag[3], ag[1], ag[2]]), ("LLM-Agent+Check", [ck[3], ck[1], ck[2]])],
@@ -963,7 +976,8 @@ def build():
     ], title="")
 
     # ---- RQ3 cost
-    s = content(prs, "RQ3 · Chi phí: không cần LLM, hoặc 1/5 token của agent", notes="Bảng 4.9 và 4.10.")
+    s = content(prs, "RQ3 · Chi phí: không cần LLM, hoặc 1/5 token của agent",
+                notes="Bảng 4.9 và 4.10. Nếu hỏi QLCoder: công bố trung bình 62 phút, 4,6M token (tính cả cache), 2,90 USD / CVE với Claude; khác model và máy, chỉ so bậc độ lớn.")
     rows = [["Phương pháp", "CodeQL runs", "Phút", "Token LLM"]]
     for n, r_, m, t in T49:
         rows.append([n, f"{r_}", f"{m:.0f}", t])
