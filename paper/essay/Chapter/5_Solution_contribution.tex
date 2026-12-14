@@ -8,7 +8,7 @@ This chapter presents the four contributions of the essay (Section~\ref{subsecti
 
 \subsection{Problem}
 
-Prior work accepts a synthesized query when it reports on the vulnerable version and is silent on the fixed version~\cite{wang2025qlcoder}. This criterion is too weak, in two ways:
+Prior work on CodeQL query synthesis accepts a query when it reports on the vulnerable version and is silent on the fixed version~\cite{wang2025qlcoder}; work on syntactic rules adds a bound on the alerts on other code~\cite{feng2026vulfix2rule}. Neither checks why the fixed version is silent, so the criterion is too weak, in two ways:
 \begin{itemize}
   \item a query can satisfy it by coincidence, because a refactoring broke the flow rather than because the fix blocked it;
   \item a query can satisfy it by memorizing the project, for example by naming its internal methods.

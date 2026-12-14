@@ -24,7 +24,7 @@ their certificates, to a language-model agent whose queries must pass the same a
 
 Results are reported in the paper (`../paper/QLScout-submission.pdf`; long version with proofs
 `../paper/QLScout-arxiv.pdf`) and in the essay (`../paper/QLScout-M4.pdf`, Chapter 4). Every number comes from the JSON snapshots in
-[`qlscout/experiments/results/`](qlscout/experiments/results/) (see [§4.9](#49-result-snapshots)); every statistical
+[`qlscout/experiments/results/`](qlscout/experiments/results/) (see [§4.10](#410-result-snapshots)); every statistical
 test and confidence interval is recomputed by `python -m qlscout.experiments.stats_report` (see [§4.7](#47-tables-and-statistics)).
 
 **Java (CWE-Bench-Java, the CVEs with published QLCoder results).** The QLCoder column is QLCoder's **published**
@@ -269,7 +269,25 @@ and archives the databases of a shard of cases. A `run` job unpacks the database
 from `configs.py` on them. Outputs go to `$QLSCOUT_OUT` (default `work/jobs/out`), and inputs from earlier jobs are
 read from `$QLSCOUT_INPUTS` (default `work/jobs/in`).
 
-### 4.9 Result snapshots
+### 4.9 Literature search (PRISMA)
+
+The related work of the essay (§2.2) comes from a systematic search reported with PRISMA 2020. The scripts and every
+intermediate file are in `qlscout/experiments/literature/` ([README](qlscout/experiments/literature/README.md), in
+Vietnamese):
+
+```bash
+python -m qlscout.experiments.literature.search_auto     # OpenAlex + arXiv, 4 keyword groups (run 1-13 December 2026)
+python -m qlscout.experiments.literature.screen --no-llm # dedup, automatic rules, merge the screening decisions,
+                                                         # write prisma.json / prisma.md / prisma_flow.tex
+```
+
+With `--no-llm` the counts and the figure are recomputed from the stored LLM decisions and the human/full-text
+files, without any API call: 7,208 records identified, 831 duplicates, 2,843 removed by the automatic rules, 3,534
+screened, 103 assessed in full text, 6 added by citation searching, **48 included**. `prisma_flow.tex` is the
+figure `paper/essay/Figure/fig_prisma.tex`. PDFs and extracted full texts are not distributed (copyright); their
+list and sources are in `data/fulltext/manifest.csv`, and `fetch_fulltext.py` downloads the open-access ones again.
+
+### 4.10 Result snapshots
 
 The evaluation ran as about 1,010 batch jobs (7,362 case runs, about 8,200 machine-hours) on 4-core machines. Their
 results are kept in `qlscout/experiments/results/`, so every table can be checked without rerunning anything:
@@ -349,7 +367,8 @@ code/
 │   ├── prompts/          prompts of the role agents
 │   ├── cases/            benchmark case files and the builder of the dev/test split
 │   └── experiments/      datasets, baselines, metrics, statistics, reports, generalization, batch jobs,
-│                         results/ (JSON snapshots of the essay)
+│                         results/ (JSON snapshots of the essay),
+│                         literature/ (PRISMA search and screening of the essay's related work)
 └── tests/                unit tests and end-to-end tests on toy Java/Python repositories
 ```
 

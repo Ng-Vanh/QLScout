@@ -1,14 +1,14 @@
 % Chapter 2: taxonomy of related work (natural width ~14.8 cm).
 \begin{tikzpicture}[
-  col/.style={box=#1, text width=2.5cm, align=left, anchor=north, minimum height=4.9cm, font=\scriptsize, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright}},
+  col/.style={box=#1, text width=2.5cm, align=left, anchor=north, minimum height=5.6cm, font=\scriptsize, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\raggedright}},
 ]
 \node[box=qsGray, text width=8cm, font=\footnotesize] (root) at (7.25,1.5)
   {\textbf{Synthesizing or configuring analyses for vulnerabilities}};
 \def\yc{0}
 \foreach \i/\x/\c/\t/\w/\k in {
-  1/1.4/qsRed/{LLM query and\\ checker synthesis}/{QLCoder~\cite{wang2025qlcoder}\\ Irsan et al.~\cite{irsan2026query}\\ CQLLM~\cite{wang2026cqllm}, QLPro~\cite{hu2025qlpro}\\ MoCQ~\cite{li2025mocq}\\ KNighter~\cite{yang2025knighter}\\ SemWeaver~\cite{yi2026semweaver}\\ Patch2QL~\cite{wang2024patch2ql}}/{task, two-version oracle},
-  2/4.32/qsBlue/{Taint specification\\ inference}/{IRIS~\cite{li2025iris}\\ LLMDFA~\cite{wang2024llmdfa}\\ Merlin~\cite{livshits2009merlin}\\ Seldon~\cite{chibotaru2019seldon}\\ InspectJS~\cite{dutta2022inspectjs}}/{sources, sinks and sanitizers as unknowns},
-  3/7.25/qsOrange/{Patch-derived\\ signatures}/{VUDDY~\cite{kim2017vuddy}\\ MVP~\cite{xiao2020mvp}\\ MOVERY~\cite{woo2022movery}\\ Getafix~\cite{bader2019getafix}}/{contrast of flaw and fix},
+  1/1.4/qsRed/{Query and checker\\ synthesis}/{QLCoder~\cite{wang2025qlcoder}, DNA~\cite{aleebrahim2026dna}\\ Irsan et al.~\cite{irsan2026query}\\ CQLLM~\cite{wang2026cqllm}, QLPro~\cite{hu2025qlpro}\\ MoCQ~\cite{li2025mocq}\\ KNighter~\cite{yang2025knighter}\\ SemWeaver~\cite{yi2026semweaver}\\ TyPatch~\cite{wang2026typatch}\\ Patch2QL~\cite{wang2024patch2ql}\\ VulFix2Rule~\cite{feng2026vulfix2rule}}/{task, two-version oracle},
+  2/4.32/qsBlue/{Taint specification\\ inference}/{IRIS~\cite{li2025iris}\\ LLMDFA~\cite{wang2024llmdfa}\\ AdaTaint~\cite{lin2025adataint}\\ Claris~\cite{tian2026claris}\\ MEMHINT~\cite{huang2026memhint}\\ Merlin~\cite{livshits2009merlin}\\ Seldon~\cite{chibotaru2019seldon}\\ InspectJS~\cite{dutta2022inspectjs}}/{sources, sinks and sanitizers as unknowns},
+  3/7.25/qsOrange/{Patch-derived\\ signatures}/{VUDDY~\cite{kim2017vuddy}\\ MVP~\cite{xiao2020mvp}\\ MOVERY~\cite{woo2022movery}\\ FIRE~\cite{feng2024fire}\\ Robin~\cite{yang2023robin}\\ Getafix~\cite{bader2019getafix}}/{contrast of flaw and fix},
   4/10.18/qsPurple/{Synthesis from\\ examples}/{version spaces~\cite{mitchell1982generalization}\\ CEGIS~\cite{solarlezama2006sketching}\\ ALPS~\cite{si2018alps}\\ ProSynth~\cite{raghothaman2020prosynth}\\ EGS~\cite{thakkar2021egs}}/{ordered space and a checker},
   5/13.1/qsTeal/{Search\\ foundations}/{column generation~\cite{lubbecke2005column}\\ UCB1~\cite{auer2002ucb}\\ iterative deepening~\cite{korf1985iterative}\\ hitting sets~\cite{reiter1987diagnosis}}/{master/pricing, bandits, minimal sets}}{
   \node[col=\c] (c\i) at (\x,\yc) {{\scriptsize\bfseries\color{\c}\t}\\[3pt]\w\\[4pt]{\itshape\color{qsGray}takes: \k}};
@@ -17,7 +17,7 @@
 \draw[line width=0.8pt, qsGray] (c1.north |- 0.95,0.95) -- (c5.north |- 0.95,0.95);
 \draw[line width=0.8pt, qsGray] (root.south) -- (root.south |- 0.95,0.95);
 % this essay
-\node[box=qsTeal, line width=1.3pt, text width=12.5cm, align=left, anchor=north, font=\scriptsize] (us) at (7.25,-5.6) {%
+\node[box=qsTeal, line width=1.3pt, text width=12.5cm, align=left, anchor=north, font=\scriptsize] (us) at (7.25,-6.3) {%
   {\footnotesize\bfseries\color{qsTeal}This essay}: a residual-guided search over a growing lattice of taint specifications, with the fix as an automatic oracle, exact batch evaluation, provable pruning, and the LLM restricted to grounded proposals};
 \foreach \i in {1,...,5}{ \draw[flow=qsTeal] (c\i.south) -- (c\i.south |- us.north); }
 \end{tikzpicture}

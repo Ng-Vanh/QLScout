@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-14",
+  "identification": {
+    "search_date": "2026-12-01 to 2026-12-13",
+    "period": [
+      "2015-01-01",
+      "2026-12-13"
+    ],
+    "records": 7208,
+    "by_source": {
+      "OpenAlex": 5967,
+      "arXiv": 1241
+    },
+    "duplicates": 831,
+    "automation": {
+      "total": 2843,
+      "by_rule": {
+        "A1_type": 495,
+        "A2_field": 1155,
+        "A4_topic": 216,
+        "A5_closed": 977
+      }
+    }
+  },
+  "screening": {
+    "screened": 3534,
+    "llm_model": "deepseek-v4-flash",
+    "llm": {
+      "include": 105,
+      "exclude": 3364,
+      "unsure": 65
+    },
+    "excluded": 3431,
+    "included": 103,
+    "pending": 0,
+    "human": {
+      "checked": 3,
+      "overrides": 2,
+      "kappa": 0.0,
+      "exclude_sample_checked": 0,
+      "exclude_sample_wrong": 0,
+      "estimated_missed": null
+    }
+  },
+  "fulltext": {
+    "sought": 103,
+    "not_retrieved": 1,
+    "assessed": 102,
+    "pending": 0,
+    "excluded": 60,
+    "excluded_by_reason": {
+      "E1 does not synthesize or infer an analysis": 55,
+      "another report of an included study (MoCQ, arXiv:2504.16057)": 1,
+      "E1 rules written by hand, not synthesized": 1,
+      "E2 no evaluation on real programs": 2,
+      "E1 identifies affected versions, no detector": 1
+    },
+    "included": 42
+  },
+  "other_methods": {
+    "records": 6,
+    "already_found": 0,
+    "sought": 6,
+    "not_retrieved": 0,
+    "assessed": 6,
+    "pending": 0,
+    "excluded": 0,
+    "excluded_by_reason": {},
+    "included": 6
+  },
+  "included": {
+    "studies": 48
+  },
+  "rules": {
+    "A1_type": "not a research record (OpenAlex type: dataset, software, editorial, erratum, ...)",
+    "A2_field": "OpenAlex field outside computing (not Computer Science, Engineering, Mathematics, Decision Sciences)",
+    "A3_year": "published before 2015",
+    "A4_topic": "no security or program-analysis term in title and abstract",
+    "A5_closed": "no open-access full text (OpenAlex open_access.is_oa is false and the work is not on arXiv)"
+  }
+}

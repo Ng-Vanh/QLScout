@@ -83,7 +83,7 @@ Solving this problem would benefit security teams that maintain query suites, op
 
 Research on this problem falls into four groups, which are surveyed in detail in Chapter~\ref{chapter:Related_works}.
 \begin{itemize}
-  \item \textbf{LLM-based query and checker synthesis} asks an LLM, usually inside an agent loop, to write the full query or checker. QLCoder~\cite{wang2025qlcoder} synthesizes CodeQL queries from CVE metadata and reports correct queries for 53.4\% of 176 Java CVEs, against about 10\% for a general-purpose coding agent alone. KNighter~\cite{yang2025knighter} synthesizes checkers from Linux kernel patches, and MoCQ~\cite{li2025mocq} learns vulnerability patterns for web applications.
+  \item \textbf{LLM-based query and checker synthesis} asks an LLM, usually inside an agent loop, to write the full query or checker. QLCoder~\cite{wang2025qlcoder} synthesizes CodeQL queries from CVE metadata and reports correct queries for 53.4\% of 176 Java CVEs, against about 10\% for a general-purpose coding agent alone. KNighter~\cite{yang2025knighter} synthesizes checkers from Linux kernel patches, and MoCQ~\cite{li2025mocq} learns vulnerability patterns for web applications. VulFix2Rule~\cite{feng2026vulfix2rule} uses a fix as an acceptance test for syntactic rules, with an optional LLM, and bounds their alerts on unseen code.
   \item \textbf{Taint specification inference} uses LLMs~\cite{li2025iris, wang2024llmdfa} or probabilistic and optimization models~\cite{livshits2009merlin, chibotaru2019seldon, dutta2022inspectjs} to label APIs as sources, sinks or sanitizers, and then runs a fixed analysis.
   \item \textbf{Patch-derived signatures}, such as MVP~\cite{xiao2020mvp} and MOVERY~\cite{woo2022movery}, compare the vulnerable and fixed code syntactically to detect recurring vulnerable code.
   \item \textbf{Program synthesis from examples} synthesizes analyses from positive and negative examples given by a user~\cite{si2018alps, raghothaman2020prosynth}.
@@ -94,10 +94,10 @@ Research on this problem falls into four groups, which are surveyed in detail in
 
 Comparing these approaches reveals five limitations that motivate this work.
 \begin{enumerate}[label=(L\arabic*), leftmargin=1.2cm]
-  \item \textbf{Correctness depends on the LLM.} When the LLM writes the query text, an error of the LLM becomes an error of the result. None of the LLM-based systems states a guarantee about the query it returns.
+  \item \textbf{Correctness depends on the LLM.} When the LLM writes the query text, an error of the LLM becomes an error of the result. None of the LLM-based systems that synthesize data-flow queries states a guarantee about the query it returns; the guarantees that exist cover only syntactic rules inside one function~\cite{feng2026vulfix2rule}.
   \item \textbf{Weak acceptance criteria.} The criterion ``reports on the vulnerable version and is silent on the fixed version'' can be met by queries that hard-code identifiers of the project, or that become silent because of an unrelated refactoring rather than because of the fix.
   \item \textbf{Fixed or unstructured hypothesis spaces.} Specification inference considers only sources and sinks, and patch signatures only syntactic templates. Free-text generation has no structure that a search could exploit.
-  \item \textbf{Cost grows with the number of iterations.} Each candidate query costs at least one compilation and one execution on each program version, and agent loops evaluate one candidate at a time.
+  \item \textbf{Cost grows with the number of iterations.} Each candidate query costs at least one compilation and one execution on each program version, and agent loops evaluate one candidate at a time. Batch evaluation exists for syntactic rules, but not for taint queries.
   \item \textbf{Silent failure.} Unsolved cases are reported without a structured reason, so it is unclear whether more budget, more knowledge, or a more expressive query language is needed.
 \end{enumerate}
 
@@ -171,7 +171,7 @@ The essay approaches query synthesis as a \emph{search problem over a structured
 \begin{figure}[H]
 \centering
 \noindent\input{Figure/fig_paradigms}
-\caption{Two paradigms for query synthesis. (a) In prior work the LLM writes the query and a validator checks it. (b) In this essay the LLM only proposes grounded vocabulary; a structured search and a real verification decide what is accepted.}
+\caption{Two paradigms for query synthesis. (a) In LLM-based query synthesis the LLM writes the query and a validator checks it. (b) In this essay the LLM only proposes grounded vocabulary; a structured search and a real verification decide what is accepted.}
 \label{fig:paradigms}
 \end{figure}
 

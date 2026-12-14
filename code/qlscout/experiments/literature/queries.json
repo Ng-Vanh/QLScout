@@ -1,0 +1,32 @@
+{
+  "_comment": "Search strings of the literature search (essay, Section 2.2, Table 'Keyword groups'). One entry per keyword group; one string per database (OpenAlex, arXiv), adapted to its syntax. Period: 2015-01-01 to the search date. ACM DL and IEEE Xplore are not searched separately: OpenAlex indexes both (DOI prefixes 10.1145, 10.1109).",
+  "period": {
+    "from": "2015-01-01"
+  },
+  "groups": {
+    "G1_task": {
+      "name": "Task: query and checker synthesis",
+      "generic": "(\"CodeQL\" OR \"static analysis query\" OR checker) AND (synthesis OR generation) AND (patch OR fix OR CVE)",
+      "openalex": "(\"CodeQL\" OR \"static analysis query\" OR checker) AND (synthesis OR generation) AND (patch OR fix OR CVE)",
+      "arxiv": "(all:CodeQL OR all:\"static analysis query\" OR all:checker) AND (all:synthesis OR all:generation) AND (all:patch OR all:fix OR all:CVE)"
+    },
+    "G2_taint": {
+      "name": "Taint specifications",
+      "generic": "(\"taint specification\" OR \"source sink\" OR sanitizer) AND (inference OR learning)",
+      "openalex": "(\"taint specification\" OR \"source sink\" OR sanitizer) AND (inference OR learning)",
+      "arxiv": "(all:\"taint specification\" OR all:\"source sink\" OR all:sanitizer) AND (all:inference OR all:learning)"
+    },
+    "G3_patch": {
+      "name": "Patches and variants",
+      "generic": "(\"vulnerability signature\" OR \"variant analysis\" OR \"recurring vulnerabilit*\" OR \"learning from fixes\") AND patch",
+      "openalex": "(\"vulnerability signature\" OR \"variant analysis\" OR \"recurring vulnerability\" OR \"recurring vulnerabilities\" OR \"learning from fixes\") AND patch",
+      "arxiv": "(all:\"vulnerability signature\" OR all:\"variant analysis\" OR all:\"recurring vulnerability\" OR all:\"recurring vulnerabilities\" OR all:\"learning from fixes\") AND all:patch"
+    },
+    "G4_llm": {
+      "name": "LLMs and verification",
+      "generic": "(\"large language model\" OR LLM) AND (\"static analysis\" OR verifier) AND (vulnerabilit* OR security)",
+      "openalex": "(\"large language model\" OR LLM) AND (\"static analysis\" OR verifier) AND (vulnerability OR vulnerabilities OR security)",
+      "arxiv": "(all:\"large language model\" OR all:LLM) AND (all:\"static analysis\" OR all:verifier) AND (all:vulnerability OR all:vulnerabilities OR all:security)"
+    }
+  }
+}

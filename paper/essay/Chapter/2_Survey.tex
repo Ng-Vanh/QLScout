@@ -104,7 +104,22 @@ A design that uses an LLM in a security tool must therefore decide which decisio
 \section{Related work}
 \label{section:2.2}
 
-\textbf{Search protocol.} The survey was built from four keyword groups (Table~\ref{tab:keywords}) on ACM Digital Library, IEEE Xplore, the USENIX and NDSS proceedings, arXiv (cs.CR, cs.SE, cs.PL), DBLP and Google Scholar, completed by backward and forward snowballing from QLCoder~\cite{wang2025qlcoder} and IRIS~\cite{li2025iris}. A work was included if it (i) synthesizes or infers static-analysis queries, checkers or taint specifications, or derives detectors from patches, and (ii) is evaluated on real vulnerabilities or real programs; for LLM-based and patch-based work the period is 2015--2026, while foundational work on synthesis, search and statistics is not limited in time. Works that only classify code as vulnerable without producing an analysis, and works without an evaluation, were excluded. The works compared directly in Table~\ref{tab:compare} are the ones closest to the task under these criteria.
+\textbf{Search protocol.} The related work of Sections~\ref{subsection:2.2.1}--\ref{subsection:2.2.3} was collected by a systematic search reported according to PRISMA 2020~\cite{page2021prisma} (Figure~\ref{fig:prisma}).
+\begin{itemize}
+  \item \textbf{Sources.} The four keyword groups of Table~\ref{tab:keywords} were run between 1 and 13 December 2026 on OpenAlex, which indexes the ACM Digital Library, IEEE Xplore and the USENIX proceedings (after removing duplicates, the results contain 884 IEEE and 296 ACM records, of which 222 and 249 remain after the automatic rules), and on arXiv (cs.CR, cs.SE, cs.PL), for works published from 2015 on.
+  \item \textbf{Criteria.} A work was included if it (i) synthesizes or infers static-analysis queries, checkers or taint specifications, or derives detectors from patches, and (ii) is evaluated on real vulnerabilities or real programs. Works that only classify code as vulnerable without producing an analysis, and works without an evaluation, were excluded.
+  \item \textbf{Automatic rules.} Duplicates were merged by DOI, arXiv identifier and normalized title. Records that are not research works, lie outside computing, predate 2015, contain no security or program-analysis term, or have no open-access full text were removed before screening.
+  \item \textbf{Screening.} The author carried out the screening with the assistance of LLMs. For every title and abstract an LLM proposed a decision against the criteria (include, exclude or undecided), and for every retained work it produced a report on the full text and its relation to this essay. The author defined the criteria and the rules that turned these proposals into decisions, decided the borderline cases, and made the final inclusion decisions from the full-text reports. The 65 records that could not be decided from their title and abstract were excluded by rule, without a full-text check.
+  \item \textbf{Citation searching.} The reference lists of QLCoder~\cite{wang2025qlcoder}, IRIS~\cite{li2025iris} and VulFix2Rule~\cite{feng2026vulfix2rule} added works the database search had missed.
+\end{itemize}
+The search included 48 works. Two choices limit it: the restriction to open-access full texts may miss closed works, and the screening relies on an LLM; the queries, the rules, every LLM decision and the counts are stored with the artifact so that the search can be re-run and checked. Foundational work on synthesis and search (Sections~\ref{subsection:2.2.4} and~\ref{subsection:2.2.5}) is cited outside this protocol and is not limited in time. The works compared directly in Table~\ref{tab:compare} are the ones closest to the task under these criteria.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\input{Figure/fig_prisma}}
+\caption{PRISMA 2020 flow of the literature search (OpenAlex and arXiv, 1--13 December 2026).}
+\label{fig:prisma}
+\end{figure}
 
 \begin{table}[H]
 \centering
@@ -133,10 +148,10 @@ Figure~\ref{fig:taxonomy} organizes the related work into five groups and shows 
 \label{fig:taxonomy}
 \end{figure}
 
-\subsection{LLM-based synthesis of queries and checkers}
+\subsection{Synthesis of queries and checkers from fixes and vulnerability data}
 \label{subsection:2.2.1}
 
-The work closest to this essay uses LLMs to produce the analysis itself.
+The work closest to this essay produces the analysis itself, in most cases with an LLM.
 
 \subsubsection{QLCoder}
 
@@ -148,26 +163,38 @@ On 176 CVEs from 111 Java projects, QLCoder reports correct queries, in the sens
 
 Irsan et al.~\cite{irsan2026query} study a multi-agent pipeline that turns vulnerability-fixing commits into CodeQL queries through semantic assessment, documentation retrieval, predicate generation and iterative syntax repair. They compare the generated queries with CodeQL's default suite on Java projects and report that many generated queries produce false positives.
 
+DNA~\cite{aleebrahim2026dna} turns a CVE advisory and its patch diff into CodeQL queries for variant analysis, and repairs them with language-server feedback, a deterministic fixer and retrieval over version-matched documentation. On 11 CVEs of C, C++ and JavaScript projects the repair loop raises the share of queries that compile from 12.0\% to 44.4\%, and the compiled queries yield six variant candidates confirmed by manual triage. A query is kept when it compiles and reports flows; there is no check on the fixed version.
+
 CQLLM~\cite{wang2026cqllm} generates QL code from a CWE identifier and a description using retrieval over an external knowledge base. This raises the rate of executable queries, but it does not use a fix as a specification.
 
-QLPro~\cite{hu2025qlpro} integrates LLMs with CodeQL to discover vulnerabilities across whole projects: the LLM classifies the APIs of a project as taint specifications and synthesizes the queries. On a dataset of 10 Java projects with 62 confirmed vulnerabilities it reports 41 detections against 24 for CodeQL, and six previously unknown vulnerabilities. Its goal is discovery in a project rather than a detector that explains a given fix, and the query is again written by the LLM.
+QLPro~\cite{hu2025qlpro} integrates LLMs with CodeQL to discover vulnerabilities across whole projects: the LLM classifies the APIs of a project as taint specifications and synthesizes the queries. On a dataset of 10 Java projects with 62 confirmed vulnerabilities it reports 41 detections against 24 for CodeQL, and six previously unknown vulnerabilities. Its goal is discovery in a project rather than the explanation of a given fix.
 
-\subsubsection{Checkers from patches in other analyzers}
+MoCQ~\cite{li2025mocq} lets an LLM write vulnerability patterns for a vulnerability type from a description and examples, and refines them with feedback from symbolic validation; it learns general patterns for a type rather than explaining a specific fix. Antiproof~\cite{shakevsky2026antiproof} learns static detectors from vulnerability datasets in the same way and confirms their findings with proofs of exploitability.
+
+Several recent systems generate queries for other inputs: CodeQL queries from natural-language questions about Java code, checked by self-tests and assistive queries (Nazari et al.~\cite{nazari2026analyzers}); Android Lint checks from natural-language rules, where execution feedback and retrieval raise the pass rate from 64.6\% to 85.0\% (Fakorede et al.~\cite{fakorede2026lint}); CodeQL queries from CWE templates refined by review and sanitization agents (QRS~\cite{tsigkourakos2026qrs}); Joern queries evolved from an empty rule set with pseudo-labels from an LLM critic (SESAA~\cite{melo2026sesaa}); CodeQL queries from a fine-tuned model to select paths for fuzzing (PathConFuzz~\cite{chen2026pathconfuzz}); and Clang Static Analyzer checkers for memory anti-patterns mined from profiles (MOA~\cite{liang2026moa}). On CWE-Bench-Java, Sajadi et al.~\cite{sajadi2026codeqlfp} classify the false positives of the standard CodeQL queries and show that refinement templates raise the compile rate of LLM agents from 30--36\% to 90--92\% and their success rate from 28\% to 56--62\%. All these systems let the LLM write the artifact.
+
+\subsubsection{Checkers from patches}
 
 \begin{itemize}
   \item \textbf{KNighter}~\cite{yang2025knighter} synthesizes Clang Static Analyzer checkers from Linux kernel patches by staged generation, compilation and validation; its checkers found previously unknown kernel bugs.
   \item \textbf{SemWeaver}~\cite{yi2026semweaver} observes that a checker that compiles is not necessarily correct, and refines LLM-generated checkers with evidence from inside the analyzer instead of compiler messages only.
-  \item \textbf{MoCQ}~\cite{li2025mocq} lets an LLM write vulnerability patterns and refines them with static-analysis feedback, learning general patterns for a vulnerability type rather than explaining a specific fix.
-  \item \textbf{Patch2QL}~\cite{wang2024patch2ql} derives CodeQL rules from the AST nodes that differ between the pre- and post-patch versions of C/C++ code, in order to find cognate defects in the supply chain.
+  \item \textbf{TyPatch}~\cite{wang2026typatch} separates the semantics of a bug from the analyzer: the LLM writes only a typestate rule (tracked object, actions, guards, transitions) from a kernel patch, and a shared alias-aware, path-sensitive backend executes it. Compared with KNighter on 38 patches it uses 88--90\% fewer tokens and reports a higher initial precision.
+  \item \textbf{Patch2QL}~\cite{wang2024patch2ql} derives CodeQL rules, without an LLM, from the AST nodes that differ between the pre- and post-patch versions of C/C++ code, in order to find cognate defects in the supply chain.
 \end{itemize}
+
+\subsubsection{Fixes as acceptance tests}
+
+VulFix2Rule~\cite{feng2026vulfix2rule} is the work closest to this essay in its use of the fix. It turns a fix into an acceptance test for static-analysis rules: a rule must fire on the vulnerable function, stay silent on the fixed one, and raise few alerts on a background corpus and on a snapshot of the project. Its rule language is monotone, which allows it to enumerate the most general accepted rules exactly and to prove a bound on the alerts of the returned rules on unseen code. An LLM may propose rules, but they must pass the same test; this reduced the held-out alerts of a frontier model from 8.6 to 0.9 per fix. On 211 test fixes from 16 C projects it finds 73.1\% of the recurrences at 3.3 held-out alerts per fix.
+
+Its rules are syntactic and confined to one function, and by the authors' own account they cannot express a data flow. The guarantees hold for the Semgrep backend; a Coccinelle backend covers only the two fix-pair conditions. The rule language is fixed, and a fix for which no rule is accepted is not explained. QLScout shares the view of the fix as a specification and the separation of proposal and acceptance. It differs in its hypotheses (interprocedural taint specifications with barriers), in the causal constraints H4 and H5, in a language that grows when the fix needs it, in batch evaluation, and in refusal certificates.
 
 \subsubsection{LLMs combined with a verifier}
 
-A separate line keeps a symbolic component as the judge of what an LLM proposes. LLift~\cite{li2024llift} lets a static analyzer find candidate use-before-initialization bugs in the Linux kernel and asks an LLM only the questions the analyzer cannot answer, with checks on the LLM's answers. The LLM-Modulo position~\cite{kambhampati2024llmmodulo} argues more generally that LLMs should act as generators of candidates whose correctness is decided by external, sound verifiers. QLScout applies this principle to query synthesis: the LLM proposes vocabulary, and real analyzer runs decide.
+A separate line keeps a symbolic component as the judge of what an LLM proposes. LLift~\cite{li2024llift} lets a static analyzer find candidate use-before-initialization bugs in the Linux kernel and asks an LLM only the questions the analyzer cannot answer, with checks on the LLM's answers. SymGPT~\cite{xia2026symgpt} lets an LLM translate the rules of Ethereum standards into a domain-specific language from which a deterministic analysis derives constraints for symbolic execution. MEMHINT~\cite{huang2026memhint} lets an LLM infer summaries of custom allocators, validates each summary with Z3, and injects them into CodeQL and Infer. Semia~\cite{wen2026semia} lets an LLM propose Datalog facts about agent skills and accepts them only when they satisfy structural invariants. The LLM-Modulo position~\cite{kambhampati2024llmmodulo} argues more generally that LLMs should act as generators of candidates whose correctness is decided by external, sound verifiers. QLScout applies this principle to query synthesis: the LLM proposes vocabulary, and real analyzer runs decide.
 
 \subsubsection{Assessment}
 
-These systems show that analyses can be synthesized from fixes and that two-version validation is a useful oracle. They share a design in which the LLM writes, and is responsible for, the whole artifact. The hypothesis space is all text, so the search cannot use structure, and acceptance checks only the final behaviour on the two versions.
+These systems show that analyses can be synthesized from fixes or from descriptions of vulnerabilities, and that two-version validation is a useful oracle. Most of them share a design in which the LLM writes, and is responsible for, the whole artifact: the hypothesis space is all text, so the search cannot use structure, and acceptance checks only compilation, the final behaviour on the two versions, or a manual triage. Two recent works depart from this design. TyPatch restricts the LLM to a rule for a shared backend, and VulFix2Rule searches a structured rule language in which a verifier alone decides acceptance and which comes with alert bounds. Neither expresses interprocedural taint flows with barriers, imposes causal constraints on why the fixed version is silent, or explains its failures.
 
 \subsection{Taint specification inference}
 \label{subsection:2.2.2}
@@ -178,13 +205,22 @@ A second line of work keeps the analysis fixed and infers its specification.
 
 IRIS~\cite{li2025iris} asks an LLM to label external APIs as CWE-specific sources and sinks, adds the labels to CodeQL, and filters the resulting alerts with contextual LLM reasoning. It introduced the CWE-Bench-Java benchmark, on which IRIS with GPT-4 detects 55 vulnerabilities against 27 for CodeQL. LLMDFA~\cite{wang2024llmdfa} performs data-flow analysis with LLMs without compilation, decomposing the task and synthesizing tools whose results are validated with formal methods.
 
+Many recent systems follow the pattern of IRIS for other languages and domains: the LLM labels sources, sinks or summaries, and a fixed analyzer consumes the labels.
+\begin{itemize}
+  \item \textbf{Project APIs.} AdaTaint~\cite{lin2025adataint} classifies the APIs of a C/C++ project from lexical cues, documentation and commit history, and filters the alerts with a learned classifier.
+  \item \textbf{Memory and resources.} LAMeD~\cite{shemetova2025lamed} annotates allocation and release functions for CodeQL and Cooddy; on 43 real leaks the number found rises from 5 to 10, at the cost of many more warnings. MEMHINT~\cite{huang2026memhint} does the same for custom allocators with a Z3 check (Section~\ref{subsection:2.2.1}), and ChatDetector~\cite{yang2025chatdetector} extracts allocation and release API pairs from documentation and fills CodeQL templates with them.
+  \item \textbf{Firmware and binaries.} LARA~\cite{zhao2024lara} and Claris~\cite{tian2026claris} identify taint sources in embedded firmware; Claris also checks their reachability and generates CodeQL taint queries. TaL2V~\cite{dong2026tal2v} lets an LLM choose sources and sinks in stripped binaries.
+  \item \textbf{Android.} TaskFlow~\cite{alecci2026context} produces source and sink lists for FlowDroid from API documentation and a task in natural language, and ViTAL~\cite{jiang2026vital} refines candidate sinks for GUI fields with LLM summaries checked by a validator.
+  \item \textbf{Cross-component and cross-language flows.} Hermes~\cite{chen2026hermes} discovers message flows between the components of distributed Java systems and adds them to CodeQL as additional taint steps; POLYFLOW~\cite{yang2026polyflow} lets a panel of LLMs fill the gaps of a cross-language graph between Python or Java and C; LASiR~\cite{wang2026lasir} lets an LLM identify signature-related variables of smart contracts for a taint analysis.
+\end{itemize}
+
 \subsubsection{Classical inference}
 
-Before LLMs, Merlin~\cite{livshits2009merlin} inferred explicit information-flow specifications by probabilistic inference on a factor graph built from the propagation graph. Seldon~\cite{chibotaru2019seldon} formulated taint specification inference over large code corpora as a linear optimization problem. InspectJS~\cite{dutta2022inspectjs} combined code similarity with user feedback to infer specifications for JavaScript.
+Before LLMs, Merlin~\cite{livshits2009merlin} inferred explicit information-flow specifications by probabilistic inference on a factor graph built from the propagation graph. Seldon~\cite{chibotaru2019seldon} formulated taint specification inference over large code corpora as a linear optimization problem. InspectJS~\cite{dutta2022inspectjs} combined code similarity with user feedback to infer specifications for JavaScript. Yamaguchi et al.~\cite{yamaguchi2015taint} inferred, for a given sink in C code, search patterns that include the sanitization conditions observed around its call sites, and expressed them as graph traversals. Chiang et al.~\cite{chiang2024policy} maintain taint specifications at industrial scale by expanding seed labels with matrix factorization over API usage and names, with active refinement.
 
 \subsubsection{Assessment}
 
-Specification inference treats sources, sinks and sanitizers as the unknowns, which is the right granularity for a taint analysis and is adopted by this essay. However, these methods learn from many programs or label APIs in isolation. They do not use the vulnerable and fixed versions of one program as constraints, and their hypothesis space is fixed to source and sink labels, without sanitizers derived from the fix or richer structural forms.
+Specification inference treats sources, sinks and sanitizers as the unknowns, which is the right granularity for a taint analysis and is adopted by this essay. However, these methods learn from many programs or label APIs in isolation. The recent LLM-based systems widen the domains, and some of them check the labels with a solver or a validator, but the check concerns the label, not its effect on a specific vulnerability. None uses the vulnerable and fixed versions of one program as constraints, and their hypothesis space is fixed to source and sink labels or summaries, without sanitizers derived from the fix or richer structural forms. Yamaguchi et al.\ come closest by inferring sanitization conditions, but from many call sites rather than from a fix.
 
 \subsection{Patch-derived vulnerability signatures}
 \label{subsection:2.2.3}
@@ -194,10 +230,13 @@ A third line detects recurring vulnerabilities by matching code against signatur
   \item VUDDY~\cite{kim2017vuddy} fingerprints vulnerable functions to find code clones at scale.
   \item MVP~\cite{xiao2020mvp} extracts one signature from the vulnerable code and one from the patch, and reports a function that matches the vulnerability signature but not the patch signature.
   \item MOVERY~\cite{woo2022movery} extends this idea to vulnerable code that has been modified.
+  \item FIRE~\cite{feng2024fire} filters candidate functions in several stages and then compares taint paths extracted with Joern against the vulnerable and patched functions; on 10 C/C++ projects it reports 90.0\% precision and 77.4\% recall, above VUDDY and MOVERY.
+  \item In binaries, SPAIN~\cite{chandramohan2018spain} summarizes patch and vulnerability patterns with taint analysis, VulMatch~\cite{liu2023vulmatch} extracts binary signatures from the difference between the patched and vulnerable code, and Robin~\cite{yang2023robin} builds a patch-presence test from semantic execution traces.
+  \item BUGSTONE-E2E~\cite{wu2026history} turns the fixing commits of thousands of CVEs into reusable detection rules executed by syntactic matching, deterministic filters and an LLM agent.
   \item Getafix~\cite{bader2019getafix} learns fix patterns from human-written fixes by hierarchical anti-unification and applies them to new warnings of a static analyzer; it shows that past fixes generalize when abstracted from project-specific names, which is the role of H6 in this essay.
 \end{itemize}
 
-\textbf{Assessment.} The pair ``matches the vulnerability, does not match the fix'' is the syntactic analogue of the two-version constraints used in this essay. Signatures, however, are syntactic or locally semantic and tied to the code shape of one project, so they are sensitive to renaming and do not express interprocedural data flow.
+\textbf{Assessment.} The pair ``matches the vulnerability, does not match the fix'' is the syntactic analogue of the two-version constraints used in this essay. Signatures, however, are mostly syntactic or locally semantic and tied to the code shape of one project, so they are sensitive to renaming. FIRE, SPAIN and Robin add taint paths or execution semantics, but to compare functions rather than to state the vulnerability as an interprocedural flow from a source to a sink; and the acceptance rule is a similarity threshold, without a guarantee or an explanation when nothing matches.
 
 \subsection{Program synthesis from examples and version spaces}
 \label{subsection:2.2.4}
@@ -246,11 +285,15 @@ Irsan et al.~\cite{irsan2026query}; CQLLM~\cite{wang2026cqllm} & fix commit; CWE
 QLPro~\cite{hu2025qlpro} & repository & specifications and free QL text & labels APIs, writes query & execution & -- & -- & -- \\
 LLift~\cite{li2024llift} & analyzer warnings & LLM answers to fixed questions & answers questions & analyzer and checks & $\sim$ & -- & -- \\
 KNighter~\cite{yang2025knighter}; SemWeaver~\cite{yi2026semweaver} & patch & free checker text & writes checker & validation & -- & -- & -- \\
+DNA~\cite{aleebrahim2026dna} & advisory and diff & free QL text & writes query & compilation, triage & -- & -- & -- \\
 MoCQ~\cite{li2025mocq} & bug type & free pattern text & writes pattern & feedback & -- & -- & -- \\
+TyPatch~\cite{wang2026typatch} & patch & typestate rules & writes rule & shared backend, validation & -- & -- & -- \\
+VulFix2Rule~\cite{feng2026vulfix2rule} & fix and project & monotone syntactic rules & optional proposer & two versions, corpus alerts & \checkmark & $\sim$ & -- \\
 Patch2QL~\cite{wang2024patch2ql} & patch & AST templates & none & structural & -- & -- & -- \\
 IRIS~\cite{li2025iris} & repository & source and sink labels & labels APIs & none per fix & -- & $\sim$ & -- \\
 Merlin, Seldon, InspectJS & many programs & specification labels & none & soft constraints & $\sim$ & \checkmark & -- \\
 MVP, MOVERY & flaw and patch & syntactic signatures & none & signature match & -- & \checkmark & -- \\
+FIRE~\cite{feng2024fire} & flaw and patch & taint-path signatures & none & similarity & -- & \checkmark & -- \\
 Getafix~\cite{bader2019getafix} & human fixes & fix patterns & none & pattern match & -- & \checkmark & -- \\
 ALPS, ProSynth, EGS & user examples & Datalog rules & none & examples & \checkmark & \checkmark & $\sim$ \\
 \midrule
@@ -262,13 +305,13 @@ ALPS, ProSynth, EGS & user examples & Datalog rules & none & examples & \checkma
 \subsection{Research gap}
 \label{subsection:2.3.2}
 
-No existing approach combines the following properties: it uses the fix as an automatically generated specification, searches a structured and extensible space of taint specifications, evaluates many hypotheses per analyzer run, keeps the LLM outside the acceptance decision, and explains its failures. The gap consists of six points.
+VulFix2Rule shows that a fix can serve as an acceptance test for rules that come with guarantees, but only for syntactic rules confined to one function, in a fixed language. No existing approach combines the following properties for interprocedural taint queries: it uses the fix as an automatically generated specification, searches a structured and extensible space of taint specifications, evaluates many hypotheses per analyzer run, keeps the LLM outside the acceptance decision, and explains its failures. The gap consists of six points.
 \begin{enumerate}[label=(G\arabic*), leftmargin=1.2cm]
   \item \textbf{Correctness tied to the LLM.} In LLM-based synthesis the LLM writes the artifact, so its errors become errors of the result (L1).
-  \item \textbf{No stated guarantees.} No LLM-based system states what its result satisfies, for instance maximality in a space, invariance under renaming, termination or completeness (L1).
-  \item \textbf{Under-constrained acceptance.} The two-version criterion alone accepts queries that are silent on the fixed version for reasons unrelated to the fix, or that depend on internal names of the project (L2).
+  \item \textbf{No stated guarantees for taint queries.} Systems that synthesize data-flow queries or checkers do not state what their result satisfies, for instance maximality in a space, invariance under renaming, termination or completeness. The only guarantees in this line, those of VulFix2Rule, concern syntactic rules inside one function (L1).
+  \item \textbf{Under-constrained acceptance.} The two-version criterion alone accepts queries that are silent on the fixed version for reasons unrelated to the fix, or that depend on internal names of the project. Alert bounds on other code limit over-generality but do not check that the fix is the cause of the silence (L2).
   \item \textbf{Fixed or unstructured spaces.} Specification inference fixes the space to source and sink labels, and free-text generation has no structure; neither can grow the space in a controlled way when a fix needs more expressive specifications (L3).
-  \item \textbf{Cost proportional to candidates.} Existing systems evaluate one candidate per analyzer run (L4).
+  \item \textbf{Cost proportional to candidates.} LLM-based synthesis systems evaluate one candidate per analyzer run; batch evaluation exists for signatures and syntactic rules, but not for taint queries (L4).
   \item \textbf{Silent failure.} Unsolved cases carry no information on what is missing (L5).
 \end{enumerate}
 
@@ -304,6 +347,6 @@ NFR7 & Reproducibility: all evidence is stored, so results can be rebuilt withou
 
 \section*{Chapter summary}
 
-This chapter reviewed vulnerabilities and fixes, static taint analysis, CodeQL and LLM agents, and it surveyed five groups of related work. LLM-based synthesis shows that queries and checkers can be generated from fixes, but it leaves correctness to the LLM and offers no guarantees. Specification inference identifies the right unknowns for taint analysis, patch signatures show the value of contrasting the vulnerable and fixed code, and example-guided synthesis shows how structure and a checker make a search principled. No existing approach combines these ingredients; the resulting gap was turned into the requirements of Table~\ref{tab:requirements}. Chapter~\ref{chapter:Methodology} presents a method designed to satisfy them.
+This chapter reviewed vulnerabilities and fixes, static taint analysis, CodeQL and LLM agents, and it surveyed five groups of related work. The survey followed a PRISMA protocol and included 48 works. LLM-based synthesis shows that queries and checkers can be generated from fixes, but it mostly leaves correctness to the LLM; VulFix2Rule shows that a fix can serve as an acceptance test with guarantees, for syntactic rules inside one function. Specification inference identifies the right unknowns for taint analysis, patch signatures show the value of contrasting the vulnerable and fixed code, and example-guided synthesis shows how structure and a checker make a search principled. No existing approach combines these ingredients for interprocedural taint queries; the resulting gap was turned into the requirements of Table~\ref{tab:requirements}. Chapter~\ref{chapter:Methodology} presents a method designed to satisfy them.
 
 \end{document}

@@ -1,0 +1,7 @@
+title,doi,found_via,retrieved,decision,reason
+Getafix: Learning to fix bugs automatically,,backward: VulFix2Rule,yes,include,
+VUDDY: A scalable approach for vulnerable code clone discovery,,backward: VulFix2Rule,yes,include,
+Enhancing static analysis for practical bug detection: An LLM-integrated approach,,backward: IRIS,yes,include,
+Merlin: Specification inference for explicit information flow problems,,backward: IRIS,yes,include,
+LLMDFA: Analyzing dataflow in code with large language models,,backward: IRIS,yes,include,
+Patch2QL: Discover cognate defects in open source software supply chain with auto-generated static analysis rules,,other: known to the author,yes,include,

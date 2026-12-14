@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-01 to 2026-12-13",
+  "period": [
+    "2015-01-01",
+    "2026-12-13"
+  ],
+  "arxiv_categories": "(cat:cs.CR OR cat:cs.SE OR cat:cs.PL)",
+  "runs": [
+    {
+      "source": "openalex",
+      "group": "G1_task",
+      "query": "(\"CodeQL\" OR \"static analysis query\" OR checker) AND (synthesis OR generation) AND (patch OR fix OR CVE)",
+      "count": 98
+    },
+    {
+      "source": "arxiv",
+      "group": "G1_task",
+      "query": "(all:CodeQL OR all:\"static analysis query\" OR all:checker) AND (all:synthesis OR all:generation) AND (all:patch OR all:fix OR all:CVE)",
+      "count": 64
+    },
+    {
+      "source": "openalex",
+      "group": "G2_taint",
+      "query": "(\"taint specification\" OR \"source sink\" OR sanitizer) AND (inference OR learning)",
+      "count": 1916
+    },
+    {
+      "source": "arxiv",
+      "group": "G2_taint",
+      "query": "(all:\"taint specification\" OR all:\"source sink\" OR all:sanitizer) AND (all:inference OR all:learning)",
+      "count": 160
+    },
+    {
+      "source": "openalex",
+      "group": "G3_patch",
+      "query": "(\"vulnerability signature\" OR \"variant analysis\" OR \"recurring vulnerability\" OR \"recurring vulnerabilities\" OR \"learning from fixes\") AND patch",
+      "count": 38
+    },
+    {
+      "source": "arxiv",
+      "group": "G3_patch",
+      "query": "(all:\"vulnerability signature\" OR all:\"variant analysis\" OR all:\"recurring vulnerability\" OR all:\"recurring vulnerabilities\" OR all:\"learning from fixes\") AND all:patch",
+      "count": 3
+    },
+    {
+      "source": "openalex",
+      "group": "G4_llm",
+      "query": "(\"large language model\" OR LLM) AND (\"static analysis\" OR verifier) AND (vulnerability OR vulnerabilities OR security)",
+      "count": 3915
+    },
+    {
+      "source": "arxiv",
+      "group": "G4_llm",
+      "query": "(all:\"large language model\" OR all:LLM) AND (all:\"static analysis\" OR all:verifier) AND (all:vulnerability OR all:vulnerabilities OR all:security)",
+      "count": 1014
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 | `QLScout-submission.pdf` | conference version, anonymous, 11 pages (ACM `sigconf`) |
 | `QLScout-arxiv.pdf` | long version with named authors and the full appendix (proofs), for arXiv |
 | `QLScout-ISSTA2027.pdf` | ISSTA 2027 version, anonymous (ACM `acmsmall`, PACMSE), proofs in the appendix |
-| `QLScout-M4.pdf` | course essay (105 pages), revised after the review |
+| `QLScout-M4.pdf` | course essay (113 pages), revised after the review; Section 2.2 reports the literature search with a PRISMA 2020 flow (48 included works) |
 | `latex/` | LaTeX sources of the three paper versions (below) |
 | `essay/` | LaTeX sources of the essay (HUST SoICT template); build with `sh build.sh` |
 
@@ -61,6 +61,10 @@ The three bodies are separate copies. A change of content (a number, a sentence)
 in `issta/body.tex`.
 
 ## Where the numbers come from
+
+The PRISMA counts of the essay (Section 2.2, `essay/Figure/fig_prisma.tex`) are produced by
+`python -m qlscout.experiments.literature.screen` (`../code/qlscout/experiments/literature/`), which also writes the
+figure.
 
 Every number is computed by scripts from the released logs (`../code/qlscout/experiments/results/`): the tables by
 `report.py`, `report_extras.py` and `g3_report.py`, and every p-value and interval by

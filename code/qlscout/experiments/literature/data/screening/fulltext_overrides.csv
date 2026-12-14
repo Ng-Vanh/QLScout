@@ -1,0 +1,4 @@
+key,title,decision,reason
+arxiv:2606.21071,Local LLM Agents as Vulnerable Runtimes:A Source-Code Audit of the Agent Runtime Layer,exclude,"E1 rules written by hand, not synthesized"
+doi:10.1109/tse.2025.3599581,Vercation: Precise Vulnerable Open-Source Software Version Identification Based on Static Analysis and LLM,exclude,"E1 identifies affected versions, no detector"
+doi:10.1145/3830454.3846556,Automatically Learning Vulnerability Patterns for Scalable Static Analysis of Web Applications,exclude,"another report of an included study (MoCQ, arXiv:2504.16057)"

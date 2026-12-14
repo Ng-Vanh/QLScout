@@ -16,7 +16,7 @@ và bản ISSTA [paper/QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf).
 | Mức | Việc | Trạng thái | Ở đâu |
 |---|---|---|---|
 | P0 | Bảng từ khóa theo 4 nhóm và chuỗi truy vấn cho từng cơ sở dữ liệu | ✅ | Tiểu luận §2.2, Bảng `tab:keywords` (đoạn *Search protocol*) |
-| P0 | Sơ đồ lọc kiểu PRISMA (số bài tìm được, sau lọc tiêu đề, sau đọc toàn văn) | ☐ | Chưa vẽ: số liệu phải lấy từ việc chạy thật các chuỗi truy vấn trên ACM DL, IEEE Xplore, arXiv, DBLP; nhóm không điền số ước đoán |
+| P0 | Sơ đồ lọc kiểu PRISMA (số bài tìm được, sau lọc tiêu đề, sau đọc toàn văn) | ✅ | Tiểu luận §2.2, Hình `fig:prisma`: chạy thật 4 nhóm truy vấn trên OpenAlex (đã lập chỉ mục ACM DL, IEEE Xplore, USENIX) và arXiv, 1–13/12/2026: 7.208 bản ghi → loại 831 trùng và 2.843 theo luật tự động → lọc 3.534 theo tiêu đề và tóm tắt (LLM đề xuất, tác giả quyết định) → đọc toàn văn 103 → snowballing thêm 6 → **48 bài**. Script, truy vấn và mọi quyết định: [code/qlscout/experiments/literature/](code/qlscout/experiments/literature/) |
 | P0 | Sửa [13] thành bản ICLR 2026 | ✅ | `wang2025qlcoder` (ICLR 2026) |
 | P0 | Sửa tiêu đề [18] theo arXiv 2610.34928 | ✅ | `yi2026semweaver`: *Beyond compilation feedback: Refining vulnerability checkers with program-analysis evidence* |
 | P0 | Tìm và lưu bản của [14] hoặc thay | ✅ | `irsan2026query`: arXiv 2609.10412, đủ danh sách tác giả |
@@ -24,7 +24,7 @@ và bản ISSTA [paper/QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf).
 | P1 | Lưu PDF các bài so sánh trực tiếp (MoCQ, SemWeaver, CQLLM, LLMDFA, MVP, Patch2QL) và README đối chiếu | ✅ | [reference/](reference/) và [reference/README.md](reference/README.md) |
 | P1 | Bổ sung các mảng: học từ bản vá; LLM kết hợp bộ kiểm; nhiễm dữ liệu; phương pháp thống kê trong SE | ✅ | Getafix; LLift, LLM-Modulo; Roberts et al.; Arcuri & Briand, Wohlin et al., McNemar, Wilson, Holm (tiểu luận §2.2, §4.10; bài báo *Related work*, *Threats*) |
 | P1 | Các tài liệu gợi ý (QLPro, Getafix, LLift, LLM-Modulo, Ullah et al., Roberts et al., Arcuri & Briand, Wohlin et al.) | ✅ | Đã đọc bản gốc và trích dẫn; Roberts et al. trích theo arXiv vì chưa xác minh được nơi đăng ICLR |
-| P2 | Tra các bài 2026 mới nhất về sinh truy vấn CodeQL và Semgrep bằng LLM | ☐ | Chưa làm; cần làm trước khi nộp |
+| P2 | Tra các bài 2026 mới nhất về sinh truy vấn CodeQL và Semgrep bằng LLM | ✅ | Tìm kiếm PRISMA ở trên phủ tới 13/12/2026; các bài mới (VulFix2Rule, TyPatch, MoCQ bản CCS 2026...) đã vào tiểu luận §1, §2.2 và Chương 4 |
 
 ## Kịch bản 2. RQ, cách thực hiện và cấu trúc theo RQ
 

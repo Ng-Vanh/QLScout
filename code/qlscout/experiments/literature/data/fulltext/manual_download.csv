@@ -1,0 +1,30 @@
+title,year,link,save_as
+Accurate and Efficient Recurring Vulnerability Detection for IoT Firmware,2024,https://doi.org/10.1145/3658644.3670275,pdf/doi_10.1145_3658644.3670275.pdf
+Automatically Learning Vulnerability Patterns for Scalable Static Analysis of Web Applications,2026,https://doi.org/10.1145/3830454.3846556,pdf/doi_10.1145_3830454.3846556.pdf
+Context Guardian: LLM-Assisted Context-Aware Static Analysis for Vulnerability Detection,2026,https://doi.org/10.1109/csr69374.2026.11759831,pdf/doi_10.1109_csr69374.2026.11759831.pdf
+Context Is Key: Combining Static Analysis and AI for Actionable Android App Analysis,2026,https://openalex.org/W7162720105,pdf/title_contextiskeycombiningstaticanalysisandaiforactionableandroidappanalysis.pdf
+DNA: Automated Vulnerability Variant Detection through AI-Synthesized Queries,2026,https://doi.org/10.1145/3803525.3804978,pdf/doi_10.1145_3803525.3804978.pdf
+"Enhancing Smart Contract Security: Empirical Characterization, Fault Analysis, and Vulnerability Detection",2026,https://doi.org/10.14711/thesis-hdl171517,pdf/doi_10.14711_thesis-hdl171517.pdf
+Exposing Resource-Exhaustion DoS Vulnerabilities with Leak-Oriented Minimum Path Covers,2026,https://doi.org/10.5281/zenodo.18476387,pdf/doi_10.5281_zenodo.18476387.pdf
+Guiding Large Language Models with Common Weakness Enumeration Hierarchies for Scalable Hardware Security Assertion Generation,2026,https://doi.org/10.17615/g2k4-9060,pdf/doi_10.17615_g2k4-9060.pdf
+How Safe Is Your Screen? Understanding and Detecting Privacy Leaks in Sensitive Activities,2026,https://doi.org/10.1145/3832268,pdf/doi_10.1145_3832268.pdf
+Inference for Ever-Changing Policy of Taint Analysis,2024,https://doi.org/10.1145/3639477.3639738,pdf/doi_10.1145_3639477.3639738.pdf
+Intelligent code auditing for solidity smart contracts,2025,https://doi.org/10.32657/10356/201803,pdf/doi_10.32657_10356_201803.pdf
+Janus: Characterizing Bidirectional Privacy and Security Risks in LLM-Integrated Android Apps,2026,https://doi.org/10.1145/3830454.3846749,pdf/doi_10.1145_3830454.3846749.pdf
+MCP-SecLint: An Open-Source Static Analyzer for Detecting Vulnerabilities in LLM Tool Integrations,2026,https://doi.org/10.1145/3806007.3810961,pdf/doi_10.1145_3806007.3810961.pdf
+Processing Web Applications using NLP for vulnerability detection and explanation,2025,https://openalex.org/W7224032646,pdf/title_processingwebapplicationsusingnlpforvulnerabilitydetectionandexplanation.pdf
+RiskScope: Pre-audit Triage for Incentive and Control Risks in Smart Contracts,2026,https://doi.org/10.1145/3832783.3834510,pdf/doi_10.1145_3832783.3834510.pdf
+SafeDep: Detecting State Mutation Unsoundness in Rust via Dependency Slicing and LLM Reasoning,2026,https://doi.org/10.1145/3832783.3837481,pdf/doi_10.1145_3832783.3837481.pdf
+Scalable analysis for malware and vulnerability detection in binaries,2018,https://doi.org/10.32657/10220/46626,pdf/doi_10.32657_10220_46626.pdf
+Security Vulnerabilities in AI First Web Development Frameworks: Detection and Mitigation Strategies,2026,https://doi.org/10.56975/ijedr.v14i1.303769,pdf/doi_10.56975_ijedr.v14i1.303769.pdf
+Semantic Bug Detection for Network Protocol Implementations,2026,https://doi.org/10.25394/pgs.32014092,pdf/doi_10.25394_pgs.32014092.pdf
+Semantic driven vulnerability detection and patch analysis,2021,https://doi.org/10.32657/10356/146232,pdf/doi_10.32657_10356_146232.pdf
+Symbolic Model Learning: New Algorithms and Applications,2019,https://doi.org/10.7916/d8-76tr-pr20,pdf/doi_10.7916_d8-76tr-pr20.pdf
+TaL2V: Combining LLM With Binary Taint Analysis for Vulnerability Detection,2026,https://doi.org/10.1155/int/7518450,pdf/doi_10.1155_int_7518450.pdf
+Towards Practical Binary Code Similarity Detection: Vulnerability Verification via Patch Semantic Analysis,2023,https://doi.org/10.1145/3604608,pdf/doi_10.1145_3604608.pdf
+Tracing the Invisible: Semantic Message Flow Discovery via Data Contracts in Real-World Distributed Systems,2026,https://doi.org/10.1145/3832783.3834372,pdf/doi_10.1145_3832783.3834372.pdf
+Uncovering API-Scope Misalignment in the App-in-App Ecosystem,2025,https://doi.org/10.1145/3728962,pdf/doi_10.1145_3728962.pdf
+Vision Paper: Proof-Carrying Code Completions,2024,https://doi.org/10.1145/3691621.3694932,pdf/doi_10.1145_3691621.3694932.pdf
+ViTAL: LLM-Powered Taint Analysis for GUI Field Visualization Auditing in Android,2026,https://doi.org/10.1145/3786583.3786912,pdf/doi_10.1145_3786583.3786912.pdf
+VulnBridge: Program Semantics Guided Agents for Vulnerability Discovery,2026,https://doi.org/10.1145/3860539,pdf/doi_10.1145_3860539.pdf
+VulnSight: Semantics-guided verification of known vulnerabilities in open-source software,2026,https://doi.org/10.1016/j.softx.2026.103177,pdf/doi_10.1016_j.softx.2026.103177.pdf
