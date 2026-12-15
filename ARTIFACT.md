@@ -21,7 +21,7 @@ those logs, and a small reproduction package. License: MIT ([LICENSE](LICENSE)).
 | `code/repro/` | small reproduction package: five CVEs, installer, expected outcomes ([README](code/repro/README.md)) |
 | `code/tests/` | unit tests (no CodeQL) and end-to-end tests on toy repositories (need CodeQL) |
 | `code/Dockerfile` | Python 3.12, CodeQL 2.27.4 (the version of every experiment), QLCoder's published results at the pinned commit |
-| `paper/` | submission (`QLScout-submission.pdf`, anonymous, 11 pages), long version with proofs (`QLScout-arxiv.pdf`), ISSTA 2027 version (`QLScout-ISSTA2027.pdf`), LaTeX sources (`latex/`), course essay (`QLScout-M4.pdf`) |
+| `paper/` | submission (`QLScout-submission.pdf`, anonymous, 12 pages), long version with proofs (`QLScout-arxiv.pdf`), ISSTA 2027 version (`QLScout-ISSTA2027.pdf`), LaTeX sources (`latex/`), course essay (`QLScout-M4.pdf`) |
 | `slides/` | defense slides |
 | `reference/` | PDFs of the directly compared works ([README](reference/README.md)) |
 

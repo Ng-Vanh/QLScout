@@ -14,7 +14,7 @@ Nguồn: trang call for papers chính thức, https://conf.researchr.org/track/i
 | Mục | Quy định | Trạng thái của `issta.tex` |
 |---|---|---|
 | Template | `\documentclass[acmsmall,screen,review,anonymous]{acmart}` | đúng |
-| Giới hạn trang | 18 trang, **tính cả appendix**, không tính mục Data Availability và References; vượt là bị loại ngay | 17,5 trang (dư khoảng nửa trang; phải đo lại sau mỗi lần sửa, xem bên dưới) |
+| Giới hạn trang | 18 trang, **tính cả appendix**, không tính mục Data Availability và References; vượt là bị loại ngay | 17,9 trang sau khi cập nhật related work theo review literature 1–13/12/2026 (VulFix2Rule, DNA, TyPatch, …); chỉ còn dư khoảng 0,1 trang, phải đo lại sau mỗi lần sửa, xem bên dưới |
 | Ẩn danh hai chiều | không lộ tên tác giả trong bài và metadata PDF; tự trích dẫn ở ngôi thứ ba | tác giả là "Anonymous Author(s)"; cần kiểm metadata PDF trước khi nộp |
 | Artifact | ẩn danh, qua https://anonymous.4open.science/ hoặc mục Supplementary Materials | link trong bài mới là placeholder: `anonymous.4open.science/r/QLScout-ISSTA27` |
 | Data Availability | mục riêng trước References | đã có |
