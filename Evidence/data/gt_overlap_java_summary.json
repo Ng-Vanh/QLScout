@@ -1,0 +1,16 @@
+{
+  "cases": 161,
+  "cases_measured": 161,
+  "cases_failed": [],
+  "labels": 989,
+  "labels_with_span": 980,
+  "labels_file_in_region": 785,
+  "labels_with_span_in_region": 634,
+  "labels_span_hits_old": 547,
+  "labels_span_hits_new": 597,
+  "cases_all_labels_in_region": 62,
+  "cases_some_label_in_region": 148,
+  "cases_without_label": 2,
+  "region_files": 427,
+  "region_files_with_label": 319
+}

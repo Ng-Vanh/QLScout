@@ -185,10 +185,12 @@ Ràng buộc H2 và H3 đòi đường đi chạm vùng thay đổi ΔV, tức c
 - **Nhãn không trùng hoàn toàn với ΔV:**
   - Việc chấm điểm dùng truy vấn vị trí của QLCoder, không dùng ΔV.
   - QLScout có 7 false accept trên D-QLC: các truy vấn này chạm ΔV nhưng không báo trong phương thức có nhãn.
-- **Mức chồng lấp với ΔV: đang đo.**
-  - Lấy diff P⁻..P⁺ theo đúng cách `prepare.py` định nghĩa ΔV.
-  - Hai chỉ số: tỉ lệ phương thức có nhãn nằm trong ΔV, và tỉ lệ tệp trong ΔV có chứa phương thức có nhãn.
-  - Script và dữ liệu sẽ đặt tại `Evidence/scripts/gt_overlap_java.py` và `Evidence/data/`.
+- **Mức chồng lấp với ΔV (đã đo, 161/161 CVE; chi tiết ở [GROUND_TRUTH.md](GROUND_TRUTH.md)):**
+  - 634/980 nhãn (64,7 %) nằm trong ΔV; tính riêng nhãn không phải test là 634/816 (77,7 %).
+  - 164 nhãn là phương thức test, nằm ngoài ΔV theo định nghĩa; 142 nhãn thuộc tệp trong ΔV nhưng là phương thức không
+    bị sửa.
+  - 319/427 tệp trong ΔV (74,7 %) có chứa phương thức có nhãn.
+  - Kết luận: nhãn Java phụ thuộc mạnh vào bản vá nhưng không trùng ΔV.
 - **Bài báo đã nêu:** mục đe dọa tính hợp lệ của P ghi "the Java ground truth also lists changed methods, which favours
   checkers based on the changed region".
 
@@ -252,12 +254,12 @@ chạy lại các công cụ này.
 | 2 | các thư mục chạy (khoảng 44 GB kèm database, không phân phối) | `report_results.json`, `report_extras.json`, `g3_final.json` |
 | 3 | chạy lại toàn bộ trên Kaggle hoặc máy Mac | mọi số liệu, với sai khác nằm trong mức dao động do LLM không tất định |
 
-### 4.3. Việc đang làm
+### 4.3. Trạng thái
 
 | Việc | Trạng thái |
 |---|---|
-| Bảng ánh xạ "số trong bài → khóa trong tệp JSON → script sinh ra", cho mọi bảng chính của E, P và I | đang làm |
-| `Evidence/check_numbers.py`: so các số chính trong các tệp `.tex` và slide với các tệp JSON | đang làm |
-| Trường `code_version` của từng run trong `kaggle_units.json`: một phần đơn vị để trống, cần đối chiếu với tên job | đang kiểm |
+| Nguồn gốc từng tệp, cấu hình từng run, ánh xạ số liệu → khóa JSON | xong: [PROVENANCE.md](PROVENANCE.md) |
+| `Evidence/check_numbers.py`: so bảng tab:rq1 (P, I, E, slide) và 15 khẳng định chính với các tệp JSON | xong: 110/114 khớp; 4 chỗ lệch đều là "+18,3 điểm %", vốn là hiệu của hai số đã làm tròn (hiệu chính xác 18,24) |
+| Trường `code_version` trong `kaggle_units.json` | là mã băm do script điều phối ghi, không phải commit git; 3.107/6.811 đơn vị để trống |
 | Số lượt gọi LLM và chi phí API | chờ tệp usage của nhóm |
 | Độ lệch giữa tensor và lượt chạy thật (giả thiết A1) | chỉ đo được nếu còn giữ các thư mục chạy |

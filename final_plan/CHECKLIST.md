@@ -13,11 +13,11 @@ Dùng cho cả hai lần: **R3** (tag `IT5440-R3-20261220`, 23h00 Chủ nhật 2
 | A4 | Phản ví dụ khi vi phạm giả thiết (A1, A7, A8) có CVE cụ thể, nằm trong tiểu luận và slide | ◐ thiếu slide | ☐ |
 | A5 | Bảng "được bảo đảm / không được bảo đảm" có trong bài báo, tiểu luận, slide | ◐ có trong tiểu luận (§3.8.4) và bài báo; thiếu slide | ☐ |
 | A6 | Không câu nào trong abstract, intro, conclusion, slide vượt phạm vi bảo đảm (đã rà *guarantee, prove, correct, sound, complete*) | ✅ | ☐ |
-| A7 | `Evidence/GROUND_TRUTH.md`: nguồn nhãn Java và Python, mức chồng lấp với vùng thay đổi đã định lượng | ☐ | ☐ |
-| A8 | Kết quả Python được ghi là thăm dò ở mọi tài liệu | ☐ | ☐ |
-| A9 | Gán nhãn độc lập: đã làm (kappa) **hoặc** ghi rõ trạng thái, việc thiếu, cách làm, thời hạn | ☐ | ☐ |
-| A10 | `Evidence/PROVENANCE.md`: mỗi file kết quả có lệnh sinh, commit, cấu hình, seed, mô hình, ngày, SHA-256 | ☐ | ☐ |
-| A11 | `check_numbers.py` chạy không báo lệch giữa JSON và tiểu luận, 3 bản bài báo, slide | ☐ | ☐ |
+| A7 | `Evidence/GROUND_TRUTH.md`: nguồn nhãn Java và Python, mức chồng lấp với vùng thay đổi đã định lượng | ✅ | ☐ |
+| A8 | Kết quả Python được ghi là thăm dò ở mọi tài liệu | ◐ còn bản ISSTA | ☐ |
+| A9 | Gán nhãn độc lập: đã làm (kappa) **hoặc** ghi rõ trạng thái, việc thiếu, cách làm, thời hạn | ◐ có trạng thái và cách làm, thiếu thời hạn | ☐ |
+| A10 | `Evidence/PROVENANCE.md`: mỗi file kết quả có lệnh sinh, commit, cấu hình, seed, mô hình, ngày, SHA-256 | ◐ `code_version` không phải commit git | ☐ |
+| A11 | `check_numbers.py` chạy không báo lệch giữa JSON và tiểu luận, 3 bản bài báo, slide | ◐ 110/114, lệch "+18,3" | ☐ |
 
 ## B. Sản phẩm trên GitHub
 
@@ -34,18 +34,18 @@ Dùng cho cả hai lần: **R3** (tag `IT5440-R3-20261220`, 23h00 Chủ nhật 2
 | B9 | **Report**: kết quả âm, giả thuyết bị bác bỏ, vấn đề chưa giải quyết | ☐ | ☐ |
 | B10 | **Report**: phân công từng thành viên; sử dụng AI và cách kiểm tra | ☐ | ☐ |
 | B11 | **Code**: mã nguồn đầy đủ; phiên bản/mã phương pháp đối chứng (QLCoder `b879ac2`, IRIS, CodeQL) | ☐ | ☐ |
-| B12 | **Code**: `INSTALL.md` có phiên bản thư viện; **đã cài thử trên máy khác** (ghi máy, OS, kết quả) | ☐ | ☐ |
+| B12 | **Code**: `INSTALL.md` có phiên bản thư viện; **đã cài thử trên máy khác** (ghi máy, OS, kết quả) | ◐ thiếu kết quả Level 2 trên Mac | ☐ |
 | B13 | **Code**: dữ liệu đầu vào, cấu hình, tham số, seed, phiên bản mô hình và công cụ | ☐ | ☐ |
 | B14 | **Code**: log thực nghiệm, kết quả từng CVE, dữ liệu trung gian | ☐ | ☐ |
 | B15 | **Code**: script tính chỉ số, kiểm định, sinh lại bảng/hình của bài | ☐ | ☐ |
-| B16 | **Code**: `REPRODUCE.md` — ví dụ nhỏ; tính lại từ dữ liệu đã lưu; chạy lại toàn bộ | ☐ | ☐ |
+| B16 | **Code**: `REPRODUCE.md` — ví dụ nhỏ; tính lại từ dữ liệu đã lưu; chạy lại toàn bộ | ◐ chưa có Replay LLM, chi phí API | ☐ |
 | B17 | **Code**: LLM — mô hình, phiên bản, cấu hình, prompt, số lượt gọi, chi phí API; chế độ Live và Replay | ☐ | ☐ |
 | B18 | **Code**: dữ liệu lớn trên Release/Zenodo với phiên bản và SHA-256; DOI Zenodo đã điền | ☐ | ☐ |
 | B19 | **Code**: không khóa API, mật khẩu, dữ liệu không được công khai (kể cả lịch sử git) | ☐ | ☐ |
-| B20 | **Evidence**: `CLAIMS.md` theo mẫu (STT, khẳng định, bảng/hình, dữ liệu, chương trình, trạng thái) | ☐ | ☐ |
+| B20 | **Evidence**: `CLAIMS.md` theo mẫu (STT, khẳng định, bảng/hình, dữ liệu, chương trình, trạng thái) | ✅ | ☐ |
 | B21 | **Evidence**: rà cỡ mẫu và đơn vị độc lập; tách dev/hiệu chỉnh/test; ground truth; timeout và ca bị loại; CI, effect size, Holm; số thống nhất giữa các bản | ☐ | ☐ |
 | B22 | **Presentation**: slide bảo vệ PDF + nguồn | ☐ | ☐ |
-| B23 | **Presentation**: slide tiến độ cũ đã khôi phục vào repo | ☐ | ☐ |
+| B23 | **Presentation**: slide tiến độ cũ đã khôi phục vào repo | ◐ slide tuần 1 chờ quyết định (có SĐT) | ☐ |
 | B24 | **Presentation**: phần demo công cụ và tái lập 1 kết quả chính | ☐ | ☐ |
 | B25 | **Research**: Blueprint đủ 7 mục, có tên thành viên muốn tiếp tục | ☐ | ☐ |
 | B26 | `README.md`: đề tài, thành viên, kết quả chính, link trực tiếp tới mọi sản phẩm | ☐ | ☐ |

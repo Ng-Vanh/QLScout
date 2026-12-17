@@ -35,7 +35,7 @@ sau:
 | E11 | Một ca giải được cần trung vị 11 lượt chạy CodeQL và 140k token (có LLM), so với 721k–730k token của agent | `tab:rq3` / `tab:cost` | `report_results.json` (`rq3_cost`) | `report.py` | ủng hộ |
 | E12 | Lặp lại ổn định: 27/30 và 25/26 kết quả giống nhau qua 3 lần chạy | §4.7 / §RQ4 | `report_results.json` (`rq1_matched`, các run `l7_*`) | `report.py` | ủng hộ, cỡ mẫu nhỏ |
 | E13 | Python: tìm kiếm chấp nhận 24 truy vấn, đều đúng; bộ kiểm giảm false accept của agent từ 13 xuống 4 (Fisher p = 0,031) | `tab:rq6` / `tab:py` | `report_results.json`, `stats.json` (`python_*`) | `report.py`, `stats_report.py` | **thăm dò**: nhãn Python suy ra từ bản vá (THEOREM_AUDIT §3.2) |
-| E14 | Nhãn Java gắn với bản vá: 98,3 % dòng nhãn của D-QLC lấy từ commit sửa lỗi; mức chồng lấp với ΔV đo bằng script | — (Evidence) | QLCoder `fix_info.csv`, `Evidence/data/gt_overlap_java_*` | `Evidence/scripts/gt_overlap_java.py` | đang đo |
+| E14 | Nhãn Java gắn với bản vá: 98,3 % dòng nhãn lấy từ commit sửa lỗi; 77,7 % nhãn không phải test nằm trong ΔV | [GROUND_TRUTH.md](GROUND_TRUTH.md) | QLCoder `fix_info.csv`, `Evidence/data/gt_overlap_java_*` | `Evidence/scripts/gt_overlap_java.py` | đã đo: phụ thuộc mạnh, không trùng hoàn toàn |
 
 ## 3. Số liệu thống nhất giữa các bản
 
