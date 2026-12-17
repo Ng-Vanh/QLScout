@@ -59,6 +59,6 @@ Expected variation: LLM outputs and wall-clock limits make individual outcomes v
 | Model and settings | `deepseek-v4-flash`, temperature 0, at most 8,000 tokens per answer (`qlscout/agents/llm.py`); `deepseek-v4-pro` for the `l7_strong` control |
 | Prompts | `code/qlscout/prompts/` |
 | Tokens | median per accepted case in `report_results.json` (`rq3_cost`) |
-| Number of calls and API cost | *to be added from the provider's usage file* |
+| Number of calls and API cost | 78,285 calls, 149.21 USD for the whole project (development and every LLM run), from the provider's usage export: [Evidence/LLM_USAGE.md](Evidence/LLM_USAGE.md) |
 | Live mode | default when `LLM_API_KEY` is set |
 | Replay mode | **not available**: LLM answers were not recorded during the experiments, so LLM runs cannot be replayed offline. QLScout-NoLLM (`--no-llm`) needs no endpoint; its outcomes can still vary with the wall-clock limit. |
