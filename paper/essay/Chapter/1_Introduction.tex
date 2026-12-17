@@ -150,6 +150,29 @@ RQ6 & RH6: on Python the precision of QLScout exceeds that of an unchecked LLM a
 \end{tabularx}
 \end{table}
 
+The paper derived from this essay groups the same questions into four (reliability, coverage, generalization, and mechanism with the role of the LLM and cost) and treats Python as a second dataset inside them rather than as a question of its own. Table~\ref{tab:rqmap} maps the six research questions of the essay to the four of the paper, so that every result can be found in both.
+
+\begin{table}[H]
+\centering
+\caption{Research questions of the essay and of the paper derived from it.}
+\label{tab:rqmap}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Essay} & \textbf{Paper} & \textbf{Hypotheses (essay $\to$ paper)} \\
+\midrule
+RQ1 Effectiveness & RQ2 Coverage & RH1a, RH1b $\to$ RH2 \\
+RQ2 Quality: correctness & RQ1 Reliability & RH2a $\to$ RH1a; RH2b $\to$ RH1b \\
+RQ2 Quality: generalization & RQ3 Generalization & RH2c $\to$ RH3 \\
+RQ3 Cost & RQ4 Mechanism, LLM and cost & RH3 $\to$ cost part of RQ4 \\
+RQ4 Ablation & RQ4 Mechanism, LLM and cost & RH4 $\to$ RH4a \\
+RQ5 Role of the LLM & RQ4 Mechanism, LLM and cost & H5a, RH5b $\to$ RH4b \\
+RQ6 Language independence & Python rows of RQ1--RQ3 & RH6 $\to$ Python paragraphs of RQ1 (precision, coverage) and RQ3 (renaming) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \subsection{Scope}
 \label{subsection:1.2.5}
 

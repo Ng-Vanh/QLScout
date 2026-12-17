@@ -1,0 +1,324 @@
+{
+ "a5_records": 977,
+ "core_topic_match": 34,
+ "by_group": {
+  "G1_task": 18,
+  "G2_taint": 6,
+  "G3_patch": 11
+ },
+ "phrases": {
+  "G1_task": "codeql|static[- ]analysis quer(y|ies)|(checker|quer(y|ies)|rule)s? (synthes|generat|inferen)",
+  "G2_taint": "taint (specification|spec)s?|source[s]?[- /]+sink[s]? (specification|inference|identification)|sanitizer[s]? (inference|identification|learning)|(infer|learn)\\w* (taint|source|sink|sanitizer)",
+  "G3_patch": "vulnerability signature|variant analysis|recurring vulnerabilit|learning from (fixes|patches)|(patch|fix)[- ]based (detect|signature|analysis)|(security|vulnerability) (patch|fix)\\w* .{0,40}(detect|signature|rule)"
+ },
+ "note": "upper bound on relevant works removed by A5: a core-phrase match is necessary, not sufficient",
+ "records": [
+  {
+   "key": "doi:10.1109/icasc71360.2026.11815676",
+   "title": "A Neuro-Symbolic Middleware Architecture for Just-In-Time Formal Verification of Edge-Deployed Network Firewall Configurations",
+   "year": 2026,
+   "venue": "International Conference on Advanced Scientific Computing (ICASC)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/icassp55912.2026.11463116",
+   "title": "AuditGPT: A Multi-Agent Framework for Enhancing Static Analysis",
+   "year": 2026,
+   "venue": "IEEE International Conference on Acoustics Speech and Signal Processing",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/asens69964.2026.11605289",
+   "title": "AutoQL: Retrieval-Augmented CodeQL Query Generation with Compiler Feedback",
+   "year": 2026,
+   "venue": "International Conference on Algorithms, Software Engineering and Network Security (ASENS)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/icccbda69573.2026.11676517",
+   "title": "Can LLMs Replace Static Analysis? an Empirical Study on Vulnerability Detection in IIoT Software",
+   "year": 2026,
+   "venue": "International Conference on Cloud Computing and Big Data Analytics (ICCCBDA)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/iccea69962.2026.11743566",
+   "title": "CarrierGuard-Java: Carrier-Aware Zero-Trust Code Ingestion Defense for LLM-Assisted Static Analysis Alert Triage",
+   "year": 2026,
+   "venue": "International Conference on Computer Engineering and Application (ICCEA)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/jcsse68839.2026.11596963",
+   "title": "Evaluating AI-Generated Code Quality across Prompting Strategies",
+   "year": 2026,
+   "venue": "International Joint Conference on Computer Science and Software Engineering",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/aetcse69203.2026.11504371",
+   "title": "High-Precision Vulnerability Mining Method for Large-Scale Software Based on Hierarchical Code Property Graph and Multi-Agent Collaboration",
+   "year": 2026,
+   "venue": "International Conference on Advanced Electronic Materials, Computers and Software Engineering (AEMCSE)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/tdsc.2026.3665343",
+   "title": "LIVA: A Multi-Agent LLM-Assisted System for IoT Vulnerability Analysis",
+   "year": 2026,
+   "venue": "IEEE Transactions on Dependable and Secure Computing",
+   "groups": [
+    "G2_taint"
+   ]
+  },
+  {
+   "key": "doi:10.1111/exsy.70268",
+   "title": "LLM ‐Driven Sustainable Cybersecurity for Future Intelligent Transportation System: RAG ‐Based Rule Generation and Edge‐Optimisation for Roadside Infrastructure",
+   "year": 2026,
+   "venue": "Expert Systems",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.17212/2782-2230-2026-1-9-28",
+   "title": "LLM-based multi-agent system for generation and evolution of CodeQL static analysis rules for C/C++",
+   "year": 2026,
+   "venue": "Digital Technology Security",
+   "groups": [
+    "G1_task",
+    "G2_taint"
+   ]
+  },
+  {
+   "key": "doi:10.1109/csnt69054.2026.11502446",
+   "title": "Large Language Model–Assisted Security Policy Enforcement in Cloud Environments",
+   "year": 2026,
+   "venue": "IEEE International Conference on Communication Systems and Network Technologies (CSNT)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1049/icp.2026.2635",
+   "title": "NADS: a cybersecurity defense system via a multi-layered AI architecture",
+   "year": 2026,
+   "venue": "IET conference proceedings.",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/ainit70033.2026.11557646",
+   "title": "Retrieval-Augmented Taint Specification Inference for Vulnerability Detection",
+   "year": 2026,
+   "venue": "International Seminar on Artificial Intelligence, Networking and Information Technology (AINIT)",
+   "groups": [
+    "G2_taint"
+   ]
+  },
+  {
+   "key": "doi:10.1109/tse.2026.3700217",
+   "title": "RuleDroid: LLM-Augmented Synthesis of Static Security Detection Rules for Android Apps",
+   "year": 2026,
+   "venue": "IEEE Transactions on Software Engineering",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/ms.2026.3672189",
+   "title": "Secure Code Generation With Open Source Generative AI Models",
+   "year": 2026,
+   "venue": "IEEE Software",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "title:vulndetectaireducingfalsepositivesinstaticvulnerabilitydetectionthroughllmenhancedmultiagentanalysis",
+   "title": "VulnDetect AI: reducing false positives in static vulnerability detection through LLM-enhanced multi-agent analysis",
+   "year": 2026,
+   "venue": "DR-NTU (Nanyang Technological University)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/smc63593.2026.11789271",
+   "title": "VulnGuard: A Tool-Augmented Distillation Paradigm for Trustworthy and Efficient Vulnerability Repair on Edge Devices",
+   "year": 2026,
+   "venue": "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/qrs65678.2025.00015",
+   "title": "Generation, Migration and Optimization of Cross-Language Static-Analysis Rules Based on Large Language Models",
+   "year": 2025,
+   "venue": "IEEE International Conference on Software Quality, Reliability and Security (QRS)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1109/ubmk67458.2025.11207030",
+   "title": "Prompting for Security: A Cross-Model Evaluation of Code Generation in LLMs",
+   "year": 2025,
+   "venue": "International Conference on Computer Science and Engineering (UBMK)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "title:secureinternetofthingsusingdeeplearningapplyingtransformerbasednlptechniquesforenhancediotsecurity",
+   "title": "Secure internet of things using deep learning: applying transformer-based NLP techniques for enhanced IoT security",
+   "year": 2025,
+   "venue": "Research Portal (Queen's University Belfast)",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "title:usingawebvulnerabilityscannertofindandpatchsecurityvulnerabilitiesinaselectionofwebapplications",
+   "title": "Using a web vulnerability scanner to find and patch security vulnerabilities in a selection of web applications",
+   "year": 2025,
+   "venue": "DiVA (Blekinge Institute of Technology)",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "doi:10.1109/isaeece66033.2025.11160092",
+   "title": "VCDFuzz: A Vulnerability Characteristic Guided Directed Greybox Fuzzing Approach",
+   "year": 2025,
+   "venue": "International Symposium on Advances in Electrical, Electronics and Computer Engineering (ISAEECE)",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "doi:10.23919/cycon65856.2025.11103589",
+   "title": "Vulnerability Patch Verification for Military Software Systems Through AI-Driven Code-Level Rule Generation",
+   "year": 2025,
+   "venue": "International Conference on Cyber Conflict",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1145/3626232.3653259",
+   "title": "Examining Cryptography and Randomness Failures in Open-Source Cellular Cores",
+   "year": 2024,
+   "venue": "ACM Conference on Data and Application Security and Privacy (CODASPY)",
+   "groups": [
+    "G1_task"
+   ]
+  },
+  {
+   "key": "doi:10.1145/3589334.3645530",
+   "title": "RecurScan: Detecting Recurring Vulnerabilities in PHP Web Applications",
+   "year": 2024,
+   "venue": "International World Wide Web Conference (WWW)",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "doi:10.1145/3691620.3695516",
+   "title": "Vision: Identifying Affected Library Versions for Open Source Software Vulnerabilities",
+   "year": 2024,
+   "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "doi:10.1007/978-3-031-10989-8_3",
+   "title": "A Fine-Grained Approach for Vulnerabilities Discovery Using Augmented Vulnerability Signatures",
+   "year": 2022,
+   "venue": "Lecture notes in computer science",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "doi:10.1080/09720529.2022.2072432",
+   "title": "Detection of recurring vulnerabilities in computing services",
+   "year": 2022,
+   "venue": "Journal of Discrete Mathematical Sciences and Cryptography",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "doi:10.1109/saner50967.2021.00028",
+   "title": "VIVA: Binary Level Vulnerability Identification via Partial Signature",
+   "year": 2021,
+   "venue": "IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "doi:10.1145/3412376",
+   "title": "Automated Patch Transplantation",
+   "year": 2020,
+   "venue": "ACM Transactions on Software Engineering and Methodology",
+   "groups": [
+    "G3_patch"
+   ]
+  },
+  {
+   "key": "doi:10.1109/icon-cute47290.2019.8991469",
+   "title": "Automated Ensembling of Features from Android Applications for Malware Detection",
+   "year": 2019,
+   "venue": "International Conference on Cutting-edge Technologies in Engineering (ICon-CuTE)",
+   "groups": [
+    "G2_taint"
+   ]
+  },
+  {
+   "key": "doi:10.1145/3314221.3314648",
+   "title": "Scalable taint specification inference with big code",
+   "year": 2019,
+   "venue": "ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI)",
+   "groups": [
+    "G2_taint"
+   ]
+  },
+  {
+   "key": "doi:10.1109/sp.2016.14",
+   "title": "Back in Black: Towards Formal, Black Box Analysis of Sanitizers and Filters",
+   "year": 2016,
+   "venue": "IEEE Symposium on Security and Privacy (S&P)",
+   "groups": [
+    "G2_taint"
+   ]
+  },
+  {
+   "key": "doi:10.1109/tip.2015.2421435",
+   "title": "Online Space-Variant Background Modeling With Sparse Coding",
+   "year": 2015,
+   "venue": "IEEE Transactions on Image Processing",
+   "groups": [
+    "G3_patch"
+   ]
+  }
+ ]
+}

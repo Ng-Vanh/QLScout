@@ -6,8 +6,9 @@ Thư mục này ghi lại việc tìm và lọc tài liệu cho Mục 2.2 của 
 |---|---|---|
 | Identification: tìm trên OpenAlex và arXiv (cs.CR, cs.SE, cs.PL) | `search_auto.py` | `data/auto/` |
 | Loại trùng, lọc bằng công cụ tự động (luật cố định) | `screen.py` | `data/screening/records.jsonl` |
-| Lọc theo tiêu đề và tóm tắt: LLM lọc, người kiểm tra | `screen.py` + người | `llm_screening.jsonl`, `validation.csv` |
-| Đọc toàn văn | người | `fulltext.csv` |
+| Lọc theo tiêu đề và tóm tắt: LLM quyết định; người mới kiểm 3 bản ghi trong `validation.csv` | `screen.py` (+ người) | `llm_screening.jsonl`, `validation.csv` |
+| Đọc toàn văn: LLM quyết định 99/102, người quyết định 3 (`fulltext_overrides.csv`) | `review_fulltext.py` (+ người) | `fulltext.csv` |
+| Đếm bản ghi A5 (không có toàn văn mở) khớp cụm từ cốt lõi G1–G3 | `closed_topic.py` | `closed_topic.json` |
 | Snowballing (nhánh "other methods") | người | `snowball.csv` |
 | Số liệu và hình sơ đồ | `screen.py` | `prisma.json`, `prisma.md`, `prisma_flow.tex` |
 

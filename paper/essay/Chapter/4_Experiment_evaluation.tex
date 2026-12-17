@@ -238,7 +238,7 @@ The two stages of QLScout+Agent contribute differently. On the 159 matched CVEs,
 
 \textbf{The certificate.} On the 30 refused cases of D-test-J60, the agent solves 19 cases with the certificate and 19 without it; the two variants differ on a few cases but not in number. The certificate lowers the median cost of a refused case (831k against 880k tokens) but not the total (28.4M against 26.4M tokens). On this sample the certificate therefore does not change the result; its value is in the explanation it gives the user, and possibly in a stronger agent that can exploit the residual locations.
 
-\textbf{Answer to RQ1.} QLScout alone is the most reliable method of the comparison: 86--94\% of the queries it returns are correct, against 6--71\% for the methods without a checker. Its weakness is coverage: alone, it solves significantly fewer CVEs than QLCoder's published results. Combined with a checked agent on its refusals, QLScout+Agent solves 69\% of the Java CVEs against 51\% in QLCoder's published results on the same CVEs ($+18.3$ points, $p_H<0.001$), but it does not solve more than an agent of the same model with the same checker (RH1a holds as ``no fewer''; RH1b holds against the published numbers, which do not control for model and CodeQL version). Its contribution is that 41\% of its answers come from the search, with guarantees, provenance and H6 labels, and that every answer of the search is kept unchanged.
+\textbf{Answer to RQ1.} QLScout alone is the most reliable method of the comparison: 86.5\% of the queries it returns are correct on D-QLC, against 6--55\% for CodeQL-SE, PatchSig and LLM-OneShot on the same CVEs, and 93.8\% on the 49 CVEs of D-test-J60, against 71.4\% for the unchecked LLM agent on those CVEs. Its weakness is coverage: alone, it solves significantly fewer CVEs than QLCoder's published results. Combined with a checked agent on its refusals, QLScout+Agent solves 69\% of the Java CVEs against 51\% in QLCoder's published results on the same CVEs ($+18.3$ points, $p_H<0.001$), but it does not solve more than an agent of the same model with the same checker (RH1a holds as ``no fewer''; RH1b holds against the published numbers, which do not control for model and CodeQL version). Its contribution is that 41\% of its answers come from the search, with guarantees, provenance and H6 labels, and that every answer of the search is kept unchanged.
 
 \section{RQ2: Quality of the queries}
 \label{section:4.4}
@@ -661,7 +661,7 @@ Table~\ref{tab:hyp-summary} summarizes the outcome of the hypotheses of Table~\r
 \midrule
 RH1a & QLScout+Agent 34 vs.\ LLM-Agent+Check 34 on 49 CVEs, $p=1$ & not rejected (no fewer); no gain shown \\
 RH1b & 110 vs.\ 81 of 159 against published QLCoder, $p_H<0.001$ & supported, against published results only \\
-RH2a & QLScout precision 86.5\% [75, 93] vs.\ PatchSig 55.4\%, CodeQL-SE 5.7\%; vs.\ LLM-Agent false accepts 1 vs.\ 12, $p_H=0.014$ & supported \\
+RH2a & D-QLC: QLScout precision 86.5\% [75, 93] vs.\ PatchSig 55.4\%, CodeQL-SE 5.7\%; D-test-J60: 93.8\% [72, 99] vs.\ LLM-Agent 71.4\%, false accepts 1 vs.\ 12, $p_H=0.014$ & supported \\
 RH2b & false accepts of the agent 12 $\to$ 3, $p_H=0.035$ (Java); 13 $\to$ 4, $p=0.031$ (Python) & supported (Java); Python partly by construction \\
 RH2c & renaming invariance 27/29 vs.\ 3/11, $p<10^{-4}$ & supported \\
 RH3 & 140k vs.\ 721k--730k median tokens per solved case & supported \\

@@ -625,7 +625,7 @@ def build():
     items = [("1", "Đặt vấn đề & bài toán", "CVE tăng nhanh, query viết tay không theo kịp"),
              ("2", "Nghiên cứu liên quan", "Taint analysis · CodeQL · các hướng tổng hợp query"),
              ("3", "Phương pháp QLScout", "Ràng buộc chấp nhận · Evidence tensor · RGX · QLScout+Agent"),
-             ("4", "Thực nghiệm", "251 CVE Java & Python · 6 câu hỏi nghiên cứu · so với QLCoder"),
+             ("4", "Thực nghiệm", "251 CVE Java & Python · 6 câu hỏi nghiên cứu (4 RQ trong bài báo) · so với QLCoder"),
              ("5", "Kết luận", "Đóng góp · Hạn chế · Hướng phát triển")]
     for i, (n, t, d) in enumerate(items):
         y = 1.25 + i * 1.02
@@ -706,13 +706,15 @@ def build():
     stat(s, 8.9, 4.85, 3.7, "MaD", "mô tả source / sink\ntheo sink kind, threat model", vsize=34)
 
     s = content(prs, "Khảo sát tài liệu theo PRISMA 2020",
-                notes="Hình 2.3: tìm 1–13/12/2026 trên OpenAlex (gồm ACM, IEEE, USENIX) và arXiv. Tác giả sàng lọc với sự hỗ trợ của LLM: "
-                      "LLM đề xuất quyết định cho từng title/abstract và báo cáo toàn văn; tác giả đặt tiêu chí, quy tắc, quyết định ca biên và danh sách cuối.")
+                notes="Hình 2.3: tìm 1–13/12/2026 trên OpenAlex (gồm ACM, IEEE, USENIX) và arXiv. Quyết định sàng lọc do LLM (DeepSeek-V4-Flash) đưa ra "
+                      "theo tiêu chí và quy tắc tác giả đặt, ở cả bước title/abstract và bước toàn văn. Người mới kiểm 6 quyết định "
+                      "(3 ở mỗi bước); tệp kiểm tra 816 bản ghi đã chuẩn bị nhưng chưa kiểm, nên chưa có kappa. "
+                      "977 bản ghi bị loại vì không có toàn văn mở; 34 trong số đó khớp cụm từ cốt lõi của nhóm G1–G3 (cận trên phần bỏ sót).")
     picture(s, "fig_prisma", 0.4, 1.1, 8.4, 5.4)
     comment(s, 9.1, 1.25, 3.75, 5.1, [
         ("Nguồn: ", "OpenAlex (ACM, IEEE, USENIX) + arXiv, 1–13/12/2026."),
         ("Quy tắc tự động: ", "loại trùng, ngoài lĩnh vực, không có bản truy cập mở."),
-        ("Sàng lọc: ", "LLM đề xuất, tác giả đặt tiêu chí và chốt danh sách."),
+        ("Sàng lọc: ", "LLM quyết định theo tiêu chí của tác giả; người mới kiểm 6 quyết định."),
         ("Kết quả: ", "7.208 bản ghi → 48 công trình (42 tìm kiếm + 6 trích dẫn)."),
     ], title="Quy trình")
 
@@ -836,7 +838,7 @@ def build():
     ], title="Tính chất")
 
     # ================================================================ 4. experiments
-    split(prs, "Thực nghiệm", ["6 câu hỏi nghiên cứu", "251 CVE kiểm thử (Java + Python)",
+    split(prs, "Thực nghiệm", ["6 câu hỏi nghiên cứu (gộp thành 4 trong bài báo)", "251 CVE kiểm thử (Java + Python)",
                                "13 phương pháp và biến thể"], big="Phần 4")
 
     s = content(prs, "Thiết lập thực nghiệm", notes="Bảng 4.1 và 4.2; môi trường Kaggle (11 tài khoản).")
@@ -863,7 +865,9 @@ def build():
     text(s, 0.6, 6.05, 12.2, 0.4, [[("GT Python: mọi hàm không phải test bị bản vá thay đổi (cùng quy ước GT Java), "
                                      "trích bằng luật tất định, công bố cùng benchmark.", {"size": 12, "color": GREY, "italic": True})]])
 
-    s = content(prs, "Câu hỏi nghiên cứu")
+    s = content(prs, "Câu hỏi nghiên cứu",
+                notes="Bảng 1.2 tiểu luận: bài báo gộp 6 RQ thành 4. RQ1 tin cậy = RQ2 (tính đúng); RQ2 độ phủ = RQ1; "
+                      "RQ3 khái quát = RQ2 (đổi tên); RQ4 cơ chế, LLM, chi phí = RQ3 + RQ4 + RQ5; Python (RQ6) nằm trong RQ1–RQ3.")
     rqs = [("RQ1", "Hiệu quả", "giải được bao nhiêu CVE — đơn lẻ và khi kết hợp agent?"),
            ("RQ2", "Chất lượng", "query có chính xác, gọn, khái quát?"),
            ("RQ3", "Chi phí", "bao nhiêu lần chạy CodeQL, token?"),
@@ -877,6 +881,9 @@ def build():
         circle_num(s, x + 0.2, y + 0.25, 0.9, k, size=15, fill=RED if i % 2 == 0 else GOLD)
         text(s, x + 1.3, y + 0.2, 4.4, 0.5, [[(t, {"bold": True, "size": 19})]])
         text(s, x + 1.3, y + 0.72, 4.4, 0.5, [[(d, {"size": 15, "color": GREY})]])
+    text(s, 0.6, 6.15, 12.2, 0.4, [[("Bài báo gộp thành 4 RQ: tin cậy (RQ2) · độ phủ (RQ1) · khái quát (RQ2) · "
+                                     "cơ chế, LLM, chi phí (RQ3–RQ5); Python (RQ6) nằm trong cả ba RQ đầu.",
+                                     {"size": 12, "color": GREY, "italic": True})]])
 
     # ---- RQ1 headline: QLScout+Agent vs QLCoder
     s = content(prs, "RQ1 · QLScout+Agent: +18,3 điểm % so với kết quả công bố của QLCoder",
@@ -895,22 +902,23 @@ def build():
                        "65 ca do agent. Trên 49 CVE, bằng đúng LLM-Agent+Check (34 = 34) → phần lớn chênh lệch do mô hình mới + bộ kiểm, không do RGX."),
     ], title="")
 
-    # ---- RQ1 bubble: success vs precision, size = accept
+    # ---- RQ1 bubble: success vs precision, size = accept (all methods on the same 49 CVEs of D-test-J60)
     s = content(prs, "RQ1 · Đơn lẻ, QLScout nằm ở vùng chính xác cao",
-                notes="Bảng 4.3 (D-test-J). Trục ngang Success, trục dọc Precision, kích thước = tỉ lệ accept.")
+                notes="Bảng 4.4: cùng 49 CVE của D-test-J60 cho mọi phương pháp. Trục ngang Success, trục dọc Precision, "
+                      "kích thước = tỉ lệ accept. Trên toàn D-QLC (160 CVE) precision của QLScout là 86.5% [75, 93].")
     R_, L_, A_, B_ = XL_LABEL_POSITION.RIGHT, XL_LABEL_POSITION.LEFT, XL_LABEL_POSITION.ABOVE, XL_LABEL_POSITION.BELOW
     # LLM-Agent+Check sits almost on QLScout+Agent: draw it first (QLScout+Agent on top), label it above and ours to the right
-    style = {"LLM-Agent+Check": (GOLD, A_), "QLScout+Agent": (MAROON, R_), "QLScout": (RED, R_), "QLScout-NoLLM": (RED, B_),
-             "QLScout-Min": (ROSE, L_), "LLM-Agent": (BLUE, R_), "PatchSig": (TEAL, R_),
-             "LLM-OneShot": (PURPLE, R_), "CodeQL-SE": (SLATE, R_)}
-    pts = [(k, T43[k][1], T43[k][2], T43[k][0], style[k][0], style[k][1]) for k in style]
-    ch = bubble(s, 0.4, 1.1, 8.4, 5.35, pts, title="Success vs Precision trên D-test-J (kích thước = tỉ lệ accept)",
+    style = {"LLM-Agent+Check": (GOLD, A_), "QLScout+Agent": (MAROON, R_), "QLScout": (RED, A_), "QLScout-NoLLM": (RED, L_),
+             "LLM-Agent": (BLUE, R_), "PatchSig": (TEAL, R_), "LLM-OneShot": (PURPLE, R_), "CodeQL-SE": (SLATE, R_)}
+    pts = [(k, T44[k][1], T44[k][2], T44[k][0], style[k][0], style[k][1]) for k in style]
+    ch = bubble(s, 0.4, 1.1, 8.4, 5.35, pts, title="Success vs Precision trên cùng 49 CVE (kích thước = tỉ lệ accept)",
                 xt="Success (%)", yt="Precision khi accept (%)", xmax=100, ymax=120, scale=45)
     ch.value_axis.major_unit = 20
     comment(s, 9.05, 1.25, 3.8, 5.1, [
-        ("Mạnh: ", "86.5% query QLScout accept là đúng; CodeQL-SE 5.7%, PatchSig 55.4%, LLM-Agent 71.4%."),
-        ("Cao hơn: ", "chỉ LLM-Agent+Check (91.9%) — dùng chính bộ kiểm của QLScout."),
-        ("Yếu: ", "Success đơn lẻ 23.8–28.1% < QLCoder 51.3%, vì QLScout từ chối thay vì đoán → lý do có QLScout+Agent."),
+        ("Mạnh: ", "trên cùng 49 CVE, 93.8% query QLScout accept là đúng; LLM-Agent 71.4%, PatchSig 52.1%, CodeQL-SE 6.1%. "
+                   "Trên toàn 160 CVE: 86.5%."),
+        ("Ngang: ", "LLM-Agent+Check (91.9%) — dùng chính bộ kiểm của QLScout."),
+        ("Yếu: ", f"Success đơn lẻ 26.5–30.6% < QLCoder {QLC49}% (công bố), vì QLScout từ chối thay vì đoán → lý do có QLScout+Agent."),
     ])
 
     # ---- RQ1 composition on 49 common CVEs
@@ -1056,7 +1064,7 @@ def build():
     s = content(prs, "Nhận xét tổng hợp", notes="Tổng hợp điểm mạnh và điểm yếu.")
     box(s, 0.6, 1.3, 7.2, 5.0, fill=PINK)
     text(s, 0.9, 1.45, 6.7, 0.5, [[("Điểm mạnh", {"bold": True, "size": 22, "color": RED})]])
-    good = [("86.5%", "query QLScout accept là đúng (Java, CI 75–93%)"), ("12 → 3", "accept sai của agent khi gắn bộ kiểm"),
+    good = [("86.5%", "query QLScout accept là đúng (Java, 160 CVE, CI 75–93%)"), ("12 → 3", "accept sai của agent khi gắn bộ kiểm"),
             ("93%", "query nhãn H6 vẫn đúng khi đổi tên"), ("0", "token LLM vẫn giải được ca"),
             ("1/5", "token so với agent viết query")]
     for i, (v, l) in enumerate(good):
