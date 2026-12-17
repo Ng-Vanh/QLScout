@@ -95,6 +95,6 @@ của nhãn tham chiếu và nguồn gốc số liệu thực nghiệm."
 | M4.3 | Tính độc lập của nhãn tham chiếu | ◐ | đo trên 161 CVE: 77,7 % nhãn Java không phải test nằm trong vùng thay đổi; nhãn Python sinh từ bản vá nên mọi kết quả Python được ghi là thăm dò. Nhãn độc lập: Phương án 2 (P2.2). [Evidence/GROUND_TRUTH.md](Evidence/GROUND_TRUTH.md) |
 | M4.4 | Nguồn gốc số liệu | ✅ | nguồn gốc từng tệp kết quả (lệnh, đầu vào, SHA-256), cấu hình từng run; `check_numbers.py` so 116 số với tệp kết quả, tất cả khớp; chênh lệch QLScout+Agent so với QLCoder sửa từ +18,3 thành +18,2 điểm % (giá trị chính xác). [Evidence/PROVENANCE.md](Evidence/PROVENANCE.md) |
 | C | Chi phí API, số lượt gọi LLM | ✅ | 78.285 lượt gọi, 149,21 USD ([Evidence/LLM_USAGE.md](Evidence/LLM_USAGE.md)); chế độ Replay chưa có (ghi trong REPRODUCE.md) |
-| C | Cài thử trên máy khác | ◐ | Kaggle (mọi thực nghiệm), Mac (Level 1 trùng từng byte, 14/14 test); thiếu ghi kết quả Level 2 trên Mac ([INSTALL.md](INSTALL.md)) |
+| C | Cài thử trên máy khác | ✅ | Kaggle (mọi thực nghiệm); Mac: Level 1 trùng từng byte, 14/14 test, và Level 2 chạy 5 CVE `--no-llm` từ bản phát hành v1.0.0, 5/5 kết quả như kỳ vọng ([INSTALL.md](INSTALL.md)) |
 | C | Matrix of Novelty, Evidence, Research, CONTRIBUTIONS, AI_USAGE | ◐ | đã có tệp; CONTRIBUTIONS và tên thành viên tiếp tục nghiên cứu cần nhóm điền |
 | C | Giữ slide tiến độ | ✅ | [slides/progress/](slides/progress/) |

@@ -47,4 +47,4 @@ commit `b879ac2`.
 |---|---|---|---|---|
 | Kaggle notebooks (every experiment of the paper) | Linux x86_64 | — | full runs: 6,811 run units, CodeQL 2.27.4 | all units harvested into `code/qlscout/experiments/results/` (snapshot of 03/12/2026) |
 | Apple Silicon laptop, clean virtual environment | macOS 27.2.1 (arm64) | 3.12.13 | `pip install -e ".[dev]"`; `pytest tests/test_rgx.py`; Level 1 of [REPRODUCE.md](REPRODUCE.md) | 14/14 tests passed; regenerated `stats.json` identical byte for byte (17/12/2026) |
-| Mac of a group member | macOS | — | Level 2 (five CVEs with CodeQL) | *to be filled in by the group: date, CodeQL version, outcome of `repro/install.py --check`* |
+| Apple M-series laptop, CodeQL limited to one thread | macOS (arm64) | — | Level 2 of [REPRODUCE.md](REPRODUCE.md): the five CVEs of the release archive (`qlscout-repro.tar.gz`, release v1.0.0), `--no-llm`, CodeQL 2.27.4 | 5/5 outcomes as expected by `repro/install.py --check` (4 accepted, 1 refused with its certificate; 24–32 CodeQL runs and 2.5–5 minutes per case); these runs produced `code/repro/expected.json` (11/12/2026) |

@@ -34,7 +34,7 @@ Dùng cho cả hai lần: **R3** (tag `IT5440-R3-20261220`, 23h00 Chủ nhật 2
 | B9 | **Report**: kết quả âm, giả thuyết bị bác bỏ, vấn đề chưa giải quyết | ☐ | ☐ |
 | B10 | **Report**: phân công từng thành viên; sử dụng AI và cách kiểm tra | ◐ CONTRIBUTIONS, AI_USAGE có; chưa đưa vào tiểu luận, bảng phân công chờ nhóm điền | ☐ |
 | B11 | **Code**: mã nguồn đầy đủ; phiên bản/mã phương pháp đối chứng (QLCoder `b879ac2`, IRIS, CodeQL) | ☐ | ☐ |
-| B12 | **Code**: `INSTALL.md` có phiên bản thư viện; **đã cài thử trên máy khác** (ghi máy, OS, kết quả) | ◐ thiếu kết quả Level 2 trên Mac | ☐ |
+| B12 | **Code**: `INSTALL.md` có phiên bản thư viện; **đã cài thử trên máy khác** (ghi máy, OS, kết quả) | ✅ Kaggle; Mac Level 1 (17/12) và Level 2 (11/12, 5/5) | ☐ |
 | B13 | **Code**: dữ liệu đầu vào, cấu hình, tham số, seed, phiên bản mô hình và công cụ | ☐ | ☐ |
 | B14 | **Code**: log thực nghiệm, kết quả từng CVE, dữ liệu trung gian | ☐ | ☐ |
 | B15 | **Code**: script tính chỉ số, kiểm định, sinh lại bảng/hình của bài | ☐ | ☐ |
