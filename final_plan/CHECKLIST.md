@@ -45,7 +45,7 @@ Dùng cho cả hai lần: **R3** (tag `IT5440-R3-20261220`, 23h00 Chủ nhật 2
 | B20 | **Evidence**: `CLAIMS.md` theo mẫu (STT, khẳng định, bảng/hình, dữ liệu, chương trình, trạng thái) | ✅ | ☐ |
 | B21 | **Evidence**: rà cỡ mẫu và đơn vị độc lập; tách dev/hiệu chỉnh/test; ground truth; timeout và ca bị loại; CI, effect size, Holm; số thống nhất giữa các bản | ☐ | ☐ |
 | B22 | **Presentation**: slide bảo vệ PDF + nguồn | ☐ | ☐ |
-| B23 | **Presentation**: slide tiến độ cũ đã khôi phục vào repo | ◐ slide tuần 1 chờ quyết định (có SĐT) | ☐ |
+| B23 | **Presentation**: slide tiến độ cũ đã khôi phục vào repo | ✅ | ☐ |
 | B24 | **Presentation**: phần demo công cụ và tái lập 1 kết quả chính | ☐ | ☐ |
 | B25 | **Research**: Blueprint đủ 7 mục, có tên thành viên muốn tiếp tục | ☐ | ☐ |
 | B26 | `README.md`: đề tài, thành viên, kết quả chính, link trực tiếp tới mọi sản phẩm | ☐ | ☐ |
