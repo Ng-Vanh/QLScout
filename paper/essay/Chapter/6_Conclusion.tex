@@ -11,7 +11,7 @@ This essay addressed the synthesis of CodeQL taint queries from security fixes: 
   \item acceptance constraints that demand a causal and discriminating explanation of the fix and need no ground truth;
   \item an evidence tensor that evaluates many hypotheses with one analyzer run per database, with exact minimal barriers;
   \item the RGX algorithm, which expands the hypothesis language from located residuals, prunes only provably useless candidates and schedules generators by a cost-aware score;
-  \item formal guarantees (termination, anytime improvement, correctness with respect to the checker whatever the LLM outputs, invariance under renaming and relative completeness);
+  \item formal guarantees (correctness with respect to the checker whatever the LLM outputs, anytime improvement and termination; under stated assumptions, invariance under renaming and relative completeness), whose audit is reported with the essay;
   \item an implementation for Java and Python with a language-independent core;
   \item QLScout+Agent, a combination that keeps every answer of the search and hands only its refusals, with their certificates, to an LLM agent checked by the same acceptance constraints.
 \end{itemize}

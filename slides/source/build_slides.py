@@ -817,7 +817,7 @@ def build():
     # ---- method: combination with a certificate-guided agent
     s = content(prs, "Đóng góp 4 · QLScout+Agent: kết hợp qua chứng chỉ từ chối",
                 notes="Mục 3.10 của báo cáo. Giữ nguyên mọi câu trả lời của QLScout; chỉ ca bị từ chối chuyển cho agent, "
-                      "kèm chứng chỉ; mọi bài nộp của agent phải qua H2–H5, S1 trên CodeQL chạy thật.")
+                      "kèm chứng chỉ; mọi bài nộp của agent phải qua H2, H3, S1 trên CodeQL chạy thật (H4, H5 chỉ áp dụng cho barrier của tìm kiếm).")
     boxtext(s, 0.6, 1.35, 2.9, 1.3, "Ca CVE", "diff · P⁻ · P⁺ · CWE", fill=LIGHT, tcolor=DARK, tsize=17, bsize=13)
     arrow(s, 3.6, 1.82)
     boxtext(s, 4.15, 1.35, 3.0, 1.3, "Tầng 1 · QLScout", "tìm kiếm RGX + kiểm chứng thật", fill=RED, tcolor=WHITE,
@@ -830,7 +830,7 @@ def build():
             fill=LIGHT, tcolor=DARK, tsize=17, bsize=12)
     arrow(s, 7.25, 3.75)
     boxtext(s, 7.8, 3.25, 4.95, 1.45, "Tầng 2 · Agent LLM viết query",
-            "ngân sách CodeQL còn lại (≥ 12) · mỗi bài nộp phải qua H2–H5, S1 · không qua → từ chối",
+            "ngân sách CodeQL còn lại (≥ 12) · mỗi bài nộp phải qua H2, H3, S1 · không qua → từ chối",
             fill=GOLD, tcolor=WHITE, bcolor=WHITE, tsize=17, bsize=13)
     comment(s, 0.6, 4.95, 12.15, 1.45, [
         ("Đảm bảo: ", "độ phủ không giảm (ca QLScout giải giữ nguyên query) · mọi câu trả lời đều qua bộ ràng buộc."),

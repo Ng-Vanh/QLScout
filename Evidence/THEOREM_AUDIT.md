@@ -229,4 +229,66 @@ tỏ tác dụng của H4, H5 phải sửa.
 
 # Phần II. Sửa đổi và kiểm toán lại
 
-(Điền sau khi sửa.)
+Nguyên tắc sửa: mã nguồn giữ nguyên; phát biểu được sửa cho khớp với cài đặt đã sinh ra số liệu. Không con số thực
+nghiệm nào thay đổi. Mọi bản (E, P, A, I) được sửa cùng nội dung; bản ISSTA (I) dùng câu chữ ngắn hơn vì giới hạn trang.
+
+## II.1. Sửa đổi theo từng phát hiện
+
+| # | Kết quả | Sửa đổi | E | P | A | I |
+|---|---|---|---|---|---|---|
+| 3 | Closure | A phát biểu đủ A1(a) và A1(b), nói rõ A1 xấp xỉ với CodeQL | — | — | ✅ | ✅ |
+| 5 | Trichotomy | (G) và (U) định nghĩa khi Touch(A⁺(∅)) ≠ ∅; "barrier của vùng"; thêm chứng minh trong E | ✅ | ✅ | ✅ | ✅ |
+| 6 | Single pairs | Phát biểu lại: (i) h_sk khả thi, hoặc (ii) cặp removal và h_sk[b:=∅] thỏa H2–H5, khả thi khi thỏa S1; trường hợp còn lại báo bằng R_S1. Chứng minh đủ cho H5; phản ví dụ hai nguồn | ✅ | ✅ (một câu) | ✅ | ✅ (rút gọn) |
+| 7 | Feasible barriers | Thêm chứng minh vào E; nêu H4 không phụ thuộc O, S1 đóng xuống | ✅ | — | — | — |
+| 8 | Exact discriminators | Thêm điều kiện (ii) mỗi site cũ nằm trên luồng touching, (iv) mỗi tập chặn có ít nhất một phép toán; ghi rõ cách mã bỏ tập chỉ gồm hằng số, có ví dụ | ✅ | ✅ | ✅ | ✅ |
+| 9 | Convexity | Mở rộng cho cả H4 (đóng lên) và H5 (đóng xuống theo (S,K) nhờ A1(b)); thêm chứng minh tính lồi và tính cực đại của generalize, cực tiểu của relax | ✅ | — | — | — |
+| 10 | No residual | Phát biểu kèm ngoại lệ (mọi cặp khả dụng là removal có sink là phép so sánh); chứng minh theo các trường hợp residual; thêm giả thiết A9(b) | ✅ | — | ✅ | ✅ |
+| 11 | Useless expansions | Phát biểu lại: nâng T hoặc chuyển χ không sửa được vi phạm H3, S1 (đúng); bỏ (b) cũ. Quy tắc bỏ nâng T trong mã được gọi đúng tên là **heuristic**, kèm hai phản ví dụ; thêm giả thiết A9(a). Ablation "w/o Pruning" (Bảng RQ4, 13 vs 13) được ghi rõ là đo quy tắc này | ✅ | ✅ | ✅ | ✅ |
+| 12 | Anytime | Tập dead gồm cả atom bị retire, mức trên trần bị hạ và χ bị trả lại; mô tả rollback khớp mã; lập luận vì sao incumbent không bị chạm | ✅ | — | ✅ | ✅ |
+| 14 | Renaming | Thêm điều kiện (ii) giữ tên override thư viện, (iii) mô hình không phụ thuộc tên, (iv) không reflection qua literal; ghi thí nghiệm đổi tên thỏa (ii) | ✅ | ✅ | ✅ | ✅ (rút gọn) |
+| 15 | Termination | Phát biểu: dừng trong I vòng; không giới hạn thì dừng nếu không có rollback của bước χ. Hàm thế mới có mức trần; cận N_max mới; giải thích vì sao cần điều kiện | ✅ | ✅ | ✅ | ✅ |
+| 16 | Completeness | Giả thiết A1 **chính xác**, A4–A9, C1–C6; chứng minh dùng các kết quả đã sửa; nói rõ không phải tối ưu trên F^real; với A1 xấp xỉ chỉ đúng trên tensor. P, A, I bỏ "approximate monotonicity" | ✅ | ✅ | ✅ | ✅ |
+| 19 | Role of the LLM | Tính đầy đủ cần frontier (A7) và A9 | ✅ | — | — | — |
+| 20 | Combination (c) | H2, H3, S1 (H4, H5 không kiểm với truy vấn của agent) | ✅ | ✅ | ✅ | ✅ |
+| — | A1 trong bảng giả thiết | "deviation measured" → độ lệch được ghi trong log chạy nhưng không có trong log công bố, nên chưa được định lượng | ✅ | — | — | — |
+| — | A4, A5 | A4 nêu ngoại lệ R_S1 và điều kiện của exact; A5 thêm giới hạn thời gian thực | ✅ | — | — | — |
+| — | Mục "What is not guaranteed" | Thêm: frontier không đề xuất nâng T cho R3/R5; hai lựa chọn cài đặt (A9); trường hợp single pair và hitting set | ✅ | — | — | — |
+| — | LLM-Agent+Check, QLScout+Agent | "H2–H5, S1" → "H2, H3, S1" ở mọi chỗ (bảng phương pháp, đoạn Methods, đoạn checker, Chương 3, 4, 5, slide nguồn) | ✅ | ✅ | ✅ | ✅ |
+| — | Khẳng định RQ1 về checker | Abstract, Results in brief, đóng góp C1 (E Ch.1), Ch.4 §4.4.1, Ch.5: thí nghiệm đo H2, H3, S1; **không** kiểm H4, H5 (chỉ ablation C1, C2 đo) | ✅ | ✅ | — | ✅ |
+| — | Tóm tắt chương, kết luận | Liệt kê bảo đảm theo đúng phạm vi: vô điều kiện (đúng với bộ kiểm, anytime, dừng trong giới hạn) và có điều kiện (đổi tên, dừng không giới hạn, đầy đủ tương đối) | ✅ | ✅ (C2) | — | ✅ |
+
+Kết quả #1, 2, 4, 13, 17, 18 không đổi.
+
+## II.2. Kiểm toán lại
+
+Đọc lại từng phát biểu và chứng minh sau khi sửa (bản E là bản đầy đủ nhất; P, A, I được đối chiếu với E):
+
+| # | Kết quả | Kiểm tra lại | Kết luận |
+|---|---|---|---|
+| 5 | Trichotomy | Ba trường hợp rời nhau và phủ hết theo định nghĩa; trong (R) không barrier nào thỏa H4 | Đúng |
+| 6 | Single pairs | H5 chuyển sang h_sk: chiều ⊆ luôn đúng; chiều ⊇ dùng H5 của h và A1(b). Nhánh H4 sai: H2 (đóng lên), H3 (từ H4 sai), H4, H5 rỗng nghĩa; S1 không chuyển. Phản ví dụ: kiểm từng ràng buộc của h và ba giả thuyết đơn | Đúng |
+| 7 | Feasible barriers | Hai chiều của đẳng thức tập cực tiểu; dùng tính hữu hạn | Đúng |
+| 8 | Exact | Dưới (i), (ii): H5 ⟺ là tập chặn; dưới (iii), (iv): liệt kê đủ (khớp `minimal_discriminators`); kết quả #7 kết luận. Ví dụ (iv) khớp mã (`found` chứa tập chỉ gồm hằng số trước khi bị bỏ) | Đúng |
+| 9 | Convexity | H5 đóng xuống theo (S,K): kiểm lại bằng A1(b). Cực đại cục bộ ⟹ cực đại: thêm một atom của nghiệm lớn hơn giữ cả ràng buộc đóng xuống và đóng lên. relax đối xứng | Đúng |
+| 10 | No residual | Đối chiếu từng nhánh với `analysis.residuals` và `exploit.solve`: R2 (không cặp khả dụng), R3 (guard không nghiệm), RS1 (removal vượt S1; removal chỉ có thể vi phạm S1), RV (có nghiệm, không qua verify, kể cả khi chạm `verify_top`). Ngoại lệ đúng là luật PF-2 | Đúng |
+| 11 | Useless | H3, S1 đóng xuống theo ⪯ và theo χ ⟹ vi phạm giữ nguyên khi đi lên. Hai phản ví dụ cho quy tắc heuristic: ví dụ 1 chỉ mở RS1 (không guard, không nghiệm); ví dụ 2 chỉ mở R3 (R5 chỉ mở nếu H5 là ràng buộc vi phạm đầu tiên, nên ghi "possibly") | Đúng |
+| 12 | Anytime | Đối chiếu `search.rollback`, `cap_T`, `exploit.run` (incumbent chỉ cập nhật ở `offer`, sau mọi lượt chạy) | Đúng |
+| 14 | Renaming | Thêm (ii)–(iv) đủ cho phép đẳng cấu đồ thị gọi và G_T; ví dụ `doGet` cho thấy (ii) cần thiết; `experiments/generalize.py` giữ tên override | Đúng (có điều kiện) |
+| 15 | Termination | Ψ₀ ≤ \|𝒰\| + 2\|𝓛\| + n_flag; vòng áp dụng giảm Ψ; rollback mức T giảm idx(cap) + (idx(cap) − idx(T)) ít nhất 1 (vì cap ≥ T); rollback atom giữ nguyên Ψ; timeout không có batch ≤ \|𝓛\| − 1; cộng các vòng còn lại cho N_max | Đúng (có điều kiện) |
+| 16 | Completeness | Mỗi bước dùng một kết quả đã sửa: novelty và #11 không bỏ thành phần của h*; A9(a) cho quy tắc heuristic; A8 tránh retire; A5 loại dừng vì giới hạn; #10 + A9(b) cho nhánh R = ∅; A7, A4, A1 chính xác cho nhánh còn lại | Đúng (có điều kiện) |
+| 20 | Combination | (c) khớp `baselines.check` (H2, H3, S1) | Đúng |
+
+Biên dịch: bản nộp `paper.tex` 12 trang (không đổi), bản arXiv 15 trang (trước: 14), tiểu luận 119 trang (trước: 113; Chương 3
+dài thêm khoảng 4 trang do chứng minh và phản ví dụ). Không có tham chiếu chéo nào bị thiếu. Các PDF chính thức trong
+`paper/` đã được build lại từ nguồn.
+
+## II.3. Vấn đề còn mở
+
+| Vấn đề | Trạng thái | Việc cần làm |
+|---|---|---|
+| **Bản ISSTA vượt giới hạn trang** | đo theo quy tắc của README (bỏ Data Availability và References): 17,91 → **18,53 trang** (> 18) | cắt khoảng 0,6 trang trước khi nộp ISSTA (11/01/2027); quyết định biên tập của nhóm |
+| Slide | đã sửa nguồn `slides/source/build_slides.py` (checker H2, H3, S1); **chưa** build lại `QLScout_defense_final.pptx` / `.pdf` | build lại (cần LibreOffice hoặc PowerPoint để xuất PDF); bổ sung slide phạm vi bảo đảm (R2 trong kế hoạch) |
+| Độ lệch A1 | không định lượng được từ log công bố | nếu còn thư mục chạy: tổng hợp `E1_jaccard_old` của các lời giải đã verify; nếu không: giữ câu "not quantified" |
+| Ba điểm lệch của mã so với ý đồ thiết kế | ghi nhận, **không sửa mã** (sửa sẽ làm số liệu không còn khớp): (1) rollback bước χ không retire bước đó; (2) `minimal_discriminators` bỏ cả tập lớn hơn tập chặn chỉ gồm hằng số; (3) quy tắc bỏ nâng T là heuristic | đưa vào Research Blueprint như việc sửa cho phiên bản sau, kèm chạy lại |
+| Tần suất các trường hợp ngoại lệ (RS1 do single pair, trạng thái PF-2, quy tắc T) trong dữ liệu | chưa đo; log công bố chỉ có kết quả cuối của mỗi ca | đo nếu có thư mục chạy; ablation "w/o Pruning" cho thấy quy tắc T không đổi kết quả trên 49 CVE |
+| Cảnh báo biblatex "Please (re)run BibTeX" khi build tiểu luận | có sẵn từ trước khi sửa (build sạch ở commit `dc440a9` cũng báo) | kiểm tra phần trích dẫn trong `QLScout-M4.pdf` khi rà B6/B8 |
