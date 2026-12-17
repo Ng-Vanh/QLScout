@@ -807,6 +807,41 @@ Completeness (Theorem~\ref{thm:completeness}) requires the frontier (A7) and ass
 
 This corollary is directly testable: the cases accepted with the LLM should be a subset of those accepted with the frontier alone under a large budget, and the false accepts should not change with the LLM. Its premises are A7 (every missing component lies in the frontier) and A8 (no component times out), and the evaluation runs under a wall-clock limit. Section~\ref{section:4.7} confronts the prediction with the data: the false accepts do not change, but the prediction about coverage is violated twice: some CVEs solved with the LLM are not solved by the frontier alone even with twice the budget, because the LLM supplied a component outside the frontier (A7 fails), and some CVEs solved without the LLM are lost with it, because the LLM run reached the wall-clock limit (A8 fails).
 
+\subsection{Complexity}
+\label{subsection:complexity}
+
+The cost of RGX is counted in CodeQL runs, since one run takes from seconds to tens of minutes while everything else works on stored data. Fact extraction runs once per case and is not counted in $B$ (Algorithm~\ref{alg:rgx}). The cost of one CodeQL run depends on the database and on the data-flow solver and is not analyzed here. Table~\ref{tab:complexity} gives the cost of each step with the default parameters of the implementation.
+
+\begin{table}[H]
+\centering
+\caption{Cost of the steps of one RGX iteration. $\beta$: barrier configurations per query (6); $g$: guard pairs per barrier group (4); $n_b$: candidate barriers of a group; $o,c$: operations and constants of a check atom ($o\le10$, $c\le3$); $e_{\max}$: minimal discriminators tested (12); $d_{\max}$: atoms descended (3); $v$: solutions verified per round (3).}
+\label{tab:complexity}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Step} & \textbf{CodeQL runs} & \textbf{Computation on stored evidence} \\
+\midrule
+pairs and refine & 2 for all $|\Acal_{src}|\cdot|\Acal_{snk}|$ pairs (one query per database), plus 1 for the sink APIs on $\Dm$ and 2 after refinement; slices already in the tensor are skipped & one verdict per pair, each a union over one cell \\
+barriers, per group & $2\lceil n_b/\beta\rceil$ for the full barriers, at most $2\lceil e_{\max}/\beta\rceil=4$ for the exact step, then descend and relax & minimal hitting sets: at most $2^{o+c}\le 8192$ subsets, each tested against the old sites \\
+solve and generalize & 0 & one pass over the atoms per solution: $O(|\Acal|)$ verdicts \\
+verify & at most $2v=6$ & -- \\
+expansion & 0 (the cost is paid at the next exploitation) & frontier from stored facts (at most 12 instances of a tier-II form per residual); greedy knapsack, $O(n\log n)$ for $n$ candidates \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three properties bound the total cost.
+\begin{itemize}
+  \item \textbf{Runs.} The budget ledger is checked before every evaluation, so a case uses at most $B$ runs (40 by default), plus the queries of the one evaluation that crosses the limit; $\mathit{reserve}$ of them are kept for verification. With $I=8$ iterations, the iteration share $B_t$ and $\mathit{iter}_{\min}=4$ (Section~\ref{subsection:3.6.3}) spread the budget over the run, and the wall-clock limit (6{,}900 s) stops a case whose runs are slow.
+  \item \textbf{Hypotheses per run.} By Corollary~\ref{cor:tensor}, the two runs of one slice evaluate $(2^{|\Acal_{src}|}-1)(2^{|\Acal_{snk}|}-1)\cdot|\Xcal|$ hypotheses. Exploitation never enumerates this space: it judges the $|\Acal_{src}|\cdot|\Acal_{snk}|$ pairs and extends each solution greedily, which Proposition~\ref{prop:convex} allows. The number of runs therefore grows with the number of tensor slices (levels $T$, relations $\chi$ and barrier batches), not with the number of hypotheses.
+  \item \textbf{Exponential steps are capped.} The only step that is exponential in its input is the enumeration of minimal hitting sets, a problem that is NP-hard in general~\cite{reiter1987diagnosis}. A check atom has at most $o+c\le13$ items, so the enumeration examines at most $2^{13}$ subsets, and it stops after $e_{\max}$ results; condition (iii) of Proposition~\ref{prop:exact} states this cap.
+\end{itemize}
+
+The storage is linear in the work done: each run appends its alerts, with their atom tags, touch flags and touched units, to the evidence file of the case (Section~\ref{subsection:3.3.3}).
+
+In practice the budget is not the limit. A solved Java case needs a median of 11 runs, and success stops growing at a budget of about 20 runs (Section~\ref{section:4.5}). Most of the wall-clock time is spent on fact extraction, which is outside $B$.
+
 \subsection{What is not guaranteed}
 \label{subsection:3.8.4}
 

@@ -64,4 +64,38 @@ The method was evaluated on 201 Java CVEs of CWE-Bench-Java and on a new benchma
   \item \textbf{Learning across cases.} Priors of the scheduler and atom models learned on development cases could be shared across CVEs of the same library or framework, reducing the number of analyzer runs further.
 \end{itemize}
 
+\section{Use of AI tools}
+\label{section:6.3}
+
+AI tools were used in two different ways: as a component of the method that is evaluated, and as assistants to the group.
+
+\textbf{LLMs inside the method.} QLScout and the LLM baselines call DeepSeek V4 (\texttt{deepseek-v4-flash} by default, \texttt{deepseek-v4-pro} for one robustness check), at temperature 0. In QLScout, the analyst, modeler and proposer only propose atoms and forms. Every proposed atom must match the facts of the fix, and a query is accepted only after a real CodeQL run on both versions, so correctness with respect to the checker does not depend on the LLM output (Proposition~\ref{prop:llm}). QLScout-NoLLM runs without any LLM and measures its role (Section~\ref{section:4.7}). In the baselines and in the second stage of QLScout+Agent, the LLM writes the queries. The prompts are in the repository. The whole project used 78{,}285 LLM calls for 149.21 USD.
+
+\textbf{AI assistants used by the group.} Table~\ref{tab:ai-use} lists the assistants, what they were used for and how their output was checked.
+
+\begin{table}[H]
+\centering
+\caption{AI assistants used by the group and how their output was checked.}
+\label{tab:ai-use}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Tool} & \textbf{Use} & \textbf{Check} \\
+\midrule
+Claude Code & programming and debugging of QLScout and of the experiment and statistics scripts; review and editing of the paper and the essay; audit of the theorems and the evidence files & unit and end-to-end tests; byte-identical rebuild of the statistics file; a script that compares every main number with the result files; each proof compared with the code; manual check of samples of script output \\
+Codex & programming support & code review and the same tests \\
+NotebookLM & reading and summarizing the assigned papers & numbers quoted from other papers checked in the original PDF \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The group followed four rules:
+\begin{itemize}
+  \item no number in the results is produced by an AI tool: every number comes from the result files of the experiments and is checked by script;
+  \item every reference suggested by an AI tool is checked against its DOI or its publisher or arXiv page;
+  \item a proof written or revised with an AI tool must be read by a member who did not write it;
+  \item API keys are never committed; the history of the repository was scanned for them.
+\end{itemize}
+
 \end{document}
