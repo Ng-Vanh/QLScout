@@ -66,11 +66,11 @@ mọi tài liệu (bài báo, tiểu luận, slide).
 
 ## 4. Việc chưa làm
 
-| Việc | Phương án |
-|---|---|
-| Gán nhãn Python độc lập | 2 người gán nhãn, không xem ΔV và đầu ra của QLScout; đo Cohen's kappa; phân xử chỗ bất đồng |
-| Đánh giá Java trên nhãn không lấy từ bản vá | chọn các CVE có PoC hoặc báo cáo khai thác để xác định phương thức có lỗi mà không dựa vào diff |
-| Chấm lại theo tập "nhãn không phải test, trong ΔV" và "ngoài ΔV" | dùng `gt_overlap_java_rows.csv`; cần các truy vấn được chấp nhận theo từng CVE (thư mục chạy) |
+| Việc | Phương án | Thời hạn |
+|---|---|---|
+| Gán nhãn Python độc lập | 2 người gán nhãn, không xem ΔV và đầu ra của QLScout; đo Cohen's kappa; phân xử chỗ bất đồng (Phương án 2, P2.2) | trước 20/04/2027 (thông báo vòng 1 ISSTA) |
+| Chấm lại theo hai tập "nhãn trong ΔV" và "nhãn ngoài ΔV" | dùng `gt_overlap_java_rows.csv`; cần các truy vấn được chấp nhận theo từng CVE (thư mục chạy) | cùng đợt P2.2 |
+| Đánh giá Java trên nhãn không lấy từ bản vá | chọn các CVE có PoC hoặc báo cáo khai thác để xác định phương thức có lỗi mà không dựa vào diff | sau ISSTA (Research/BLUEPRINT, RQ-A) |
 
 ## 5. Tái lập
 
