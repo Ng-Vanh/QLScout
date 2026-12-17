@@ -965,7 +965,7 @@ def build():
     stat(s, 6.8, 1.3, 2.9, "0%", "query QLScout gắn cứng\nđường dẫn / số dòng", vsize=44)
     stat(s, 9.85, 1.3, 2.9, f"{T47['QLScout'][2]:.0f}%", "query QLScout kiểm chứng\nH6 (không atom nội bộ)", vsize=44)
     stat(s, 6.8, 3.25, 2.9, "12 → 3", "accept sai của agent\ntrên Java khi có bộ kiểm", vsize=44)
-    stat(s, 9.85, 3.25, 2.9, "13 → 4", "accept sai của agent\ntrên Python khi có bộ kiểm", vsize=44)
+    stat(s, 9.85, 3.25, 2.9, "13 → 4", "accept sai của agent trên Python\n(thăm dò: GT lấy từ bản vá)", vsize=44)
     comment(s, 0.6, 5.5, 12.2, 0.9, [
         ("Nhận xét: ", "bộ ràng buộc (đóng góp 1) đưa precision của agent từ 71.4% lên 91.9% — và là thứ giữ tầng 2 của "
                        "QLScout+Agent đáng tin."),
