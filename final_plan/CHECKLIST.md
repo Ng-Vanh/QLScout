@@ -8,10 +8,10 @@ Dùng cho cả hai lần: **R3** (tag `IT5440-R3-20261220`, 23h00 Chủ nhật 2
 | # | Mục | R3 | FINAL |
 |---|---|---|---|
 | A1 | `Evidence/THEOREM_AUDIT.md`: đủ 20 kết quả của tiểu luận + 6 của bài báo, mỗi kết quả có giả thiết, nơi chứng minh, loại bảo đảm, người đọc chéo, trạng thái | ✅ | ☐ |
-| A2 | Mỗi chứng minh đã được một người không viết nó đọc lại; lỗi tìm được đã sửa ở cả tiểu luận, bài báo, phụ lục | ✅ | ☐ |
+| A2 | Mỗi chứng minh đã được một người không viết nó đọc lại; lỗi tìm được đã sửa ở cả tiểu luận, bài báo, phụ lục | ◐ Claude đã đọc lại, cần thành viên đọc chéo | ☐ |
 | A3 | Phát biểu, giả thiết, đánh số định lý thống nhất giữa tiểu luận, bài báo, bản arXiv, bản ISSTA | ✅ | ☐ |
-| A4 | Phản ví dụ khi vi phạm giả thiết (A1, A7, A8) có CVE cụ thể, nằm trong tiểu luận và slide | ✅ | ☐ |
-| A5 | Bảng "được bảo đảm / không được bảo đảm" có trong bài báo, tiểu luận, slide | ✅ | ☐ |
+| A4 | Phản ví dụ khi vi phạm giả thiết (A1, A7, A8) có CVE cụ thể, nằm trong tiểu luận và slide | ◐ thiếu slide | ☐ |
+| A5 | Bảng "được bảo đảm / không được bảo đảm" có trong bài báo, tiểu luận, slide | ◐ có trong tiểu luận (§3.8.4) và bài báo; thiếu slide | ☐ |
 | A6 | Không câu nào trong abstract, intro, conclusion, slide vượt phạm vi bảo đảm (đã rà *guarantee, prove, correct, sound, complete*) | ✅ | ☐ |
 | A7 | `Evidence/GROUND_TRUTH.md`: nguồn nhãn Java và Python, mức chồng lấp với vùng thay đổi đã định lượng | ☐ | ☐ |
 | A8 | Kết quả Python được ghi là thăm dò ở mọi tài liệu | ☐ | ☐ |
