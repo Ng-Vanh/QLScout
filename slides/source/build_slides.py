@@ -62,7 +62,7 @@ def text(slide, x, y, w, h, runs, size=16, color=DARK, bold=False, align=PP_ALIG
             r = p.add_run()
             r.text = t
             f = r.font
-            f.name = FONT
+            f.name = o.get("font", FONT)
             f.size = Pt(o.get("size", size))
             f.bold = o.get("bold", bold)
             f.italic = o.get("italic", italic)
@@ -837,6 +837,32 @@ def build():
         ("Minh bạch: ", "mỗi query gắn nguồn gốc — từ tìm kiếm (có đảm bảo hình thức) hay từ agent (chỉ qua bộ kiểm)."),
     ], title="Tính chất")
 
+
+    # ---- scope of the guarantees (Evidence/THEOREM_AUDIT.md section 2)
+    s = content(prs, "Phạm vi bảo đảm: điều gì được chứng minh, điều gì không",
+                notes="THEOREM_AUDIT §2. Mọi bảo đảm là đối với bộ kiểm H1–H5, S1, không phải đối với nhãn tham chiếu. "
+                      "A7 bị vi phạm ở 3 CVE: CVE-2019-10219, CVE-2022-28367, CVE-2025-26074 (không LLM, 80 lượt chạy vẫn không giải). "
+                      "A8 bị vi phạm ở 5 CVE: CVE-2019-17572, CVE-2023-41044, CVE-2025-24790, CVE-2025-27528, CVE-2025-53622 "
+                      "(có LLM thì hết giờ; CVE-2025-24790 không LLM xong trong 49 phút).")
+    rows = [["Được bảo đảm", "Điều kiện"],
+            ["Query accept đã chạy thật trên P⁻, P⁺ và qua H1–H5, S1, với mọi đầu ra LLM", "không"],
+            ["Incumbent chỉ tốt lên; dừng lúc nào cũng có nghiệm tốt nhất đã kiểm", "không"],
+            ["Dừng trong giới hạn I, B, thời gian", "không"],
+            ["Query nhãn H6 bất biến khi đổi tên", "đổi tên giữ tên thư viện, literal, override"],
+            ["Đầy đủ tương đối", "A1 chính xác, A4–A9, C1–C6"]]
+    table(s, 0.5, 1.2, 7.3, rows, [4.9, 2.4], size=12, row_h=0.6, highlight={1})
+    box(s, 8.05, 1.2, 4.8, 3.6, fill=LIGHT)
+    text(s, 8.3, 1.3, 4.4, 3.4, [[("Không được bảo đảm", {"bold": True, "size": 17, "color": RED, "after": 6})],
+                                 [("• Đúng so với nhãn: 7/52 query Java accept vẫn sai (D-QLC)", {"size": 13, "after": 4})],
+                                 [("• Check chặn được mọi payload", {"size": 13, "after": 4})],
+                                 [("• Đầy đủ trong cài đặt thật: A1 chỉ xấp xỉ với CodeQL", {"size": 13, "after": 4})],
+                                 [("• Tối ưu toàn cục giữa các tầng", {"size": 13, "after": 4})],
+                                 [("• Query do agent viết (tầng 2): chỉ qua H2, H3, S1", {"size": 13})]])
+    comment(s, 0.5, 5.0, 12.35, 1.45, [
+        ("A7 bị vi phạm (3 CVE): ", "CVE-2019-10219, CVE-2022-28367, CVE-2025-26074 chỉ giải được khi có LLM, kể cả khi không LLM chạy 80 lượt: thành phần còn thiếu nằm ngoài frontier."),
+        ("A8 bị vi phạm (5 CVE): ", "CVE-2019-17572, CVE-2023-41044, CVE-2025-24790, CVE-2025-27528, CVE-2025-53622 giải được khi không LLM nhưng hết giờ khi có LLM."),
+    ], title="Phản ví dụ trong thực nghiệm (8/160 CVE)")
+
     # ================================================================ 4. experiments
     split(prs, "Thực nghiệm", ["6 câu hỏi nghiên cứu (gộp thành 4 trong bài báo)", "251 CVE kiểm thử (Java + Python)",
                                "13 phương pháp và biến thể"], big="Phần 4")
@@ -864,6 +890,27 @@ def build():
         text(s, x, 5.5, 2.9, 0.5, [[(l, {"size": 14, "color": GREY})]], align=PP_ALIGN.CENTER)
     text(s, 0.6, 6.05, 12.2, 0.4, [[("GT Python: mọi hàm không phải test bị bản vá thay đổi (cùng quy ước GT Java), "
                                      "trích bằng luật tất định, công bố cùng benchmark.", {"size": 12, "color": GREY, "italic": True})]])
+
+    # ---- independence of the ground truth (Evidence/GROUND_TRUTH.md)
+    s = content(prs, "Nhãn tham chiếu: phụ thuộc vào bản vá đến mức nào?",
+                notes="GROUND_TRUTH.md; đo bằng Evidence/scripts/gt_overlap_java.py trên 161/161 CVE của D-QLC. "
+                      "Nhãn Python: 227/227 dòng sinh bằng luật AST. Gán nhãn độc lập: Phương án 2, P2.2, trước 20/04/2027.")
+    for i, (v, l) in enumerate([("98,3%", "dòng nhãn Java lấy từ commit sửa lỗi (972/989)"),
+                                ("77,7%", "nhãn Java không phải test nằm trong ΔV (634/816)"),
+                                ("227/227", "dòng nhãn Python sinh bằng luật AST từ bản vá")]):
+        x = 0.6 + i * 4.1
+        box(s, x, 1.25, 3.85, 1.9, fill=PINK if i < 2 else LIGHT)
+        text(s, x + 0.15, 1.35, 3.55, 0.8, [[(v, {"bold": True, "size": 34, "color": RED if i < 2 else GOLD})]],
+             align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        text(s, x + 0.2, 2.2, 3.45, 0.85, [[(l, {"size": 14})]], align=PP_ALIGN.CENTER)
+    text(s, 0.6, 3.35, 12.2, 0.45, [[("Nhãn Java không trùng ΔV:", {"bold": True, "size": 15}),
+                                     (" 164 nhãn là phương thức test · 142 nhãn là phương thức không bị sửa trong tệp thuộc ΔV · "
+                                      "chấm điểm bằng query vị trí của QLCoder, không bằng ΔV", {"size": 15})]])
+    comment(s, 0.6, 4.0, 12.2, 2.4, [
+        ("Hệ quả cho Java: ", "một phần precision đến từ việc nhãn và ràng buộc H2, H3 cùng dựa trên bản vá; 7 false accept cho thấy hai thứ không trùng nhau."),
+        ("Hệ quả cho Python: ", "nhãn gần như trùng ΔV, nên kết quả Python chỉ là thăm dò, không dùng làm bằng chứng; kiểm định chính chỉ dùng Java."),
+        ("Kế hoạch: ", "2 người gán nhãn độc lập (không xem ΔV và đầu ra QLScout), đo Cohen's κ; Java: dùng PoC hoặc báo cáo khai thác thay cho diff."),
+    ], title="Đánh giá")
 
     s = content(prs, "Câu hỏi nghiên cứu",
                 notes="Bảng 1.2 tiểu luận: bài báo gộp 6 RQ thành 4. RQ1 tin cậy = RQ2 (tính đúng); RQ2 độ phủ = RQ1; "
@@ -1078,6 +1125,26 @@ def build():
                                  [("Query tầng 2 không có đảm bảo của search", {"size": 16, "after": 14})],
                                  [("Chậm hơn agent ~1.5× mỗi ca", {"size": 16, "after": 14})],
                                  [("Đổi tên: tổng thể không hơn agent; ablation trên 49 CVE", {"size": 16, "after": 14})]])
+
+
+    # ---- demo and reproduction
+    s = content(prs, "Demo: chạy công cụ và tái lập kết quả",
+                notes="Chạy trước trên đúng máy bảo vệ; có sẵn kết quả offline. Gói repro: 5 ca phát triển (không thuộc tập kiểm thử), "
+                      "CodeQL 2.27.4, --no-llm. CVE-2022-4963: accepted, 27 lượt CodeQL. Level 1: stats.json trùng từng byte.")
+    steps = [("1", "Chạy 1 CVE, không LLM", "python -m qlscout run --cases repro/cases.json --cve CVE-2022-4963 --no-llm",
+              "CWE-89 · accepted · 27 lượt CodeQL (mỗi ca 2,5–5 phút)"),
+             ("2", "So với kết quả kỳ vọng", "python repro/install.py --check", "CVE-2022-4963: accepted như kỳ vọng; chạy đủ 5 ca: 5/5 khớp (Mac, 11/12/2026)"),
+             ("3", "Tính lại số liệu từ log", "python -m qlscout.experiments.stats_report --out /tmp/stats.json",
+              "cmp với stats.json: trùng từng byte"),
+             ("4", "So số trong bài với tệp kết quả", "python Evidence/check_numbers.py", "116/116 kiểm tra khớp")]
+    for i, (n, t1, cmd, res) in enumerate(steps):
+        y = 1.25 + i * 1.18
+        circle_num(s, 0.6, y + 0.12, 0.75, n, fill=RED if i < 2 else GOLD, size=18)
+        text(s, 1.6, y, 4.6, 0.45, [[(t1, {"bold": True, "size": 17})]])
+        text(s, 1.6, y + 0.45, 7.0, 0.5, [[(cmd, {"size": 11, "color": DARK, "font": "Menlo"})]])
+        text(s, 8.8, y + 0.1, 4.1, 0.8, [[(res, {"size": 14, "color": GREY})]], anchor=MSO_ANCHOR.MIDDLE)
+    text(s, 0.6, 6.05, 12.2, 0.4, [[("Bước 1–3 chạy trong code/, bước 4 ở thư mục gốc · Hướng dẫn: INSTALL.md · REPRODUCE.md (3 mức tái lập) · Evidence/PROVENANCE.md",
+                                     {"size": 12, "color": GREY, "italic": True})]])
 
     # ================================================================ 5. conclusion
     split(prs, "Kết luận", [
