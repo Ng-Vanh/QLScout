@@ -31,6 +31,5 @@ Có hai loại sử dụng khác nhau:
   `code/qlscout/experiments/results/` và được kiểm bằng `Evidence/check_numbers.py`.
 - **Tài liệu tham khảo do AI gợi ý được kiểm** với DOI hoặc bản ghi arXiv trước khi đưa vào `refs.bib`
   (`paper/README.md`).
-- **Chứng minh do AI hỗ trợ viết hoặc sửa phải được một thành viên đọc chéo** (checklist A2; hạng mục này chưa hoàn
-  thành).
+- **Chứng minh do AI hỗ trợ viết hoặc sửa phải được một thành viên đọc chéo** (THEOREM_AUDIT §1.3; việc này chưa hoàn thành).
 - **Khóa API không được commit.** Lịch sử git đã được quét, không phát hiện khóa nào (17/12/2026).

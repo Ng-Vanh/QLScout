@@ -59,7 +59,7 @@ và bản ISSTA [paper/QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf).
 |---|---|---|---|
 | P0 | Sửa các vấn đề tính hợp lệ ở phần kiểm tra số liệu | ✅ (trừ phần thuộc Phương án 2) | Như các dòng tương ứng ở Kịch bản 2 |
 | P0 | Mục *Threats to Validity* (nội tại, cấu trúc, ngoại tại, kết luận thống kê) | ✅ | Tiểu luận §4.10; bài báo mục 7 |
-| P0 | Bài 10–12 trang theo khuôn ACM; chứng minh ra phụ lục hoặc bản arXiv | ✅ | [paper/latex/](paper/latex/): bản `sigconf` 11 trang; bản arXiv 14 trang có chứng minh mọi kết quả; bản ISSTA 2027 (`acmsmall`, 17,5/18 trang, chứng minh trong phụ lục). Dàn ý theo mẫu của review |
+| P0 | Bài 10–12 trang theo khuôn ACM; chứng minh ra phụ lục hoặc bản arXiv | ✅ | [paper/latex/](paper/latex/): bản `sigconf` 12 trang; bản arXiv 15 trang có chứng minh mọi kết quả; bản ISSTA 2027 (`acmsmall`, chứng minh trong phụ lục; sau kiểm toán định lý là 18,5 trang theo cách tính của ISSTA, vượt giới hạn 18 trang, cần rút gọn). Dàn ý theo mẫu của review |
 | P0 | LICENSE (MIT) | ✅ | [LICENSE](LICENSE) |
 | P0 | Dockerfile cố định CodeQL 2.27.4 | ✅ | [code/Dockerfile](code/Dockerfile) |
 | P0 | Gói tái lập nhỏ (5 CVE có sẵn database và facts) | ✅ | [code/repro/](code/repro/): 5 CVE (4 Java, 1 Python, 5 CWE khác nhau), script cài đặt và kiểm tra, kết quả mong đợi; file database 68 MB nằm ở GitHub Release |

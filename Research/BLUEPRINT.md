@@ -64,6 +64,8 @@ Phương án phát triển QLScout sau học phần, theo 7 mục của thông b
   0,5 trang. Đăng ký abstract 08/01/2027, nộp toàn văn 11/01/2027 (theo
   [paper/latex/issta/README.md](../paper/latex/issta/README.md)).
 - **Bản đầy đủ:** arXiv (cs.CR, cross-list cs.SE, cs.PL), kèm phụ lục chứng minh.
+- **Điều kiện:** chỉ đăng arXiv và nộp hội nghị sau khi thống nhất với giảng viên về nội dung khoa học, danh sách
+  tác giả và phương án công bố (thông báo IT5440, mục 2.2).
 - **Nếu bài nhận Major Revision:** dùng kết quả của Phương án 2 (P2.1 chạy lại QLCoder cùng mô hình, P2.2 nhãn Python độc
   lập, P2.3 chạy lại các ca hết giờ) cho bản sửa nộp 20/05/2027.
 - **Phương án sau đó:** bản mở rộng có thêm RQ-B và RQ-C gửi một tạp chí kỹ nghệ phần mềm hoặc an toàn thông tin. Nhóm
@@ -73,7 +75,7 @@ Phương án phát triển QLScout sau học phần, theo 7 mục của thông b
 
 | Thời gian | Công việc |
 |---|---|
-| đến 11/01/2027 | rút gọn và nộp bản ISSTA; đăng bản arXiv |
+| đến 11/01/2027 | thống nhất với giảng viên; rút gọn và nộp bản ISSTA; đăng bản arXiv |
 | 01–04/2027 | Phương án 2: P2.1, P2.2 (cũng là RQ-A), P2.3; xong trước khi có thông báo vòng 1 (20/04/2027) |
 | 01–04/2027 | sửa các heuristic A9 và rollback; chế độ ghi và phát lại LLM; đo A1 |
 | 04–05/2027 | viết bản sửa ISSTA (nếu Major Revision) |

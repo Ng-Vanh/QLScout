@@ -35,7 +35,7 @@ mình làm khi bảo vệ.*
 | Tiểu luận | | | |
 | Slide bảo vệ | | | |
 | Kiểm toán lý thuyết và hồ sơ Evidence (`Evidence/`) | | | |
-| Đọc chéo các chứng minh (checklist A2) | | | |
+| Đọc chéo các chứng minh đã sửa (THEOREM_AUDIT §1.3) | | | |
 | Gói tái lập, INSTALL, REPRODUCE, Docker | | | |
 
 ## 3. Lịch sử commit
