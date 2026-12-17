@@ -17,7 +17,7 @@ Dùng cho cả hai lần: **R3** (tag `IT5440-R3-20261220`, 23h00 Chủ nhật 2
 | A8 | Kết quả Python được ghi là thăm dò ở mọi tài liệu | ◐ còn bản ISSTA | ☐ |
 | A9 | Gán nhãn độc lập: đã làm (kappa) **hoặc** ghi rõ trạng thái, việc thiếu, cách làm, thời hạn | ◐ có trạng thái và cách làm, thiếu thời hạn | ☐ |
 | A10 | `Evidence/PROVENANCE.md`: mỗi file kết quả có lệnh sinh, commit, cấu hình, seed, mô hình, ngày, SHA-256 | ◐ `code_version` không phải commit git | ☐ |
-| A11 | `check_numbers.py` chạy không báo lệch giữa JSON và tiểu luận, 3 bản bài báo, slide | ◐ 110/114, lệch "+18,3" | ☐ |
+| A11 | `check_numbers.py` chạy không báo lệch giữa JSON và tiểu luận, 3 bản bài báo, slide | ✅ 116/116 | ☐ |
 
 ## B. Sản phẩm trên GitHub
 

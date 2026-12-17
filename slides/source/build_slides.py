@@ -886,7 +886,7 @@ def build():
                                      {"size": 12, "color": GREY, "italic": True})]])
 
     # ---- RQ1 headline: QLScout+Agent vs QLCoder
-    s = content(prs, "RQ1 · QLScout+Agent: +18,3 điểm % so với kết quả công bố của QLCoder",
+    s = content(prs, "RQ1 · QLScout+Agent: +18,2 điểm % so với kết quả công bố của QLCoder",
                 notes="Bảng 4.3 và 4.5: 159–160 CVE của D-QLC; QLCoder là kết quả CÔNG BỐ (Claude, CodeQL 2.22.2), không chạy lại. McNemar p<0,001.")
     cats = ["QLScout-NoLLM", "QLScout", "QLScout+Agent"]
     bar_chart(s, 0.4, 1.1, 7.0, 4.0, cats,

@@ -81,12 +81,9 @@ Tất cả nằm trong `code/qlscout/experiments/results/`.
 Lệnh `python Evidence/check_numbers.py` chạy từ gốc repo:
 1. Tính lại bảng hiệu quả chính và khoảng tin cậy Wilson từ các tệp JSON.
 2. So kết quả với bảng tab:rq1 của bài báo, bản ISSTA, tiểu luận và bảng T43 của slide.
-3. Kiểm 15 khẳng định chính trong abstract, phần mở đầu, kết luận và slide.
+3. Kiểm 15 khẳng định chính (gồm cả tiêu đề slide) trong abstract, phần mở đầu, kết luận và slide.
 
-Kết quả lần chạy ngày 17/12/2026: **110/114 kiểm tra khớp**. Cả 4 chỗ lệch là cùng một con số, chênh lệch "+18,3 điểm %"
-giữa QLScout+Agent và QLCoder (P, I, chương 4 và chương 6 của E):
-- tài liệu lấy hiệu của hai số đã làm tròn: 69,2 − 50,9 = 18,3;
-- hiệu tính chính xác là (110 − 81)/159 = 18,24 %, làm tròn thành 18,2.
+Kết quả lần chạy ngày 17/12/2026: **116/116 kiểm tra khớp**.
 
 ## 6. Giới hạn của chuỗi nguồn gốc
 

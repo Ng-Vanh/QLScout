@@ -40,5 +40,4 @@ sau:
 ## 3. Số liệu thống nhất giữa các bản
 
 `python Evidence/check_numbers.py` so bảng `tab:rq1` của P, bản ISSTA, E và slide, cùng 15 khẳng định chính, với giá
-trị tính lại từ các tệp JSON. Kết quả ngày 17/12/2026 là 110/114 kiểm tra khớp. Cả 4 chỗ lệch là con số "+18,3 điểm
-%", vốn là hiệu của hai số đã làm tròn; hiệu tính chính xác là 18,24 (xem [PROVENANCE.md](PROVENANCE.md) §5).
+trị tính lại từ các tệp JSON. Kết quả ngày 17/12/2026: 116/116 kiểm tra khớp.

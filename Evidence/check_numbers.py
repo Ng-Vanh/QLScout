@@ -204,7 +204,8 @@ def claims() -> list[tuple[str, str, list[tuple[str, str]]]]:
         ("combination success", pct(c["succ"] / c["n"]),
          [(f, r"{v}\\?%") for f in (P_BODY, I_BODY, E_EXP, E_CONTRIB, SLIDES)]),
         ("QLCoder published", pct(c["qlc"] / c["n"]), [(f, r"{v}\\?%") for f in (P_BODY, I_BODY, E_EXP, SLIDES)]),
-        ("combination gain", f"+{gain:.1f}", [(f, r"\+?\$?\+?{v}") for f in (P_BODY, I_BODY, E_EXP, E_CONC)]),
+        ("combination gain", f"+{gain:.1f}", [(f, r"\+?\$?\+?{v}") for f in (P_BODY, I_BODY, E_EXP, E_CONTRIB, E_CONC)]
+         + [(SLIDES, r"\+" + f"{gain:.1f}".replace(".", ","))]),
         ("search share", ipct(comb["search_share_of_success"]),
          [(f, r"{v}\\?%") for f in (P_BODY, P_ABS, I_BODY, I_ABS, E_EXP, SLIDES)]),
         ("LLM gained/lost", f"{llm['only_a']} / {llm['only_b']}",

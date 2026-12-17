@@ -259,7 +259,7 @@ chạy lại các công cụ này.
 | Việc | Trạng thái |
 |---|---|
 | Nguồn gốc từng tệp, cấu hình từng run, ánh xạ số liệu → khóa JSON | xong: [PROVENANCE.md](PROVENANCE.md) |
-| `Evidence/check_numbers.py`: so bảng tab:rq1 (P, I, E, slide) và 15 khẳng định chính với các tệp JSON | xong: 110/114 khớp; 4 chỗ lệch đều là "+18,3 điểm %", vốn là hiệu của hai số đã làm tròn (hiệu chính xác 18,24) |
+| `Evidence/check_numbers.py`: so bảng tab:rq1 (P, I, E, slide) và 15 khẳng định chính với các tệp JSON | xong: 116/116 khớp |
 | Trường `code_version` trong `kaggle_units.json` | là mã băm do script điều phối ghi, không phải commit git; 3.107/6.811 đơn vị để trống |
 | Số lượt gọi LLM và chi phí API | chờ tệp usage của nhóm |
 | Độ lệch giữa tensor và lượt chạy thật (giả thiết A1) | chỉ đo được nếu còn giữ các thư mục chạy |
