@@ -21,7 +21,7 @@ QLScout replaces the two-version criterion by the constraints of Table~\ref{tab:
 
 \subsection{Result}
 
-Given to an LLM agent that does not use the search, the constraints reduce its false accepts from 12 to 3 on Java, a significant reduction, without lowering its success (Section~\ref{subsection:4.4.1}). The H6 label predicts which queries survive a renaming of the project's identifiers (93\% against 27\%, significant). The individual effect of H4, H5 and S1 on the T1 score could not be shown on the ablation sample of 49 CVEs; their role is to make an accepted barrier a causal explanation, which T1 does not measure.
+Given to an LLM agent that does not use the search, the constraints H2, H3 and S1 reduce its false accepts from 12 to 3 on Java, a significant reduction, without lowering its success (Section~\ref{subsection:4.4.1}). The H6 label predicts which queries survive a renaming of the project's identifiers (93\% against 27\%, significant). The individual effect of H4, H5 and S1 on the T1 score could not be shown on the ablation sample of 49 CVEs; their role is to make an accepted barrier a causal explanation, which T1 does not measure.
 
 \section{C2: RGX, a residual-guided search with guarantees}
 \label{section:5.2}
@@ -47,11 +47,11 @@ A method that refuses rather than guesses is reliable but leaves many CVEs unsol
 
 \subsection{Solution}
 
-QLScout+Agent runs QLScout first and keeps its answer whenever it accepts or flags a case. Only a refused case goes to an LLM agent that receives the refusal certificate and whose submissions must pass the same constraints H2--H5 and S1 (Section~\ref{section:3.10}). Every answer is labelled with its provenance, so that the user knows which queries carry the guarantees of the search.
+QLScout+Agent runs QLScout first and keeps its answer whenever it accepts or flags a case. Only a refused case goes to an LLM agent that receives the refusal certificate and whose submissions must pass the constraints H2, H3 and S1 (Section~\ref{section:3.10}); H4 and H5 apply only to the barriers of the search. Every answer is labelled with its provenance, so that the user knows which queries carry the guarantees of the search.
 
 \subsection{Result}
 
-On the 159 Java CVEs with published QLCoder results, QLScout+Agent solves 110 (69.2\%) against 81 (50.9\%) in QLCoder's published results, $+18.3$ percentage points; 45 of its Successes (41\%) come from the search and 65 from the agent stage (Section~\ref{subsection:4.3.4}). Against an agent of the same model with the same checker it solves the same number of CVEs, so its gain over the published numbers comes mainly from the model, the CodeQL version and the checker. Its value lies in the guarantees, H6 labels and provenance of the search answers, at a lower cost on the cases the search solves. The certificate did not change the number of cases the agent solves.
+On the 159 Java CVEs with published QLCoder results, QLScout+Agent solves 110 (69.2\%) against 81 (50.9\%) in QLCoder's published results, $+18.2$ percentage points; 45 of its Successes (41\%) come from the search and 65 from the agent stage (Section~\ref{subsection:4.3.4}). Against an agent of the same model with the same checker it solves the same number of CVEs, so its gain over the published numbers comes mainly from the model, the CodeQL version and the checker. Its value lies in the guarantees, H6 labels and provenance of the search answers, at a lower cost on the cases the search solves. The certificate did not change the number of cases the agent solves.
 
 \section{C4: An empirical study and open resources}
 \label{section:5.4}

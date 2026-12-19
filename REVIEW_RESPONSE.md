@@ -59,7 +59,7 @@ và bản ISSTA [paper/QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf).
 |---|---|---|---|
 | P0 | Sửa các vấn đề tính hợp lệ ở phần kiểm tra số liệu | ✅ (trừ phần thuộc Phương án 2) | Như các dòng tương ứng ở Kịch bản 2 |
 | P0 | Mục *Threats to Validity* (nội tại, cấu trúc, ngoại tại, kết luận thống kê) | ✅ | Tiểu luận §4.10; bài báo mục 7 |
-| P0 | Bài 10–12 trang theo khuôn ACM; chứng minh ra phụ lục hoặc bản arXiv | ✅ | [paper/latex/](paper/latex/): bản `sigconf` 11 trang; bản arXiv 14 trang có chứng minh mọi kết quả; bản ISSTA 2027 (`acmsmall`, 17,5/18 trang, chứng minh trong phụ lục). Dàn ý theo mẫu của review |
+| P0 | Bài 10–12 trang theo khuôn ACM; chứng minh ra phụ lục hoặc bản arXiv | ✅ | [paper/latex/](paper/latex/): bản `sigconf` 12 trang; bản arXiv 15 trang có chứng minh mọi kết quả; bản ISSTA 2027 (`acmsmall`, chứng minh trong phụ lục; sau kiểm toán định lý là 18,5 trang theo cách tính của ISSTA, vượt giới hạn 18 trang, cần rút gọn). Dàn ý theo mẫu của review |
 | P0 | LICENSE (MIT) | ✅ | [LICENSE](LICENSE) |
 | P0 | Dockerfile cố định CodeQL 2.27.4 | ✅ | [code/Dockerfile](code/Dockerfile) |
 | P0 | Gói tái lập nhỏ (5 CVE có sẵn database và facts) | ✅ | [code/repro/](code/repro/): 5 CVE (4 Java, 1 Python, 5 CWE khác nhau), script cài đặt và kiểm tra, kết quả mong đợi; file database 68 MB nằm ở GitHub Release |
@@ -80,4 +80,21 @@ và bản ISSTA [paper/QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf).
 | `reference/` | PDF các bài so sánh trực tiếp và README đối chiếu |
 | `ARTIFACT.md`, `LICENSE`, `CITATION.cff`, `.zenodo.json` | gói artifact |
 
-Các bản slide cũ (tuần 1, 2, 3, v1, v2, v3) đã được bỏ khỏi thư mục `slides/` nhưng vẫn còn trong lịch sử git.
+| `slides/progress/` | các slide báo cáo tiến độ (tuần 1, 2, 3, v2, v3), khôi phục từ lịch sử git |
+| `Evidence/`, `Research/`, `INSTALL.md`, `REPRODUCE.md`, `CONTRIBUTIONS.md`, `AI_USAGE.md` | thêm theo thông báo IT5440 (phần dưới) |
+
+## Tiếp thu thông báo IT5440 (nộp lần 3 và bản cuối)
+
+Thông báo yêu cầu riêng nhóm M4: "Kiểm toán các mệnh đề, định lý và chứng minh, làm rõ phạm vi bảo đảm, tính độc lập
+của nhãn tham chiếu và nguồn gốc số liệu thực nghiệm."
+
+| # | Yêu cầu | Trạng thái | Đã làm |
+|---|---|---|---|
+| M4.1 | Kiểm toán mệnh đề, định lý, chứng minh | ◐ | rà 20 kết quả của tiểu luận và Theorem 1 của bài báo, đối chiếu với mã. 5 kết quả sai hoặc không khớp cài đặt đã được sửa phát biểu và chứng minh ở mọi bản; thêm giả thiết A9 cho hai lựa chọn heuristic. Chưa có thành viên đọc chéo. [Evidence/THEOREM_AUDIT.md](Evidence/THEOREM_AUDIT.md) §1 |
+| M4.2 | Phạm vi bảo đảm | ✅ | bảng "được bảo đảm / không được bảo đảm", trạng thái từng giả thiết; nêu rõ thí nghiệm bộ kiểm chỉ đo H2, H3, S1 (abstract và RQ1 đã sửa theo). THEOREM_AUDIT §2; tiểu luận §3.8.5 |
+| M4.3 | Tính độc lập của nhãn tham chiếu | ◐ | đo trên 161 CVE: 77,7 % nhãn Java không phải test nằm trong vùng thay đổi; nhãn Python sinh từ bản vá nên mọi kết quả Python được ghi là thăm dò. Nhãn độc lập: Phương án 2 (P2.2). [Evidence/GROUND_TRUTH.md](Evidence/GROUND_TRUTH.md) |
+| M4.4 | Nguồn gốc số liệu | ✅ | nguồn gốc từng tệp kết quả (lệnh, đầu vào, SHA-256), cấu hình từng run; `check_numbers.py` so 116 số với tệp kết quả, tất cả khớp; chênh lệch QLScout+Agent so với QLCoder sửa từ +18,3 thành +18,2 điểm % (giá trị chính xác). [Evidence/PROVENANCE.md](Evidence/PROVENANCE.md) |
+| C | Chi phí API, số lượt gọi LLM | ✅ | 78.285 lượt gọi, 149,21 USD ([Evidence/LLM_USAGE.md](Evidence/LLM_USAGE.md)); chế độ Replay chưa có (ghi trong REPRODUCE.md) |
+| C | Cài thử trên máy khác | ✅ | Kaggle (mọi thực nghiệm); Mac: Level 1 trùng từng byte, 14/14 test, và Level 2 chạy 5 CVE `--no-llm` từ bản phát hành v1.0.0, 5/5 kết quả như kỳ vọng ([INSTALL.md](INSTALL.md)) |
+| C | Matrix of Novelty, Evidence, Research, CONTRIBUTIONS, AI_USAGE | ◐ | đã có tệp; CONTRIBUTIONS và tên thành viên tiếp tục nghiên cứu cần nhóm điền |
+| C | Giữ slide tiến độ | ✅ | [slides/progress/](slides/progress/) |

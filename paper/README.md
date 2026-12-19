@@ -5,7 +5,7 @@
 | `QLScout-submission.pdf` | conference version, anonymous, 12 pages (ACM `sigconf`) |
 | `QLScout-arxiv.pdf` | long version with named authors and the full appendix (proofs), for arXiv |
 | `QLScout-ISSTA2027.pdf` | ISSTA 2027 version, anonymous (ACM `acmsmall`, PACMSE), proofs in the appendix |
-| `QLScout-M4.pdf` | course essay (113 pages), revised after the review; Section 2.2 reports the literature search with a PRISMA 2020 flow (48 included works) |
+| `QLScout-M4.pdf` | course essay (119 pages), revised after the review; Section 2.2 reports the literature search with a PRISMA 2020 flow (48 included works) |
 | `latex/` | LaTeX sources of the three paper versions (below) |
 | `essay/` | LaTeX sources of the essay (HUST SoICT template); build with `sh build.sh` |
 
@@ -17,8 +17,8 @@ with `latexmk -pdf <file>.tex` (TeX Live or TinyTeX with `acmart`).
 | Version | Main file | Format | Length | Use |
 |---|---|---|---|---|
 | Conference, generic | `latex/paper.tex` → `QLScout-submission.pdf` | ACM `sigconf`, two columns, `review,anonymous` | 12 pages incl. references; proofs not included | double-blind venues with a 10–12 page limit |
-| Long, arXiv | `latex/arxiv.tex` → `QLScout-arxiv.pdf` | ACM `sigconf,nonacm`, named authors | 14 pages; full appendix | arXiv (cs.CR, cross-list cs.SE, cs.PL) and the artifact |
-| ISSTA 2027 | `latex/issta/issta.tex` → `QLScout-ISSTA2027.pdf` | ACM `acmsmall,screen,review,anonymous` (PACMSE) | 17.9 pages counted by the ISSTA rule (body + appendix, without Data Availability and references) | ISSTA 2027 research papers; see [latex/issta/README.md](latex/issta/README.md) |
+| Long, arXiv | `latex/arxiv.tex` → `QLScout-arxiv.pdf` | ACM `sigconf,nonacm`, named authors | 15 pages; full appendix | arXiv (cs.CR, cross-list cs.SE, cs.PL) and the artifact |
+| ISSTA 2027 | `latex/issta/issta.tex` → `QLScout-ISSTA2027.pdf` | ACM `acmsmall,screen,review,anonymous` (PACMSE) | **18.5 pages counted by the ISSTA rule (body + appendix, without Data Availability and references): over the 18-page limit since the theory audit of 17/12/2026; about 0.5 page must be cut before submission** | ISSTA 2027 research papers; see [latex/issta/README.md](latex/issta/README.md) |
 
 ## Files
 
