@@ -2,49 +2,56 @@
 
 Nhóm M4, học phần IT5440, giảng viên PGS.TS. Huỳnh Quyết Thắng.
 
-## 1. Thành viên và phân công ban đầu
+## 1. Đóng góp theo giai đoạn
 
-Phân công dưới đây lấy từ slide báo cáo tuần 1 ([slides/progress/BaoCao_TienDo_Tuan1_Nhom3.pptx](slides/progress/BaoCao_TienDo_Tuan1_Nhom3.pptx)).
+Dự án được chia thành 16 giai đoạn theo đúng trình tự nghiên cứu (đặt bài toán → tài liệu → khoảng trống → ý tưởng →  
+khung lý thuyết → công cụ → thực nghiệm → đánh giá → thực nghiệm lại → kiểm toán → phản biện nội bộ → viết → bảo vệ),  
+cộng thêm việc quản lý dự án (#17) diễn ra xuyên suốt.  
+Mỗi thành viên phải giải trình được các giai đoạn mình **thực hiện**  
+**chính** khi bảo vệ. Ở giai đoạn 13, người đọc chéo chứng minh không tham gia giai đoạn 6.
 
-| TV | Họ tên | MSHV | Nhiệm vụ tuần 1 |
-|---|---|---|---|
-| TV1 (nhóm trưởng) | Nguyễn Việt Anh | 20262438M | phân tích Paper 1; cùng TV4 chốt bài toán, research gap và RQ; thảo luận phương pháp; điều phối tiến độ; slide cùng TV7 |
-| TV2 | Lường Mạnh Tú | 20262086M | phản biện Paper 1 và Paper 4; tổng hợp từ khóa; tìm và phân loại tài liệu bổ sung; hỗ trợ TV7 tổng hợp tài liệu tham khảo |
-| TV3 | Trịnh Quốc Vương | 20261224M | phân tích Paper 2; phản biện các RQ; bảng so sánh 4 bài |
-| TV4 | Võ Nguyễn Hoàng | 20261091M | phản biện Paper 2; chủ trì xác định research gap; bản thảo ít nhất 3 RQ, động lực và phương án đánh giá |
-| TV5 | Nguyễn Đình Hiếu | 20261223M | phân tích Paper 3; chủ trì đề xuất phương pháp và baseline; xác định dataset và chỉ số đánh giá |
-| TV6 | Nguyễn Quang Huy | 20262084M | phản biện Paper 3; cùng TV5 thiết kế phương pháp; triển khai PoC, môi trường và chạy thử baseline |
-| TV7 | Trịnh Văn Hậu | 20261126M | phân tích Paper 4; tổng hợp tài liệu tham khảo cùng TV2; outline bài báo; slide lần 1 cùng nhóm trưởng |
 
-## 2. Đóng góp thực tế theo sản phẩm
+| #   | Giai đoạn                                    | Nội dung                                                                                                                                                                                                                                                                              | Thực hiện chính                    | Hỗ trợ                                                 | Sản phẩm, bằng chứng                                                                                                                                      |
+| --- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Đặt bài toán                                 | chọn hướng kiểm định chương trình hướng bảo mật; phát biểu bài toán sinh truy vấn CodeQL từ bản vá CVE với tiêu chí hai phiên bản; chọn QLCoder làm điểm xuất phát                                                                                                                    | Nguyễn Việt Anh, Nguyễn Quang Huy  | Nguyễn Đình Hiếu                                       | slide tuần 1; tiểu luận Chương 1                                                                                                                          |
+| 2   | Nghiên cứu các bài được giao                 | phân tích và phản biện chéo 4 bài (QLCoder, IRIS, …)                                                                                                                                                                                                                                  | Lường Mạnh Tú, Nguyễn Đình Hiếu    | Võ Nguyễn Hoàng (phản biện), Trịnh Văn Hậu (phản biện) | `slides/progress/` (tuần 1–2)                                                                                                                             |
+| 3   | Tổng quan tài liệu có hệ thống               | từ khóa 4 nhóm, chuỗi truy vấn, sàng lọc PRISMA 2020 (7.208 → 48 bài), snowballing, bảng so sánh                                                                                                                                                                                      | Lường Mạnh Tú                      | Võ Nguyễn Hoàng (kiểm tra quyết định sàng lọc)         | `code/qlscout/experiments/literature/`; tiểu luận §2.2; `reference/README.md`                                                                             |
+| 4   | Xác định khoảng trống và câu hỏi nghiên cứu  | khoảng trống G1–G6, RQ và giả thuyết RH1a–RH6, Matrix of Novelty                                                                                                                                                                                                                      | Trịnh Quốc Vương                   | Lường Mạnh Tú (phản biện), Trịnh Văn Hậu (phản biện)   | `reference/NOVELTY_MATRIX.md`; tiểu luận §1.2, §2.3                                                                                                       |
+| 5   | Ý tưởng giải pháp                            | dàn đặc tả taint, ràng buộc chấp nhận H2–H6 và S1, evidence tensor, thuật toán RGX, vai trò của LLM, QLScout+Agent                                                                                                                                                                    | Nguyễn Quang Huy                   | Nguyễn Đình Hiếu, Nguyễn Việt Anh                      | tiểu luận §3.1–3.6; slide tuần 3                                                                                                                          |
+| 6   | Khung lý thuyết                              | định nghĩa, mệnh đề và định lý (tính đúng đối với bộ kiểm, dừng, bất biến đổi tên, đầy đủ tương đối), chứng minh, độ phức tạp                                                                                                                                                         | Nguyễn Quang Huy, Nguyễn Đình Hiếu | Trịnh Quốc Vương                                       | tiểu luận Chương 3; phụ lục chứng minh của bài báo                                                                                                        |
+| 7   | Xây dựng công cụ                             | cài đặt QLScout: chuẩn bị, facts, không gian giả thuyết, tìm kiếm, kiểm chứng, sinh truy vấn QL, agent; unit test                                                                                                                                                                     | Nguyễn Quang Huy                   | Nguyễn Đình Hiếu                                       | `code/qlscout/`, `code/tests/`                                                                                                                            |
+| 8   | Thiết kế thực nghiệm                         | bộ dữ liệu D-test-J, D-QLC, D-test-J60, D-test-P và nhãn Python; tách tập phát triển và kiểm tra; baseline (CodeQL-SE, PatchSig, LLM-OneShot, LLM-Agent, +Check); cấu hình, seed, chỉ số                                                                                              | Nguyễn Đình Hiếu                   | Nguyễn Quang Huy, Trịnh Quốc Vương                     | `experiments/datasets.py`, `baselines.py`, `configs.py`, `data/gt_python.csv`                                                                             |
+| 9   | Chạy thực nghiệm                             | chạy các lượt chính, baseline và ablation trên Kaggle; thu và lưu kết quả theo từng CVE                                                                                                                                                                                               | Võ Nguyễn Hoàng, Trịnh Văn Hậu     | Nguyễn Quang Huy (hạ tầng Kaggle)                      | `experiments/results/kaggle_units.json`; `Evidence/PROVENANCE.md`                                                                                         |
+| 10  | Kiểm tra kết quả và đánh giá                 | chấm Success bằng bộ chấm của QLCoder; khoảng tin cậy Wilson, McNemar, Fisher, hiệu chỉnh Holm; phân tích kết quả âm và giả thuyết bị bác bỏ                                                                                                                                          | Trịnh Quốc Vương                   | Võ Nguyễn Hoàng (kiểm tra số liệu)                     | `experiments/stats_report.py`, `results/stats.json`; `Evidence/STATISTICS_REVIEW.md`; tiểu luận Chương 4                                                  |
+| 11  | Thực nghiệm lại và tái lập                   | sửa lỗi sau đánh giá và chạy lại; tái lập từng byte file thống kê; gói tái lập 5 CVE; INSTALL, REPRODUCE, Dockerfile; cài thử trên máy khác                                                                                                                                           | Nguyễn Quang Huy                   | Trịnh Văn Hậu (cài thử trên máy khác), Võ Nguyễn Hoàng | `code/repro/`, `INSTALL.md`, `REPRODUCE.md`, `ARTIFACT.md`; bản phát hành `v1.0.0`                                                                        |
+| 12  | Kiểm toán định lý và hồ sơ bằng chứng        | đối chiếu 20 kết quả lý thuyết với mã; phạm vi bảo đảm; độc lập của nhãn tham chiếu; nguồn gốc số liệu; bảng khẳng định – bằng chứng; script kiểm số liệu                                                                                                                             | Nguyễn Việt Anh, Trịnh Quốc Vương  | Nguyễn Quang Huy                                       | `Evidence/` (THEOREM_AUDIT, GROUND_TRUTH, PROVENANCE, CLAIMS, `check_numbers.py`)                                                                         |
+| 13  | Phản biện nội bộ                             | đọc chéo và xác nhận các chứng minh đã sửa (#6, #10, #12, #15, #16) bởi hai thành viên không viết chứng minh; phản biện số liệu và cách diễn đạt trước mỗi lần nộp                                                                                                                    | Võ Nguyễn Hoàng, Trịnh Văn Hậu     | Lường Mạnh Tú (phản biện số liệu)                      | `Evidence/THEOREM_AUDIT.md` §1.3                                                                                                                          |
+| 14  | Viết bài báo                                 | bản nộp 12 trang, bản arXiv có phụ lục, bản ISSTA 2027; Threats to Validity                                                                                                                                                                                                           | Nguyễn Quang Huy, Nguyễn Việt Anh  | Trịnh Quốc Vương, Nguyễn Đình Hiếu                     | `paper/latex/`, `paper/*.pdf`                                                                                                                             |
+| 15  | Viết tiểu luận                               | tiểu luận đầy đủ: quá trình hình thành ý tưởng, chứng minh, xây dựng công cụ, kết quả âm, sử dụng AI                                                                                                                                                                                  | Lường Mạnh Tú, Nguyễn Đình Hiếu    | Trịnh Văn Hậu (kiểm tra), Võ Nguyễn Hoàng (kiểm tra)   | `paper/essay/`, `paper/QLScout-M4.pdf`                                                                                                                    |
+| 16  | Slide, demo, giải trình và đề xuất tiếp theo | slide bảo vệ và slide tiến độ; kịch bản demo tái lập một kết quả; bảng giải trình nhận xét; Research Blueprint                                                                                                                                                                        | Nguyễn Việt Anh, Lường Mạnh Tú     | Nguyễn Quang Huy (demo), Trịnh Văn Hậu                 | `slides/`, `REVIEW_RESPONSE.md`, `Research/BLUEPRINT.md`                                                                                                  |
+| 17  | Quản lý dự án (xuyên suốt)                   | lập kế hoạch và mốc tiến độ; chia việc và theo dõi; tổ chức họp nhóm và báo cáo tuần; làm đầu mối liên lạc với giảng viên; quản lý repo GitHub (nhánh, pull request, bản phát hành, Git tag); kiểm tra tính đầy đủ và nhất quán của hồ sơ trước mỗi lần nộp; gửi thông báo hoàn thành | Nguyễn Việt Anh                    | Nguyễn Quang Huy                                       | slide báo cáo tiến độ `slides/progress/`; `REVIEW_RESPONSE.md`; lịch sử commit, pull request, tag `v1.0.0`, `IT5440-R3-20261220`, `IT5440-FINAL-20261223` |
 
-*Nhóm điền bảng này. Mỗi ô ghi tên người thực hiện chính và người hỗ trợ; mỗi thành viên phải giải trình được phần
-mình làm khi bảo vệ.*
 
-| Sản phẩm | Thực hiện chính | Hỗ trợ | Bằng chứng (commit, tệp, slide) |
-|---|---|---|---|
-| Tổng quan tài liệu, PRISMA (`code/qlscout/experiments/literature/`, Chương 2) | | | |
-| Bài toán, RQ, research gap (Chương 1) | | | |
-| Phương pháp và lý thuyết (Chương 3, phụ lục chứng minh) | | | |
-| Cài đặt QLScout (`code/qlscout/`) | | | |
-| Baseline và cấu hình thực nghiệm (`experiments/baselines.py`, `configs.py`) | | | |
-| Chạy thực nghiệm trên Kaggle, thu kết quả | | | |
-| Bộ dữ liệu Python D-test-P và nhãn Python | | | |
-| Phân tích thống kê (`stats_report.py`), Chương 4 | | | |
-| Bài báo (bản nộp, arXiv, ISSTA) | | | |
-| Tiểu luận | | | |
-| Slide bảo vệ | | | |
-| Kiểm toán lý thuyết và hồ sơ Evidence (`Evidence/`) | | | |
-| Đọc chéo các chứng minh đã sửa (THEOREM_AUDIT §1.3) | | | |
-| Gói tái lập, INSTALL, REPRODUCE, Docker | | | |
 
-## 3. Lịch sử commit
 
-Lúc viết tệp này (17/12/2026), lịch sử git của repo có 39 commit với các tên tác giả sau (`git shortlog -sn --all`):
+### 1.1. Tóm tắt theo thành viên
 
-| Tên tác giả trong git | Số commit |
-|---|---:|
-| Nguyễn Quang Huy / Nguyen Quang Huy / hugonguyen | 37 |
-| Anh NV / Ng-Vanh | 2 |
 
-Số commit chỉ cho biết ai đẩy thay đổi lên repo, không phản ánh mức đóng góp. Bảng §2 là nguồn chính về phân công.
+| Thành viên                    | Thực hiện chính (số giai đoạn) | Hỗ trợ           | Tiếp tục nghiên cứu |
+| ----------------------------- | ------------------------------ | ---------------- | ------------------- |
+| Nguyễn Việt Anh (nhóm trưởng) | 1, 12, 14, 16, 17              | 5                | có                  |
+| Lường Mạnh Tú                 | 2, 3, 15, 16                   | 4, 13            | có                  |
+| Trịnh Quốc Vương              | 4, 10, 12                      | 6, 8, 14         | có                  |
+| Võ Nguyễn Hoàng               | 9, 13                          | 2, 3, 10, 11, 15 | không               |
+| Nguyễn Đình Hiếu              | 2, 6, 8, 15                    | 1, 5, 7, 14      | có                  |
+| Nguyễn Quang Huy              | 1, 5, 6, 7, 11, 14             | 8, 9, 12, 16, 17 | có                  |
+| Trịnh Văn Hậu                 | 9, 13                          | 2, 4, 11, 15, 16 | không               |
+
+
+
+
+## 2. Về lịch sử commit
+
+Nhóm làm việc hằng ngày trên một repo riêng giữa các thành viên. Repo này chỉ dùng để cập nhật các kết quả và sản phẩm
+nộp cho giảng viên, tránh các thay đổi trung gian không cần thiết. Vì vậy số commit và tên tác giả commit ở đây không
+phản ánh mức đóng góp; bảng §1 là nguồn chính về phân công.

@@ -81,4 +81,5 @@ Phương án phát triển QLScout sau học phần, theo 7 mục của thông b
 | 04–05/2027 | viết bản sửa ISSTA (nếu Major Revision) |
 | sau 06/2027 | ablation H4, H5 mở rộng (RQ-B); lý thuyết với bộ giải xấp xỉ (RQ-C); bản tạp chí |
 
-**Thành viên muốn tiếp tục nghiên cứu cùng giảng viên:** *nhóm điền họ tên.*
+**Thành viên muốn tiếp tục nghiên cứu cùng giảng viên:** Nguyễn Việt Anh (nhóm trưởng, điều phối), Nguyễn Quang Huy
+(phương pháp, lý thuyết, công cụ), Trịnh Quốc Vương, Nguyễn Đình Hiếu, Lường Mạnh Tú.

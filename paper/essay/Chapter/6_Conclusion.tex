@@ -86,6 +86,7 @@ AI tools were used in two different ways: as a component of the method that is e
 Claude Code & programming and debugging of QLScout and of the experiment and statistics scripts; review and editing of the paper and the essay; audit of the theorems and the evidence files & unit and end-to-end tests; byte-identical rebuild of the statistics file; a script that compares every main number with the result files; each proof compared with the code; manual check of samples of script output \\
 Codex & programming support & code review and the same tests \\
 NotebookLM & reading and summarizing the assigned papers & numbers quoted from other papers checked in the original PDF \\
+DeepSeek (API) & title, abstract and full-text screening of the literature search (Section~\ref{section:2.2}) & every decision stored; six checked by a person; a validation set of 816 records prepared but not yet checked \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -94,8 +95,45 @@ The group followed four rules:
 \begin{itemize}
   \item no number in the results is produced by an AI tool: every number comes from the result files of the experiments and is checked by script;
   \item every reference suggested by an AI tool is checked against its DOI or its publisher or arXiv page;
-  \item a proof written or revised with an AI tool must be read by a member who did not write it;
+  \item a proof written or revised with an AI tool must be read by a member who did not write it; the five revised proofs were read and confirmed by two members who did not write them;
   \item API keys are never committed; the history of the repository was scanned for them.
 \end{itemize}
+
+
+\section{Contributions of the members}
+\label{section:6.4}
+
+The project was divided into 17 phases, from the problem statement to the defense, plus project management. Table~\ref{tab:members} gives the lead and the supporting members of each phase. Nguyễn Việt Anh (group leader) managed the project; Nguyễn Quang Huy led the core of the method, the theory and the tool; Trịnh Quốc Vương, Nguyễn Đình Hiếu and Lường Mạnh Tú led the research gaps, the experimental design, the evaluation and the literature; Võ Nguyễn Hoàng and Trịnh Văn Hậu ran the experiments and carried out the internal review. The two members who cross-read the revised proofs took no part in writing them. The same table, with the evidence for each phase, is in \texttt{CONTRIBUTIONS.md}.
+
+\begin{table}[H]
+\centering
+\caption{Contributions of the members by phase.}
+\label{tab:members}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Phase} & \textbf{Lead} & \textbf{Support} \\
+\midrule
+1 & Problem statement & Nguyễn Việt Anh, Nguyễn Quang Huy & Nguyễn Đình Hiếu \\
+2 & Study of the assigned papers & Lường Mạnh Tú, Nguyễn Đình Hiếu & Võ Nguyễn Hoàng, Trịnh Văn Hậu \\
+3 & Systematic literature search (PRISMA) & Lường Mạnh Tú & Võ Nguyễn Hoàng \\
+4 & Research gaps, research questions, novelty matrix & Trịnh Quốc Vương & Lường Mạnh Tú, Trịnh Văn Hậu \\
+5 & Solution idea (lattice, H2--H6, S1, RGX) & Nguyễn Quang Huy & Nguyễn Đình Hiếu, Nguyễn Việt Anh \\
+6 & Theoretical framework and proofs & Nguyễn Quang Huy, Nguyễn Đình Hiếu & Trịnh Quốc Vương \\
+7 & Implementation of QLScout & Nguyễn Quang Huy & Nguyễn Đình Hiếu \\
+8 & Experimental design (datasets, baselines, metrics) & Nguyễn Đình Hiếu & Nguyễn Quang Huy, Trịnh Quốc Vương \\
+9 & Running the experiments & Võ Nguyễn Hoàng, Trịnh Văn Hậu & Nguyễn Quang Huy \\
+10 & Checking and statistical evaluation of the results & Trịnh Quốc Vương & Võ Nguyễn Hoàng \\
+11 & Re-runs and reproduction package & Nguyễn Quang Huy & Trịnh Văn Hậu, Võ Nguyễn Hoàng \\
+12 & Audit of the theorems and evidence files & Nguyễn Việt Anh, Trịnh Quốc Vương & Nguyễn Quang Huy \\
+13 & Internal review (cross-reading of the revised proofs) & Võ Nguyễn Hoàng, Trịnh Văn Hậu & Lường Mạnh Tú \\
+14 & Writing the paper & Nguyễn Quang Huy, Nguyễn Việt Anh & Trịnh Quốc Vương, Nguyễn Đình Hiếu \\
+15 & Writing the essay & Lường Mạnh Tú, Nguyễn Đình Hiếu & Trịnh Văn Hậu, Võ Nguyễn Hoàng \\
+16 & Slides, demonstration, review response, blueprint & Nguyễn Việt Anh, Lường Mạnh Tú & Nguyễn Quang Huy, Trịnh Văn Hậu \\
+17 & Project management (throughout) & Nguyễn Việt Anh & Nguyễn Quang Huy \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \end{document}

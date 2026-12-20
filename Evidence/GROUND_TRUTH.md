@@ -9,7 +9,73 @@ Ràng buộc chấp nhận H2 và H3 đòi đường đi chạm vùng thay đổ
 áp dụng cho mọi phương pháp dựa trên bản vá (QLScout, QLCoder, PatchSig), không riêng QLScout. Tài liệu này đo mức trùng
 và kiểm kết quả trên các CVE có nhãn nằm ngoài ΔV.
 
-## 1. Nguồn nhãn
+## 1. Lập luận: vì sao chọn nhãn này và ràng buộc này
+
+Phần này nêu hai lựa chọn thiết kế và lý do chúng hợp lý. Các mục sau đo xem lý do đó đứng vững đến đâu.
+
+### 1.1. Dùng nhãn của CWE-Bench-Java, bộ nhãn QLCoder dùng để chấm
+
+**Đây không phải nhãn duy nhất có thể dùng.** Nhãn tham chiếu cho "phương thức có lỗi" của một CVE luôn phụ thuộc vào
+người gán nhãn. Một bộ nhãn độc lập với bản vá, ví dụ dựa trên PoC, sẽ cho thêm một góc nhìn khác (§5). Dù vậy, đây là
+lựa chọn đúng hướng cho mục tiêu của bài báo, vì bốn lý do:
+
+1. **Nhãn có nguồn gốc bên ngoài và đã được dùng ở hội nghị.** Nhãn do tác giả CWE-Bench-Java gán (IRIS, ICLR 2025) và
+   được QLCoder (ICLR 2026) dùng lại nguyên vẹn để chấm. Nhóm không tự gán và không sửa nhãn Java nào, nên không thể chỉnh
+   nhãn cho hợp với QLScout.
+2. **So sánh trực tiếp được với kết quả đã công bố.** QLCoder công bố kết quả theo từng CVE trên chính bộ nhãn này, chấm
+   bằng truy vấn vị trí của chính QLCoder. Dùng cùng nhãn và cùng bộ chấm (đã tái lập nhãn của QLCoder trên ba CVE hiệu
+   chỉnh), nên con số của QLScout và QLCoder được đo bằng cùng một thước. Đổi sang bộ nhãn khác sẽ mất phép so sánh này,
+   vì không chạy lại được QLCoder với cùng mô hình và oracle.
+3. **Bộ nhãn khớp với bài toán.** Bài toán là sinh truy vấn từ một CVE và bản vá của nó, với tiêu chí hai phiên bản (báo
+   trên P⁻, im lặng trên P⁺). Nhãn chỉ ra nơi người viết benchmark coi là có lỗi trong chính cặp phiên bản đó, nên đúng
+   là đại lượng bài toán cần đo.
+4. **Nhãn không phải là ΔV.** Nhãn trùng ΔV ở mức cao nhưng không hoàn toàn (77,7 % nhãn không phải test, §3). Bộ chấm
+   dùng nhãn, không dùng ΔV, nên một truy vấn qua H2, H3 vẫn có thể bị chấm sai: QLScout có 7 false accept trên D-QLC,
+   đều là truy vấn chạm ΔV nhưng không kết thúc ở phương thức có nhãn.
+
+Vì vậy kết luận Java được phát biểu đúng phạm vi: "đúng theo nhãn của benchmark mà QLCoder dùng". Bài báo không khẳng
+định gì về nhãn độc lập với bản vá.
+
+### 1.2. H2, H3 là ràng buộc thu hẹp không gian tìm kiếm, không loại bỏ nghiệm
+
+**Dựa vào bản vá là chuyện thường gặp ở các phương pháp cùng loại.** Bài toán vốn được định nghĩa từ một bản vá. Các
+công trình liên quan đều dùng bản vá để giới hạn không gian:
+- MVP, MOVERY, FIRE, Patch2QL rút chữ ký lỗi từ các dòng bản vá sửa (baseline PatchSig của bài báo theo hướng này);
+- VulFix2Rule, TyPatch coi bản vá là đặc tả rồi kiểm luật trên hai phiên bản;
+- QLCoder đưa diff vào prompt (`filter_nodes_by_diff`) và dùng tiêu chí hai phiên bản.
+
+Điểm khác của QLScout là ràng buộc này được phát biểu tường minh (H2, H3) và kiểm bằng lượt chạy CodeQL thật, thay vì
+nằm ẩn trong prompt hoặc trong chữ ký.
+
+**H2, H3 chỉ là tiêu chí hai phiên bản giới hạn trên ΔV** (bài báo, `tab:constraints`):
+- H2: có đường đi chạm ΔV trên P⁻;
+- H3: không còn đường đi chạm ΔV trên P⁺.
+
+Lấy F là tập truy vấn thỏa tiêu chí hai phiên bản, và F_Δ ⊆ F là các truy vấn có đường đi cần thiết chạm ΔV. H2, H3 giới
+hạn tìm kiếm trong F_Δ. Phần bị bỏ đi, F \ F_Δ, gồm các truy vấn có đường đi đổi giữa P⁻ và P⁺ mà không đi qua callable
+nào bị sửa. Phần này nhỏ, vì một đường đi nằm hoàn toàn trong code không bị sửa thường vẫn còn nguyên trên P⁺, nên
+không thỏa tiêu chí hai phiên bản. Ngoại lệ là bản vá không sửa thân callable nào, ví dụ chỉ sửa trường, annotation hoặc
+cấu hình. Các trường hợp đó được báo riêng là `flagged`, tách khỏi trường hợp H2, H3 từ chối truy vấn (§3). Quan hệ chạm `arg` cũng
+giữ lại trường hợp bản vá chỉ sửa một hàm kiểm tra được gọi trên đường đi.
+
+**Ràng buộc là "chạm", không phải "kết thúc trong ΔV".** Đường đi chỉ cần qua một callable bị sửa, còn điểm cuối (sink)
+có thể nằm ngoài ΔV. Vì vậy các nhãn ngoài ΔV vẫn với tới được. Trên các CVE có ΔV khác rỗng mà mọi nhãn đều nằm ngoài
+ΔV, QLScout (LLM) vẫn đạt Success ở CVE-2021-4178 và CVE-2025-1584 (§3, chưa kiểm tay SARIF).
+
+**Lợi ích của việc thu hẹp:**
+- **Tính khả thi.** Không gian truy vấn taint trên toàn chương trình là quá lớn. Giới hạn theo ΔV biến nó thành một dàn
+  hữu hạn có cấu trúc: H2 đóng hướng lên, H3 đóng hướng xuống, và các giả thuyết bị loại theo hai tính chất này không
+  bao giờ là nghiệm khả thi (bài báo, mục Lattice).
+- **Ít báo động.** Truy vấn được chấp nhận báo ít cảnh báo hơn và chính xác hơn so với kết quả công bố của QLCoder
+  (`tab:alerts`).
+- **Dùng được độc lập.** Khi làm bộ kiểm cho một agent LLM, H2, H3, S1 giảm false accept từ 12 xuống 3 (p_H = 0,035).
+
+**Cái giá và cách đo cái giá.** Thu hẹp không gian theo ΔV khiến một phần độ chính xác có thể đến từ việc nhãn trùng
+ΔV. Rủi ro này chung cho mọi phương pháp dựa trên bản vá, và ở QLCoder còn lớn hơn vì QLCoder thấy nhãn trong vòng lặp
+(§3, "Cách các phương pháp dựa trên bản vá dùng nhãn"). Mức trùng đã được đo ở §3. Ablation bỏ ràng buộc chạm ΔV và việc
+chấm riêng theo nhãn trong và ngoài ΔV nằm trong §5.
+
+## 2. Nguồn nhãn
 
 | | Java (D-test-J, D-QLC) | Python (D-test-P) |
 |---|---|---|
@@ -18,7 +84,7 @@ và kiểm kết quả trên các CVE có nhãn nằm ngoài ΔV.
 | Cách tạo | các phương thức liên quan đến bản vá; 972/989 dòng của D-QLC ghi commit là một commit sửa lỗi | mọi hàm không phải test bị bản vá sửa |
 | Người kiểm tra | không có thông tin | không có |
 
-## 2. Đo mức chồng lấp của nhãn Java với ΔV
+## 3. Đo mức chồng lấp của nhãn Java với ΔV
 
 **Cách đo.** Script `Evidence/scripts/gt_overlap_java.py` dựng lại ΔV đúng như `qlscout.prepare`:
 - P⁺ là commit sửa lỗi mới nhất; P⁻ là `buggy_commit`, hoặc cha của commit sửa lỗi đầu tiên.
@@ -114,12 +180,12 @@ QLCoder.
 - **ΔV rỗng là một chế độ thất bại riêng** (`flagged`): 7/160 CVE của D-QLC có kết quả cuối ở cả hai lần chạy chính,
   trong đó 4 CVE thuộc nhóm nhãn ngoài ΔV ở trên. Cần báo riêng, không gộp với việc H2, H3 từ chối truy vấn.
 
-## 3. Python
+## 4. Python
 
 Nhãn được sinh từ chính các hàm bị bản vá sửa, nên trùng ΔV gần như hoàn toàn. Kết quả Python vì vậy là **thăm dò** ở
 mọi tài liệu (bài báo, tiểu luận, slide).
 
-## 4. Việc chưa làm
+## 5. Việc chưa làm
 
 | Việc | Phương án | Thời hạn |
 |---|---|---|
@@ -130,7 +196,7 @@ mọi tài liệu (bài báo, tiểu luận, slide).
 | Ablation bỏ ràng buộc chạm ΔV của H2, H3 | chạy lại D-QLC với H2, H3 không đòi chạm ΔV; so Success và số truy vấn được chấp nhận | cùng đợt P2.2 |
 | Đánh giá Java trên nhãn không lấy từ bản vá | chọn các CVE có PoC hoặc báo cáo khai thác để xác định phương thức có lỗi mà không dựa vào diff | sau ISSTA (Research/BLUEPRINT, RQ-A) |
 
-## 5. Tái lập
+## 6. Tái lập
 
 ```bash
 python Evidence/scripts/gt_overlap_java.py --qlcoder /path/to/qlcoder --out Evidence/data

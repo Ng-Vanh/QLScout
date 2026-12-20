@@ -110,9 +110,10 @@ Sau một lần timeout, `rollback` đưa χ về `node` nhưng không đánh d�
 lại bước này. Với I = B = ∞, chuỗi "áp dụng → timeout → rollback" có thể lặp mãi. Thực nghiệm dùng I = 8, B = 40 và có
 giới hạn thời gian thực, nên mọi lượt chạy đều dừng.
 
-### 1.3. Việc còn thiếu
+### 1.3. Đọc chéo và việc còn thiếu
 
-- Một thành viên nhóm, không phải người viết chứng minh, đọc chéo các chứng minh #6, #10, #12, #15 và #16.
+- **Đã đọc chéo:** hai thành viên nhóm, không phải người viết chứng minh, đã đọc chéo và xác nhận các chứng minh đã
+  sửa #6, #10, #12, #15 và #16 (trước lần nộp 3, 20/12/2026).
 - Bản I: bổ sung hai điều kiện còn thiếu ở phát biểu (c) khi xử lý giới hạn trang.
 
 ---
