@@ -7,8 +7,10 @@ khoa Hà Nội. Giảng viên: PGS.TS. Huỳnh Quyết Thắng.
 
 **Bài toán.** Từ bản vá của một CVE, QLScout sinh một truy vấn CodeQL báo lỗi trên phiên bản có lỗi và im lặng trên
 phiên bản đã sửa. Công cụ tìm kiếm trên một dàn đặc tả taint có thể mở rộng (thuật toán RGX). Một truy vấn chỉ được
-chấp nhận khi các lượt chạy thật của bộ phân tích cho thấy barrier của nó gây ra sự im lặng trên phiên bản đã sửa và
-phân biệt được với check cũ mà bản vá thay thế; quá trình này không dùng nhãn tham chiếu. QLScout+Agent chỉ chuyển các
+chấp nhận sau các lượt chạy thật của bộ phân tích trên cả hai phiên bản. Nếu truy vấn có barrier, bỏ barrier phải làm luồng
+quay lại trên phiên bản đã sửa, và barrier phải phân biệt được với check cũ mà bản vá thay thế; 16 trong 52 truy vấn được
+chấp nhận trên D-QLC có barrier, với 36 truy vấn còn lại kiểm tra nhân quả này đúng hiển nhiên. Quá trình này không dùng
+nhãn tham chiếu. QLScout+Agent chỉ chuyển các
 ca tìm kiếm từ chối, kèm chứng chỉ từ chối, cho một agent LLM được kiểm bằng cùng các ràng buộc.
 
 ## Thành viên
@@ -29,23 +31,26 @@ Phân công: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
 | Kết quả | Giá trị | Trạng thái |
 |---|---|---|
-| Độ chính xác của truy vấn QLScout chấp nhận, D-QLC (160 CVE Java) | 86,5 % [75, 93]; các phương pháp luôn trả lời đạt 6–55 % | đã kiểm chứng |
-| Cùng chỉ số trên 49 CVE có agent: QLScout so với LLM-Agent | 93,8 % [72, 99] so với 71,4 % | đã kiểm chứng |
-| Ràng buộc H2, H3, S1 làm bộ kiểm cho agent LLM | false accept giảm từ 12 xuống 3 (p_H = 0,035) | đã kiểm chứng (Java) |
+| Ràng buộc H2, H3, S1 làm bộ kiểm cho agent LLM (49 CVE) | false accept giảm từ 12 xuống 3 (p_H = 0,035); precision từ 30/42 lên 34/37 (+20,5 điểm, CI theo cụm repo [6,9; 34,7]) | đã kiểm chứng (Java) |
+| Độ chính xác của truy vấn QLScout chấp nhận, D-QLC (160 CVE Java) | 45/52 = 86,5 % [75, 93]; CodeQL-SE 5,7 % (trả lời 159/159), PatchSig 55,4 % (157/160), LLM-OneShot 43,8 % (32/129) | đã kiểm chứng |
+| QLScout so với LLM-Agent trên cùng 49 CVE | false accept 1 so với 12 (p_H = 0,014); precision 15/16 so với 30/42 (Fisher p = 0,087); số ca đúng 15 so với 30 | phần false accept đã kiểm chứng; phần precision chưa có ý nghĩa thống kê |
+| Truy vấn được chấp nhận có kiểm tra nhân quả thật (H4) | 16/52 trên D-QLC | đã kiểm chứng; tác dụng của H4, H5 chưa đo được |
 | Nhãn H6 dự đoán bất biến khi đổi tên định danh | 93 % so với 27 % (p < 10⁻⁴) | đã kiểm chứng |
-| QLScout+Agent so với kết quả công bố của QLCoder | 69,2 % so với 50,9 % (+18,2 điểm %); không hơn agent cùng mô hình có cùng bộ kiểm | đã kiểm chứng; so sánh trộn khác biệt mô hình và phiên bản CodeQL |
+| QLScout+Agent so với kết quả công bố của QLCoder | 69,2 % so với 50,9 % (+18,2 điểm %, CI theo cụm repo [9,4; 26,8]); không hơn agent cùng mô hình có cùng bộ kiểm | đã kiểm chứng; so sánh trộn khác biệt mô hình và phiên bản CodeQL |
 | QLScout một mình so với QLCoder | giải ít hơn (45 so với 82 CVE), chủ yếu do giới hạn thời gian | kết quả âm |
 | Python (50 CVE) | độ chính xác 100 % | thăm dò: nhãn suy ra từ bản vá |
 | Bảo đảm lý thuyết | tính đúng đối với bộ kiểm với mọi đầu ra của LLM; dừng; cải thiện đơn điệu; bất biến khi đổi tên và đầy đủ tương đối, có điều kiện | đã kiểm toán |
 
 Bảng đầy đủ khẳng định – bằng chứng: [Evidence/CLAIMS.md](Evidence/CLAIMS.md).
 
+Bài báo chưa được gửi đi đâu. Nơi nộp và lịch nộp chỉ chốt sau khi thống nhất với giảng viên.
+
 ## Sản phẩm
 
 | Thành phần | Nội dung | Đường dẫn |
 |---|---|---|
-| **Reference** | các bài được so sánh trực tiếp (PDF), tìm và sàng lọc tài liệu theo PRISMA 2020, Matrix of Novelty | [reference/](reference/), [reference/NOVELTY_MATRIX.md](reference/NOVELTY_MATRIX.md), [PRISMA](code/qlscout/experiments/literature/README.md) |
-| **Paper** | bản nộp (12 trang, ẩn danh), bản arXiv có phụ lục chứng minh, bản ISSTA 2027, nguồn LaTeX | [QLScout-submission.pdf](paper/QLScout-submission.pdf), [QLScout-arxiv.pdf](paper/QLScout-arxiv.pdf), [QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf), [paper/latex/](paper/latex/) |
+| **Reference** | các bài được so sánh trực tiếp (PDF của các bài có giấy phép cho chia sẻ, liên kết cho các bài còn lại), tìm và sàng lọc tài liệu theo PRISMA 2020, Matrix of Novelty | [reference/](reference/), [reference/NOVELTY_MATRIX.md](reference/NOVELTY_MATRIX.md), [PRISMA](code/qlscout/experiments/literature/README.md) |
+| **Paper** | **bản chính thức: [QLScout-submission.pdf](paper/QLScout-submission.pdf)** (12 trang, ẩn danh). Kèm theo: bản arXiv cùng nội dung và có phụ lục chứng minh, nguồn LaTeX. Bản ISSTA 2027 đã lưu trữ, không cập nhật | [QLScout-arxiv.pdf](paper/QLScout-arxiv.pdf), [paper/latex/](paper/latex/), [paper/archive/](paper/archive/) |
 | **Report** | tiểu luận (PDF và nguồn LaTeX) | [QLScout-M4.pdf](paper/QLScout-M4.pdf), [paper/essay/](paper/essay/) |
 | **Code** | mã nguồn, benchmark, kết quả, test, Dockerfile, gói tái lập 5 CVE | [code/](code/), [INSTALL.md](INSTALL.md), [REPRODUCE.md](REPRODUCE.md), [ARTIFACT.md](ARTIFACT.md) |
 | **Evidence** | kiểm toán định lý, phạm vi bảo đảm, nhãn tham chiếu, nguồn gốc số liệu, khẳng định – bằng chứng, chi phí LLM, script kiểm số liệu | [Evidence/](Evidence/): [THEOREM_AUDIT.md](Evidence/THEOREM_AUDIT.md), [GROUND_TRUTH.md](Evidence/GROUND_TRUTH.md), [PROVENANCE.md](Evidence/PROVENANCE.md), [CLAIMS.md](Evidence/CLAIMS.md), [STATISTICS_REVIEW.md](Evidence/STATISTICS_REVIEW.md), [LLM_USAGE.md](Evidence/LLM_USAGE.md), [check_numbers.py](Evidence/check_numbers.py) |

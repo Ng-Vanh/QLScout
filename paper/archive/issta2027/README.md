@@ -1,3 +1,8 @@
+> **Đã lưu trữ ngày 23/12/2026, không cập nhật.** Bản chính thức của bài báo là
+> [`paper/QLScout-submission.pdf`](../../QLScout-submission.pdf). Bản ISSTA này giữ câu chữ cũ (phạm vi của barrier, A8, giới
+> hạn liệt kê barrier, so sánh khi được từ chối chưa sửa). Lịch dưới đây là dự kiến cũ; nơi nộp chỉ chốt sau khi thống nhất với
+> giảng viên. Để biên dịch lại: `latexmk -pdf issta.tex` trong thư mục này.
+
 # Nộp ISSTA 2027 và lộ trình Phương án 2
 
 Tài liệu nội bộ của nhóm M4, dùng để trao đổi với thầy Huỳnh Quyết Thắng. Gồm 3 phần:

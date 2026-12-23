@@ -56,14 +56,24 @@ Tất cả nằm trong `code/qlscout/experiments/results/`.
 | `report_extras.json` | `python -m qlscout.experiments.report_extras` | thư mục chạy | `9df8d5e42336375ed4498c0cad39ea65edc247d46e2ab5b566d10a3f6045aee6` |
 | `g3_units.json` | thu từ các job `w2-*`, `w9-*` | thư mục chạy | `8393a3b7b647c5149e6a932956b704687296d95a625dabf583cd8e17d5bac185` |
 | `g3_final.json` | `python -m qlscout.experiments.g3_report` | `g3_units.json`, chấm lại Python X2a tại máy | `091047f4124c130f1a4b020e4176781fc785438bb23c6d6ac0315c851fd783b8` |
-| `stats.json` | `python -m qlscout.experiments.stats_report` | `kaggle_units.json`, `report_results.json`, `g3_final.json`, số công bố của QLCoder | `1bf363806894c45c4c43ffc13ae127c0b12fbeeb39672da736d3e17be91283fe` |
+| `stats.json` | `python -m qlscout.experiments.stats_report` | `kaggle_units.json`, `report_results.json`, `g3_final.json`, số công bố của QLCoder | `9bfbc54ae3e1d9f51c74928ad8c9bb131e8430ee80f2abda29716289f89beb6b` |
 | `phase0_report.json` | script điều phối Kaggle | các lượt `p0_*` trên tập dev | `fa27a3a3511f19ff3b72f67fb7af36d207b990862a2eb433e45355eefaecd975` |
+
+### Số lượt chạy
+
+Mọi tài liệu dùng một con số: **7.362 đơn vị trong log**.
+
+| Nguồn | Đơn vị | Gồm |
+|---|---:|---|
+| `kaggle_units.json` | 6.811 | 6.254 lượt chạy một phương pháp trên một ca, 280 dựng database, 270 trích facts, 7 lệch mã |
+| `g3_units.json` | 551 | phép kiểm khái quát X2a, X2b, X2c |
+| Tổng | 7.362 | |
 
 ## 4. Từ tệp kết quả đến tài liệu
 
 | Số liệu trong tài liệu | Khóa trong tệp kết quả |
 |---|---|
-| Bảng hiệu quả chính (tab:rq1 của P, I, E; slide T43) | `report_results.rq1_matched.*`, `report_results.rq1_common_agents.*`, `report_extras.hybrid_java`, `report_extras.j60_common` |
+| Bảng hiệu quả chính (tab:rq1 của P, E; slide T43) | `report_results.rq1_matched.*`, `report_results.rq1_common_agents.*`, `report_extras.hybrid_java`, `report_extras.j60_common` |
 | Khoảng tin cậy Wilson | `stats.wilson` |
 | Bộ kiểm cho agent (12 → 3, p_H = 0,035) | `stats.rq_reliability` |
 | QLScout+Agent so với QLCoder (69,2 % và 50,9 %) | `stats.rq_success_vs_qlcoder_and_agents`, `stats.combination_stages` |
@@ -72,6 +82,10 @@ Tất cả nằm trong `code/qlscout/experiments/results/`.
 | Chi phí (số lượt chạy CodeQL, token trung vị) | `report_results.rq3_cost` |
 | Ngân sách | `stats.rq3_rq5_budget_roles`, `report_results.rq3_budget` |
 | Đổi tên định danh và H6 (93 % và 27 %) | `stats.h6_renaming`, `g3_final.json` |
+| So sánh chọn lọc, truy vấn cả hai cùng chấp nhận | `stats.selective` |
+| Khoảng tin cậy theo cụm repo | `stats.cluster_ci` |
+| Truy vấn có barrier (16/52) | `report_results.rq2_quality.main_llm.with_barrier` |
+| Kết quả tách theo vị trí của nhãn | `Evidence/data/label_strata.json` (`Evidence/scripts/label_strata.py`) |
 | Python | `report_results` (D-test-P), `stats.python_*` |
 
 `Evidence/check_numbers.py` kiểm tự động phần lớn các số trên (§5).
@@ -80,10 +94,11 @@ Tất cả nằm trong `code/qlscout/experiments/results/`.
 
 Lệnh `python Evidence/check_numbers.py` chạy từ gốc repo:
 1. Tính lại bảng hiệu quả chính và khoảng tin cậy Wilson từ các tệp JSON.
-2. So kết quả với bảng tab:rq1 của bài báo, bản ISSTA, tiểu luận và bảng T43 của slide.
-3. Kiểm 15 khẳng định chính (gồm cả tiêu đề slide) trong abstract, phần mở đầu, kết luận và slide.
+2. So kết quả với bảng tab:rq1 của bài báo, tiểu luận và bảng T43 của slide, và với các bảng ablation, chi phí, cảnh báo, so
+   sánh chọn lọc của bài báo.
+3. Kiểm các khẳng định chính (gồm cả tiêu đề slide) trong abstract, phần mở đầu, kết luận và slide.
 
-Kết quả lần chạy ngày 17/12/2026: **116/116 kiểm tra khớp**.
+Kết quả lần chạy ngày 23/12/2026: **119/119 kiểm tra khớp**. Bản ISSTA đã lưu trữ (`paper/archive/`) không còn được kiểm.
 
 ## 6. Giới hạn của chuỗi nguồn gốc
 

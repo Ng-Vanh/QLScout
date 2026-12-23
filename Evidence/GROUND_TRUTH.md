@@ -1,9 +1,12 @@
 # Nhãn tham chiếu và mức độc lập với bản vá
 
-**Tiêu chí Success:** truy vấn báo một đường đi kết thúc trong một phương thức có lỗi theo nhãn trên P⁻ và không báo
-trên P⁺.
+**Tiêu chí Success:** trên P⁻, truy vấn báo ít nhất một đường đi **đi qua** một phương thức có lỗi theo nhãn; trên P⁺,
+không đường đi nào như vậy. `score_sarif` (`code/qlscout/eval.py`) lấy phương thức của **mọi vị trí** trên đường đi, không
+chỉ của điểm cuối, giống cách QLCoder chấm.
 
 Ràng buộc chấp nhận H2 và H3 đòi đường đi chạm vùng thay đổi ΔV, gồm các callable bị bản vá sửa (không tính test).
+
+Bản trước của tài liệu này viết "kết thúc trong" phương thức có nhãn. Điều đó sai so với mã và đã được sửa (23/12/2026).
 
 **Câu hỏi cần kiểm:** khi nhãn trùng ΔV, một phần Success có thể đến từ cách xây dựng thay vì từ phương pháp. Rủi ro này
 áp dụng cho mọi phương pháp dựa trên bản vá (QLScout, QLCoder, PatchSig), không riêng QLScout. Tài liệu này đo mức trùng
@@ -30,8 +33,10 @@ lựa chọn đúng hướng cho mục tiêu của bài báo, vì bốn lý do:
    trên P⁻, im lặng trên P⁺). Nhãn chỉ ra nơi người viết benchmark coi là có lỗi trong chính cặp phiên bản đó, nên đúng
    là đại lượng bài toán cần đo.
 4. **Nhãn không phải là ΔV.** Nhãn trùng ΔV ở mức cao nhưng không hoàn toàn (77,7 % nhãn không phải test, §3). Bộ chấm
-   dùng nhãn, không dùng ΔV, nên một truy vấn qua H2, H3 vẫn có thể bị chấm sai: QLScout có 7 false accept trên D-QLC,
-   đều là truy vấn chạm ΔV nhưng không kết thúc ở phương thức có nhãn.
+   dùng nhãn, không dùng ΔV, nên một truy vấn qua H2, H3 vẫn có thể bị chấm sai: QLScout có 7 false accept trên D-QLC.
+   Theo bộ chấm, mỗi ca thuộc một trong hai khả năng: không đường nào trên P⁻ đi qua phương thức có nhãn, hoặc vẫn còn
+   đường trên P⁺ đi qua một phương thức có nhãn. Tệp kết quả đã phát hành không cho biết ca nào thuộc khả năng nào, vì
+   **chưa mở SARIF** (§5).
 
 Vì vậy kết luận Java được phát biểu đúng phạm vi: "đúng theo nhãn của benchmark mà QLCoder dùng". Bài báo không khẳng
 định gì về nhãn độc lập với bản vá.
@@ -58,9 +63,9 @@ không thỏa tiêu chí hai phiên bản. Ngoại lệ là bản vá không s�
 cấu hình. Các trường hợp đó được báo riêng là `flagged`, tách khỏi trường hợp H2, H3 từ chối truy vấn (§3). Quan hệ chạm `arg` cũng
 giữ lại trường hợp bản vá chỉ sửa một hàm kiểm tra được gọi trên đường đi.
 
-**Ràng buộc là "chạm", không phải "kết thúc trong ΔV".** Đường đi chỉ cần qua một callable bị sửa, còn điểm cuối (sink)
-có thể nằm ngoài ΔV. Vì vậy các nhãn ngoài ΔV vẫn với tới được. Trên các CVE có ΔV khác rỗng mà mọi nhãn đều nằm ngoài
-ΔV, QLScout (LLM) vẫn đạt Success ở CVE-2021-4178 và CVE-2025-1584 (§3, chưa kiểm tay SARIF).
+**Ràng buộc và bộ chấm đều xét "đi qua".** H2 đòi đường đi qua một callable bị sửa; bộ chấm đòi đường đi qua một phương
+thức có nhãn. Một đường có thể đi qua cả hai, nên các nhãn ngoài ΔV vẫn với tới được. Trên các CVE có ΔV khác rỗng mà mọi nhãn đều nằm ngoài
+ΔV, QLScout (LLM) vẫn đạt Success ở CVE-2021-4178 và CVE-2025-1584 (§3, chưa mở SARIF).
 
 **Lợi ích của việc thu hẹp:**
 - **Tính khả thi.** Không gian truy vấn taint trên toàn chương trình là quá lớn. Giới hạn theo ΔV biến nó thành một dàn
@@ -72,8 +77,8 @@ có thể nằm ngoài ΔV. Vì vậy các nhãn ngoài ΔV vẫn với tới đ
 
 **Cái giá và cách đo cái giá.** Thu hẹp không gian theo ΔV khiến một phần độ chính xác có thể đến từ việc nhãn trùng
 ΔV. Rủi ro này chung cho mọi phương pháp dựa trên bản vá, và ở QLCoder còn lớn hơn vì QLCoder thấy nhãn trong vòng lặp
-(§3, "Cách các phương pháp dựa trên bản vá dùng nhãn"). Mức trùng đã được đo ở §3. Ablation bỏ ràng buộc chạm ΔV và việc
-chấm riêng theo nhãn trong và ngoài ΔV nằm trong §5.
+(§3, "Cách các phương pháp dựa trên bản vá dùng nhãn"). Mức trùng và kết quả tách theo vị trí của nhãn đã được đo ở §3. Ablation bỏ ràng buộc chạm ΔV
+nằm trong §5.
 
 ## 2. Nguồn nhãn
 
@@ -143,10 +148,27 @@ Trong 142 nhãn lệch kiểu này, 125 nhãn gắn với chính commit P⁺, n�
   hạn chế của bước dựng ΔV, không phải của ràng buộc chạm ΔV. CVE-2025-27818 có 1 tệp trong ΔV nhưng vẫn bị flagged,
   nhiều khả năng bản vá không sửa callable nào (ví dụ chỉ sửa trường); chưa xác nhận.
 - **Trên 4 CVE có ΔV khác rỗng, QLScout (LLM) đạt 2/4** (CVE-2021-4178, CVE-2025-1584); bản NoLLM đạt 0/4. Cả hai CVE đạt
-  đều có đúng 1 nhãn nằm ngoài ΔV, tức đường đi chạm ΔV rồi kết thúc ở một phương thức không bị sửa. Chưa kiểm tay SARIF
-  của hai trường hợp này.
+  đều có đúng 1 nhãn nằm ngoài ΔV. Vì được chấm Success, trên P⁻ có đường đi qua phương thức có nhãn đó; vì qua H2, trên
+  P⁻ có đường đi qua ΔV. Hai điều này có xảy ra trên cùng một đường hay không, và đường đó kết thúc ở đâu, thì chưa biết
+  vì chưa mở SARIF.
 - So với các CVE còn lại: QLScout (LLM) 4/11 so với 41/149, QLScout-NoLLM 1/11 so với 37/149, QLCoder 5/11 so với 78/150.
   Với n = 11, không kết luận thống kê được theo hướng nào.
+
+### Kết quả tách theo vị trí của nhãn
+
+`Evidence/scripts/label_strata.py` chia 160 CVE của D-QLC theo số nhãn (không tính test) nằm trong ΔV. Mỗi ô là số truy vấn
+đúng / số truy vấn được chấp nhận (`Evidence/data/label_strata.json`).
+
+| Nhãn của CVE | Số CVE | QLScout (LLM) | QLScout-NoLLM | QLScout+Agent | PatchSig |
+|---|---:|---:|---:|---:|---:|
+| mọi nhãn trong ΔV | 89 | 29/34 | 26/30 | 66/77 | 53/89 |
+| một phần trong ΔV | 58 | 12/14 | 11/15 | 40/45 | 30/58 |
+| không nhãn nào trong ΔV | 6 | 2/2 | 0/0 | 2/2 | 2/5 |
+| nhãn không có khoảng dòng | 3 | 2/2 | 1/1 | 2/3 | 2/3 |
+| không có nhãn | 4 | 0/0 | 0/0 | 0/0 | 0/2 |
+
+Precision của QLScout ở nhóm "mọi nhãn trong ΔV" (29/34) và nhóm "một phần" (12/14) gần bằng nhau. Hai nhóm có nhãn hoàn
+toàn ngoài ΔV hoặc không có khoảng dòng chỉ có 2 truy vấn mỗi nhóm, **quá nhỏ để kết luận** về ảnh hưởng của sự trùng lặp.
 
 ### Cách các phương pháp dựa trên bản vá dùng nhãn
 
@@ -156,7 +178,7 @@ Kiểm trong code QLCoder (commit `b879ac2`):
 |---|---|---|
 | Dùng diff | ràng buộc H2, H3: đường đi phải chạm ΔV | làm ngữ cảnh trong prompt (`ast_extraction.py`, `filter_nodes_by_diff`); không lọc đường đi theo diff |
 | Dùng nhãn khi sinh truy vấn | không | **có**: `fix_info.csv` là điều kiện dừng (`ql_agent.py`, `_is_iteration_successful`) và là phản hồi mỗi vòng, kèm tên các phương thức có nhãn đã chạm và "Missed target methods (focus on these)" (`ql_agent.py`, `_generate_feedback`) |
-| Đường đi được tính trúng khi | **kết thúc** ở phương thức có nhãn | **đi qua** một phương thức có nhãn bất kỳ (`evaluation.py`, `_extract_code_flow_passing_methods`) |
+| Đường đi được tính trúng khi | **đi qua** một phương thức có nhãn bất kỳ (`eval.py`, `score_sarif`) | **đi qua** một phương thức có nhãn bất kỳ (`evaluation.py`, `_extract_code_flow_passing_methods`) |
 
 Điều kiện dừng của QLCoder trùng với tiêu chí chấm Success, nên QLCoder tối ưu thẳng trên nhãn dùng để chấm, kể cả các
 nhãn nằm ngoài ΔV. QLScout chỉ dùng ΔV và không nhìn nhãn khi sinh truy vấn. Chưa đối chiếu với phần mô tả trong bài báo
@@ -167,14 +189,16 @@ QLCoder.
 - **Nhãn Java phụ thuộc mạnh vào bản vá nhưng không trùng ΔV.** Gần 4/5 nhãn không phải test nằm trong ΔV. Phần còn lại
   là các phương thức không bị sửa nằm trong tệp bị sửa, hoặc trong tệp khác.
 - **Về độ chính xác:** một truy vấn qua H2, H3 chạm ΔV, mà phần lớn nhãn lại nằm trong ΔV, nên độ chính xác 86,5 % trên
-  D-QLC có thể được hưởng lợi từ sự trùng lặp này. Mức đóng góp đó **chưa được đo**: chưa chấm riêng tập nhãn trong ΔV và
-  tập nhãn ngoài ΔV. Trên các CVE có nhãn hoàn toàn ngoài ΔV và ΔV khác rỗng, QLScout (LLM) đạt 2/4, nên phương pháp có
-  phát hiện được lỗi ngoài vùng bản vá, nhưng mẫu quá nhỏ để ước lượng tỉ lệ. Script cũng chưa đo tỉ lệ callable trong ΔV
+  D-QLC có thể được hưởng lợi từ sự trùng lặp này. Kết quả tách theo vị trí của nhãn (bảng trên) chưa đủ mẫu để ước
+  lượng mức đóng góp đó. Trên các CVE có nhãn hoàn toàn ngoài ΔV và ΔV khác rỗng, QLScout (LLM) đạt 2/4, nhưng mẫu quá nhỏ để ước lượng tỉ lệ. Script cũng chưa đo tỉ lệ callable trong ΔV
   có nhãn, vì cần danh sách callable bị sửa lấy từ database CodeQL.
-- **Về so sánh với QLCoder và PatchSig:** cả ba đều dựa vào bản vá và chấm trên cùng nhãn. Trong ba phương pháp, QLScout
-  dùng ít thông tin về nhãn nhất: không nhìn nhãn khi sinh truy vấn, và tiêu chí Success chặt hơn (đường đi phải kết thúc
-  ở phương thức có nhãn). So sánh vì vậy không thiên vị QLScout. Riêng QLCoder được thấy nhãn trong vòng lặp, nên kết quả
-  công bố của QLCoder là cận trên có lợi cho QLCoder.
+- **Về so sánh với QLCoder và PatchSig:** cả ba đều dựa vào bản vá và chấm trên cùng nhãn. Tiêu chí Success của QLScout
+  và QLCoder giống nhau (đi qua phương thức có nhãn). QLScout không nhìn nhãn khi sinh truy vấn, còn QLCoder được thấy nhãn
+  trong vòng lặp, điều này có lợi cho QLCoder. Ngược lại, H2 và H3 xây trên ΔV, vùng trùng phần lớn với nhãn, điều này có
+  lợi cho QLScout và cho agent có bộ kiểm. Tài liệu này không khẳng định so sánh nào là không thiên lệch.
+- **Nhãn lấy từ bản vá có thể tự nó đã sai.** Trên dữ liệu C/C++, Risse và cộng sự (arXiv 2408.12986) cho thấy một hàm bị
+  sửa có lỗi hay không thường phụ thuộc ngữ cảnh gọi; VulValidate (arXiv 2610.05103) chỉ xác nhận được 57 % nhãn bằng test
+  chạy được. Nhóm không biết phép đo tương tự nào cho nhãn Java dùng ở đây, nên chỉ nêu đây là một rủi ro.
 - **Về so sánh với các phương pháp không dùng bản vá:** CodeQL-SE và LLM-OneShot không dùng ΔV, nên bị bất lợi trên nhãn
   này; bài báo đã nêu điều này trong mục đe dọa tính hợp lệ.
 - **ΔV rỗng là một chế độ thất bại riêng** (`flagged`): 7/160 CVE của D-QLC có kết quả cuối ở cả hai lần chạy chính,
@@ -189,17 +213,18 @@ mọi tài liệu (bài báo, tiểu luận, slide).
 
 | Việc | Phương án | Thời hạn |
 |---|---|---|
-| Gán nhãn Python độc lập | 2 người gán nhãn, không xem ΔV và đầu ra của QLScout; đo Cohen's kappa; phân xử chỗ bất đồng (Phương án 2, P2.2) | trước 20/04/2027 (thông báo vòng 1 ISSTA) |
-| Chấm lại theo hai tập "nhãn trong ΔV" và "nhãn ngoài ΔV" | dùng `gt_overlap_java_rows.csv`; cần các truy vấn được chấp nhận theo từng CVE (thư mục chạy) | cùng đợt P2.2 |
-| Kiểm tay hai Success có nhãn ngoài ΔV | mở SARIF hoặc truy vấn được chấp nhận của CVE-2021-4178 và CVE-2025-1584 (output Kaggle, run `main_llm`); xác nhận đường đi chạm ΔV và kết thúc ở phương thức có nhãn | trước khi trích dẫn trong bài báo |
+| Gán nhãn Python độc lập | 2 người gán nhãn, không xem ΔV và đầu ra của QLScout; đo Cohen's kappa; phân xử chỗ bất đồng (Phương án 2, P2.2) | trước 20/04/2027 |
+| Mở SARIF của 7 false accept (CVE-2017-14735, CVE-2020-2261, CVE-2021-30181, CVE-2023-31126, CVE-2023-37582, CVE-2025-30067, CVE-2025-49656) | output Kaggle, run `main_llm`: phân loại "không đường P⁻ nào qua nhãn" hoặc "còn đường P⁺ qua nhãn" | trước buổi bảo vệ nếu lấy được output |
+| Mở SARIF của hai Success có nhãn ngoài ΔV (CVE-2021-4178, CVE-2025-1584) | xác nhận cùng một đường đi qua cả ΔV và phương thức có nhãn | trước buổi bảo vệ nếu lấy được output |
 | Xác định lý do flagged của CVE-2025-27818 | xem `result.json` của run; nếu bản vá chỉ sửa trường, cân nhắc ánh xạ trường bị sửa về callable khởi tạo hoặc callable dùng trường | cùng đợt P2.2 |
 | Ablation bỏ ràng buộc chạm ΔV của H2, H3 | chạy lại D-QLC với H2, H3 không đòi chạm ΔV; so Success và số truy vấn được chấp nhận | cùng đợt P2.2 |
-| Đánh giá Java trên nhãn không lấy từ bản vá | chọn các CVE có PoC hoặc báo cáo khai thác để xác định phương thức có lỗi mà không dựa vào diff | sau ISSTA (Research/BLUEPRINT, RQ-A) |
+| Đánh giá Java trên nhãn không lấy từ bản vá | chọn các CVE có PoC hoặc báo cáo khai thác để xác định phương thức có lỗi mà không dựa vào diff | sau P2.2 (Research/BLUEPRINT, RQ-A) |
 
 ## 6. Tái lập
 
 ```bash
 python Evidence/scripts/gt_overlap_java.py --qlcoder /path/to/qlcoder --out Evidence/data
+python Evidence/scripts/label_strata.py
 ```
 
 Script cần `gh` CLI đã đăng nhập (chỉ đọc repo công khai), khoảng 2.000 lượt gọi API. Phản hồi API được lưu cache trong

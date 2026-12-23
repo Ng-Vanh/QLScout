@@ -14,13 +14,14 @@ improves its answer monotonically, and every query it accepts is correct with re
 on both versions, constraints H1–H5 and S1) whatever the language model outputs. This is not agreement with a ground
 truth, which the evaluation measures.
 
-QLScout is designed to be **reliable** (an accepted query is rarely wrong), **explainable** (an accepted barrier comes
+QLScout is designed to be **reliable** (it refuses rather than guesses; 45 of its 52 accepted queries on D-QLC are correct), **explainable** (an accepted barrier comes
 with a causal check, a refusal with a certificate) and **cheap** (it works without any LLM; with one, it uses a fifth
 of the tokens of a query-writing agent). It is not designed to solve the largest number of CVEs: alone it solves
 fewer CVEs than QLCoder, and most of the coverage of QLScout+Agent comes from its agent stage.
 
 A two-stage combination, **QLScout+Agent**, keeps every answer of the search and hands only its refusals, with
-their certificates, to a language-model agent whose queries must pass the same acceptance constraints.
+their certificates, to a language-model agent whose queries must pass H2, H3 and S1, the acceptance
+constraints that apply to any query.
 
 Results are reported in the paper (`../paper/QLScout-submission.pdf`; long version with proofs
 `../paper/QLScout-arxiv.pdf`) and in the essay (`../paper/QLScout-M4.pdf`, Chapter 4). Every number comes from the JSON snapshots in
@@ -289,7 +290,7 @@ list and sources are in `data/fulltext/manifest.csv`, and `fetch_fulltext.py` do
 
 ### 4.10 Result snapshots
 
-The evaluation ran as about 1,010 batch jobs (7,362 case runs, about 8,200 machine-hours) on 4-core machines. Their
+The evaluation ran as about 1,010 batch jobs (7,362 logged units, about 8,200 machine-hours; 6,811 in `kaggle_units.json`, of which 6,254 are runs of a method on a case, and 551 in `g3_units.json`) on 4-core machines. Their
 results are kept in `qlscout/experiments/results/`, so every table can be checked without rerunning anything:
 
 | File | Content | Produced by |

@@ -16,7 +16,8 @@ Rà soát theo 6 điểm của thông báo IT5440 (mục 2.5). Nguồn: tiểu l
 - **Kết quả chính dùng một lượt chạy cho mỗi (phương pháp, CVE),** cụ thể là kết quả cuối cùng (`kaggle_units.json`).
 - **Độ ổn định được đo riêng:** 3 lần chạy trên 30 CVE (DeepSeek-V4-Flash) và trên 26 CVE (DeepSeek-V4-Pro).
 - **9 ca Java không có database:** 7 ca thiếu commit có lỗi trong benchmark, 2 ca không build được.
-- **Hạn chế:** một số repo đóng góp nhiều CVE, nên các CVE không hoàn toàn độc lập. Bài chưa có phân tích theo cụm repo.
+- **Hạn chế:** một số repo đóng góp nhiều CVE, nên các CVE không hoàn toàn độc lập (159 CVE ghép cặp đến từ 100 repo). Các chênh lệch
+  chính có thêm khoảng tin cậy bootstrap lấy mẫu lại theo repo (§5).
 
 ## 2. Tách dữ liệu phát triển, hiệu chỉnh và kiểm tra
 
@@ -45,7 +46,24 @@ Xem [GROUND_TRUTH.md](GROUND_TRUTH.md):
 
 ## 5. Khoảng tin cậy, độ lớn hiệu ứng, độ phân giải và hiệu chỉnh đa so sánh
 
-- **Khoảng tin cậy:** Wilson 95 % cho mọi tỉ lệ. Không dùng bootstrap, nên không có tham số "số lần lấy mẫu lại".
+- **Khoảng tin cậy:** Wilson 95 % cho mọi tỉ lệ.
+- **Khoảng tin cậy theo cụm repo:** bootstrap phân vị 95 %, lấy mẫu lại cả repo, 20.000 lần, seed 2026 (`stats.json`, khóa
+  `cluster_ci`):
+
+  | Đại lượng | Ước lượng | CI 95 % | CVE / repo |
+  |---|---:|---|---:|
+  | Precision, LLM-Agent+Check − LLM-Agent | +20,5 điểm | [6,9; 34,7] | 49 / 41 |
+  | Precision, QLScout − LLM-Agent | +22,3 điểm | [2,6; 40,5] | 49 / 41 |
+  | Precision của QLScout trên D-QLC | 86,5 % | [77,6; 94,8] | 160 / 101 |
+  | Success, QLScout+Agent − LLM-Agent+Check | 0,0 điểm | [−10,2; +9,6] | 49 / 41 |
+  | Success, QLScout+Agent − QLCoder (công bố) | +18,2 điểm | [9,4; 26,8] | 159 / 100 |
+
+  Dòng thứ hai dựa trên 1 lỗi trong 16 truy vấn, nên bootstrap không ổn định; kết luận dùng kiểm định Fisher (p = 0,087).
+- **So sánh khi một phương pháp được từ chối** (`stats.json`, khóa `selective`): một công cụ từ chối mọi ca sẽ không có false
+  accept, nên McNemar trên false accept không trả lời câu hỏi về precision. Precision được so trên các truy vấn mỗi bên chấp
+  nhận (15/16 so với 30/42, Fisher p = 0,087) và trên 15 CVE cả hai cùng chấp nhận (14 so với 15), theo hướng selective
+  classification (El-Yaniv và Wiener, JMLR 2010). RH1a của bài báo và RH2a của tiểu luận vì vậy được tách thành hai phần.
+- **Không đặt biên non-inferiority trước** cho so sánh 34 = 34 với LLM-Agent+Check, nên kết quả này không chứng minh tương đương.
 - **So sánh ghép cặp (Java):** McNemar chính xác, hiệu chỉnh Holm trong từng họ kiểm định (`p_H`).
 - **So sánh không ghép cặp (Python, H6):** Fisher chính xác.
 - **Độ lớn hiệu ứng:**
@@ -71,5 +89,5 @@ Xem [GROUND_TRUTH.md](GROUND_TRUTH.md):
 
 ## 6. Số liệu thống nhất giữa các bản
 
-`python Evidence/check_numbers.py` so bảng tab:rq1 của bài báo, bản ISSTA, tiểu luận và slide, cùng 15 khẳng định
-chính, với các tệp JSON. Kết quả ngày 17/12/2026: 116/116 khớp ([PROVENANCE.md](PROVENANCE.md) §5).
+`python Evidence/check_numbers.py` so bảng tab:rq1 của bài báo, tiểu luận và slide, bốn bảng khác của bài báo và
+các khẳng định chính với các tệp JSON. Kết quả ngày 23/12/2026: 119/119 khớp ([PROVENANCE.md](PROVENANCE.md) §5).

@@ -228,7 +228,7 @@ LLM-Agent+Check & 75.5\% & \textbf{69.4\%} & 91.9\% & 6.1\% & 2 \\
 \end{tabular}
 \end{table}
 
-On this set QLScout+Agent solves 34 CVEs against 21 in QLCoder's published results ($p_H=0.005$); of the 21 solved by QLCoder, it misses only one. QLScout alone has the fewest false accepts (one) and answers the fewest CVEs (16), and its accepted queries are kept unchanged by the combination. The combination solves the same number of CVEs as LLM-Agent+Check (no significant difference, $p=1$) while answering 15 of its 34 Successes with a query of the search, which carries the guarantees of Chapter~\ref{chapter:Methodology}. With only six discordant CVEs out of 49 the test has little power, so this equality is an absence of evidence of a difference, not a proof of equivalence.
+On this set QLScout+Agent solves 34 CVEs against 21 in QLCoder's published results ($p_H=0.005$); of the 21 solved by QLCoder, it misses only one. QLScout alone has the fewest false accepts (one, like its variant without an LLM) but accepts only 16 of the 49 CVEs, and its accepted queries are kept unchanged by the combination. The combination solves the same number of CVEs as LLM-Agent+Check (no significant difference, $p=1$) while answering 15 of its 34 Successes with a query of the search, which carries the guarantees of Chapter~\ref{chapter:Methodology}. With only six discordant CVEs out of 49 the test has little power, so this equality is an absence of evidence of a difference, not a proof of equivalence.
 
 \subsection{Comparison when a method may refuse}
 \label{subsection:selective}

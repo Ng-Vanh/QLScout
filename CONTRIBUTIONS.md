@@ -7,6 +7,7 @@ Nhóm M4, học phần IT5440, giảng viên PGS.TS. Huỳnh Quyết Thắng.
 Dự án được chia thành 16 giai đoạn theo đúng trình tự nghiên cứu (đặt bài toán → tài liệu → khoảng trống → ý tưởng →  
 khung lý thuyết → công cụ → thực nghiệm → đánh giá → thực nghiệm lại → kiểm toán → phản biện nội bộ → viết → bảo vệ),  
 cộng thêm việc quản lý dự án (#17) diễn ra xuyên suốt.  
+Tiểu luận §6.4 dùng cùng cách đếm: 16 giai đoạn và quản lý dự án (dòng 17).  
 Mỗi thành viên phải giải trình được các giai đoạn mình **thực hiện**  
 **chính** khi bảo vệ. Ở giai đoạn 13, người đọc chéo chứng minh không tham gia giai đoạn 6.
 
@@ -26,10 +27,10 @@ Mỗi thành viên phải giải trình được các giai đoạn mình **thự
 | 11  | Thực nghiệm lại và tái lập                   | sửa lỗi sau đánh giá và chạy lại; tái lập từng byte file thống kê; gói tái lập 5 CVE; INSTALL, REPRODUCE, Dockerfile; cài thử trên máy khác                                                                                                                                           | Nguyễn Quang Huy                   | Trịnh Văn Hậu (cài thử trên máy khác), Võ Nguyễn Hoàng | `code/repro/`, `INSTALL.md`, `REPRODUCE.md`, `ARTIFACT.md`; bản phát hành `v1.0.0`                                                                        |
 | 12  | Kiểm toán định lý và hồ sơ bằng chứng        | đối chiếu 20 kết quả lý thuyết với mã; phạm vi bảo đảm; độc lập của nhãn tham chiếu; nguồn gốc số liệu; bảng khẳng định – bằng chứng; script kiểm số liệu                                                                                                                             | Nguyễn Việt Anh, Trịnh Quốc Vương  | Nguyễn Quang Huy                                       | `Evidence/` (THEOREM_AUDIT, GROUND_TRUTH, PROVENANCE, CLAIMS, `check_numbers.py`)                                                                         |
 | 13  | Phản biện nội bộ                             | đọc chéo và xác nhận các chứng minh đã sửa (#6, #10, #12, #15, #16) bởi hai thành viên không viết chứng minh; phản biện số liệu và cách diễn đạt trước mỗi lần nộp                                                                                                                    | Võ Nguyễn Hoàng, Trịnh Văn Hậu     | Lường Mạnh Tú (phản biện số liệu)                      | `Evidence/THEOREM_AUDIT.md` §1.3                                                                                                                          |
-| 14  | Viết bài báo                                 | bản nộp 12 trang, bản arXiv có phụ lục, bản ISSTA 2027; Threats to Validity                                                                                                                                                                                                           | Nguyễn Quang Huy, Nguyễn Việt Anh  | Trịnh Quốc Vương, Nguyễn Đình Hiếu                     | `paper/latex/`, `paper/*.pdf`                                                                                                                             |
+| 14  | Viết bài báo                                 | bản chính thức 12 trang, bản arXiv có phụ lục; Threats to Validity                                                                                                                                                                                                           | Nguyễn Quang Huy, Nguyễn Việt Anh  | Trịnh Quốc Vương, Nguyễn Đình Hiếu                     | `paper/latex/`, `paper/*.pdf`                                                                                                                             |
 | 15  | Viết tiểu luận                               | tiểu luận đầy đủ: quá trình hình thành ý tưởng, chứng minh, xây dựng công cụ, kết quả âm, sử dụng AI                                                                                                                                                                                  | Lường Mạnh Tú, Nguyễn Đình Hiếu    | Trịnh Văn Hậu (kiểm tra), Võ Nguyễn Hoàng (kiểm tra)   | `paper/essay/`, `paper/QLScout-M4.pdf`                                                                                                                    |
 | 16  | Slide, demo, giải trình và đề xuất tiếp theo | slide bảo vệ và slide tiến độ; kịch bản demo tái lập một kết quả; bảng giải trình nhận xét; Research Blueprint                                                                                                                                                                        | Nguyễn Việt Anh, Lường Mạnh Tú     | Nguyễn Quang Huy (demo), Trịnh Văn Hậu                 | `slides/`, `REVIEW_RESPONSE.md`, `Research/BLUEPRINT.md`                                                                                                  |
-| 17  | Quản lý dự án (xuyên suốt)                   | lập kế hoạch và mốc tiến độ; chia việc và theo dõi; tổ chức họp nhóm và báo cáo tuần; làm đầu mối liên lạc với giảng viên; quản lý repo GitHub (nhánh, pull request, bản phát hành, Git tag); kiểm tra tính đầy đủ và nhất quán của hồ sơ trước mỗi lần nộp; gửi thông báo hoàn thành | Nguyễn Việt Anh                    | Nguyễn Quang Huy                                       | slide báo cáo tiến độ `slides/progress/`; `REVIEW_RESPONSE.md`; lịch sử commit, pull request, tag `v1.0.0`, `IT5440-R3-20261220`, `IT5440-FINAL-20261223` |
+| 17  | Quản lý dự án (xuyên suốt)                   | lập kế hoạch và mốc tiến độ; chia việc và theo dõi; tổ chức họp nhóm và báo cáo tuần; làm đầu mối liên lạc với giảng viên; quản lý repo GitHub (nhánh, pull request, bản phát hành, Git tag); kiểm tra tính đầy đủ và nhất quán của hồ sơ trước mỗi lần nộp; gửi thông báo hoàn thành | Nguyễn Việt Anh                    | Nguyễn Quang Huy                                       | slide báo cáo tiến độ `slides/progress/`; `REVIEW_RESPONSE.md`; lịch sử commit, pull request, tag `v1.0.0`, `IT5440-R3-20261220`, tag bản cuối |
 
 
 
@@ -49,6 +50,46 @@ Mỗi thành viên phải giải trình được các giai đoạn mình **thự
 
 
 
+
+### 1.2. Thay đổi phân công so với tuần 1
+
+Phân công tuần 1 lấy từ slide 2 của [báo cáo tuần 1](slides/progress/BaoCao_TienDo_Tuan1_Nhom3.pptx).
+
+| Thành viên | Nhiệm vụ tuần 1 | Khác ở bảng §1 | Lý do (người liên quan điền) |
+|---|---|---|---|
+| Nguyễn Việt Anh | phân tích Paper 1; chốt bài toán, khoảng trống, RQ; điều phối; slide | thêm kiểm toán định lý và Evidence (12), viết bài báo (14) | |
+| Lường Mạnh Tú | phản biện Paper 1 và 4; từ khóa; tìm và phân loại tài liệu | thêm viết tiểu luận (15), slide (16) | |
+| Trịnh Quốc Vương | phân tích Paper 2; phản biện RQ; bảng so sánh 4 bài | chuyển sang chủ trì khoảng trống và RQ (4); thêm đánh giá thống kê (10), kiểm toán (12) | |
+| Võ Nguyễn Hoàng | phản biện Paper 2; chủ trì khoảng trống; bản thảo RQ | chuyển việc chủ trì khoảng trống cho Trịnh Quốc Vương; sang chạy thực nghiệm (9), phản biện nội bộ (13) | |
+| Nguyễn Đình Hiếu | phân tích Paper 3; chủ trì phương pháp và baseline; dataset, chỉ số | hỗ trợ ý tưởng (5) thay vì chủ trì; thêm lý thuyết (6), viết tiểu luận (15) | |
+| Nguyễn Quang Huy | phản biện Paper 3; cùng thiết kế phương pháp; PoC, môi trường | chủ trì ý tưởng (5); thêm lý thuyết (6), tái lập (11), bài báo (14) | |
+| Trịnh Văn Hậu | phân tích Paper 4; tài liệu tham khảo; outline bài báo; slide | sang chạy thực nghiệm (9), phản biện nội bộ (13); hỗ trợ slide (16) | |
+
+### 1.3. Giai đoạn 9: ai chạy tập nào
+
+Người chạy tự điền; **ô trống nghĩa là chưa có ghi nhận**.
+
+| Tập hoặc nhóm lượt chạy | Người chạy | Thời gian |
+|---|---|---|
+| D-QLC và D-test-J, cấu hình chính (`main_llm`, `main_nollm`) | | |
+| Baseline (CodeQL-SE, PatchSig, LLM-OneShot, LLM-Agent, +Check) và QLScout+Agent | | |
+| Ablation, ngân sách, vai trò LLM, lặp lại (D-test-J60) | | |
+| D-test-P (Python) | | |
+| Phép kiểm khái quát X2a, X2b, X2c | | |
+
+### 1.4. Xác nhận của các thành viên
+
+Mỗi thành viên đọc tệp này rồi tự ghi ngày xác nhận.
+
+| Thành viên | Ngày xác nhận |
+|---|---|
+| Nguyễn Việt Anh | |
+| Lường Mạnh Tú | |
+| Trịnh Quốc Vương | |
+| Võ Nguyễn Hoàng | |
+| Nguyễn Đình Hiếu | |
+| Nguyễn Quang Huy | |
+| Trịnh Văn Hậu | |
 
 ## 2. Về lịch sử commit
 

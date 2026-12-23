@@ -5,6 +5,7 @@ Figures are the TikZ figures of the thesis, rendered by render_figures.py into s
     python render_figures.py && python build_slides.py  ->  QLScout_defense.pptx
 """
 
+import json
 import os
 
 from pptx import Presentation
@@ -26,6 +27,41 @@ LIGHT = RGBColor(0xF3, 0xF3, 0xF3)
 PINK = RGBColor(0xF9, 0xE3, 0xE6)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 FONT = "Arial"
+
+VA, TU, VUONG, HOANG, HIEU, HUY, HAU = ("Nguyễn Việt Anh", "Lường Mạnh Tú", "Trịnh Quốc Vương", "Võ Nguyễn Hoàng",
+                                        "Nguyễn Đình Hiếu", "Nguyễn Quang Huy", "Trịnh Văn Hậu")
+STATS = os.path.join(HERE, "..", "..", "code", "qlscout", "experiments", "results", "stats.json")
+SCOPE_SLIDE = 13  # number of the slide "Phạm vi bảo đảm" in the main talk; checked in arrange()
+# Main talk in speaking order: (part, beginning of the title, presenter); the
+# presenter is written only in the speaker notes. It is a member who worked on the
+# phase of CONTRIBUTIONS.md given in the comment.
+MAIN = [(1, "Đặt vấn đề", VA),                 # phase 1
+        (1, "Bài toán: từ bản vá", VA),        # 1
+        (2, "Phân loại các hướng", TU),        # 3
+        (3, "Ý tưởng:", HUY),                  # 5
+        (3, "Tổng quan QLScout", HUY),         # 5, 7
+        (3, "Đóng góp 1", HUY),                # 5
+        (3, "Đóng góp 2", HUY),                # 5, 7
+        (3, "Đóng góp 3", HIEU),               # 5 (support), 6
+        (3, "Đảm bảo hình thức", HIEU),        # 6
+        (3, "Phạm vi bảo đảm", VUONG),         # 12
+        (3, "Đóng góp 4", HUY),                # 5, 7
+        (4, "Thiết lập thực nghiệm", HIEU),    # 8
+        (4, "Nhãn tham chiếu", VA),            # 12
+        (4, "Kết quả chính", VUONG),           # 10
+        (4, "So sánh công bằng", VUONG),       # 10
+        (4, "RQ1 · QLScout+Agent", HOANG),     # 9
+        (4, "RQ2 · Khái quát hoá", HAU),       # 9
+        (4, "RQ4 · Vòng mở rộng", HAU),        # 9
+        (4, "Nhận xét tổng hợp", HOANG),       # 9, 10 (support)
+        (5, "Demo:", HUY)]                     # 7, 11, 16 (support)
+CONCLUSION_BY = VA                             # 16
+# Who answers questions on each appendix slide.
+APPENDIX = {"Hạn chế của hướng LLM": TU, "Phân tích taint tĩnh": TU, "Bộ máy CodeQL": HIEU, "Khảo sát tài liệu": TU,
+            "Bài toán minh hoạ": HUY, "Không gian giả thuyết": HIEU, "Câu hỏi nghiên cứu": VUONG, "RQ1 · Đơn lẻ": VUONG,
+            "RQ1 · Trên cùng 49": HOANG, "RQ2 · Query gọn": HOANG, "RQ3 · Chi phí": HAU, "RQ5 · LLM": VUONG,
+            "RQ6 · Chuyển sang Python": HIEU, "Phân tích từ chối": HAU, "Hướng phát triển": VA}
+
 
 L_COVER, L_TITLE, L_TEAM, L_CONTENT, L_SPLIT, L_END = 0, 1, 2, 3, 7, 12
 
@@ -140,7 +176,7 @@ def content(prs, title, notes=""):
 def comment(slide, x, y, w, h, items, title="Nhận xét"):
     """Commentary card: gold title, short lines."""
     box(slide, x, y, w, h, fill=PINK)
-    paras = [[(title, {"bold": True, "size": 16, "color": RED})]]
+    paras = [[(title, {"bold": True, "size": 16, "color": RED})]] if title else []
     for it in items:
         if isinstance(it, tuple):
             paras.append([(it[0], {"bold": True, "size": 14}), (it[1], {"size": 14})])
@@ -604,6 +640,39 @@ T414 = [("Search chạm giới hạn thời gian", 55.3, 49.2, 63.0, 50.0), ("Kh
         ("Hết ngân sách", 0.9, 100.0, 1.9, 100.0), ("Khác", 0.9, 0.0, 1.9, 0.0)]
 
 
+def arrange(prs, concl, end, app):
+    """Order the slides as: opening, main talk (MAIN), conclusion, end, appendix; add the presenter to the notes."""
+    slides = list(prs.slides)
+    ids = dict(zip([s.slide_id for s in slides], list(prs.slides._sldIdLst)))
+    title = {s.slide_id: (s.shapes.title.text if s.shapes.title is not None else "") for s in slides}
+    order = slides[:3]
+
+    def tag(s, who, role="Trình bày"):
+        nt = s.notes_slide.notes_text_frame
+        nt.text = f"{role}: {who}. " + nt.text
+
+    for part, beg, who in MAIN:
+        hit = [s for s in slides if title[s.slide_id].startswith(beg)]
+        assert len(hit) == 1, (beg, len(hit))
+        order.append(hit[0])
+        tag(hit[0], who)
+    order += [concl, end]
+    tag(concl, CONCLUSION_BY)
+    done = {s.slide_id for s in order} | {app.slide_id}
+    n_main = len(order)
+    rest = [s for s in slides if s.slide_id not in done]
+    for s in rest:
+        tag(s, next(w for b, w in APPENDIX.items() if title[s.slide_id].startswith(b)), "Trả lời")
+    order += [app] + rest
+    assert title[order[SCOPE_SLIDE - 1].slide_id].startswith("Phạm vi bảo đảm")
+    lst = prs.slides._sldIdLst
+    for s in order:
+        el = ids[s.slide_id]
+        lst.remove(el)
+        lst.append(el)
+    print(n_main, "main slides,", len(order) - n_main - 1, "in the appendix")
+
+
 def build():
     prs = new_deck()
 
@@ -617,16 +686,16 @@ def build():
     text(s, 1.2, 2.85, 10.9, 1.3, [[("Tổng hợp truy vấn CodeQL có kiểm chứng từ bản vá bảo mật", {"size": 26, "color": WHITE})],
                                    [("bằng tìm kiếm dẫn hướng bởi phần dư", {"size": 26, "color": WHITE})]],
          align=PP_ALIGN.CENTER)
-    text(s, 1.2, 4.6, 10.9, 0.9, [[("Đồ án tốt nghiệp · Trường Công nghệ Thông tin và Truyền thông, ĐHBK Hà Nội", {"size": 16, "color": WHITE})],
+    text(s, 1.2, 4.6, 10.9, 0.9, [[("Tiểu luận học phần IT5440 · Trường Công nghệ Thông tin và Truyền thông, ĐHBK Hà Nội", {"size": 16, "color": WHITE})],
                                   [("Nhóm M4 · GVHD: PGS.TS Huỳnh Quyết Thắng", {"size": 16, "color": WHITE, "bold": True})]],
          align=PP_ALIGN.CENTER)
 
     s = content(prs, "Nội dung")
     items = [("1", "Đặt vấn đề & bài toán", "CVE tăng nhanh, query viết tay không theo kịp"),
-             ("2", "Nghiên cứu liên quan", "Taint analysis · CodeQL · các hướng tổng hợp query"),
+             ("2", "Nghiên cứu liên quan", "Các hướng tổng hợp query và khoảng trống"),
              ("3", "Phương pháp QLScout", "Ràng buộc chấp nhận · Evidence tensor · RGX · QLScout+Agent"),
-             ("4", "Thực nghiệm", "251 CVE Java & Python · 6 câu hỏi nghiên cứu (4 RQ trong bài báo) · so với QLCoder"),
-             ("5", "Kết luận", "Đóng góp · Hạn chế · Hướng phát triển")]
+             ("4", "Thực nghiệm", "251 CVE Java & Python · bộ kiểm · tìm kiếm · kết hợp với agent"),
+             ("5", "Demo và kết luận", "Tái lập một kết quả · Đóng góp · Hạn chế")]
     for i, (n, t, d) in enumerate(items):
         y = 1.25 + i * 1.02
         circle_num(s, 0.9, y, 0.75, n, fill=RED if i % 2 == 0 else GOLD, size=22)
@@ -686,10 +755,6 @@ def build():
     ], title="Hai hướng tiếp cận")
 
     # ================================================================ 2. related work
-    split(prs, "Nghiên cứu liên quan", ["Phân tích taint tĩnh", "Bộ máy CodeQL", "Khảo sát theo PRISMA 2020",
-                                       "Phân loại các hướng liên quan"],
-          big="Phần 2")
-
     s = content(prs, "Phân tích taint tĩnh",
                 notes="Hình 2.1: ví dụ path traversal. Luồng tới new FileReader bị báo; luồng qua check canonical path thì không.")
     picture(s, "fig_taint", 0.5, 1.1, 12.3, 3.75)
@@ -702,7 +767,7 @@ def build():
                 notes="Hình 2.2: database dựng 1 lần / phiên bản; mỗi lần đánh giá query là 1 lần chạy.")
     picture(s, "fig_codeql", 0.5, 1.15, 12.3, 3.5)
     stat(s, 0.7, 4.85, 3.7, "1 DB", "dựng một lần cho\nmỗi phiên bản P⁻, P⁺", vsize=34)
-    stat(s, 4.8, 4.85, 3.7, "1 run", "= 1 lần đánh giá query\n(đơn vị chi phí trong đồ án)", vsize=34)
+    stat(s, 4.8, 4.85, 3.7, "1 run", "= 1 lần đánh giá query\n(đơn vị chi phí trong tiểu luận)", vsize=34)
     stat(s, 8.9, 4.85, 3.7, "MaD", "mô tả source / sink\ntheo sink kind, threat model", vsize=34)
 
     s = content(prs, "Khảo sát tài liệu theo PRISMA 2020",
@@ -729,10 +794,6 @@ def build():
     ], title="Khoảng trống")
 
     # ================================================================ 3. method
-    split(prs, "Phương pháp QLScout", ["Ràng buộc chấp nhận không cần ground truth", "Evidence tensor",
-                                       "Thuật toán RGX và các đảm bảo hình thức",
-                                       "QLScout+Agent: kết hợp qua chứng chỉ từ chối"], big="Phần 3")
-
     s = content(prs, "Bài toán minh hoạ trên một bản vá path traversal",
                 notes="Hình 3.1: một giả thuyết được đánh giá trên cả hai phiên bản.")
     picture(s, "fig_problem", 0.35, 1.1, 8.7, 5.35)
@@ -762,8 +823,8 @@ def build():
     rows = [["", "Yêu cầu", "Loại bỏ query sai kiểu"],
             ["H2", "có luồng chạm code vá trên P⁻", "không bắt lỗi ở chỗ được vá"],
             ["H3", "không luồng nào chạm code vá trên P⁺", "không phân biệt lỗi và bản vá"],
-            ["H4", "bỏ barrier → luồng trên P⁺ quay lại", "im lặng do trùng hợp (refactor)"],
-            ["H5", "barrier không cắt luồng nào trên P⁻", "khớp cả check yếu cũ"],
+            ["H4", "nếu có barrier: bỏ barrier → luồng trên P⁺ quay lại", "im lặng do trùng hợp (refactor)"],
+            ["H5", "nếu có barrier: không cắt luồng nào trên P⁻", "khớp cả check yếu cũ"],
             ["S1", "giới hạn số cảnh báo", "quá rộng, nhiều nhiễu"],
             ["H6", "không atom tên nội bộ (mềm)", "học thuộc repository"]]
     table(s, 0.6, 1.3, 8.2, rows, [0.7, 3.75, 3.75], size=14, highlight={3, 4}, row_h=0.6)
@@ -771,6 +832,8 @@ def build():
     text(s, 9.45, 1.5, 3.0, 3.9, [[("Khác biệt", {"bold": True, "size": 18, "color": RED})],
                                   [("H4: giải thích nhân quả", {"bold": True, "size": 15})],
                                   [("H5: barrier phân biệt", {"bold": True, "size": 15})],
+                                  [("Trên D-QLC, 16/52 query accept có barrier và qua H4, H5 thật; với 36 query còn lại, H4 và H5 đúng hiển nhiên, chưa loại trừ refactor",
+                                    {"size": 13})],
                                   [("Mọi ràng buộc đơn điệu theo một chiều của lattice → dùng được để cắt tỉa trong tìm kiếm",
                                     {"size": 14})]])
 
@@ -803,8 +866,8 @@ def build():
     gs = [("Dừng", "số vòng bị chặn bởi ngân sách và số tầng"),
           ("Anytime", "query tốt nhất chỉ tốt lên theo thời gian"),
           ("Đúng với bộ kiểm", "mọi query được chấp nhận đều qua CodeQL chạy thật, LLM sai cũng vậy"),
-          ("Bất biến đổi tên", "query không atom nội bộ giữ nguyên khi đổi tên"),
-          ("Đầy đủ tương đối", "tìm được nghiệm nếu có trong ngôn ngữ giả thuyết"),
+          ("Bất biến đổi tên", f"query không atom nội bộ giữ nguyên khi đổi tên (có điều kiện, xem slide {SCOPE_SLIDE})"),
+          ("Đầy đủ tương đối", f"tìm được nghiệm nếu có trong ngôn ngữ giả thuyết (có điều kiện, xem slide {SCOPE_SLIDE})"),
           ("Chứng chỉ từ chối", "nêu phần dư còn mở và các tầng đã cạn")]
     for i, (t, d) in enumerate(gs):
         x = 0.6 + (i % 3) * 4.1
@@ -840,16 +903,16 @@ def build():
 
     # ---- scope of the guarantees (Evidence/THEOREM_AUDIT.md section 2)
     s = content(prs, "Phạm vi bảo đảm: điều gì được chứng minh, điều gì không",
-                notes="THEOREM_AUDIT §2. Mọi bảo đảm là đối với bộ kiểm H1–H5, S1, không phải đối với nhãn tham chiếu. "
+                notes="THEOREM_AUDIT §2. A8 phải nói về cả lô vì rollback loại mọi atom của lô: một atom của nghiệm có thể mất do atom khác trong lô chậm. Mọi bảo đảm là đối với bộ kiểm H1–H5, S1, không phải đối với nhãn tham chiếu. "
                       "A7 bị vi phạm ở 3 CVE: CVE-2019-10219, CVE-2022-28367, CVE-2025-26074 (không LLM, 80 lượt chạy vẫn không giải). "
                       "A8 bị vi phạm ở 5 CVE: CVE-2019-17572, CVE-2023-41044, CVE-2025-24790, CVE-2025-27528, CVE-2025-53622 "
                       "(có LLM thì hết giờ; CVE-2025-24790 không LLM xong trong 49 phút).")
     rows = [["Được bảo đảm", "Điều kiện"],
-            ["Query accept đã chạy thật trên P⁻, P⁺ và qua H1–H5, S1, với mọi đầu ra LLM", "không"],
+            ["Query accept đã chạy thật trên P⁻, P⁺ và qua H1–H5, S1, với mọi đầu ra LLM", "không (H4, H5 chỉ có nội dung khi query có barrier: 16/52)"],
             ["Incumbent chỉ tốt lên; dừng lúc nào cũng có nghiệm tốt nhất đã kiểm", "không"],
             ["Dừng trong giới hạn I, B, thời gian", "không"],
             ["Query nhãn H6 bất biến khi đổi tên", "đổi tên giữ tên thư viện, literal, override"],
-            ["Đầy đủ tương đối", "A1 chính xác, A4–A9, C1–C6"]]
+            ["Đầy đủ tương đối. A8: không lô mở rộng hay nhóm barrier nào chứa một thành phần của nghiệm bị hết giờ", "A1 chính xác, A4–A9, C1–C6"]]
     table(s, 0.5, 1.2, 7.3, rows, [4.9, 2.4], size=12, row_h=0.6, highlight={1})
     box(s, 8.05, 1.2, 4.8, 3.6, fill=LIGHT)
     text(s, 8.3, 1.3, 4.4, 3.4, [[("Không được bảo đảm", {"bold": True, "size": 17, "color": RED, "after": 6})],
@@ -864,10 +927,8 @@ def build():
     ], title="Phản ví dụ trong thực nghiệm (8/160 CVE)")
 
     # ================================================================ 4. experiments
-    split(prs, "Thực nghiệm", ["6 câu hỏi nghiên cứu (gộp thành 4 trong bài báo)", "251 CVE kiểm thử (Java + Python)",
-                               "13 phương pháp và biến thể"], big="Phần 4")
-
-    s = content(prs, "Thiết lập thực nghiệm", notes="Bảng 4.1 và 4.2; môi trường Kaggle (11 tài khoản).")
+    s = content(prs, "Thiết lập thực nghiệm", notes="Bảng 4.1 và 4.2; môi trường Kaggle (11 tài khoản). 7.362 đơn vị log = 6.811 trong kaggle_units.json "
+                      "(6.254 lượt chạy phương pháp trên ca, còn lại là dựng database, facts và 7 đơn vị lệch mã) + 551 của phép kiểm khái quát.")
     rows = [["Tập dữ liệu", "Nội dung", "CVE"],
             ["D-test-J", "CWE-Bench-Java (test chính)", "201"],
             ["D-QLC", "tập con có kết quả QLCoder công bố", "161"],
@@ -882,14 +943,14 @@ def build():
         x = 7.4 + (i % 2) * 2.7
         y = 1.8 + (i // 2) * 0.95
         boxtext(s, x, y, 2.55, 0.8, t, d, fill=LIGHT, tcolor=RED, tsize=14, bsize=12, pad=0.1)
-    for i, (v, l) in enumerate([("≈1,010", "phiên Kaggle"), ("≈8,200", "giờ máy"), ("7,362", "lượt chạy"),
+    for i, (v, l) in enumerate([("≈1,010", "phiên Kaggle"), ("≈8,200", "giờ máy"), ("7,362", "đơn vị trong log"),
                                 ("Success · Precision · FA", "chấm như QLCoder (T1)")]):
         x = 0.6 + i * 3.05
         text(s, x, 4.85, 2.9, 0.6, [[(v, {"bold": True, "size": 24 if i < 3 else 17, "color": RED})]], align=PP_ALIGN.CENTER,
              anchor=MSO_ANCHOR.BOTTOM)
         text(s, x, 5.5, 2.9, 0.5, [[(l, {"size": 14, "color": GREY})]], align=PP_ALIGN.CENTER)
-    text(s, 0.6, 6.05, 12.2, 0.4, [[("GT Python: mọi hàm không phải test bị bản vá thay đổi (cùng quy ước GT Java), "
-                                     "trích bằng luật tất định, công bố cùng benchmark.", {"size": 12, "color": GREY, "italic": True})]])
+    text(s, 0.6, 6.05, 12.2, 0.4, [[("Nhãn Python: sinh bằng luật tự động từ các hàm không phải test bị bản vá thay đổi, "
+                                     "nên kết quả Python chỉ là thăm dò.", {"size": 12, "color": GREY, "italic": True})]])
 
     # ---- independence of the ground truth (Evidence/GROUND_TRUTH.md)
     s = content(prs, "Nhãn tham chiếu: phụ thuộc vào bản vá đến mức nào?",
@@ -905,9 +966,9 @@ def build():
         text(s, x + 0.2, 2.2, 3.45, 0.85, [[(l, {"size": 14})]], align=PP_ALIGN.CENTER)
     text(s, 0.6, 3.35, 12.2, 0.45, [[("Nhãn Java không trùng ΔV:", {"bold": True, "size": 15}),
                                      (" 164 nhãn là phương thức test · 142 nhãn là phương thức không bị sửa trong tệp thuộc ΔV · "
-                                      "chấm điểm bằng query vị trí của QLCoder, không bằng ΔV", {"size": 15})]])
+                                      "một đường được tính khi đi qua một phương thức có nhãn (như QLCoder)", {"size": 15})]])
     comment(s, 0.6, 4.0, 12.2, 2.4, [
-        ("Hệ quả cho Java: ", "một phần precision đến từ việc nhãn và ràng buộc H2, H3 cùng dựa trên bản vá; 7 false accept cho thấy hai thứ không trùng nhau."),
+        ("Hệ quả cho Java: ", "nhãn và H2, H3 cùng dựa trên bản vá, nên một phần precision có thể đến từ đó. Đúng/accept của QLScout: mọi nhãn trong ΔV 29/34, một phần 12/14, không nhãn nào 2/2 (mẫu quá nhỏ để kết luận)."),
         ("Hệ quả cho Python: ", "nhãn gần như trùng ΔV, nên kết quả Python chỉ là thăm dò, không dùng làm bằng chứng; kiểm định chính chỉ dùng Java."),
         ("Kế hoạch: ", "2 người gán nhãn độc lập (không xem ΔV và đầu ra QLScout), đo Cohen's κ; Java: dùng PoC hoặc báo cáo khai thác thay cho diff."),
     ], title="Đánh giá")
@@ -945,12 +1006,12 @@ def build():
     stat(s, 7.7, 3.2, 2.5, "13", "CVE QLCoder giải\nmà ta bỏ sót", vsize=32, lsize=13)
     stat(s, 10.3, 3.2, 2.5, f"{b[4]:.0f}%", "độ phủ khi chạy\ncả hai công cụ", vsize=32, lsize=13)
     comment(s, 0.6, 5.3, 12.2, 1.1, [
-        ("Nhận xét: ", "so với số công bố (khác mô hình, khác phiên bản CodeQL): 69.2% vs 50.9%, p<0,001. 45/110 ca do search giải (41%), "
-                       "65 ca do agent. Trên 49 CVE, bằng đúng LLM-Agent+Check (34 = 34) → phần lớn chênh lệch do mô hình mới + bộ kiểm, không do RGX."),
+        ("Nhận xét: ", "so với số công bố (khác mô hình, khác phiên bản CodeQL): 69.2% vs 50.9%, p<0,001, CI theo cụm repo của chênh lệch [9,4; 26,8]. 45/110 ca do search giải (41%), "
+                       "65 ca do agent. Trên 49 CVE, bằng đúng LLM-Agent+Check (34 = 34; CI chênh lệch [−10,2; +9,6], không đặt biên non-inferiority trước) → phần lớn chênh lệch do mô hình mới + bộ kiểm, không do RGX."),
     ], title="")
 
     # ---- RQ1 bubble: success vs precision, size = accept (all methods on the same 49 CVEs of D-test-J60)
-    s = content(prs, "RQ1 · Đơn lẻ, QLScout nằm ở vùng chính xác cao",
+    s = content(prs, "RQ1 · Đơn lẻ, QLScout ít accept sai nhưng trả lời ít",
                 notes="Bảng 4.4: cùng 49 CVE của D-test-J60 cho mọi phương pháp. Trục ngang Success, trục dọc Precision, "
                       "kích thước = tỉ lệ accept. Trên toàn D-QLC (160 CVE) precision của QLScout là 86.5% [75, 93].")
     R_, L_, A_, B_ = XL_LABEL_POSITION.RIGHT, XL_LABEL_POSITION.LEFT, XL_LABEL_POSITION.ABOVE, XL_LABEL_POSITION.BELOW
@@ -962,9 +1023,9 @@ def build():
                 xt="Success (%)", yt="Precision khi accept (%)", xmax=100, ymax=120, scale=45)
     ch.value_axis.major_unit = 20
     comment(s, 9.05, 1.25, 3.8, 5.1, [
-        ("Mạnh: ", "trên cùng 49 CVE, 93.8% query QLScout accept là đúng; LLM-Agent 71.4%, PatchSig 52.1%, CodeQL-SE 6.1%. "
-                   "Trên toàn 160 CVE: 86.5%."),
-        ("Ngang: ", "LLM-Agent+Check (91.9%) — dùng chính bộ kiểm của QLScout."),
+        ("Mạnh: ", "trên cùng 49 CVE, 15/16 query QLScout accept là đúng (93.8%); LLM-Agent 30/42 (71.4%), Fisher p=0,087. "
+                   "Trên toàn 160 CVE: 45/52 (86.5%)."),
+        ("Ngang: ", "LLM-Agent+Check 34/37 (91.9%), dùng chính bộ kiểm của QLScout."),
         ("Yếu: ", f"Success đơn lẻ 26.5–30.6% < QLCoder {QLC49}% (công bố), vì QLScout từ chối thay vì đoán → lý do có QLScout+Agent."),
     ])
 
@@ -979,7 +1040,7 @@ def build():
                [RED, GOLD, SILVER], title="Kết quả trên mỗi CVE (% của 49 CVE)")
     comment(s, 9.05, 1.25, 3.8, 5.1, [
         ("QLScout+Agent: ", "34 CVE đúng (69.4%) so với QLCoder công bố 21 (42.9%); bằng LLM-Agent+Check (34, p=1)."),
-        ("QLScout: ", "15 đúng, 1 accept sai — precision 93.8%, cao nhất."),
+        ("QLScout: ", "accept 16: 15 đúng, 1 sai (93.8%); ít accept sai, nhưng chỉ trả lời 16/49 CVE."),
         ("LLM-Agent: ", "24.5% số ca là accept sai; bộ kiểm giảm 12 → 3 (p=0,035 sau Holm)."),
         ("Từ chối ", "là kết quả an toàn: người dùng không nhận query sai."),
     ])
@@ -1001,7 +1062,7 @@ def build():
     ], title="")
 
     # ---- RQ2 checker
-    s = content(prs, "RQ2 · Bộ ràng buộc làm cả agent LLM chính xác hơn",
+    s = content(prs, "Kết quả chính · Bộ ràng buộc làm agent LLM chính xác hơn",
                 notes="LLM-Agent vs LLM-Agent+Check trên cùng 49 CVE (Bảng 4.4); cấu trúc query (Bảng 4.6). "
                       "Cùng chiều với VulFix2Rule: rule của LLM phải qua phép kiểm thì cảnh báo trên code chưa thấy giảm 8,6 → 0,9 / fix (đại lượng khác, không so trực tiếp).")
     ag, ck = T44["LLM-Agent"], T44["LLM-Agent+Check"]
@@ -1014,8 +1075,29 @@ def build():
     stat(s, 6.8, 3.25, 2.9, "12 → 3", "accept sai của agent\ntrên Java khi có bộ kiểm", vsize=44)
     stat(s, 9.85, 3.25, 2.9, "13 → 4", "accept sai của agent trên Python\n(thăm dò: GT lấy từ bản vá)", vsize=44)
     comment(s, 0.6, 5.5, 12.2, 0.9, [
-        ("Nhận xét: ", "bộ ràng buộc (đóng góp 1) đưa precision của agent từ 71.4% lên 91.9% — và là thứ giữ tầng 2 của "
-                       "QLScout+Agent đáng tin."),
+        ("Nhận xét: ", "H2, H3, S1 đưa precision của agent từ 30/42 (71.4%) lên 34/37 (91.9%): +20,5 điểm, CI theo cụm repo [6,9; 34,7]; "
+                       "accept sai p_H = 0,035; Success không giảm (30 → 34). H4, H5 không được đo ở đây."),
+    ], title="")
+
+    # ---- selective comparison (stats.json, key "selective")
+    s = content(prs, "So sánh công bằng khi một phương pháp được quyền từ chối",
+                notes="Một công cụ từ chối mọi ca sẽ không có accept sai, nên phải đọc precision cùng số ca được trả lời "
+                      "(selective classification, El-Yaniv & Wiener 2010). McNemar cho accept sai: p_H = 0,014. "
+                      "Trên D-QLC, 52 CVE mà cả QLScout và PatchSig cùng accept: 45 so với 33 đúng (p = 0,004).")
+    SEL = json.load(open(STATS, encoding="utf-8"))["selective"]
+    j60 = SEL["D-test-J60 (49)"]
+    names = ["QLScout", "LLM-Agent", "LLM-Agent+Check", "QLScout+Agent"]
+    rows = [["49 CVE của D-test-J60"] + names]
+    for lab, key in (("accept", "accepted"), ("từ chối", "refused"), ("cắm cờ", "flagged"), ("không có query hợp lệ", "invalid"),
+                     ("đúng (Success)", "correct"), ("accept sai", "false_accepts")):
+        rows.append([lab] + [str(j60[n][key]) for n in names])
+    rows.append(["đúng / accept"] + [f"{j60[n]['correct']}/{j60[n]['accepted']}" for n in names])
+    both = SEL["both accept: QLScout vs LLM-Agent (J60-49)"]
+    rows.append([f"đúng trên {both['n']} CVE cả hai cùng accept", str(both["a_correct"]), str(both["b_correct"]), "–", "–"])
+    table(s, 0.6, 1.2, 12.1, rows, [4.3, 1.9, 1.9, 2.1, 1.9], size=14, highlight={7, 8}, row_h=0.4)
+    comment(s, 0.6, 5.0, 12.1, 1.45, [
+        ("Ít accept sai hơn: ", "1 so với 12 của LLM-Agent, p_H = 0,014 (có ý nghĩa)."),
+        ("Precision cao hơn: ", "15/16 so với 30/42, Fisher p = 0,087 (cùng chiều, chưa có ý nghĩa). Lợi thế nằm ở việc từ chối các ca agent làm sai, đổi lại số ca đúng ít hơn một nửa."),
     ], title="")
 
     # ---- RQ2 generalization (final)
@@ -1111,7 +1193,7 @@ def build():
     s = content(prs, "Nhận xét tổng hợp", notes="Tổng hợp điểm mạnh và điểm yếu.")
     box(s, 0.6, 1.3, 7.2, 5.0, fill=PINK)
     text(s, 0.9, 1.45, 6.7, 0.5, [[("Điểm mạnh", {"bold": True, "size": 22, "color": RED})]])
-    good = [("86.5%", "query QLScout accept là đúng (Java, 160 CVE, CI 75–93%)"), ("12 → 3", "accept sai của agent khi gắn bộ kiểm"),
+    good = [("45/52", "query QLScout accept là đúng (86.5%, Java, 160 CVE, CI 75–93%)"), ("12 → 3", "accept sai của agent khi gắn bộ kiểm"),
             ("93%", "query nhãn H6 vẫn đúng khi đổi tên"), ("0", "token LLM vẫn giải được ca"),
             ("1/5", "token so với agent viết query")]
     for i, (v, l) in enumerate(good):
@@ -1121,7 +1203,8 @@ def build():
     box(s, 8.1, 1.3, 4.7, 5.0, fill=LIGHT)
     text(s, 8.4, 1.45, 4.2, 0.5, [[("Điểm yếu", {"bold": True, "size": 22, "color": DARK})]])
     text(s, 8.4, 2.1, 4.2, 4.0, [[("Search đơn lẻ: độ phủ Java 24–28% vs 51%", {"size": 16, "after": 10})],
-                                 [("GT Python không độc lập với ràng buộc", {"size": 16, "after": 10})],
+                                 [("36/52 query accept không có barrier: H4, H5 đúng hiển nhiên", {"size": 16, "after": 10})],
+                                 [("Nhãn Java trùng một phần vùng vá; nhãn Python không độc lập", {"size": 16, "after": 10})],
                                  [("Query tầng 2 không có đảm bảo của search", {"size": 16, "after": 14})],
                                  [("Chậm hơn agent ~1.5× mỗi ca", {"size": 16, "after": 14})],
                                  [("Đổi tên: tổng thể không hơn agent; ablation trên 49 CVE", {"size": 16, "after": 14})]])
@@ -1136,7 +1219,7 @@ def build():
              ("2", "So với kết quả kỳ vọng", "python repro/install.py --check", "CVE-2022-4963: accepted như kỳ vọng; chạy đủ 5 ca: 5/5 khớp (Mac, 11/12/2026)"),
              ("3", "Tính lại số liệu từ log", "python -m qlscout.experiments.stats_report --out /tmp/stats.json",
               "cmp với stats.json: trùng từng byte"),
-             ("4", "So số trong bài với tệp kết quả", "python Evidence/check_numbers.py", "116/116 kiểm tra khớp")]
+             ("4", "So số trong bài với tệp kết quả", "python Evidence/check_numbers.py", "mọi kiểm tra đều OK")]
     for i, (n, t1, cmd, res) in enumerate(steps):
         y = 1.25 + i * 1.18
         circle_num(s, 0.6, y + 0.12, 0.75, n, fill=RED if i < 2 else GOLD, size=18)
@@ -1147,7 +1230,7 @@ def build():
                                      {"size": 12, "color": GREY, "italic": True})]])
 
     # ================================================================ 5. conclusion
-    split(prs, "Kết luận", [
+    concl = split(prs, "Kết luận", [
         [("QLScout: ", {"bold": True, "size": 18, "color": RED}),
          ("tổng hợp query CodeQL bằng tìm kiếm có cấu trúc, chấp nhận chỉ sau kiểm chứng thật", {"size": 18})],
         [("Đóng góp: ", {"bold": True, "size": 18, "color": RED}),
@@ -1174,11 +1257,14 @@ def build():
                                  [("2 · Mở rộng mẫu đánh giá", {"bold": True, "size": 16})],
                                  [("ablation, ngân sách, mô hình trên nhiều CVE hơn", {"size": 14, "color": GREY})]])
 
-    s = prs.slides.add_slide(prs.slide_layouts[L_END])
+    s = end = prs.slides.add_slide(prs.slide_layouts[L_END])
     for ph in list(s.placeholders):
         ph._element.getparent().remove(ph._element)
     text(s, 5.5, 2.6, 7.2, 1.2, [[("Xin cảm ơn!", {"bold": True, "size": 48, "color": RED})]])
     text(s, 5.5, 3.8, 7.2, 0.8, [[("Hỏi & đáp", {"size": 24, "color": GREY})]])
+
+    app = split(prs, "Phụ lục", ["Slide dự phòng cho phần hỏi đáp"])
+    arrange(prs, concl, end, app)
 
     out = os.path.join(HERE, "..", "QLScout_defense_final.pptx")
     prs.save(out)

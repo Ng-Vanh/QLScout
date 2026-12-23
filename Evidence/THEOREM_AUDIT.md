@@ -13,7 +13,7 @@ Tài liệu gồm bốn phần, tương ứng với bốn nội dung trên. Đ�
 | E | tiểu luận, `paper/essay/Chapter/3_Methodology.tex` (20 kết quả hình thức và bảng giả thiết A1–A9) |
 | P | bài báo, `paper/latex/body.tex` (Theorem 1; dùng chung cho bản nộp và bản arXiv) |
 | A | phụ lục chứng minh của bản arXiv, `paper/latex/appendix.tex` |
-| I | bản ISSTA, `paper/latex/issta/body.tex` và `appendix.tex` |
+| I | bản ISSTA đã lưu trữ, `paper/archive/issta2027/`; **không còn cập nhật từ 23/12/2026**, nên A8 và #8 ở bản này là phát biểu cũ |
 | C | mã nguồn đã sinh ra mọi số liệu, `code/qlscout/` |
 
 ---
@@ -35,12 +35,12 @@ Quy ước cột "Chứng minh": "đầy đủ" là chứng minh từng bước;
 |---|---|---|---|---|---|
 | 1 | Exact union (`prop:union`) | A1(b) | đầy đủ | một truy vấn chung cho mọi atom, gắn nhãn từng kết quả (`evidence.py`) | đúng |
 | 2 | Evidence tensor (`cor:tensor`) | A1(b) | hệ quả của #1 | như #1 | đúng |
-| 3 | Closure (`prop:closure`) | A1(a) | phác thảo | — | đúng |
+| 3 | Closure (`prop:closure`) | A1(a) | phác thảo | — | đúng; bổ sung 23/12/2026: H4 đóng hướng lên theo ⪯ giữa các giả thuyết có barrier |
 | 4 | Safe pruning (`cor:prune`) | A1(a) | hệ quả của #3 | — | đúng |
 | 5 | Trichotomy (`prop:mechanism`) | H2 với b = ∅ | đầy đủ | `exploit.solve` phân loại cặp thành removal và guard | đúng |
 | 6 | Single pairs suffice (`prop:pairs`) | A1; ngoại lệ là cặp removal vi phạm S1 | đầy đủ | `exploit.solve` xét mọi cặp khả dụng; trường hợp ngoại lệ được ghi thành residual R_S1 (`analysis.residuals`) | đúng; ngoại lệ là cần thiết (§1.2.1) |
 | 7 | Feasible barriers (`lem:barrier`) | dàn hữu hạn | đầy đủ | — | đúng |
-| 8 | Exact discriminators (`prop:exact`) | các điều kiện (i)–(iv) | đầy đủ | `exploit.minimal_discriminators` bỏ tập chặn chỉ gồm hằng số cùng mọi tập lớn hơn nó, khớp với điều kiện (iv) | đúng; (ii) và (iv) là cần thiết (§1.2.4) |
+| 8 | Exact discriminators (`prop:exact`) | các điều kiện (i)–(iv); (iii): tổng số tập chặn tối tiểu của **mọi** atom barrier trong nhóm cặp vi phạm H3 không quá 12, và mỗi check có không quá 10 phép toán, 3 hằng số | đầy đủ | `exploit.phase_barriers` dùng chung giới hạn 12 cho các atom; `space.barrier_atoms` cắt còn 10 phép toán và 3 hằng số trước khi liệt kê; `exploit.minimal_discriminators` bỏ tập chặn chỉ gồm hằng số cùng mọi tập lớn hơn nó | **phát biểu cũ sai** (giới hạn 12 cho mỗi vị trí, không nêu hai giới hạn cắt), đã sửa 23/12/2026; (ii) và (iv) là cần thiết (§1.2.4) |
 | 9 | Convexity (`prop:convex`) | A1 | đầy đủ | lựa chọn tham lam trong `exploit.solve` | đúng |
 | 10 | No residual ⇒ solution (`lem:noresidual`) | ngoại lệ là mọi cặp khả dụng đều có sink là phép so sánh | đầy đủ, xét từng loại residual | `analysis.residuals`; luật PF-2 (`PURE_CHECK_OPS`) trong `exploit.solve` | đúng; ngoại lệ là cần thiết (§1.2.2) |
 | 11 | Useless expansions (`prop:useless`) | A1(a) | đầy đủ | `analysis.hard_prune` loại nhiều hơn mức mệnh đề cho phép; E gọi quy tắc này là heuristic và đặt giả thiết A9(a) | mệnh đề đúng; quy tắc trong mã là heuristic (§1.2.3) |
@@ -48,7 +48,7 @@ Quy ước cột "Chứng minh": "đầy đủ" là chứng minh từng bước;
 | 13 | Correctness w.r.t. the checker (`prop:llm`) | — | đầy đủ | `exploit.verify` chạy CodeQL thật trên P⁻ và P⁺ và kiểm H2–H5, S1 trước khi `offer`; atom do LLM đề xuất phải khớp với facts | **đúng, với mọi đầu ra của LLM** |
 | 14 | Renaming invariance (`prop:rename`) | các điều kiện (i)–(iv) | phác thảo | `experiments/generalize.py` giữ định danh thư viện, literal và tên override, khớp với (i) và (ii) | đúng dưới (i)–(iv) |
 | 15 | Termination (`thm:termination`) | có giới hạn I; khi không có giới hạn, cần thêm điều kiện không rollback bước chuyển χ | đầy đủ, dùng hàm thế Ψ | vòng lặp chính và `rollback` trong `search.py` | đúng; điều kiện là cần thiết (§1.2.5) |
-| 16 | Relative completeness (`thm:completeness`) | A1 chính xác, A4–A9, C1–C6 | phác thảo | dựa trên #6, #8, #10, #11, #12, #15 | đúng dưới các giả thiết; các giả thiết bị vi phạm xem §2.2 |
+| 16 | Relative completeness (`thm:completeness`) | A1 chính xác, A4–A9, C1–C6; A8: không lô mở rộng hay nhóm barrier nào chứa một thành phần của h* bị hết giờ | phác thảo | dựa trên #6, #8, #10, #11, #12, #15; `search.rollback` loại mọi atom của lô | **A8 cũ quá yếu**, đã phát biểu lại 23/12/2026 (§1.2.6); đúng dưới các giả thiết; các giả thiết bị vi phạm xem §2.2 |
 | 17 | Iteration bound (`thm:rate`) | A1, A4, A8; bộ sinh ứng viên ε-directed | phác thảo, dùng cận Chernoff | — | đúng |
 | 18 | Blind generators (`cor:blind`) | chọn ngẫu nhiên đều k trong N ứng viên | xấp xỉ | — | đúng như một xấp xỉ |
 | 19 | Role of the LLM (`cor:llm`) | như #13, #16, #17 | hệ quả | — | đúng |
@@ -97,8 +97,11 @@ nghiệm vì hai lý do:
 Vì vậy định lý đầy đủ (#16) cần giả thiết A9(a). Ablation "w/o Pruning" tắt đúng quy tắc này và cho kết quả 13 so với
 13 CVE trên D-test-J60.
 
-#### 1.2.4. Exact discriminators (#8): điều kiện (ii) và (iv)
+#### 1.2.4. Exact discriminators (#8): điều kiện (ii), (iii) và (iv)
 
+- **(iii):** phát biểu cũ đặt giới hạn 12 cho từng vị trí barrier. Trong mã, giới hạn 12 dùng chung cho mọi atom barrier của
+  một nhóm cặp, và danh sách phép toán, hằng số bị cắt còn 10 và 3 trước khi liệt kê. Một barrier cần phép toán thứ 11, hoặc
+  tập chặn thứ 13 của nhóm, sẽ không được xét.
 - **(ii):** chứng minh dùng tương đương "H5 ⟺ barrier không khớp site cũ nào". Nếu một site cũ trong facts không nằm
   trên luồng touching nào, một barrier khớp site đó vẫn có thể thỏa H5 nhưng bị loại.
 - **(iv):** mã bỏ tập chặn chỉ gồm hằng số cùng mọi tập lớn hơn nó, nên các barrier dạng "phép toán + hằng số" không
@@ -110,11 +113,29 @@ Sau một lần timeout, `rollback` đưa χ về `node` nhưng không đánh d�
 lại bước này. Với I = B = ∞, chuỗi "áp dụng → timeout → rollback" có thể lặp mãi. Thực nghiệm dùng I = 8, B = 40 và có
 giới hạn thời gian thực, nên mọi lượt chạy đều dừng.
 
+#### 1.2.6. Relative completeness (#16): A8 và rollback theo lô
+
+Phát biểu cũ của A8 là "các lượt chạy cần để đánh giá nghiệm h* kết thúc trong τ". Phát biểu này không đủ:
+- `search.rollback` đánh dấu chết **mọi** atom của lô khi lô hết giờ. Một atom của h* có thể mất vì atom khác trong cùng lô chậm.
+- `exploit.phase_barriers` đánh giá barrier theo nhóm tối đa bốn cặp; nhóm hết giờ bị đánh dấu costly và không chạy lại.
+
+Vì vậy câu "không bao giờ bị rollback loại bỏ" trong chứng minh không suy ra được từ A8 cũ. A8 mới: không lô mở rộng hay nhóm
+barrier nào chứa một thành phần của h* bị hết giờ. Phát biểu này dùng thống nhất ở E, bản arXiv, bài báo và slide 13. Thử lại
+từng atom sau rollback sẽ cho phép dùng A8 yếu hơn (Research/BLUEPRINT).
+
 ### 1.3. Đọc chéo và việc còn thiếu
 
-- **Đã đọc chéo:** hai thành viên nhóm, không phải người viết chứng minh, đã đọc chéo và xác nhận các chứng minh đã
-  sửa #6, #10, #12, #15 và #16 (trước lần nộp 3, 20/12/2026).
-- Bản I: bổ sung hai điều kiện còn thiếu ở phát biểu (c) khi xử lý giới hạn trang.
+Theo phân công (CONTRIBUTIONS, giai đoạn 13), hai người đọc chéo là Võ Nguyễn Hoàng và Trịnh Văn Hậu, không tham gia viết
+chứng minh. Biên bản dưới đây do chính người đọc điền; **ô trống nghĩa là chưa có ghi nhận**, không phải là đã xác nhận.
+
+| Kết quả | Lỗi cũ | Phát hiện bởi | Người đọc chéo | Ngày đọc | Ý kiến của người đọc |
+|---|---|---|---|---|---|
+| #6 | §1.2.1 | | | | |
+| #10 | §1.2.2 | | | | |
+| #12 | xem bảng §1.1 | | | | |
+| #15 | §1.2.5 | | | | |
+| #16 | §1.2.3 và §1.2.6 (A8 sửa 23/12/2026, cần đọc lại) | | | | |
+| #8 | §1.2.4 (điều kiện (iii) sửa 23/12/2026, cần đọc) | | | | |
 
 ---
 
@@ -124,7 +145,7 @@ giới hạn thời gian thực, nên mọi lượt chạy đều dừng.
 
 | Bảo đảm | Điều kiện | Loại |
 |---|---|---|
-| Mọi truy vấn được chấp nhận đã chạy thật trên P⁻ và P⁺ và thỏa H1–H5, S1, với mọi đầu ra của LLM (#13) | không | chứng minh, khớp với mã |
+| Mọi truy vấn được chấp nhận đã chạy thật trên P⁻ và P⁺ và thỏa H1–H5, S1, với mọi đầu ra của LLM (#13) | không; H4, H5 chỉ có nội dung khi truy vấn có barrier (16/52 trên D-QLC), với 36 truy vấn còn lại chúng đúng hiển nhiên | chứng minh, khớp với mã |
 | Incumbent chỉ tốt lên; dừng ở bất kỳ lúc nào cũng trả về nghiệm đã kiểm tốt nhất (#12) | không | chứng minh, khớp với mã |
 | Dừng trong các giới hạn I, B và thời gian (#15) | không | chứng minh, khớp với mã |
 | Dừng khi không đặt giới hạn (#15) | không rollback bước chuyển χ | có điều kiện |
@@ -142,7 +163,7 @@ giới hạn thời gian thực, nên mọi lượt chạy đều dừng.
 | A4 (khai thác chính xác) | đã chứng minh, trừ ngoại lệ của #6 và các trường hợp ngoài điều kiện của #8 |
 | A6 (ngôn ngữ chứa nghiệm) | sai với luồng ngầm (implicit flow) |
 | A7 (frontier chứa thành phần còn thiếu) | **bị vi phạm**: 3 CVE chỉ giải được khi có LLM |
-| A8 (không timeout) | **bị vi phạm**: 5 CVE không giải được khi có LLM vì hết giờ |
+| A8 (không lô hay nhóm barrier nào chứa một thành phần của nghiệm bị hết giờ) | **bị vi phạm**: 5 CVE không giải được khi có LLM vì hết giờ |
 | A9 (hai lựa chọn cài đặt) | chưa đo; ablation "w/o Pruning" không làm mất CVE nào |
 
 ### 2.3. Những gì không được bảo đảm
@@ -164,14 +185,14 @@ giới hạn thời gian thực, nên mọi lượt chạy đều dừng.
   **H2, H3, S1**.
 - Bằng chứng về H4 và H5 chỉ đến từ ablation: bỏ H4 cho 12 so với 13 CVE, bỏ H5 cho 14 so với 13 CVE; cả hai khác biệt
   đều không có ý nghĩa thống kê.
-- Abstract, phần đóng góp và RQ1 trong E, P và I đều phát biểu đúng phạm vi này.
+- Abstract, phần đóng góp và RQ1 trong E và P đều phát biểu đúng phạm vi này.
 
 ---
 
 ## 3. Tính độc lập của nhãn tham chiếu
 
-**Tiêu chí Success:** truy vấn báo một đường đi kết thúc trong một phương thức có lỗi theo nhãn trên P⁻, và không báo
-đường đi đó trên P⁺.
+**Tiêu chí Success:** trên P⁻, truy vấn báo ít nhất một đường đi **đi qua** một phương thức có lỗi theo nhãn; trên P⁺, không
+đường nào như vậy (`score_sarif` xét mọi vị trí trên đường đi, giống QLCoder).
 
 Ràng buộc H2 và H3 đòi đường đi chạm vùng thay đổi ΔV, tức các callable bị bản vá sửa (không tính test). Nếu nhãn cũng
 được suy ra từ bản vá, một phần độ chính xác của các truy vấn được chấp nhận là do cách xây dựng chứ không do phương pháp.
@@ -185,7 +206,8 @@ Ràng buộc H2 và H3 đòi đường đi chạm vùng thay đổi ΔV, tức c
   lập với bản vá**.
 - **Nhãn không trùng hoàn toàn với ΔV:**
   - Việc chấm điểm dùng truy vấn vị trí của QLCoder, không dùng ΔV.
-  - QLScout có 7 false accept trên D-QLC: các truy vấn này chạm ΔV nhưng không báo trong phương thức có nhãn.
+  - QLScout có 7 false accept trên D-QLC: mỗi ca hoặc không có đường P⁻ nào đi qua phương thức có
+    nhãn, hoặc còn đường P⁺ đi qua nhãn; chưa mở SARIF để phân loại ([GROUND_TRUTH.md](GROUND_TRUTH.md) §5).
 - **Mức chồng lấp với ΔV (đã đo, 161/161 CVE; chi tiết ở [GROUND_TRUTH.md](GROUND_TRUTH.md)):**
   - 634/980 nhãn (64,7 %) nằm trong ΔV; tính riêng nhãn không phải test là 634/816 (77,7 %).
   - 164 nhãn là phương thức test, nằm ngoài ΔV theo định nghĩa; 142 nhãn thuộc tệp trong ΔV nhưng là phương thức không
@@ -240,7 +262,7 @@ report_results.json  8d83c6b7ac50b0e3bcc42553008882bed5c6149805a39a3517f7f61bf73
 report_extras.json   9df8d5e42336375ed4498c0cad39ea65edc247d46e2ab5b566d10a3f6045aee6
 g3_units.json        8393a3b7b647c5149e6a932956b704687296d95a625dabf583cd8e17d5bac185
 g3_final.json        091047f4124c130f1a4b020e4176781fc785438bb23c6d6ac0315c851fd783b8
-stats.json           1bf363806894c45c4c43ffc13ae127c0b12fbeeb39672da736d3e17be91283fe
+stats.json           9bfbc54ae3e1d9f51c74928ad8c9bb131e8430ee80f2abda29716289f89beb6b
 phase0_report.json   fa27a3a3511f19ff3b72f67fb7af36d207b990862a2eb433e45355eefaecd975
 ```
 
@@ -260,7 +282,7 @@ chạy lại các công cụ này.
 | Việc | Trạng thái |
 |---|---|
 | Nguồn gốc từng tệp, cấu hình từng run, ánh xạ số liệu → khóa JSON | xong: [PROVENANCE.md](PROVENANCE.md) |
-| `Evidence/check_numbers.py`: so bảng tab:rq1 (P, I, E, slide) và 15 khẳng định chính với các tệp JSON | xong: 116/116 khớp |
+| `Evidence/check_numbers.py`: so bảng tab:rq1 (P, E, slide), các bảng ablation, chi phí, cảnh báo, so sánh chọn lọc của P và các khẳng định chính với các tệp JSON | xong: 119/119 khớp |
 | Trường `code_version` trong `kaggle_units.json` | là mã băm do script điều phối ghi, không phải commit git; 3.107/6.811 đơn vị để trống |
 | Số lượt gọi LLM và chi phí API | chờ tệp usage của nhóm |
 | Độ lệch giữa tensor và lượt chạy thật (giả thiết A1) | chỉ đo được nếu còn giữ các thư mục chạy |

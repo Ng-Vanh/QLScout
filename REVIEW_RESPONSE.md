@@ -4,12 +4,15 @@ Nhóm M4 chọn **Phương án 1**: sửa triệt để phần chữ, kiểm đ�
 "reliable, explainable, cheap", chuyển so sánh với QLCoder sang "so với kết quả công bố", nêu trung thực giới hạn của
 ground truth Python, hoàn thiện bài 10–12 trang, bản arXiv và gói artifact. Không có lượt chạy thực nghiệm mới nào
 được dùng cho số liệu trong bài. Các việc cần thêm máy, kinh phí API hoặc người gán nhãn (**Phương án 2**) được đưa vào
-lộ trình nộp ISSTA 2027: [paper/latex/issta/README.md](paper/latex/issta/README.md).
+[Research/BLUEPRINT.md](Research/BLUEPRINT.md).
 
 Trạng thái: ✅ đã làm · ◐ làm một phần · ⏭ thuộc Phương án 2 · ☐ chưa làm (cần nhóm làm).
 "Tiểu luận" là [paper/QLScout-M4.pdf](paper/QLScout-M4.pdf) (mã nguồn [paper/essay/](paper/essay/)); "bài báo" là
-[paper/QLScout-submission.pdf](paper/QLScout-submission.pdf), bản dài [paper/QLScout-arxiv.pdf](paper/QLScout-arxiv.pdf)
-và bản ISSTA [paper/QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf).
+[paper/QLScout-submission.pdf](paper/QLScout-submission.pdf) (bản chính thức), bản dài
+[paper/QLScout-arxiv.pdf](paper/QLScout-arxiv.pdf).
+
+**Phản hồi mới nhất** (góp ý trước bản cuối, 23/12/2026) nằm ở [mục cuối](#tiếp-thu-góp-ý-trước-bản-cuối-23122026). Các mục trước
+giữ nguyên trạng thái tại lúc viết, trừ đường dẫn.
 
 ## Kịch bản 1. Tài liệu, từ khóa và tìm thêm tài liệu
 
@@ -21,7 +24,7 @@ và bản ISSTA [paper/QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf).
 | P0 | Sửa tiêu đề [18] theo arXiv 2610.34928 | ✅ | `yi2026semweaver`: *Beyond compilation feedback: Refining vulnerability checkers with program-analysis evidence* |
 | P0 | Tìm và lưu bản của [14] hoặc thay | ✅ | `irsan2026query`: arXiv 2609.10412, đủ danh sách tác giả |
 | P0 | Thêm QLPro (arXiv 2506.23644) vào Bảng 2.1 và Mục 2.2.1 | ✅ | Tiểu luận §2.2.1, Bảng `tab:compare`; bài báo Bảng *Related approaches* |
-| P1 | Lưu PDF các bài so sánh trực tiếp (MoCQ, SemWeaver, CQLLM, LLMDFA, MVP, Patch2QL) và README đối chiếu | ✅ | [reference/](reference/) và [reference/README.md](reference/README.md) |
+| P1 | Lưu PDF các bài so sánh trực tiếp (MoCQ, SemWeaver, CQLLM, LLMDFA, MVP, Patch2QL) và README đối chiếu | ✅ (từ 23/12/2026 bài không có giấy phép chia sẻ chỉ còn liên kết) | [reference/](reference/) và [reference/README.md](reference/README.md) |
 | P1 | Bổ sung các mảng: học từ bản vá; LLM kết hợp bộ kiểm; nhiễm dữ liệu; phương pháp thống kê trong SE | ✅ | Getafix; LLift, LLM-Modulo; Roberts et al.; Arcuri & Briand, Wohlin et al., McNemar, Wilson, Holm (tiểu luận §2.2, §4.10; bài báo *Related work*, *Threats*) |
 | P1 | Các tài liệu gợi ý (QLPro, Getafix, LLift, LLM-Modulo, Ullah et al., Roberts et al., Arcuri & Briand, Wohlin et al.) | ✅ | Đã đọc bản gốc và trích dẫn; Roberts et al. trích theo arXiv vì chưa xác minh được nơi đăng ICLR |
 | P2 | Tra các bài 2026 mới nhất về sinh truy vấn CodeQL và Semgrep bằng LLM | ✅ | Tìm kiếm PRISMA ở trên phủ tới 13/12/2026; các bài mới (VulFix2Rule, TyPatch, MoCQ bản CCS 2026...) đã vào tiểu luận §1, §2.2 và Chương 4 |
@@ -59,25 +62,25 @@ và bản ISSTA [paper/QLScout-ISSTA2027.pdf](paper/QLScout-ISSTA2027.pdf).
 |---|---|---|---|
 | P0 | Sửa các vấn đề tính hợp lệ ở phần kiểm tra số liệu | ✅ (trừ phần thuộc Phương án 2) | Như các dòng tương ứng ở Kịch bản 2 |
 | P0 | Mục *Threats to Validity* (nội tại, cấu trúc, ngoại tại, kết luận thống kê) | ✅ | Tiểu luận §4.10; bài báo mục 7 |
-| P0 | Bài 10–12 trang theo khuôn ACM; chứng minh ra phụ lục hoặc bản arXiv | ✅ | [paper/latex/](paper/latex/): bản `sigconf` 12 trang; bản arXiv 15 trang có chứng minh mọi kết quả; bản ISSTA 2027 (`acmsmall`, chứng minh trong phụ lục; sau kiểm toán định lý là 18,5 trang theo cách tính của ISSTA, vượt giới hạn 18 trang, cần rút gọn). Dàn ý theo mẫu của review |
+| P0 | Bài 10–12 trang theo khuôn ACM; chứng minh ra phụ lục hoặc bản arXiv | ✅ | [paper/latex/](paper/latex/): bản `sigconf` 12 trang; bản arXiv 16 trang có chứng minh mọi kết quả; bản ISSTA 2027 đã lưu trữ ở [paper/archive/](paper/archive/). Dàn ý theo mẫu của review |
 | P0 | LICENSE (MIT) | ✅ | [LICENSE](LICENSE) |
 | P0 | Dockerfile cố định CodeQL 2.27.4 | ✅ | [code/Dockerfile](code/Dockerfile) |
 | P0 | Gói tái lập nhỏ (5 CVE có sẵn database và facts) | ✅ | [code/repro/](code/repro/): 5 CVE (4 Java, 1 Python, 5 CWE khác nhau), script cài đặt và kiểm tra, kết quả mong đợi; file database 68 MB nằm ở GitHub Release |
 | P0 | Bản lưu Zenodo có DOI | ☐ | Không làm ở đợt này. Đã có metadata [.zenodo.json](.zenodo.json) và [CITATION.cff](CITATION.cff); gói tái lập nằm ở GitHub Release `v1.0.0` kèm SHA-256 ([code/repro/SHA256SUMS](code/repro/SHA256SUMS)) |
 | P0 | Sửa lỗi trình bày: mục lục, "Chứng minh.", "This thesis" | ✅ | Tiểu luận: References có trong mục lục; "Proof."; "This essay" |
-| P1 | Nộp arXiv (cs.CR, cs.SE, cs.PL) bản dài có đủ chứng minh | ◐ | Bản dài đã sẵn sàng ([paper/QLScout-arxiv.pdf](paper/QLScout-arxiv.pdf)); nhóm sẽ nộp sau khi thống nhất với lịch nộp ISSTA |
+| P1 | Nộp arXiv (cs.CR, cs.SE, cs.PL) bản dài có đủ chứng minh | ◐ | Bản dài đã sẵn sàng ([paper/QLScout-arxiv.pdf](paper/QLScout-arxiv.pdf)); nhóm chỉ nộp sau khi thống nhất với giảng viên |
 | P1 | Chuẩn bị nộp artifact evaluation (Available, Functional, Reproduced) | ✅ | [ARTIFACT.md](ARTIFACT.md): mức 1 tính lại mọi kiểm định từ log (trùng từng byte với `stats.json`); mức 2 chạy QLScout trên 5 CVE; mức 3 chạy lại toàn bộ |
 | P2 | GitHub Action sinh truy vấn hồi quy khi có commit sửa CVE | ☐ | Chưa làm |
-| — | Nơi nộp | ✅ | ISSTA 2027 (hạn 11/01/2027), có vòng sửa lớn để đưa kết quả Phương án 2 vào: [paper/latex/issta/README.md](paper/latex/issta/README.md) |
+| — | Nơi nộp | ☐ | chưa chốt, thống nhất với giảng viên trước ([Research/BLUEPRINT.md](Research/BLUEPRINT.md) §6) |
 
 ## Cấu trúc repo sau khi sửa
 
 | Thư mục | Nội dung |
 |---|---|
-| `paper/` | tiểu luận đã sửa và mã LaTeX (`essay/`); bài báo 3 bản và mã LaTeX (`latex/`); xem [paper/README.md](paper/README.md) |
+| `paper/` | tiểu luận đã sửa và mã LaTeX (`essay/`); bài báo (bản chính thức và bản arXiv) và mã LaTeX (`latex/`); xem [paper/README.md](paper/README.md) |
 | `slides/` | slide bảo vệ đã sửa (`QLScout_defense_final.pptx` / `.pdf`) và mã sinh slide (`source/`) |
 | `code/` | mã nguồn, dữ liệu, log kết quả, script thống kê, Dockerfile, gói tái lập |
-| `reference/` | PDF các bài so sánh trực tiếp và README đối chiếu |
+| `reference/` | PDF các bài có giấy phép chia sẻ, liên kết các bài còn lại, README đối chiếu |
 | `ARTIFACT.md`, `LICENSE`, `CITATION.cff`, `.zenodo.json` | gói artifact |
 | `slides/progress/` | các slide báo cáo tiến độ (tuần 1, 2, 3, v2, v3), khôi phục từ lịch sử git |
 | `Evidence/`, `Research/`, `INSTALL.md`, `REPRODUCE.md`, `CONTRIBUTIONS.md`, `AI_USAGE.md` | thêm theo thông báo IT5440 (phần dưới) |
@@ -93,10 +96,10 @@ liệu thực nghiệm."
 
 | # | Yêu cầu | Trạng thái | Đã làm |
 |---|---|---|---|
-| M4.1 | Kiểm toán mệnh đề, định lý, chứng minh | ✅ | rà 20 kết quả của tiểu luận và Theorem 1 của bài báo, đối chiếu với mã. 5 kết quả sai hoặc không khớp cài đặt đã được sửa phát biểu và chứng minh ở mọi bản; thêm giả thiết A9 cho hai lựa chọn heuristic. Hai thành viên không phải người viết đã đọc chéo và xác nhận các chứng minh đã sửa (#6, #10, #12, #15, #16). [Evidence/THEOREM_AUDIT.md](Evidence/THEOREM_AUDIT.md) §1 |
+| M4.1 | Kiểm toán mệnh đề, định lý, chứng minh | ✅ | rà 20 kết quả của tiểu luận và Theorem 1 của bài báo, đối chiếu với mã. 5 kết quả sai hoặc không khớp cài đặt đã được sửa phát biểu và chứng minh ở mọi bản; thêm giả thiết A9 cho hai lựa chọn heuristic. Biên bản đọc chéo: THEOREM_AUDIT §1.3. [Evidence/THEOREM_AUDIT.md](Evidence/THEOREM_AUDIT.md) §1 |
 | M4.2 | Phạm vi bảo đảm | ✅ | bảng "được bảo đảm / không được bảo đảm", trạng thái từng giả thiết; nêu rõ thí nghiệm bộ kiểm chỉ đo H2, H3, S1 (abstract và RQ1 đã sửa theo). THEOREM_AUDIT §2; tiểu luận §3.8.5 |
 | M4.3 | Tính độc lập của nhãn tham chiếu | ◐ | **Đã làm:** lập luận vì sao dùng nhãn CWE-Bench-Java (nhãn QLCoder dùng để chấm) và vì sao ràng buộc H2, H3 thu hẹp không gian mà không bỏ nhiều nghiệm (GROUND_TRUTH §1, tiểu luận §4.2.1); đo trên 161 CVE: 77,7 % nhãn Java không phải test nằm trong vùng thay đổi; đối chiếu kết quả trên các CVE có nhãn ngoài vùng thay đổi (QLScout đạt 2/4 ca có vùng thay đổi khác rỗng); so cách QLScout và QLCoder dùng nhãn; nhãn Python sinh từ bản vá nên mọi kết quả Python được ghi là thăm dò. **Còn lại (Phương án 2, P2.2):** nhãn độc lập với bản vá, chấm tách nhãn trong và ngoài vùng thay đổi, ablation bỏ ràng buộc chạm. [Evidence/GROUND_TRUTH.md](Evidence/GROUND_TRUTH.md) |
-| M4.4 | Nguồn gốc số liệu | ✅ | nguồn gốc từng tệp kết quả (lệnh, đầu vào, SHA-256), cấu hình từng run; `check_numbers.py` so 116 số với tệp kết quả, tất cả khớp; chênh lệch QLScout+Agent so với QLCoder sửa từ +18,3 thành +18,2 điểm % (giá trị chính xác). [Evidence/PROVENANCE.md](Evidence/PROVENANCE.md) |
+| M4.4 | Nguồn gốc số liệu | ✅ | nguồn gốc từng tệp kết quả (lệnh, đầu vào, SHA-256), cấu hình từng run; `check_numbers.py` so 119 số và khẳng định với tệp kết quả, tất cả khớp; chênh lệch QLScout+Agent so với QLCoder sửa từ +18,3 thành +18,2 điểm % (giá trị chính xác). [Evidence/PROVENANCE.md](Evidence/PROVENANCE.md) |
 
 ### Các sản phẩm theo mục 2 của thông báo
 
@@ -106,12 +109,12 @@ liệu thực nghiệm."
 | 2.1 | Bảng so sánh công trình liên quan; Matrix of Novelty | ✅ | tiểu luận Bảng 2.1 (`tab:compare`); [reference/NOVELTY_MATRIX.md](reference/NOVELTY_MATRIX.md) |
 | 2.1 | Tài liệu tham khảo có DOI hoặc đường dẫn kiểm chứng được | ✅ | mọi mục trong `refs.bib` và `reference.bib` có DOI hoặc URL đã kiểm |
 | 2.2 | Bài báo tiếng Anh 10–12 trang, PDF, nguồn LaTeX, phụ lục chứng minh | ✅ | [paper/QLScout-submission.pdf](paper/QLScout-submission.pdf) (12 trang), [paper/QLScout-arxiv.pdf](paper/QLScout-arxiv.pdf) (có chứng minh), [paper/latex/](paper/latex/) |
-| 2.2 | Không có số liệu minh họa hay kết quả chưa thực hiện trong phần kết quả | ✅ | mọi số chính được `check_numbers.py` kiểm với tệp kết quả (116/116) |
+| 2.2 | Không có số liệu minh họa hay kết quả chưa thực hiện trong phần kết quả | ✅ | các bảng chính và khẳng định chính được `check_numbers.py` kiểm với tệp kết quả (119/119) |
 | 2.2 | Chưa tự đăng arXiv hay gửi hội nghị khi chưa thống nhất với giảng viên | ✅ | chưa đăng, chưa gửi; kế hoạch ở Research/BLUEPRINT.md §7 bắt đầu bằng bước thống nhất với giảng viên |
-| 2.3 | Tiểu luận PDF và nguồn | ✅ | [paper/QLScout-M4.pdf](paper/QLScout-M4.pdf) (125 trang), [paper/essay/](paper/essay/) |
+| 2.3 | Tiểu luận PDF và nguồn | ✅ | [paper/QLScout-M4.pdf](paper/QLScout-M4.pdf) (128 trang), [paper/essay/](paper/essay/) |
 | 2.3 | Quá trình hình thành ý tưởng; lý thuyết; chứng minh, độ phức tạp, phản ví dụ | ✅ | tiểu luận Chương 1, Chương 3 (§3.8.4 độ phức tạp) |
 | 2.3 | Kết quả thành công, kết quả âm, giả thuyết bị bác bỏ | ✅ | tiểu luận Chương 4 (§4.10, `tab:hyp-summary`) |
-| 2.3 | Phân công và đóng góp từng thành viên | ✅ | tiểu luận §6.4 (`tab:members`, 17 giai đoạn); [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
+| 2.3 | Phân công và đóng góp từng thành viên | ✅ | tiểu luận §6.4 (`tab:members`, 16 giai đoạn và quản lý dự án); [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
 | 2.3 | Sử dụng công cụ AI và cách kiểm tra | ✅ | tiểu luận §6.3 (`tab:ai-use`); [AI_USAGE.md](AI_USAGE.md): Claude Code, Codex, NotebookLM (thống nhất từ tuần 1) và DeepSeek cho sàng lọc tài liệu, kèm giai đoạn sử dụng và cách kiểm tra |
 | 2.4 | Mã nguồn phương pháp và công cụ; phiên bản các phương pháp đối chứng | ✅ | [code/](code/); `experiments/baselines.py`; QLCoder commit `b879ac2` |
 | 2.4 | INSTALL.md; cài thử trên máy khác | ✅ | [INSTALL.md](INSTALL.md); Kaggle (mọi thực nghiệm) và Mac: Level 1 trùng từng byte, 14/14 test, Level 2 chạy 5 CVE `--no-llm` từ bản phát hành v1.0.0, 5/5 như kỳ vọng |
@@ -131,5 +134,40 @@ liệu thực nghiệm."
 |---|---|---|
 | README.md có đường dẫn trực tiếp đến từng sản phẩm | ✅ | [README.md](README.md), mục "Sản phẩm" |
 | REVIEW_RESPONSE.md, CONTRIBUTIONS.md, AI_USAGE.md | ✅ | tệp này; [CONTRIBUTIONS.md](CONTRIBUTIONS.md); [AI_USAGE.md](AI_USAGE.md) |
-| Tag `IT5440-R3-20261220` (23h00, 20/12/2026) | ☐ | nhóm trưởng tạo sau khi push bản nộp lần 3 |
-| Tag `IT5440-FINAL-20261223` (23h00, 23/12/2026) | ☐ | sau khi tiếp thu góp ý ngày 21/12 |
+| Tag `IT5440-R3-20261220` (23h00, 20/12/2026) | ✅ | đã có trên GitHub, trỏ tới commit `4cd43d9` |
+| Tag bản cuối (23h00, 24/12/2026) | ☐ | tạo sau lần sửa cuối; tên tag chờ giảng viên xác nhận vì tên trong thông báo (`IT5440-FINAL-20261223`) lệch với hạn mới |
+
+## Tiếp thu góp ý trước bản cuối (23/12/2026)
+
+Góp ý dựa trên commit `4cd43d9`. Mọi sửa đổi dùng dữ liệu có sẵn, không chạy thêm CodeQL và không gọi thêm mô hình.
+
+### Các vấn đề chính
+
+| # | Góp ý | Trạng thái | Đã sửa |
+|---|---|---|---|
+| 1 | Abstract, README, FR3 viết như thể mọi truy vấn được chấp nhận đều có barrier đã kiểm nhân quả | ◐ | Sửa ở abstract, bài báo, README, tiểu luận (FR3, O2, C1), slide. Kết quả ghi rõ 16/52; mục Threats nêu 36 truy vấn còn lại chưa loại trừ refactor. **Còn lại:** Success tách theo có và không có barrier cần `result.json` của run `main_llm` |
+| 2 | RH1a nói về precision nhưng kiểm định trên false accept | ✅ | Bảng so sánh khi được từ chối (bài báo `tab:selective`, tiểu luận §4.3.3, slide 18); RH1a tách hai phần; nêu rõ lợi thế nằm ở việc từ chối; trích El-Yaniv và Wiener |
+| 3 | Tiêu chí Success viết "kết thúc", mã chấm "đi qua" | ◐ | Sửa GROUND_TRUTH, THEOREM_AUDIT §3, tiểu luận §4.2.1; bỏ hai lập luận "tiêu chí chặt hơn" và "không thiên vị". **Còn lại:** mở SARIF của 7 false accept, CVE-2021-4178 và CVE-2025-1584; hiện chỉ nêu điều suy ra được từ bộ chấm |
+| 4 | Nhãn trùng vùng thay đổi | ✅ | Tách theo CVE: 29/34, 12/14, 2/2, 2/2 (`Evidence/scripts/label_strata.py`), ghi rõ mẫu nhỏ |
+| 5 | A8 không đủ cho rollback theo lô | ✅ | Phát biểu lại A8 ở tiểu luận, bài báo, bản arXiv, slide 13, THEOREM_AUDIT dòng 16 và §1.2.6 |
+| 6 | Điều kiện (iii) của Proposition 3.8 không khớp mã | ✅ | Giới hạn 12 dùng chung cho nhóm, cắt 10 phép toán và 3 hằng số: tiểu luận, bài báo, bản arXiv, THEOREM_AUDIT dòng 8 |
+| 7 | RH2: 34 = 34 | ✅ | Thêm CI theo cụm repo [−10,2; +9,6] điểm; nêu không đặt biên non-inferiority trước |
+| 8 | Ba bản bài báo | ✅ | Bản 12 trang là bản chính thức; bản ISSTA chuyển vào `paper/archive/` |
+| 9 | Tag | ☐ | Chờ xác nhận tên tag; tạo sau lần sửa cuối rồi gửi commit id |
+| 10 | Biên bản đọc chéo, phân công chạy thực nghiệm, thay đổi so với tuần 1 | ◐ | Đã có bảng ở THEOREM_AUDIT §1.3 và CONTRIBUTIONS §1.2–1.4; người liên quan phải tự điền |
+| 11 | Số điện thoại, bài báo toàn văn | ✅ | Xóa số điện thoại ở slide tuần 1; 10 PDF không có giấy phép chia sẻ thay bằng liên kết. Hai nội dung này vẫn còn trong lịch sử git |
+
+CI tính lại lệch so với góp ý tối đa 0,5 điểm do seed lấy mẫu; tài liệu dùng số của `stats.json` (seed 2026).
+
+### Bài báo, slide và cách diễn đạt
+
+| Góp ý | Trạng thái | Đã sửa |
+|---|---|---|
+| Abstract 200–250 từ | ✅ | 247 từ, đưa kết quả bộ kiểm lên trước |
+| Kết quả bộ kiểm trước kết quả tìm kiếm | ✅ | RQ1 mở đầu bằng 30/42 → 34/37 (+20,5 điểm, CI [6,9; 34,7]); thêm so sánh 45 với 33 trên 52 CVE cùng PatchSig |
+| CI theo cụm repo | ✅ | `stats_report.py` (`cluster_ci`); bài báo, tiểu luận, STATISTICS_REVIEW §5 |
+| Risse và cộng sự, VulValidate | ✅ | trích ở Threats, chỉ để nêu rủi ro của nhãn lấy từ bản vá |
+| H4 trong bảng ràng buộc | ✅ | "up in ⪯", kèm chứng minh |
+| Số lượt chạy | ✅ | thống nhất 7.362 đơn vị log = 6.811 + 551 ([PROVENANCE](Evidence/PROVENANCE.md) §3) |
+| check_numbers | ✅ | thêm ablation, chi phí, cảnh báo, so sánh chọn lọc |
+| Slide | ✅ | 25 slide chính, 15 slide phụ lục; người trình bày từng slide ở phần ghi chú; "Tiểu luận học phần IT5440" |

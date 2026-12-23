@@ -2,27 +2,26 @@
 
 | File | Content |
 |---|---|
-| `QLScout-submission.pdf` | conference version, anonymous, 12 pages (ACM `sigconf`) |
+| `QLScout-submission.pdf` | **official version of the paper**: conference format, anonymous, 12 pages (ACM `sigconf`) |
 | `QLScout-arxiv.pdf` | long version with named authors and the full appendix (proofs), for arXiv |
-| `QLScout-ISSTA2027.pdf` | ISSTA 2027 version, anonymous (ACM `acmsmall`, PACMSE), proofs in the appendix |
-| `QLScout-M4.pdf` | course essay (125 pages), revised after the review; Section 2.2 reports the literature search with a PRISMA 2020 flow (48 included works) |
-| `latex/` | LaTeX sources of the three paper versions (below) |
+| `archive/` | ISSTA 2027 version (PDF and LaTeX), archived on 23/12/2026 and **no longer updated**: its text predates the last corrections (barrier scope, A8, selective comparison) |
+| `QLScout-M4.pdf` | course essay (128 pages), revised after the review; Section 2.2 reports the literature search with a PRISMA 2020 flow (48 included works) |
+| `latex/` | LaTeX sources of the official and the arXiv version (below) |
 | `essay/` | LaTeX sources of the essay (HUST SoICT template); build with `sh build.sh` |
 
 ## LaTeX sources (`latex/`)
 
-The three paper versions share one set of figures, macros and references. Build any version from its own folder
+The two paper versions share one set of figures, macros and references. Build any version from its own folder
 with `latexmk -pdf <file>.tex` (TeX Live or TinyTeX with `acmart`).
 
 | Version | Main file | Format | Length | Use |
 |---|---|---|---|---|
 | Conference, generic | `latex/paper.tex` → `QLScout-submission.pdf` | ACM `sigconf`, two columns, `review,anonymous` | 12 pages incl. references; proofs not included | double-blind venues with a 10–12 page limit |
-| Long, arXiv | `latex/arxiv.tex` → `QLScout-arxiv.pdf` | ACM `sigconf,nonacm`, named authors | 15 pages; full appendix | arXiv (cs.CR, cross-list cs.SE, cs.PL) and the artifact |
-| ISSTA 2027 | `latex/issta/issta.tex` → `QLScout-ISSTA2027.pdf` | ACM `acmsmall,screen,review,anonymous` (PACMSE) | **18.5 pages counted by the ISSTA rule (body + appendix, without Data Availability and references): over the 18-page limit since the theory audit of 17/12/2026; about 0.5 page must be cut before submission** | ISSTA 2027 research papers; see [latex/issta/README.md](latex/issta/README.md) |
+| Long, arXiv | `latex/arxiv.tex` → `QLScout-arxiv.pdf` | ACM `sigconf,nonacm`, named authors | 16 pages; full appendix | arXiv (cs.CR, cross-list cs.SE, cs.PL) and the artifact |
 
 ## Files
 
-### Shared by all versions
+### Shared by both versions
 
 | File | Content |
 |---|---|
@@ -43,22 +42,9 @@ with `latexmk -pdf <file>.tex` (TeX Live or TinyTeX with `acmart`).
 | `paper.tex` | conference wrapper: `sigconf,review,anonymous`, anonymous author block, no appendix |
 | `arxiv.tex` | arXiv wrapper: `sigconf,nonacm`, named authors, appendix |
 | `authors.tex` | author block of the arXiv version: seven students and the corresponding author, Assoc. Prof. Dr. Huynh Quyet Thang and the e-mails of all authors |
-| `abstract.tex` | abstract, following the template of the review, with the measured numbers |
+| `abstract.tex` | abstract, with the measured numbers |
 | `body.tex` | body: introduction, motivating example, problem formulation, RGX, combination, evaluation (RQ1–RQ4 with p-values and Wilson intervals), threats to validity, related work, conclusion |
 | `appendix.tex` | arXiv appendix: proofs of every result of the body, compared methods, research hypotheses, Python results, refusal reasons, budgets and roles, artifact |
-
-### ISSTA 2027 version (`latex/issta/`)
-
-| File | Content |
-|---|---|
-| `issta/issta.tex` | wrapper: `acmsmall,screen,review,anonymous`, PACMSE metadata, float settings for one column, references before the appendix |
-| `issta/body.tex` | body adapted from `body.tex`: smaller figures and table fonts, proofs referenced to Appendix A, paragraph *Use of LLMs in the method* (required by the call), separate *Data Availability* section with an anonymous artifact link, introduction without *Results in brief* |
-| `issta/abstract.tex` | abstract (same as `abstract.tex`) |
-| `issta/appendix.tex` | Appendix A: proofs (closure, single pairs, trichotomy, minimal barriers, Theorem parts a–d) |
-| `issta/README.md` | submission checklist for ISSTA 2027 and the plan for the additional experiments (Phương án 2) |
-
-The three bodies are separate copies. A change of content (a number, a sentence) has to be made in `body.tex` and
-in `issta/body.tex`.
 
 ## Where the numbers come from
 
