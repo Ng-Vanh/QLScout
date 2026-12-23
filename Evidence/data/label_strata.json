@@ -1,0 +1,110 @@
+{
+ "QLScout": {
+  "all": {
+   "cves": 89,
+   "correct": 29,
+   "wrong": 5
+  },
+  "some": {
+   "cves": 58,
+   "correct": 12,
+   "wrong": 2
+  },
+  "none": {
+   "cves": 6,
+   "correct": 2,
+   "wrong": 0
+  },
+  "no_span": {
+   "cves": 3,
+   "correct": 2,
+   "wrong": 0
+  },
+  "no_label": {
+   "cves": 4,
+   "correct": 0,
+   "wrong": 0
+  }
+ },
+ "QLScout-NoLLM": {
+  "all": {
+   "cves": 89,
+   "correct": 26,
+   "wrong": 4
+  },
+  "some": {
+   "cves": 58,
+   "correct": 11,
+   "wrong": 4
+  },
+  "none": {
+   "cves": 6,
+   "correct": 0,
+   "wrong": 0
+  },
+  "no_span": {
+   "cves": 3,
+   "correct": 1,
+   "wrong": 0
+  },
+  "no_label": {
+   "cves": 4,
+   "correct": 0,
+   "wrong": 0
+  }
+ },
+ "QLScout+Agent": {
+  "all": {
+   "cves": 88,
+   "correct": 66,
+   "wrong": 11
+  },
+  "some": {
+   "cves": 58,
+   "correct": 40,
+   "wrong": 5
+  },
+  "none": {
+   "cves": 6,
+   "correct": 2,
+   "wrong": 0
+  },
+  "no_span": {
+   "cves": 3,
+   "correct": 2,
+   "wrong": 1
+  },
+  "no_label": {
+   "cves": 4,
+   "correct": 0,
+   "wrong": 0
+  }
+ },
+ "PatchSig": {
+  "all": {
+   "cves": 89,
+   "correct": 53,
+   "wrong": 36
+  },
+  "some": {
+   "cves": 58,
+   "correct": 30,
+   "wrong": 28
+  },
+  "none": {
+   "cves": 6,
+   "correct": 2,
+   "wrong": 3
+  },
+  "no_span": {
+   "cves": 3,
+   "correct": 2,
+   "wrong": 1
+  },
+  "no_label": {
+   "cves": 4,
+   "correct": 0,
+   "wrong": 2
+  }
+ }
+}

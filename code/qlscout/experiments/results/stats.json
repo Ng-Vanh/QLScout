@@ -473,6 +473,162 @@
    "p_holm": 0.3438
   }
  },
+ "selective": {
+  "D-test-J60 (49)": {
+   "QLScout": {
+    "n": 49,
+    "accepted": 16,
+    "correct": 15,
+    "false_accepts": 1,
+    "refused": 30,
+    "flagged": 3,
+    "invalid": 0
+   },
+   "LLM-Agent": {
+    "n": 49,
+    "accepted": 42,
+    "correct": 30,
+    "false_accepts": 12,
+    "refused": 0,
+    "flagged": 0,
+    "invalid": 7
+   },
+   "LLM-Agent+Check": {
+    "n": 49,
+    "accepted": 37,
+    "correct": 34,
+    "false_accepts": 3,
+    "refused": 11,
+    "flagged": 0,
+    "invalid": 1
+   },
+   "QLScout+Agent": {
+    "n": 49,
+    "accepted": 38,
+    "correct": 34,
+    "false_accepts": 4,
+    "refused": 7,
+    "flagged": 3,
+    "invalid": 1
+   }
+  },
+  "D-QLC": {
+   "QLScout": {
+    "n": 160,
+    "accepted": 52,
+    "correct": 45,
+    "false_accepts": 7,
+    "refused": 101,
+    "flagged": 7,
+    "invalid": 0
+   },
+   "QLScout-NoLLM": {
+    "n": 160,
+    "accepted": 46,
+    "correct": 38,
+    "false_accepts": 8,
+    "refused": 107,
+    "flagged": 7,
+    "invalid": 0
+   },
+   "PatchSig": {
+    "n": 160,
+    "accepted": 157,
+    "correct": 87,
+    "false_accepts": 70,
+    "refused": 0,
+    "flagged": 3,
+    "invalid": 0
+   },
+   "LLM-OneShot": {
+    "n": 129,
+    "accepted": 32,
+    "correct": 14,
+    "false_accepts": 18,
+    "refused": 0,
+    "flagged": 0,
+    "invalid": 97
+   }
+  },
+  "precision QLScout vs LLM-Agent (J60-49)": {
+   "test": "Fisher exact on accepted queries (correct / wrong), unpaired",
+   "table": [
+    [
+     15,
+     1
+    ],
+    [
+     30,
+     12
+    ]
+   ],
+   "p": 0.0871,
+   "odds_ratio": 4.23
+  },
+  "both accept: QLScout vs LLM-Agent (J60-49)": {
+   "n": 15,
+   "a_correct": 14,
+   "b_correct": 15,
+   "only_a": 0,
+   "only_b": 1,
+   "p": 1.0
+  },
+  "both accept: QLScout vs PatchSig (D-QLC)": {
+   "n": 52,
+   "a_correct": 45,
+   "b_correct": 33,
+   "only_a": 14,
+   "only_b": 2,
+   "p": 0.0042
+  }
+ },
+ "cluster_ci": {
+  "precision: LLM-Agent+Check - LLM-Agent (J60-49)": {
+   "estimate": 0.2046,
+   "lo": 0.0693,
+   "hi": 0.3475,
+   "cves": 49,
+   "repositories": 41,
+   "resamples": 20000,
+   "seed": 2026
+  },
+  "precision: QLScout - LLM-Agent (J60-49)": {
+   "estimate": 0.2232,
+   "lo": 0.0256,
+   "hi": 0.4048,
+   "cves": 49,
+   "repositories": 41,
+   "resamples": 20000,
+   "seed": 2026
+  },
+  "precision: QLScout (D-QLC)": {
+   "estimate": 0.8654,
+   "lo": 0.7763,
+   "hi": 0.9483,
+   "cves": 160,
+   "repositories": 101,
+   "resamples": 20000,
+   "seed": 2026
+  },
+  "success: QLScout+Agent - LLM-Agent+Check (J60-49)": {
+   "estimate": 0.0,
+   "lo": -0.102,
+   "hi": 0.0962,
+   "cves": 49,
+   "repositories": 41,
+   "resamples": 20000,
+   "seed": 2026
+  },
+  "success: QLScout+Agent - QLCoder published (D-QLC)": {
+   "estimate": 0.1824,
+   "lo": 0.0943,
+   "hi": 0.2683,
+   "cves": 159,
+   "repositories": 100,
+   "resamples": 20000,
+   "seed": 2026
+  }
+ },
  "python_false_accepts_checker": {
   "test": "Fisher exact, unpaired (per-CVE Python scores not in the logs)",
   "LLM-Agent": [

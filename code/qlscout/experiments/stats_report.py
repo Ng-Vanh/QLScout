@@ -7,7 +7,9 @@ the counts of `report_results.json` with unpaired tests (Fisher), which is state
 
 Reported: Wilson 95% intervals, exact McNemar on paired CVEs with Holm correction per family, Fisher's exact test
 and odds ratios for the H6 label, the check of Corollary 3.19, the year split (training-data contamination) and the
-model comparison on the common CVEs.
+model comparison on the common CVEs. `selective` compares methods that may refuse (accepted / correct / not answered,
+precision on the CVEs both methods accept); `cluster_ci` gives 95% percentile bootstrap intervals of the main
+differences, resampling repositories, because several CVEs come from the same repository.
 
     python -m qlscout.experiments.stats_report [--out qlscout/experiments/results/stats.json]
 """
@@ -18,7 +20,8 @@ import argparse
 import json
 import math
 import os
-from collections import Counter
+import random
+from collections import Counter, defaultdict
 
 from ..cli import load_cases
 from . import report as R
@@ -85,6 +88,25 @@ def with_holm(family: dict) -> dict:
     for k, v in family.items():
         v["p_holm"] = adj[k]
     return family
+
+
+def cluster_bootstrap(cves, repo_of: dict, stat, n: int = 20000, seed: int = 2026) -> dict:
+    """95% percentile interval of `stat(cves)` when whole repositories are resampled with replacement. A resample on
+    which the statistic is undefined (no accepted query) is dropped; `resamples` counts those kept."""
+    groups = defaultdict(list)
+    for c in cves:
+        groups[repo_of[c]].append(c)
+    keys = sorted(groups)
+    rng = random.Random(seed)
+    vals = []
+    for _ in range(n):
+        v = stat([c for _ in keys for c in groups[keys[rng.randrange(len(keys))]]])
+        if v is not None:
+            vals.append(v)
+    vals.sort()
+    m = len(vals)
+    return {"estimate": stat(cves), "lo": vals[int(0.025 * m)], "hi": vals[int(0.975 * m) - 1], "cves": len(cves),
+            "repositories": len(keys), "resamples": m, "seed": seed}
 
 
 def rnd(o):
@@ -161,6 +183,56 @@ def main(argv=None) -> int:
         "success: LLM-Agent+Check vs LLM-Agent (J60-49)": paired("LLM-Agent+Check", O["b10"], "LLM-Agent", O["b4"], common49),
     }
     res["rq_reliability"] = with_holm(f2)
+    # ---------------------------------------------------------- comparison of methods that may refuse
+    def answers(o, cv):
+        sel = [o[c] for c in cv if c in o]
+        st = Counter(x["status"] for x in sel)
+        s = sum(ok(x) for x in sel)
+        return {"n": len(sel), "accepted": st["accepted"], "correct": s, "false_accepts": st["accepted"] - s,
+                "refused": st["refused"], "flagged": st["flagged"], "invalid": st["invalid"]}
+
+    def accepted(x):
+        return x is not None and x["status"] == "accepted"
+
+    def both_accept(A, B, cv):
+        cv = [c for c in cv if accepted(A.get(c)) and accepted(B.get(c))]
+        m = paired("a", A, "b", B, cv)
+        return {"n": len(cv), "a_correct": m["a_count"], "b_correct": m["b_count"], "only_a": m["only_a"], "only_b": m["only_b"], "p": m["p"]}
+
+    j_l, j_a = answers(L, common49), answers(O["b4"], common49)
+    res["selective"] = {
+        "D-test-J60 (49)": {n: answers(d, common49) for n, d in (("QLScout", L), ("LLM-Agent", O["b4"]), ("LLM-Agent+Check", O["b10"]),
+                                                                ("QLScout+Agent", H))},
+        "D-QLC": {n: answers(d, java) for n, d in (("QLScout", L), ("QLScout-NoLLM", N), ("PatchSig", O["b5"]),
+                                                  ("LLM-OneShot", O["b9"]))},
+        "precision QLScout vs LLM-Agent (J60-49)": {"test": "Fisher exact on accepted queries (correct / wrong), unpaired",
+                                                    **fisher(j_l["correct"], j_l["false_accepts"], j_a["correct"], j_a["false_accepts"])},
+        "both accept: QLScout vs LLM-Agent (J60-49)": both_accept(L, O["b4"], common49),
+        "both accept: QLScout vs PatchSig (D-QLC)": both_accept(L, O["b5"], java)}
+
+    # ---------------------------------------------------------- intervals clustered by repository
+    repo_of = {c.cve: c.slug for c in load_cases(["test_java.json"])}
+
+    def precision(o, cv):
+        acc = [c for c in cv if accepted(o.get(c))]
+        return sum(ok(o[c]) for c in acc) / len(acc) if acc else None
+
+    def d_precision(A, B):
+        def f(cv):
+            a, b = precision(A, cv), precision(B, cv)
+            return None if a is None or b is None else a - b
+        return f
+
+    def d_success(A, B):
+        return lambda cv: sum(ok(A[c]) - ok(B[c]) for c in cv) / len(cv)
+
+    res["cluster_ci"] = {
+        "precision: LLM-Agent+Check - LLM-Agent (J60-49)": cluster_bootstrap(common49, repo_of, d_precision(O["b10"], O["b4"])),
+        "precision: QLScout - LLM-Agent (J60-49)": cluster_bootstrap(common49, repo_of, d_precision(L, O["b4"])),
+        "precision: QLScout (D-QLC)": cluster_bootstrap([c for c in java if c in L], repo_of, lambda cv: precision(L, cv)),
+        "success: QLScout+Agent - LLM-Agent+Check (J60-49)": cluster_bootstrap(common49, repo_of, d_success(H, O["b10"])),
+        "success: QLScout+Agent - QLCoder published (D-QLC)": cluster_bootstrap(hv, repo_of, d_success(H, QL))}
+
     # Python: per-CVE Success not stored -> unpaired Fisher on counts
     b4, b10 = py["b4"], py["b10"]
     res["python_false_accepts_checker"] = {"test": "Fisher exact, unpaired (per-CVE Python scores not in the logs)",
