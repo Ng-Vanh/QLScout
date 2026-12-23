@@ -8,7 +8,7 @@ This essay addressed the synthesis of CodeQL taint queries from security fixes: 
 
 \textbf{What was done.} The essay proposed QLScout, which treats query synthesis as a search over a structured and growing space of taint hypotheses rather than as free-text generation. Its components are:
 \begin{itemize}
-  \item acceptance constraints that demand a causal and discriminating explanation of the fix and need no ground truth;
+  \item acceptance constraints that need no ground truth and demand a causal and discriminating barrier whenever a query has one;
   \item an evidence tensor that evaluates many hypotheses with one analyzer run per database, with exact minimal barriers;
   \item the RGX algorithm, which expands the hypothesis language from located residuals, prunes only provably useless candidates and schedules generators by a cost-aware score;
   \item formal guarantees (correctness with respect to the checker whatever the LLM outputs, anytime improvement and termination; under stated assumptions, invariance under renaming and relative completeness), whose audit is reported with the essay;
@@ -19,8 +19,8 @@ The method was evaluated on 201 Java CVEs of CWE-Bench-Java and on a new benchma
 
 \textbf{Comparison with related work.} The evaluation positions QLScout as a \emph{reliable, explainable and cheap} synthesizer rather than as the one that solves the most CVEs:
 \begin{itemize}
-  \item \textbf{Reliability.} 86.5\% of the Java queries QLScout accepts are correct on the 160 CVEs of D-QLC, against 6\% for the standard CodeQL suite, 55\% for patch signatures and 44\% for one-shot LLM queries on the same CVEs; on the 49 CVEs of D-test-J60 the figure is 93.8\%, against 71.4\% for an LLM agent without a checker under the same model. Its acceptance constraints are useful on their own: given to an LLM agent, they cut its false accepts from 12 to 3 on Java (significant).
-  \item \textbf{Explainability.} An accepted barrier comes with a causal check (H4) and a discrimination check (H5); every query carries an H6 label that predicts whether it survives a renaming of the project's identifiers (93\% against 27\%, significant), and every refusal carries a certificate with its reason. On the CVEs that both methods solve, its queries produce fewer and more precise alerts than QLCoder's published queries, and two orders of magnitude fewer alerts than IRIS.
+  \item \textbf{Reliability.} QLScout makes the fewest false accepts among the compared methods, with a lower coverage. 86.5\% of the Java queries it accepts (45 of 52) are correct on the 160 CVEs of D-QLC, against 6\% for the standard CodeQL suite, 55\% for patch signatures and 44\% for one-shot LLM queries on the same CVEs; on the 49 CVEs of D-test-J60 the figure is 93.8\% (15 of 16), against 71.4\% (30 of 42) for an LLM agent without a checker under the same model, a difference that is not significant. Its acceptance constraints are useful on their own: given to an LLM agent, they cut its false accepts from 12 to 3 on Java (significant).
+  \item \textbf{Explainability.} An accepted barrier comes with a causal check (H4) and a discrimination check (H5); 16 of the 52 accepted queries have one; every query carries an H6 label that predicts whether it survives a renaming of the project's identifiers (93\% against 27\%, significant), and every refusal carries a certificate with its reason. On the CVEs that both methods solve, its queries produce fewer and more precise alerts than QLCoder's published queries, and two orders of magnitude fewer alerts than IRIS.
   \item \textbf{Low cost.} The no-LLM configuration solves 38 Java and 23 Python CVEs with zero tokens, and with the LLM a solved case costs about a fifth of the tokens of an LLM agent. The LLM does not change the false accepts.
   \item \textbf{Coverage through the combination.} QLScout+Agent solves 69\% of the Java CVEs against 51\% in QLCoder's published results on the same CVEs ($+18.2$ percentage points, significant), and 74\% of the Python CVEs, an exploratory figure because the Python ground truth is derived from the fix (Section~\ref{subsection:4.2.1}). It solves as many CVEs as an LLM agent with the same model and the same checker, so this gain comes mainly from the newer model and CodeQL version and from the checker; what the search adds is that 41\% of the answers carry its guarantees and labels.
 \end{itemize}
@@ -38,9 +38,9 @@ The method was evaluated on 201 Java CVEs of CWE-Bench-Java and on a new benchma
 
 \textbf{Lessons learned.} Three lessons emerged during the essay.
 \begin{itemize}
-  \item \textbf{Precision and coverage are separate goals.} A method that may refuse can be made reliable; a method that must always answer cannot. Reporting precision of acceptance and false accepts next to success is necessary to see this difference.
+  \item \textbf{Precision and coverage are separate goals.} A method that may refuse can trade coverage for precision; CodeQL-SE and PatchSig, which answer (almost) every case, cannot. Reporting precision of acceptance and false accepts next to success is necessary to see this difference.
   \item \textbf{A weak acceptance criterion can be met without describing the vulnerability.} Methods that see the diff and can test both versions meet the two-version criterion easily, which is why stricter, causal constraints are needed.
-  \item \textbf{At this scale, infrastructure is part of the method.} Sharing databases and facts, retrying only infrastructure failures, and isolating cases that share a database were necessary to obtain trustworthy numbers from more than two thousand runs.
+  \item \textbf{At this scale, infrastructure is part of the method.} Sharing databases and facts, retrying only infrastructure failures, and isolating cases that share a database were necessary to obtain trustworthy numbers from the 7{,}362 logged units (Section~\ref{subsection:4.2.4}).
 \end{itemize}
 
 \section{Future work}
@@ -52,6 +52,8 @@ The method was evaluated on 201 Java CVEs of CWE-Bench-Java and on a new benchma
   \item a re-run of QLCoder, whose code is open, on D-test-J60 with the same model and CodeQL version as QLScout;
   \item the two models on the same CVEs with repeated runs, and the ablations of the core components on all of D-QLC, so that the tests have enough power;
   \item the search on machines with more cores, or with queries cached per repository, to reduce the time-limit refusals;
+  \item an evaluation of H4 and H5 on CVEs whose fix adds or tightens a check, with a sample size computed in advance;
+  \item retrying the atoms of a rolled-back batch one by one, which weakens assumption A8;
   \item a separate report on CVEs published after the training cut-off of the model used.
 \end{itemize}
 
@@ -83,7 +85,7 @@ AI tools were used in two different ways: as a component of the method that is e
 \toprule
 \textbf{Tool} & \textbf{Use} & \textbf{Check} \\
 \midrule
-Claude Code & programming and debugging of QLScout and of the experiment and statistics scripts; review and editing of the paper and the essay; audit of the theorems and the evidence files & unit and end-to-end tests; byte-identical rebuild of the statistics file; a script that compares every main number with the result files; each proof compared with the code; manual check of samples of script output \\
+Claude Code & programming and debugging of QLScout and of the experiment and statistics scripts; review and editing of the paper and the essay; audit of the theorems and the evidence files & unit and end-to-end tests; byte-identical rebuild of the statistics file; a script that compares the numbers of the main tables and the headline claims with the result files; each proof compared with the code; manual check of samples of script output \\
 Codex & programming support & code review and the same tests \\
 NotebookLM & reading and summarizing the assigned papers & numbers quoted from other papers checked in the original PDF \\
 DeepSeek (API) & title, abstract and full-text screening of the literature search (Section~\ref{section:2.2}) & every decision stored; six checked by a person; a validation set of 816 records prepared but not yet checked \\
@@ -103,7 +105,7 @@ The group followed four rules:
 \section{Contributions of the members}
 \label{section:6.4}
 
-The project was divided into 17 phases, from the problem statement to the defense, plus project management. Table~\ref{tab:members} gives the lead and the supporting members of each phase. Nguyễn Việt Anh (group leader) managed the project; Nguyễn Quang Huy led the core of the method, the theory and the tool; Trịnh Quốc Vương, Nguyễn Đình Hiếu and Lường Mạnh Tú led the research gaps, the experimental design, the evaluation and the literature; Võ Nguyễn Hoàng and Trịnh Văn Hậu ran the experiments and carried out the internal review. The two members who cross-read the revised proofs took no part in writing them. The same table, with the evidence for each phase, is in \texttt{CONTRIBUTIONS.md}.
+The project was divided into 16 phases, from the problem statement to the defense, plus project management throughout (row 17). Table~\ref{tab:members} gives the lead and the supporting members of each phase. Nguyễn Việt Anh (group leader) managed the project; Nguyễn Quang Huy led the core of the method, the theory and the tool; Trịnh Quốc Vương, Nguyễn Đình Hiếu and Lường Mạnh Tú led the research gaps, the experimental design, the evaluation and the literature; Võ Nguyễn Hoàng and Trịnh Văn Hậu ran the experiments and carried out the internal review. The two members who cross-read the revised proofs took no part in writing them. The same table, with the evidence for each phase, is in \texttt{CONTRIBUTIONS.md}.
 
 \begin{table}[H]
 \centering

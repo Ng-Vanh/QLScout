@@ -332,7 +332,7 @@ The research gap is translated into the requirements of Table~\ref{tab:requireme
 \midrule
 FR1 & Input is a CVE case; no ground truth is read during the search. & G3 & \ref{section:3.1} \\
 FR2 & Output is an accepted query or a refusal with a structured certificate. & G6 & \ref{section:3.5} \\
-FR3 & A query is accepted only if it reports a touching path on $\Dm$ and none on $\Dp$, its barrier causes the silence, and its barrier does not match the old check. & G3 & \ref{section:3.1} \\
+FR3 & A query is accepted only if it reports a touching path on $\Dm$ and none on $\Dp$, and, if it has a barrier, removing the barrier brings the flow back on $\Dp$ and the barrier does not match the old check. & G3 & \ref{section:3.1} \\
 FR4 & The hypothesis language can grow by atoms, forms and structural semantics, under admission conditions. & G4 & \ref{section:3.5} \\
 NFR1 & Soundness w.r.t.\ the checker: every accepted query passed a real run on both versions, whatever the LLM outputs. & G1 & \ref{section:3.8} \\
 NFR2 & Generality: queries prefer abstract atoms, avoid internal names, and are invariant under renaming. & G2, G3 & \ref{section:3.8} \\

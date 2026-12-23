@@ -160,7 +160,7 @@ Table~\ref{tab:constraints} lists the constraints. Each rejects a specific kind 
 H1 & the final query compiles & -- & -- \\
 H2 & $\Touch_\chi(A^-(h))\neq\emptyset$ & does not catch the flaw where it was fixed & upward in $\preceq$, $\chi$ \\
 H3 & $\Touch_\chi(A^+(h))=\emptyset$ & still reports on the fixed code, so it does not distinguish flaw from fix & downward in $\preceq$, $\chi$ \\
-H4 & $b\neq\emptyset\Rightarrow$\newline $\;\Touch_\chi(A^+(h[b{:=}\emptyset]))\neq\emptyset$ & passes H3 by coincidence (refactoring, broken flow), not because of the barrier & -- \\
+H4 & $b\neq\emptyset\Rightarrow$\newline $\;\Touch_\chi(A^+(h[b{:=}\emptyset]))\neq\emptyset$ & passes H3 by coincidence (refactoring, broken flow), not because of the barrier & upward in $\preceq$ \\
 H5 & $\Ends(\Touch_\chi(A^-(h)))$\newline $\;=\Ends(\Touch_\chi(A^-(h[b{:=}\emptyset])))$ & barrier also matches the weak check of the vulnerable code, so it is blind to the flaw itself & upward in $O$ \\
 S1 & $|\Ends(A^-(h))|\le k_{S1}$ & too broad, too many alerts & downward in $\preceq$ \\
 H6 & no atom with $repo(a)=1$ (soft) & memorizes the repository & -- \\
@@ -246,7 +246,7 @@ A4 & If $\Fcal(\Acal,\Theta)\neq\emptyset$, exploitation returns an element of i
 A5 & The budget $B$, the iteration limit $I$ and the wall-clock limit are not reached before the search stops. & otherwise Theorem~\ref{thm:rate} bounds the iterations needed \\
 A6 & A solution exists in some $L_{\ell}$ with $\ell\le\ell_{\max}$. & fails for implicit flows \\
 A7 & Whenever no incumbent exists, a missing component of a solution lies in the frontier of the current residuals. & assumption on the frontier enumerator, not on the LLM \\
-A8 & The runs needed to evaluate a solution finish within $\tau$. & otherwise completeness holds on the cheap universe only \\
+A8 & No batch of an expansion, and no group of guard pairs evaluated together, that contains a component of the solution $h^*$ times out. & stronger than ``the runs of $h^*$ finish within $\tau$'': a rollback retires the whole batch, so a component can be lost because another atom of its batch is slow \\
 A9 & (a) The heuristic level rule of Section~\ref{subsection:3.5.5} never discards a step that a solution needs; (b) the search never reaches the exceptional state of Lemma~\ref{lem:noresidual}. & assumption on two implementation choices; not measured \\
 \bottomrule
 \end{tabularx}
@@ -359,10 +359,10 @@ Exploitation finds the best feasible hypotheses of the current region. It relies
 
 \begin{proposition}[Closure of the constraints]
 \label{prop:closure}
-Under A1(a): (i) H2 is closed upward in $\preceq$ and in $\chi$; (ii) H3 and S1 are closed downward in $\preceq$, and H3 is closed downward in $\chi$; (iii) for fixed $(S,K,T,\chi)$ and barrier site, H3 is closed downward and H5 upward in the operation set $O$.
+Under A1(a): (i) H2 is closed upward in $\preceq$ and in $\chi$; (ii) H3 and S1 are closed downward in $\preceq$, and H3 is closed downward in $\chi$; (iii) for fixed $(S,K,T,\chi)$ and barrier site, H3 is closed downward and H5 upward in the operation set $O$; (iv) among hypotheses with a barrier, H4 is closed upward in $\preceq$.
 \end{proposition}
 \begin{proof}[Proof sketch]
-$h\preceq h'$ implies $A^\sigma(h)\subseteq A^\sigma(h')$ by A1(a); $\Touch$ and $\Ends$ preserve inclusion because one is a filter and the other a projection; a subset of an empty set is empty and has no more elements. For (iii), $O'\subseteq O$ implies a larger barrier by~\eqref{eq:barrier-mono}, hence fewer paths on $\Dp$. The right-hand side of H5 does not depend on $O$ while its left-hand side grows with $O$ and is always included in the right-hand side, so equality at $O$ implies equality at every $O'\supseteq O$.
+$h\preceq h'$ implies $A^\sigma(h)\subseteq A^\sigma(h')$ by A1(a); $\Touch$ and $\Ends$ preserve inclusion because one is a filter and the other a projection; a subset of an empty set is empty and has no more elements. For (iii), $O'\subseteq O$ implies a larger barrier by~\eqref{eq:barrier-mono}, hence fewer paths on $\Dp$. The right-hand side of H5 does not depend on $O$ while its left-hand side grows with $O$ and is always included in the right-hand side, so equality at $O$ implies equality at every $O'\supseteq O$. For (iv), $h\preceq h'$ implies $h[b{:=}\emptyset]\preceq h'[b{:=}\emptyset]$, so a touching flow that comes back on $\Dp$ for $h$ also comes back for $h'$.
 \end{proof}
 
 \begin{corollary}[Safe pruning]
@@ -429,10 +429,10 @@ A barrier with item set $O$ (operations and constants) matches an old site $j$ w
 
 \begin{proposition}[Exact minimal discriminators]
 \label{prop:exact}
-Assume that (i) the checks of the vulnerable version that can cut a touching flow lie on modified lines, so that they are in the facts; (ii) every old site of the same mode in the facts cuts a touching flow of the pair whenever the barrier matches it; (iii) the number of minimal hitting sets does not exceed the limit $\mathit{exact}_{\max}$; and (iv) every minimal hitting set contains at least one operation. Then enumerating the minimal hitting sets by increasing size and testing them on the tensor in one batch finds a feasible barrier if and only if one exists for the site. Hence A4 holds for barriers under (i)--(iv).
+Assume that (i) the checks of the vulnerable version that can cut a touching flow lie on modified lines, so that they are in the facts; (ii) every old site of the same mode in the facts cuts a touching flow of the pair whenever the barrier matches it; (iii) no cap of the implementation is reached: the minimal hitting sets of \emph{all} barrier atoms of the pair group that fail H3 number at most $\mathit{exact}_{\max}=12$ together, because these atoms share the limit, and the site has at most 10 operations and 3 constants, because longer lists are truncated before the enumeration; and (iv) every minimal hitting set contains at least one operation. Then enumerating the minimal hitting sets by increasing size and testing them on the tensor in one batch finds a feasible barrier if and only if one exists for the site. Hence A4 holds for barriers under (i)--(iv).
 \end{proposition}
 \begin{proof}
-Under (i) and (ii), a barrier with item set $O$ satisfies H5 if and only if it matches no old site, that is, if and only if $O$ is a hitting set of the family above; so $\min(U_5)$ is the set of minimal hitting sets. By (iii) and (iv) the enumeration lists all of them, H3 is evaluated exactly on the tensor (Proposition~\ref{prop:union}), and Lemma~\ref{lem:barrier} concludes.
+Under (i) and (ii), a barrier with item set $O$ satisfies H5 if and only if it matches no old site, that is, if and only if $O$ is a hitting set of the family above; so $\min(U_5)$ is the set of minimal hitting sets. By (iii) no operation, constant or hitting set is cut off, so with (iv) the enumeration lists all of them, H3 is evaluated exactly on the tensor (Proposition~\ref{prop:union}), and Lemma~\ref{lem:barrier} concludes.
 \end{proof}
 Conditions (ii) and (iv) matter. Without (ii), a barrier can match an old site that lies on no touching flow and still satisfy H5, so $U_5$ is larger than the hitting sets and a feasible barrier may contain no hitting set that satisfies H3. Condition (iv) reflects the implementation: a check atom needs at least one operation, so a minimal hitting set made only of constants is discarded, and the enumeration does not list its supersets either; with two old sites with items $\{a,b\}$ and a new site with items $\{a,b,\texttt{"y"}\}$, the only minimal hitting set is $\{\texttt{"y"}\}$, and the barriers $\{a,\texttt{"y"}\}$ and $\{b,\texttt{"y"}\}$ are not enumerated. The greedy procedures below may still reach such barriers, but without a guarantee.
 
@@ -661,8 +661,8 @@ so that no phase consumes the budget of the others.
 
 A timeout is treated as a \emph{cost of the candidate that caused it}, not as a failure of the case:
 \begin{itemize}
-  \item a barrier timeout marks only the pairs of its group as \emph{costly};
-  \item a timeout after an expansion \emph{rolls back} the batch, marks its atoms as \emph{dead} and gives each candidate reward 0;
+  \item a barrier timeout marks all pairs of its group (up to four) as \emph{costly}, and the group is not retried;
+  \item a timeout after an expansion \emph{rolls back} the batch, marks \emph{all} its atoms as \emph{dead}, including any useful one, and gives each candidate reward 0 (assumption A8 excludes that a solution loses a component in this way; retrying the atoms one by one is future work);
   \item only a timeout on the initial atoms at the lowest level stops the case with reason \emph{cost}.
 \end{itemize}
 
@@ -772,7 +772,7 @@ The condition on $\chi$ is needed. A rollback reverts $\chi$ to \texttt{node} wi
 Under assumptions A1 (exact, not approximate) and A4--A9 and conditions C1--C6 for every added form, RGX terminates with \textsc{accepted}, and the returned query is the $f$-maximal verified hypothesis among those proposed by exploitation during the run. This is not optimality over $\Fcal^{real}$.
 \end{theorem}
 \begin{proof}[Proof sketch]
-Let $h^*$ be a solution, which exists by A6. No component of $h^*$ is permanently removed: novelty removes only candidates already in the region, Proposition~\ref{prop:useless} removes nothing that a solution needs, A9(a) covers the heuristic level rule, and by A8 components of $h^*$ never time out, so they are never retired by a rollback. The search stops within $I$ iterations (Theorem~\ref{thm:termination}), and by A5 not because of $I$ or $B$. It therefore stops because $R=\emptyset$, because the improvement rounds are exhausted, which requires an incumbent, or because no batch exists at $(\rho_{\max},\ell_{\max})$. In the first case, Lemma~\ref{lem:noresidual} and A9(b) give $\inc\neq\bot$. In the last case, suppose $\inc=\bot$: if a component of $h^*$ is missing, A7 places it in the frontier, where it is not pruned and has positive relevance, so a batch exists, a contradiction; if no component is missing, $h^*$ lies in the region, A4 makes exploitation return a feasible solution, and exact A1 makes the tensor agree with the real run, so its verification succeeds, again a contradiction. Proposition~\ref{prop:anytime} gives maximality.
+Let $h^*$ be a solution, which exists by A6. No component of $h^*$ is permanently removed: novelty removes only candidates already in the region, Proposition~\ref{prop:useless} removes nothing that a solution needs, A9(a) covers the heuristic level rule, and by A8 no batch or barrier group that contains a component of $h^*$ times out. This is needed because a rollback retires every atom of the batch, not only the slow one; under A8 no component of $h^*$ is in a retired batch or in a barrier group marked as costly. The search stops within $I$ iterations (Theorem~\ref{thm:termination}), and by A5 not because of $I$ or $B$. It therefore stops because $R=\emptyset$, because the improvement rounds are exhausted, which requires an incumbent, or because no batch exists at $(\rho_{\max},\ell_{\max})$. In the first case, Lemma~\ref{lem:noresidual} and A9(b) give $\inc\neq\bot$. In the last case, suppose $\inc=\bot$: if a component of $h^*$ is missing, A7 places it in the frontier, where it is not pruned and has positive relevance, so a batch exists, a contradiction; if no component is missing, $h^*$ lies in the region, A4 makes exploitation return a feasible solution, and exact A1 makes the tensor agree with the real run, so its verification succeeds, again a contradiction. Proposition~\ref{prop:anytime} gives maximality.
 \end{proof}
 With A1 only approximate, the last step fails: a solution of the tensor can fail real verification (residual $R_V$). The theorem then still holds on the tensor, and real verification only guarantees that an accepted query passes the checker (Proposition~\ref{prop:llm}).
 
@@ -805,7 +805,7 @@ Finally, if each family of generators is viewed as an arm with Bernoulli reward,
 Completeness (Theorem~\ref{thm:completeness}) requires the frontier (A7) and assumptions on the implementation (A9), not the LLM; correctness with respect to the checker (Proposition~\ref{prop:llm}) does not depend on the LLM; and the LLM affects only $\varepsilon$, hence only speed (Theorem~\ref{thm:rate}). The LLM decides how fast the search proceeds, not where it can arrive or whether its result is correct.
 \end{corollary}
 
-This corollary is directly testable: the cases accepted with the LLM should be a subset of those accepted with the frontier alone under a large budget, and the false accepts should not change with the LLM. Its premises are A7 (every missing component lies in the frontier) and A8 (no component times out), and the evaluation runs under a wall-clock limit. Section~\ref{section:4.7} confronts the prediction with the data: the false accepts do not change, but the prediction about coverage is violated twice: some CVEs solved with the LLM are not solved by the frontier alone even with twice the budget, because the LLM supplied a component outside the frontier (A7 fails), and some CVEs solved without the LLM are lost with it, because the LLM run reached the wall-clock limit (A8 fails).
+This corollary is directly testable: the cases accepted with the LLM should be a subset of those accepted with the frontier alone under a large budget, and the false accepts should not change with the LLM. Its premises are A7 (every missing component lies in the frontier) and A8 (no batch or barrier group with a component of the solution times out), and the evaluation runs under a wall-clock limit. Section~\ref{section:4.7} confronts the prediction with the data: the false accepts do not change, but the prediction about coverage is violated twice: some CVEs solved with the LLM are not solved by the frontier alone even with twice the budget, because the LLM supplied a component outside the frontier (A7 fails), and some CVEs solved without the LLM are lost with it, because the LLM run reached the wall-clock limit (A8 fails).
 
 \subsection{Complexity}
 \label{subsection:complexity}
@@ -814,7 +814,7 @@ The cost of RGX is counted in CodeQL runs, since one run takes from seconds to t
 
 \begin{table}[H]
 \centering
-\caption{Cost of the steps of one RGX iteration. $\beta$: barrier configurations per query (6); $g$: guard pairs per barrier group (4); $n_b$: candidate barriers of a group; $o,c$: operations and constants of a check atom ($o\le10$, $c\le3$); $e_{\max}$: minimal discriminators tested (12); $d_{\max}$: atoms descended (3); $v$: solutions verified per round (3).}
+\caption{Cost of the steps of one RGX iteration. $\beta$: barrier configurations per query (6); $g$: guard pairs per barrier group (4); $n_b$: candidate barriers of a group; $o,c$: operations and constants of a check atom ($o\le10$, $c\le3$); $e_{\max}$: minimal discriminators tested (12, shared by all barrier atoms of a group); $d_{\max}$: atoms descended (3); $v$: solutions verified per round (3).}
 \label{tab:complexity}
 \small
 \renewcommand{\arraystretch}{1.2}

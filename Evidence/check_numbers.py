@@ -2,8 +2,10 @@
 
 Values are recomputed from code/qlscout/experiments/results/*.json (Wilson intervals are recomputed here, not copied),
 then compared with
-  (1) the main result table (tab:rq1) of the paper, the ISSTA version, the essay, and the slide table T43;
-  (2) the headline claims of the abstracts, introductions, conclusions and slides.
+  (1) the main result table (tab:rq1) of the paper, the essay, and the slide table T43;
+  (2) the headline claims of the abstracts, introductions, conclusions and slides;
+  (3) the ablation, cost, alert and selective-comparison tables of the paper.
+The archived ISSTA 2027 version (paper/archive/) is not checked.
 Every check prints OK, DIFF (number found but different) or MISSING (pattern not found). Exit status 1 if any check
 fails.
 
@@ -26,8 +28,6 @@ S = json.load(open(os.path.join(RES, "stats.json")))
 
 P_BODY = "paper/latex/body.tex"
 P_ABS = "paper/latex/abstract.tex"
-I_BODY = "paper/latex/issta/body.tex"
-I_ABS = "paper/latex/issta/abstract.tex"
 E_ABS = "paper/essay/Chapter/0_3_abstract.tex"
 E_INTRO = "paper/essay/Chapter/1_Introduction.tex"
 E_EXP = "paper/essay/Chapter/4_Experiment_evaluation.tex"
@@ -168,6 +168,12 @@ def slide_table() -> None:
 
 
 # ---------------------------------------------------------------------------------------------------------------
+def r1(x: float) -> str:
+    """Pattern of a percentage with one decimal. stats.json keeps 4 decimals of a proportion, so a value that ends in 5
+    (0.3475, unrounded 0.34749) may have been rounded either way."""
+    return "(?:" + "|".join(sorted({re.escape(f"{100 * x + d:.1f}") for d in (-0.004, 0.004)})) + ")"
+
+
 PCT = r"{v}(\\?%| percent)"
 
 
@@ -180,40 +186,116 @@ def claims() -> list[tuple[str, str, list[tuple[str, str]]]]:
     b10 = S["rq3_rq5_budget_roles"]["x3_b10_nollm"]
     q, j, c = QLC["QLScout"], J60["QLScout"], QLC["QLScout+Agent"]
     qlo, qhi = wilson(q["succ"], q["acc"])
-    jlo, jhi = wilson(j["succ"], j["acc"])
-    agent = J60["LLM-Agent"]
+    agent, chk = J60["LLM-Agent"], J60["LLM-Agent+Check"]
+    bar = R["rq2_quality"]["main_llm"]["with_barrier"]
+    cl = S["cluster_ci"]
+    cc = cl["precision: LLM-Agent+Check - LLM-Agent (J60-49)"]
+    ch = cl["success: QLScout+Agent - LLM-Agent+Check (J60-49)"]
+    cq = cl["success: QLScout+Agent - QLCoder published (D-QLC)"]
+    sel = S["selective"]["precision QLScout vs LLM-Agent (J60-49)"]
+    ps = S["selective"]["both accept: QLScout vs PatchSig (D-QLC)"]
     gain = 100 * (c["succ"] - c["qlc"]) / c["n"]
     fa = rf"{rel['b_count']}\s*(to|\$\\to\$|→)\s*{rel['a_count']}"
     ph = f"{rel['p_holm']:.3f}"
     return [
         ("precision D-QLC", pct(q["succ"] / q["acc"]),
-         [(f, PCT) for f in (P_BODY, P_ABS, I_BODY, I_ABS, E_ABS, E_EXP, E_CONTRIB, E_CONC, SLIDES)]),
+         [(f, PCT) for f in (P_BODY, E_ABS, E_EXP, E_CONTRIB, E_CONC, SLIDES)]),
         ("precision D-QLC CI", f"{ipct(qlo)}–{ipct(qhi)}",
          [(P_BODY, r"CI\s*" + ipct(qlo) + "--" + ipct(qhi)), (SLIDES, r"CI " + ipct(qlo) + "–" + ipct(qhi))]),
         ("precision J60", pct(j["succ"] / j["acc"]),
-         [(f, PCT) for f in (P_BODY, P_ABS, I_BODY, I_ABS, E_ABS, E_EXP, SLIDES)]),
-        ("precision J60 CI", f"{ipct(jlo)}–{ipct(jhi)}", [(P_BODY, r"CI\s*" + ipct(jlo) + "--" + ipct(jhi))]),
+         [(f, PCT) for f in (P_BODY, E_ABS, E_EXP, SLIDES)]),
         ("precision LLM-Agent", pct(agent["succ"] / agent["acc"]),
-         [(f, PCT) for f in (P_BODY, P_ABS, I_BODY, I_ABS, E_ABS, E_EXP, SLIDES)]),
+         [(f, PCT) for f in (P_BODY, E_ABS, E_EXP, SLIDES)]),
         ("checker false accepts", f"{rel['b_count']} → {rel['a_count']}",
-         [(f, fa) for f in (P_BODY, P_ABS, I_BODY, I_ABS, E_ABS, E_INTRO, E_EXP, E_CONTRIB, E_CONC, SLIDES)]),
-        ("checker p_Holm", ph, [(f, r"p_H\s*=\s*" + re.escape(ph)) for f in (P_BODY, P_ABS, I_BODY, I_ABS, E_EXP)]),
+         [(f, fa) for f in (P_BODY, P_ABS, E_ABS, E_INTRO, E_EXP, E_CONTRIB, E_CONC, SLIDES)]),
+        ("checker p_Holm", ph, [(f, r"p_H\s*=\s*" + re.escape(ph)) for f in (P_BODY, P_ABS, E_EXP)]),
         ("H6 renaming", f"{ipct(h6['H6=true']['p'])}% vs {ipct(h6['H6=false']['p'])}%",
          [(f, ipct(h6["H6=true"]["p"]) + r"\\?%.{0,120}?" + ipct(h6["H6=false"]["p"]) + r"\\?%")
-          for f in (P_BODY, P_ABS, I_BODY, I_ABS, E_EXP, SLIDES)]),
+          for f in (P_BODY, E_EXP, SLIDES)]),
         ("combination success", pct(c["succ"] / c["n"]),
-         [(f, r"{v}\\?%") for f in (P_BODY, I_BODY, E_EXP, E_CONTRIB, SLIDES)]),
-        ("QLCoder published", pct(c["qlc"] / c["n"]), [(f, r"{v}\\?%") for f in (P_BODY, I_BODY, E_EXP, SLIDES)]),
-        ("combination gain", f"+{gain:.1f}", [(f, r"\+?\$?\+?{v}") for f in (P_BODY, I_BODY, E_EXP, E_CONTRIB, E_CONC)]
+         [(f, r"{v}\\?%") for f in (P_BODY, E_EXP, E_CONTRIB, SLIDES)]),
+        ("QLCoder published", pct(c["qlc"] / c["n"]), [(f, r"{v}\\?%") for f in (P_BODY, E_EXP, SLIDES)]),
+        ("combination gain", f"+{gain:.1f}", [(f, r"\+?\$?\+?{v}") for f in (P_BODY, E_EXP, E_CONTRIB, E_CONC)]
          + [(SLIDES, r"\+" + f"{gain:.1f}".replace(".", ","))]),
         ("search share", ipct(comb["search_share_of_success"]),
-         [(f, r"{v}\\?%") for f in (P_BODY, P_ABS, I_BODY, I_ABS, E_EXP, SLIDES)]),
+         [(f, r"{v}\\?%") for f in (P_BODY, E_EXP, SLIDES)]),
         ("LLM gained/lost", f"{llm['only_a']} / {llm['only_b']}",
          [(P_BODY, rf"solves {llm['only_a']} CVEs it does not solve without and loses {llm['only_b']}")]),
         ("LLM gained p", f"{llm['p']:.2f}", [(P_BODY, r"p\s*=\s*{v}")]),
         ("budget 10 runs", f"{b10['a_count']} vs. {b10['b_count']}",
          [(P_BODY, rf"{b10['a_count']} vs\.\\? {b10['b_count']}"), (E_EXP, rf"{b10['a_count']} against {b10['b_count']}")]),
+        ("precision counts J60 (accepted queries)", "15/16, 30/42, 34/37",
+         [(P_BODY, rf"{j['succ']}/{j['acc']} against {agent['succ']}/{agent['acc']}"),
+          (P_ABS, rf"{agent['succ']} of {agent['acc']} accepted to {chk['succ']} of {chk['acc']}")]),
+        ("queries with a barrier", f"{bar} of {q['acc']}",
+         [(P_BODY, rf"Of the {q['acc']} queries .{{0,40}}? {bar} \("), (P_ABS, rf"Only {bar} of the {q['acc']}"),
+          (E_EXP, rf"{bar} of the {q['acc']}"), (SLIDES, rf"{bar}/{q['acc']}")]),
+        ("checker precision gain, clustered CI", f"{cc['estimate']:.4f} [{cc['lo']}, {cc['hi']}]",
+         [(f, rf"{r1(cc['estimate'])} points.{{0,60}}?{r1(cc['lo'])}.{{1,6}}?{r1(cc['hi'])}")
+          for f in (P_BODY, E_EXP)]),
+        ("RH2 difference, clustered CI", f"[{ch['lo']}, {ch['hi']}]",
+         [(f, rf"{r1(abs(ch['lo']))}.{{1,16}}?{r1(ch['hi'])}") for f in (P_BODY, E_EXP)]),
+        ("combination gain, clustered CI", f"[{cq['lo']}, {cq['hi']}]",
+         [(f, rf"{r1(cq['lo'])}.{{1,6}}?{r1(cq['hi'])}") for f in (P_BODY, E_EXP)]),
+        ("Fisher QLScout vs LLM-Agent", f"{sel['p']}", [(f, r"p\s*=\s*0\.087") for f in (P_BODY, E_EXP)]),
+        ("PatchSig on common accepted CVEs", f"{ps['a_correct']} vs {ps['b_correct']} of {ps['n']}",
+         [(P_BODY, rf"the {ps['n']} CVEs that both .{{0,40}}? accept, .{{0,20}}?correct on {ps['a_correct']} and PatchSig on {ps['b_correct']}"),
+          (E_EXP, rf"{ps['a_correct']}.{{0,60}}?PatchSig.{{0,20}}?{ps['b_correct']}")]),
     ]
+
+
+def simple_table(path: str, label: str, exp: dict[str, list[str]]) -> None:
+    """Rows found by their beginning; only the numbers after the method column are compared."""
+    rows = [" ".join(ln.split()) for ln in table_rows(path, label)]
+    for name, e in exp.items():
+        ln = next((x for x in rows if x.startswith(name)), None)
+        body = re.sub(r"\\\\.*", "", ln[len(name):]) if ln else None
+        check_row(f"{path} {label} {name}", re.findall(r"\d+(?:\.\d+)?k?", body) if ln else None, e)
+
+
+def more_tables() -> None:
+    c = R["rq3_cost"]
+
+    def cost(k: str) -> list[str]:
+        tok = c[k]["tokens_median_acc"]
+        return [f"{c[k]['runs_median_acc']:g}", f"{c[k]['min_median_acc']:.1f}", f"{tok / 1000:.0f}k" if tok else "0"]
+
+    simple_table(P_BODY, "tab:cost", {n: cost(k) for n, k in {
+        "\\tool-NoLLM &": "main_nollm", "\\tool &": "main_llm", "\\tool-OneShot &": "b11", "LLM-Agent &": "b4",
+        "LLM-Agent+Check &": "b10", "PatchSig &": "b5", "CodeQL-SE &": "b1"}.items()})
+
+    a = S["rq4_ablation"]
+    n = {k: str(v["a_count"]) for k, v in a.items()}
+    simple_table(P_BODY, "tab:abl", {
+        "no expansion, one LLM spec.\\ (vs.\\ \\tool) &": [n["b11"], str(a["b11"]["b_count"]), f"{a['b11']['p_holm']:.3f}"],
+        "w/o frontier generator &": [n["abl_a2"], str(a["abl_a2"]["b_count"]), f"{a['abl_a2']['p_holm']:.3f}"],
+        "w/o batch selection &": [n["abl_a3"], str(a["abl_a3"]["b_count"]), f"{a['abl_a3']['p_holm']:.2f}"],
+        "tier 1 only / no descent / no pruning &": [n["abl_a7l1"], n["abl_a6c"], n["abl_a1"], "13", "1"],
+        "random scheduler (3 seeds) &": ["13", "15", "12", "13", "1"],
+        "w/o H4 / H5 / S1 &": [n["abl_c1"], n["abl_c2"], n["abl_c3"], "13", "1"]})
+
+    al = R["rq2_alerts"]
+
+    def alert(d: dict) -> list[str]:
+        r = [str(d["alerts_mean"]), pct(d["precision_mean"])]
+        return r + ([f"{d['fixed_alerts_mean']:.2f}"] if "fixed_alerts_mean" in d else [])
+
+    both, acc = al["main_llm_vs_qlcoder_both_success"], al["main_llm_vs_QLCoder_accepted"]
+    simple_table(P_BODY, "tab:alerts", {
+        "both solve (33) & \\tool &": alert(both["main_llm"]),
+        "accepted (45--52) & \\tool &": alert(acc["main_llm"]),
+        "accepted (45) & IRIS &": alert(al["main_llm_vs_IRIS_accepted"]["IRIS"]),
+        "& CodeQL &": alert(al["main_llm_vs_CodeQL_accepted"]["CodeQL"]),
+        "agents accept & LLM-Agent &": alert(al["b4_accepted"]),
+        "& LLM-Agent+Check &": alert(al["b10_accepted"])})
+
+    s = S["selective"]["D-test-J60 (49)"]
+    cols = [s["QLScout"], s["LLM-Agent"], s["LLM-Agent+Check"]]
+    simple_table(P_BODY, "tab:selective", {
+        "accepted &": [str(x["accepted"]) for x in cols],
+        "not answered (refused / flagged / invalid) &": [str(x[k]) for x in cols for k in ("refused", "flagged", "invalid")],
+        "correct (Success) &": [str(x["correct"]) for x in cols],
+        "false accepts &": [str(x["false_accepts"]) for x in cols]})
 
 
 def check_claims() -> None:
@@ -226,10 +308,10 @@ def check_claims() -> None:
 
 def main() -> None:
     paper_table(P_BODY)
-    paper_table(I_BODY)
     essay_table()
     slide_table()
     check_claims()
+    more_tables()
     bad = [r for r in results if r[0] != "OK"]
     for st, ch, det in results:
         if st != "OK" or "-v" in sys.argv:
