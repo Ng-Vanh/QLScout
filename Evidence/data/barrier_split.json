@@ -1,0 +1,145 @@
+{
+ "split": {
+  "with_barrier": {
+   "accepted": 16,
+   "correct": 16,
+   "wilson": {
+    "k": 16,
+    "n": 16,
+    "p": 1.0,
+    "lo": 0.8064,
+    "hi": 1.0
+   }
+  },
+  "without_barrier": {
+   "accepted": 36,
+   "correct": 29,
+   "wilson": {
+    "k": 29,
+    "n": 36,
+    "p": 0.8056,
+    "lo": 0.6497,
+    "hi": 0.9025
+   }
+  }
+ },
+ "fisher": {
+  "table": [
+   [
+    16,
+    0
+   ],
+   [
+    29,
+    7
+   ]
+  ],
+  "p": 0.0852,
+  "odds_ratio": 8.39
+ },
+ "false_accepts": {
+  "no_vulnerable_path_through_a_label": [
+   "CVE-2017-14735",
+   "CVE-2020-2261",
+   "CVE-2021-30181",
+   "CVE-2023-37582",
+   "CVE-2025-30067",
+   "CVE-2025-49656"
+  ],
+  "fixed_version_still_reports_a_label": [
+   "CVE-2023-31126"
+  ]
+ },
+ "paths": {
+  "CVE-2017-14735": {
+   "old": {
+    "paths": 1,
+    "through_changed_callable": 1
+   },
+   "new": {
+    "paths": 0,
+    "through_changed_callable": 0
+   }
+  },
+  "CVE-2020-2261": {
+   "old": {
+    "paths": 9,
+    "through_changed_callable": 9
+   },
+   "new": {
+    "paths": 0,
+    "through_changed_callable": 0
+   }
+  },
+  "CVE-2021-30181": {
+   "old": {
+    "paths": 6,
+    "through_changed_callable": 0
+   },
+   "new": {
+    "paths": 0,
+    "through_changed_callable": 0
+   }
+  },
+  "CVE-2023-31126": {
+   "old": {
+    "paths": 10,
+    "through_changed_callable": 2
+   },
+   "new": {
+    "paths": 8,
+    "through_changed_callable": 0
+   }
+  },
+  "CVE-2023-37582": {
+   "old": {
+    "paths": 22,
+    "through_changed_callable": 1
+   },
+   "new": {
+    "paths": 28,
+    "through_changed_callable": 0
+   }
+  },
+  "CVE-2025-30067": {
+   "old": {
+    "paths": 1,
+    "through_changed_callable": null
+   },
+   "new": {
+    "paths": 0,
+    "through_changed_callable": null
+   }
+  },
+  "CVE-2025-49656": {
+   "old": {
+    "paths": 1,
+    "through_changed_callable": 1
+   },
+   "new": {
+    "paths": 0,
+    "through_changed_callable": 0
+   }
+  },
+  "CVE-2021-4178": {
+   "old": {
+    "paths": 4,
+    "through_changed_callable": 4
+   },
+   "new": {
+    "paths": 0,
+    "through_changed_callable": 0
+   }
+  },
+  "CVE-2025-1584": {
+   "old": {
+    "paths": 52,
+    "through_changed_callable": 33
+   },
+   "new": {
+    "paths": 28,
+    "through_changed_callable": 0
+   }
+  }
+ }
+}

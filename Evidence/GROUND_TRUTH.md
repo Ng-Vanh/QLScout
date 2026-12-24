@@ -34,9 +34,8 @@ lựa chọn đúng hướng cho mục tiêu của bài báo, vì bốn lý do:
    là đại lượng bài toán cần đo.
 4. **Nhãn không phải là ΔV.** Nhãn trùng ΔV ở mức cao nhưng không hoàn toàn (77,7 % nhãn không phải test, §3). Bộ chấm
    dùng nhãn, không dùng ΔV, nên một truy vấn qua H2, H3 vẫn có thể bị chấm sai: QLScout có 7 false accept trên D-QLC.
-   Theo bộ chấm, mỗi ca thuộc một trong hai khả năng: không đường nào trên P⁻ đi qua phương thức có nhãn, hoặc vẫn còn
-   đường trên P⁺ đi qua một phương thức có nhãn. Tệp kết quả đã phát hành không cho biết ca nào thuộc khả năng nào, vì
-   **chưa mở SARIF** (§5).
+   Ở 6 ca, không đường nào trên P⁻ đi qua phương thức có nhãn; ở ca còn lại (CVE-2023-31126), vẫn còn đường trên P⁺ đi
+   qua một phương thức có nhãn (§3, "Mở SARIF của bảy false accept").
 
 Vì vậy kết luận Java được phát biểu đúng phạm vi: "đúng theo nhãn của benchmark mà QLCoder dùng". Bài báo không khẳng
 định gì về nhãn độc lập với bản vá.
@@ -64,8 +63,8 @@ cấu hình. Các trường hợp đó được báo riêng là `flagged`, tách
 giữ lại trường hợp bản vá chỉ sửa một hàm kiểm tra được gọi trên đường đi.
 
 **Ràng buộc và bộ chấm đều xét "đi qua".** H2 đòi đường đi qua một callable bị sửa; bộ chấm đòi đường đi qua một phương
-thức có nhãn. Một đường có thể đi qua cả hai, nên các nhãn ngoài ΔV vẫn với tới được. Trên các CVE có ΔV khác rỗng mà mọi nhãn đều nằm ngoài
-ΔV, QLScout (LLM) vẫn đạt Success ở CVE-2021-4178 và CVE-2025-1584 (§3, chưa mở SARIF).
+thức có nhãn. Về nguyên tắc một đường có thể đi qua cả hai, nên nhãn ngoài ΔV vẫn với tới được, nhưng **chưa có ca nào xác
+nhận điều này**: hai ca từng được dẫn làm ví dụ (CVE-2021-4178, CVE-2025-1584) thật ra có nhãn nằm trong ΔV (§3).
 
 **Lợi ích của việc thu hẹp:**
 - **Tính khả thi.** Không gian truy vấn taint trên toàn chương trình là quá lớn. Giới hạn theo ΔV biến nó thành một dàn
@@ -141,16 +140,24 @@ Trong 142 nhãn lệch kiểu này, 125 nhãn gắn với chính commit P⁺, n�
 | CVE-2022-25842 | 1 | 1/0 | Success | Success | ✓ |
 | CVE-2023-33962 | 2 | 1/0 | refused | refused | ✗ |
 
-- **Chỉ 8/11 CVE thật sự có nhãn ngoài ΔV.** Ba dòng cuối có nhãn nhưng không có khoảng dòng, nên không đo được nhãn có
-  nằm trong ΔV hay không.
-- **4/8 CVE bị `flagged` vì ΔV rỗng** (`search.py`: "diff has no non-test source change" hoặc "no changed callable found
+- **Nhiều nhất 6/11 CVE thật sự có nhãn ngoài ΔV.** Ba dòng cuối có nhãn nhưng không có khoảng dòng, nên phép đo theo dòng
+  không kết luận được. CVE-2021-4178 và CVE-2025-1584 bị phép đo xếp nhầm (xem dưới).
+- **4 CVE bị `flagged` vì ΔV rỗng** (`search.py`: "diff has no non-test source change" hoặc "no changed callable found
   in either database"). QLScout dừng trước khi tìm kiếm, nên H2, H3 chưa được xét. QLCoder cũng thất bại cả 4. Đây là
-  hạn chế của bước dựng ΔV, không phải của ràng buộc chạm ΔV. CVE-2025-27818 có 1 tệp trong ΔV nhưng vẫn bị flagged,
-  nhiều khả năng bản vá không sửa callable nào (ví dụ chỉ sửa trường); chưa xác nhận.
-- **Trên 4 CVE có ΔV khác rỗng, QLScout (LLM) đạt 2/4** (CVE-2021-4178, CVE-2025-1584); bản NoLLM đạt 0/4. Cả hai CVE đạt
-  đều có đúng 1 nhãn nằm ngoài ΔV. Vì được chấm Success, trên P⁻ có đường đi qua phương thức có nhãn đó; vì qua H2, trên
-  P⁻ có đường đi qua ΔV. Hai điều này có xảy ra trên cùng một đường hay không, và đường đó kết thúc ở đâu, thì chưa biết
-  vì chưa mở SARIF.
+  hạn chế của bước dựng ΔV, không phải của ràng buộc chạm ΔV. CVE-2025-27818 có 1 tệp trong ΔV nhưng vẫn bị flagged:
+  `result.json` ghi "no changed callable found in either database". Bản vá chỉ sửa giá trị của hằng
+  `JaasUtils.DISALLOWED_LOGIN_MODULES_DEFAULT` (thêm `LdapLoginModule`), không sửa thân callable nào.
+- **CVE-2021-4178 và CVE-2025-1584 thật ra có nhãn trong ΔV** (đính chính 24/12/2026, sau khi mở `delta.json` và SARIF):
+  - CVE-2021-4178: bản vá sửa `Serialization.unmarshalYaml` (dòng 298–303 ở P⁻), đúng phương thức có nhãn. Benchmark ghi
+    khoảng dòng 1249–1271 cho nhãn này, nên phép đo theo dòng báo "ngoài ΔV". Cả 4 đường P⁻ đi qua phương thức này và
+    kết thúc trong đó (dòng 300).
+  - CVE-2025-1584: bản vá sửa `StaticMappings.find` (dòng 68–97 ở P⁻), đúng phương thức có nhãn. Đường dẫn của nhãn thiếu
+    tiền tố `solon-projects/`, nên phép đo coi là tệp khác. 33/52 đường P⁻ đi qua phương thức này; các đường đó kết thúc ở
+    `ClassPathStaticRepository` và `ExtendStaticRepository`. Trên P⁺ không đường nào đi qua `find`.
+- **Hệ quả:** nhận định cũ "QLScout đạt 2/4 trên các CVE có nhãn ngoài ΔV" bị rút lại. Chỉ còn CVE-2023-32070 và
+  CVE-2023-34468 có ΔV khác rỗng và nhãn ngoài ΔV; QLScout từ chối cả hai. Bộ chấm không bị ảnh hưởng, vì nó so theo tên lớp,
+  tên phương thức và các biến thể đường dẫn, không dùng khoảng dòng của nhãn. Các tỉ lệ chồng lấp ở bảng trên đo theo dòng, nên có
+  thể **thấp hơn thực tế**; chưa đo lại toàn bộ theo tên.
 - So với các CVE còn lại: QLScout (LLM) 4/11 so với 41/149, QLScout-NoLLM 1/11 so với 37/149, QLCoder 5/11 so với 78/150.
   Với n = 11, không kết luận thống kê được theo hướng nào.
 
@@ -168,7 +175,44 @@ Trong 142 nhãn lệch kiểu này, 125 nhãn gắn với chính commit P⁺, n�
 | không có nhãn | 4 | 0/0 | 0/0 | 0/0 | 0/2 |
 
 Precision của QLScout ở nhóm "mọi nhãn trong ΔV" (29/34) và nhóm "một phần" (12/14) gần bằng nhau. Hai nhóm có nhãn hoàn
-toàn ngoài ΔV hoặc không có khoảng dòng chỉ có 2 truy vấn mỗi nhóm, **quá nhỏ để kết luận** về ảnh hưởng của sự trùng lặp.
+toàn ngoài ΔV hoặc không có khoảng dòng chỉ có 2 truy vấn mỗi nhóm, **quá nhỏ để kết luận**. Hai truy vấn ở dòng "không nhãn nào
+trong ΔV" chính là CVE-2021-4178 và CVE-2025-1584, có nhãn trong ΔV khi so theo tên. Bảng giữ cách đo theo dòng để tái lập
+được từ tệp có sẵn; ảnh hưởng của nhãn ngoài ΔV vì vậy **vẫn chưa đo được**.
+
+### Kết quả tách theo barrier
+
+Nguồn: `result.json` và `gt.json` của 52 truy vấn, lấy từ output của job cuối cùng của run `main_llm`
+(`Evidence/data/accepted_queries.csv`, có tên job từng dòng). Tính lại: `Evidence/scripts/accepted_queries.py`.
+
+| Truy vấn được chấp nhận (D-QLC) | Số truy vấn | Đúng | Precision (Wilson 95 %) |
+|---|---:|---:|---:|
+| có barrier (qua H4, H5 thật) | 16 | 16 | 100 % [81; 100] |
+| không có barrier (H4, H5 đúng hiển nhiên) | 36 | 29 | 80,6 % [65; 90] |
+
+Cả 7 false accept đều không có barrier. Chênh lệch cùng chiều với vai trò của H4 nhưng **chưa có ý nghĩa thống kê** (Fisher
+p = 0,085), và đây là phép so quan sát: hai nhóm khác nhau về loại bản vá. Ngoài D-QLC, trong D-test-J có một truy vấn có barrier
+bị chấm sai (CVE-2025-24961), nên không được nói truy vấn có barrier luôn đúng.
+
+### Mở SARIF của bảy false accept
+
+SARIF lấy từ output của job cuối cùng; các đường đi và ΔV rút gọn ở `Evidence/data/sarif_review.json`.
+
+| CVE (CWE) | Đường được báo trên P⁻ | Trên P⁺ | Vì sao sai theo nhãn |
+|---|---|---|---|
+| CVE-2017-14735 (79) | `Policy.getDocumentElementFromSource` → `DocumentBuilder.parse` | phương thức bị xóa | luồng XML, không phải lỗi XSS; không qua nhãn |
+| CVE-2020-2261 (78) | tham số của `PerfectoBuildWrapper.getTunnelId` → `Runtime.exec` (`bash -c`) và `IOException` | phương thức bị xóa | không qua nhãn; nhãn không có `getTunnelId`, dù luồng tới `Runtime.exec` phù hợp với CWE-78 |
+| CVE-2023-37582 (94) | `registerBrokerWithFilterServer` → `HashMap.put` | phương thức bị xóa | luồng đăng ký broker, không liên quan `updateConfig` |
+| CVE-2025-30067 (94) | `JdbcUtils.checkConnectionParameter` → `createDataSource` | lớp chuyển sang module và package khác | không qua nhãn; truy vấn gọi tên cũ nên im lặng |
+| CVE-2025-49656 (22) | `FusekiWebapp.datasetNameToConfigurationFile` → `generateConfigurationFilename` | phương thức bị xóa | dừng ở lời gọi, không vào phương thức có nhãn |
+| CVE-2021-30181 (94) | `URL.getParameter` → `FileOutputStream` trong `AbortPolicyWithReport` | không còn đường nào | **trùng tên**: xem dưới |
+| CVE-2023-31126 (79) | `isAttributeAllowed`, `isAllowedValue` → `Matcher.find` | luồng qua `isAttributeAllowed` mất, 3 đường qua `isAllowedValue` còn | `isAllowedValue` có nhãn nhưng không thuộc callable bị sửa, nên H3 không xét |
+
+- **5/7 ca im lặng vì code bị xóa hoặc chuyển chỗ**, không phải vì có check mới. Đây là đúng rủi ro tái cấu trúc của các truy vấn
+  không có barrier.
+- **CVE-2021-30181 là lỗi cài đặt của quan hệ chạm.** ΔV được so theo tên đầy đủ của callable (`deltaName`, `diff.py`), mà CodeQL
+  đặt mọi lớp ẩn danh cùng tên `<anonymous class>`. Bản vá thêm một `run` ẩn danh trong `ScriptRouter`, nên `run` ẩn danh
+  trong `AbortPolicyWithReport` cũng được coi là thuộc ΔV. Trong 34 CVE được chấp nhận còn giữ bảng ΔV, 6 CVE có tên ẩn danh
+  trong ΔV; chưa đo bao nhiêu CVE bị ảnh hưởng. Cách sửa: so cả tệp lẫn tên. Mã chưa sửa, vì sửa thì phải chạy lại thực nghiệm.
 
 ### Cách các phương pháp dựa trên bản vá dùng nhãn
 
@@ -190,7 +234,7 @@ QLCoder.
   là các phương thức không bị sửa nằm trong tệp bị sửa, hoặc trong tệp khác.
 - **Về độ chính xác:** một truy vấn qua H2, H3 chạm ΔV, mà phần lớn nhãn lại nằm trong ΔV, nên độ chính xác 86,5 % trên
   D-QLC có thể được hưởng lợi từ sự trùng lặp này. Kết quả tách theo vị trí của nhãn (bảng trên) chưa đủ mẫu để ước
-  lượng mức đóng góp đó. Trên các CVE có nhãn hoàn toàn ngoài ΔV và ΔV khác rỗng, QLScout (LLM) đạt 2/4, nhưng mẫu quá nhỏ để ước lượng tỉ lệ. Script cũng chưa đo tỉ lệ callable trong ΔV
+  lượng mức đóng góp đó, và không truy vấn được chấp nhận nào có nhãn đã xác nhận là ngoài ΔV. Script cũng chưa đo tỉ lệ callable trong ΔV
   có nhãn, vì cần danh sách callable bị sửa lấy từ database CodeQL.
 - **Về so sánh với QLCoder và PatchSig:** cả ba đều dựa vào bản vá và chấm trên cùng nhãn. Tiêu chí Success của QLScout
   và QLCoder giống nhau (đi qua phương thức có nhãn). QLScout không nhìn nhãn khi sinh truy vấn, còn QLCoder được thấy nhãn
@@ -214,9 +258,9 @@ mọi tài liệu (bài báo, tiểu luận, slide).
 | Việc | Phương án | Thời hạn |
 |---|---|---|
 | Gán nhãn Python độc lập | 2 người gán nhãn, không xem ΔV và đầu ra của QLScout; đo Cohen's kappa; phân xử chỗ bất đồng (Phương án 2, P2.2) | trước 20/04/2027 |
-| Mở SARIF của 7 false accept (CVE-2017-14735, CVE-2020-2261, CVE-2021-30181, CVE-2023-31126, CVE-2023-37582, CVE-2025-30067, CVE-2025-49656) | output Kaggle, run `main_llm`: phân loại "không đường P⁻ nào qua nhãn" hoặc "còn đường P⁺ qua nhãn" | trước buổi bảo vệ nếu lấy được output |
-| Mở SARIF của hai Success có nhãn ngoài ΔV (CVE-2021-4178, CVE-2025-1584) | xác nhận cùng một đường đi qua cả ΔV và phương thức có nhãn | trước buổi bảo vệ nếu lấy được output |
-| Xác định lý do flagged của CVE-2025-27818 | xem `result.json` của run; nếu bản vá chỉ sửa trường, cân nhắc ánh xạ trường bị sửa về callable khởi tạo hoặc callable dùng trường | cùng đợt P2.2 |
+| So ΔV theo cả tệp lẫn tên callable, rồi chạy lại các CVE có lớp ẩn danh trong ΔV | sửa `deltaName` (`diff.py`); đo số CVE đổi kết quả | cùng đợt P2.2 |
+| Đo lại mức chồng lấp nhãn–ΔV theo tên phương thức | dùng `delta.json` của các lượt chạy thay cho khoảng dòng của benchmark | cùng đợt P2.2 |
+| Ánh xạ trường bị sửa về callable dùng trường (CVE-2025-27818) | mở rộng ΔV cho bản vá chỉ sửa trường hoặc hằng | cùng đợt P2.2 |
 | Ablation bỏ ràng buộc chạm ΔV của H2, H3 | chạy lại D-QLC với H2, H3 không đòi chạm ΔV; so Success và số truy vấn được chấp nhận | cùng đợt P2.2 |
 | Đánh giá Java trên nhãn không lấy từ bản vá | chọn các CVE có PoC hoặc báo cáo khai thác để xác định phương thức có lỗi mà không dựa vào diff | sau P2.2 (Research/BLUEPRINT, RQ-A) |
 
@@ -225,6 +269,7 @@ mọi tài liệu (bài báo, tiểu luận, slide).
 ```bash
 python Evidence/scripts/gt_overlap_java.py --qlcoder /path/to/qlcoder --out Evidence/data
 python Evidence/scripts/label_strata.py
+python Evidence/scripts/accepted_queries.py   # tách theo barrier, đường đi trong SARIF; không cần mạng
 ```
 
 Script cần `gh` CLI đã đăng nhập (chỉ đọc repo công khai), khoảng 2.000 lượt gọi API. Phản hồi API được lưu cache trong

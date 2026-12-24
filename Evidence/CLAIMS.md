@@ -49,7 +49,8 @@ chưa có ghi nhận). #8 và giả thiết A8 của #16 được sửa thêm ng
 | 18 | Chi phí API của toàn dự án: 78.285 lượt gọi, 149,21 USD | — | tệp usage của DeepSeek | [LLM_USAGE.md](LLM_USAGE.md) | Đã kiểm chứng: chi phí tính lại từ đơn giá khớp với nhà cung cấp |
 | 19 | Python: tìm kiếm chấp nhận 24 truy vấn, đều đúng; bộ kiểm giảm false accept của agent từ 13 xuống 4 (Fisher p = 0,031) | E `tab:rq6`; arXiv `tab:app-python` | `report_results.json`, `stats.json` (`python_*`) | `stats_report.py` | **Thăm dò**: nhãn Python suy ra từ bản vá ([GROUND_TRUTH.md](GROUND_TRUTH.md)) |
 | 20 | Nhãn Java phụ thuộc bản vá: 98,3 % dòng nhãn lấy từ commit sửa lỗi; 77,7 % nhãn không phải test nằm trong ΔV | [GROUND_TRUTH.md](GROUND_TRUTH.md) | QLCoder `fix_info.csv`, `Evidence/data/gt_overlap_java_*` | `Evidence/scripts/gt_overlap_java.py` | Đã kiểm chứng: tái lập (161/161 CVE) |
-| 20b | QLScout đúng 29/34 khi mọi nhãn trong ΔV, 12/14 khi một phần, 2/2 khi không nhãn nào; mẫu quá nhỏ để kết luận | E `tab:strata`; P §Threats | `Evidence/data/label_strata.json` | `Evidence/scripts/label_strata.py` | Đã kiểm chứng: tái lập |
+| 20b | QLScout đúng 29/34 khi mọi nhãn trong ΔV, 12/14 khi một phần, 2/2 khi không nhãn nào (đo theo dòng; khi so theo tên, nhãn của cả 2 ca này nằm trong ΔV); mẫu quá nhỏ để kết luận | E `tab:strata`; P §Threats | `Evidence/data/label_strata.json` | `Evidence/scripts/label_strata.py` | Đã kiểm chứng: tái lập |
+| 20c | Trên D-QLC, truy vấn có barrier đúng 16/16, không có barrier đúng 29/36 (Fisher p = 0,085); 5/7 false accept im lặng vì phương thức bị báo đã bị xóa hoặc chuyển chỗ | E §4.10; P §RQ1, §Threats | `Evidence/data/accepted_queries.csv`, `sarif_review.json` | `Evidence/scripts/accepted_queries.py` | Đã kiểm chứng: tái lập phần đếm; chênh lệch **chưa có ý nghĩa thống kê** |
 
 ## 3. Giả thuyết và công việc dự kiến
 
@@ -63,4 +64,4 @@ chưa có ghi nhận). #8 và giả thiết A8 của #16 được sửa thêm ng
 ## 4. Số liệu thống nhất giữa các bản
 
 `python Evidence/check_numbers.py` so bảng `tab:rq1` của P, E và slide, các bảng `tab:cost`, `tab:abl`, `tab:alerts`,
-`tab:selective` của P và các khẳng định chính với giá trị tính lại từ các tệp JSON. Kết quả ngày 23/12/2026: 119/119 khớp.
+`tab:selective` của P và các khẳng định chính với giá trị tính lại từ các tệp JSON. Kết quả ngày 24/12/2026: 122/122 khớp.

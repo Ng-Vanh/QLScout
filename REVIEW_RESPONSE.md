@@ -98,8 +98,8 @@ liệu thực nghiệm."
 |---|---|---|---|
 | M4.1 | Kiểm toán mệnh đề, định lý, chứng minh | ✅ | rà 20 kết quả của tiểu luận và Theorem 1 của bài báo, đối chiếu với mã. 5 kết quả sai hoặc không khớp cài đặt đã được sửa phát biểu và chứng minh ở mọi bản; thêm giả thiết A9 cho hai lựa chọn heuristic. Biên bản đọc chéo: THEOREM_AUDIT §1.3. [Evidence/THEOREM_AUDIT.md](Evidence/THEOREM_AUDIT.md) §1 |
 | M4.2 | Phạm vi bảo đảm | ✅ | bảng "được bảo đảm / không được bảo đảm", trạng thái từng giả thiết; nêu rõ thí nghiệm bộ kiểm chỉ đo H2, H3, S1 (abstract và RQ1 đã sửa theo). THEOREM_AUDIT §2; tiểu luận §3.8.5 |
-| M4.3 | Tính độc lập của nhãn tham chiếu | ◐ | **Đã làm:** lập luận vì sao dùng nhãn CWE-Bench-Java (nhãn QLCoder dùng để chấm) và vì sao ràng buộc H2, H3 thu hẹp không gian mà không bỏ nhiều nghiệm (GROUND_TRUTH §1, tiểu luận §4.2.1); đo trên 161 CVE: 77,7 % nhãn Java không phải test nằm trong vùng thay đổi; đối chiếu kết quả trên các CVE có nhãn ngoài vùng thay đổi (QLScout đạt 2/4 ca có vùng thay đổi khác rỗng); so cách QLScout và QLCoder dùng nhãn; nhãn Python sinh từ bản vá nên mọi kết quả Python được ghi là thăm dò. **Còn lại (Phương án 2, P2.2):** nhãn độc lập với bản vá, chấm tách nhãn trong và ngoài vùng thay đổi, ablation bỏ ràng buộc chạm. [Evidence/GROUND_TRUTH.md](Evidence/GROUND_TRUTH.md) |
-| M4.4 | Nguồn gốc số liệu | ✅ | nguồn gốc từng tệp kết quả (lệnh, đầu vào, SHA-256), cấu hình từng run; `check_numbers.py` so 119 số và khẳng định với tệp kết quả, tất cả khớp; chênh lệch QLScout+Agent so với QLCoder sửa từ +18,3 thành +18,2 điểm % (giá trị chính xác). [Evidence/PROVENANCE.md](Evidence/PROVENANCE.md) |
+| M4.3 | Tính độc lập của nhãn tham chiếu | ◐ | **Đã làm:** lập luận vì sao dùng nhãn CWE-Bench-Java (nhãn QLCoder dùng để chấm) và vì sao ràng buộc H2, H3 thu hẹp không gian mà không bỏ nhiều nghiệm (GROUND_TRUTH §1, tiểu luận §4.2.1); đo trên 161 CVE: 77,7 % nhãn Java không phải test nằm trong vùng thay đổi; đối chiếu kết quả trên các CVE có nhãn ngoài vùng thay đổi (nhận định 2/4 ở bản trước đã rút lại ngày 24/12/2026, xem GROUND_TRUTH §3); so cách QLScout và QLCoder dùng nhãn; nhãn Python sinh từ bản vá nên mọi kết quả Python được ghi là thăm dò. **Còn lại (Phương án 2, P2.2):** nhãn độc lập với bản vá, chấm tách nhãn trong và ngoài vùng thay đổi, ablation bỏ ràng buộc chạm. [Evidence/GROUND_TRUTH.md](Evidence/GROUND_TRUTH.md) |
+| M4.4 | Nguồn gốc số liệu | ✅ | nguồn gốc từng tệp kết quả (lệnh, đầu vào, SHA-256), cấu hình từng run; `check_numbers.py` so 122 số và khẳng định với tệp kết quả, tất cả khớp; chênh lệch QLScout+Agent so với QLCoder sửa từ +18,3 thành +18,2 điểm % (giá trị chính xác). [Evidence/PROVENANCE.md](Evidence/PROVENANCE.md) |
 
 ### Các sản phẩm theo mục 2 của thông báo
 
@@ -109,9 +109,9 @@ liệu thực nghiệm."
 | 2.1 | Bảng so sánh công trình liên quan; Matrix of Novelty | ✅ | tiểu luận Bảng 2.1 (`tab:compare`); [reference/NOVELTY_MATRIX.md](reference/NOVELTY_MATRIX.md) |
 | 2.1 | Tài liệu tham khảo có DOI hoặc đường dẫn kiểm chứng được | ✅ | mọi mục trong `refs.bib` và `reference.bib` có DOI hoặc URL đã kiểm |
 | 2.2 | Bài báo tiếng Anh 10–12 trang, PDF, nguồn LaTeX, phụ lục chứng minh | ✅ | [paper/QLScout-submission.pdf](paper/QLScout-submission.pdf) (12 trang), [paper/QLScout-arxiv.pdf](paper/QLScout-arxiv.pdf) (có chứng minh), [paper/latex/](paper/latex/) |
-| 2.2 | Không có số liệu minh họa hay kết quả chưa thực hiện trong phần kết quả | ✅ | các bảng chính và khẳng định chính được `check_numbers.py` kiểm với tệp kết quả (119/119) |
+| 2.2 | Không có số liệu minh họa hay kết quả chưa thực hiện trong phần kết quả | ✅ | các bảng chính và khẳng định chính được `check_numbers.py` kiểm với tệp kết quả (122/122) |
 | 2.2 | Chưa tự đăng arXiv hay gửi hội nghị khi chưa thống nhất với giảng viên | ✅ | chưa đăng, chưa gửi; kế hoạch ở Research/BLUEPRINT.md §7 bắt đầu bằng bước thống nhất với giảng viên |
-| 2.3 | Tiểu luận PDF và nguồn | ✅ | [paper/QLScout-M4.pdf](paper/QLScout-M4.pdf) (128 trang), [paper/essay/](paper/essay/) |
+| 2.3 | Tiểu luận PDF và nguồn | ✅ | [paper/QLScout-M4.pdf](paper/QLScout-M4.pdf) (129 trang), [paper/essay/](paper/essay/) |
 | 2.3 | Quá trình hình thành ý tưởng; lý thuyết; chứng minh, độ phức tạp, phản ví dụ | ✅ | tiểu luận Chương 1, Chương 3 (§3.8.4 độ phức tạp) |
 | 2.3 | Kết quả thành công, kết quả âm, giả thuyết bị bác bỏ | ✅ | tiểu luận Chương 4 (§4.10, `tab:hyp-summary`) |
 | 2.3 | Phân công và đóng góp từng thành viên | ✅ | tiểu luận §6.4 (`tab:members`, 16 giai đoạn và quản lý dự án); [CONTRIBUTIONS.md](CONTRIBUTIONS.md) |
@@ -140,21 +140,22 @@ liệu thực nghiệm."
 ## Tiếp thu góp ý trước bản cuối (23/12/2026)
 
 Góp ý dựa trên commit `4cd43d9`. Mọi sửa đổi dùng dữ liệu có sẵn, không chạy thêm CodeQL và không gọi thêm mô hình.
+Ngày 24/12/2026 nhóm lấy lại `result.json`, `gt.json` và SARIF từ output đã lưu của các job cuối cùng.
 
 ### Các vấn đề chính
 
 | # | Góp ý | Trạng thái | Đã sửa |
 |---|---|---|---|
-| 1 | Abstract, README, FR3 viết như thể mọi truy vấn được chấp nhận đều có barrier đã kiểm nhân quả | ◐ | Sửa ở abstract, bài báo, README, tiểu luận (FR3, O2, C1), slide. Kết quả ghi rõ 16/52; mục Threats nêu 36 truy vấn còn lại chưa loại trừ refactor. **Còn lại:** Success tách theo có và không có barrier cần `result.json` của run `main_llm` |
+| 1 | Abstract, README, FR3 viết như thể mọi truy vấn được chấp nhận đều có barrier đã kiểm nhân quả | ✅ | Sửa ở abstract, bài báo, README, tiểu luận (FR3, O2, C1), slide. Kết quả ghi rõ 16/52; mục Threats nêu rủi ro refactor. Success tách riêng từ output của run `main_llm`: có barrier 16/16, không có barrier 29/36 (Fisher p = 0,085); 5/7 false accept đúng là do code bị xóa hoặc chuyển chỗ (GROUND_TRUTH §3) |
 | 2 | RH1a nói về precision nhưng kiểm định trên false accept | ✅ | Bảng so sánh khi được từ chối (bài báo `tab:selective`, tiểu luận §4.3.3, slide 18); RH1a tách hai phần; nêu rõ lợi thế nằm ở việc từ chối; trích El-Yaniv và Wiener |
-| 3 | Tiêu chí Success viết "kết thúc", mã chấm "đi qua" | ◐ | Sửa GROUND_TRUTH, THEOREM_AUDIT §3, tiểu luận §4.2.1; bỏ hai lập luận "tiêu chí chặt hơn" và "không thiên vị". **Còn lại:** mở SARIF của 7 false accept, CVE-2021-4178 và CVE-2025-1584; hiện chỉ nêu điều suy ra được từ bộ chấm |
-| 4 | Nhãn trùng vùng thay đổi | ✅ | Tách theo CVE: 29/34, 12/14, 2/2, 2/2 (`Evidence/scripts/label_strata.py`), ghi rõ mẫu nhỏ |
+| 3 | Tiêu chí Success viết "kết thúc", mã chấm "đi qua" | ✅ | Sửa GROUND_TRUTH, THEOREM_AUDIT §3, tiểu luận §4.2.1; bỏ hai lập luận "tiêu chí chặt hơn" và "không thiên vị". Đã mở SARIF của 7 false accept, CVE-2021-4178 và CVE-2025-1584 và viết lại lời giải thích. **Đính chính:** nhãn của hai CVE sau nằm trong ΔV, nên rút nhận định "đạt 2/4 khi nhãn ngoài ΔV"; CVE-2021-30181 lộ lỗi so ΔV theo tên lớp ẩn danh |
+| 4 | Nhãn trùng vùng thay đổi | ✅ | Tách theo CVE: 29/34, 12/14, 2/2, 2/2 (`Evidence/scripts/label_strata.py`), ghi rõ mẫu nhỏ; hai ca "không nhãn nào" là do sai lệch dòng và đường dẫn trong nhãn |
 | 5 | A8 không đủ cho rollback theo lô | ✅ | Phát biểu lại A8 ở tiểu luận, bài báo, bản arXiv, slide 13, THEOREM_AUDIT dòng 16 và §1.2.6 |
 | 6 | Điều kiện (iii) của Proposition 3.8 không khớp mã | ✅ | Giới hạn 12 dùng chung cho nhóm, cắt 10 phép toán và 3 hằng số: tiểu luận, bài báo, bản arXiv, THEOREM_AUDIT dòng 8 |
 | 7 | RH2: 34 = 34 | ✅ | Thêm CI theo cụm repo [−10,2; +9,6] điểm; nêu không đặt biên non-inferiority trước |
 | 8 | Ba bản bài báo | ✅ | Bản 12 trang là bản chính thức; bản ISSTA chuyển vào `paper/archive/` |
 | 9 | Tag | ☐ | Chờ xác nhận tên tag; tạo sau lần sửa cuối rồi gửi commit id |
-| 10 | Biên bản đọc chéo, phân công chạy thực nghiệm, thay đổi so với tuần 1 | ◐ | Đã có bảng ở THEOREM_AUDIT §1.3 và CONTRIBUTIONS §1.2–1.4; người liên quan phải tự điền |
+| 10 | Biên bản đọc chéo, phân công chạy thực nghiệm, thay đổi so với tuần 1 | ◐ | Đã có bảng ở THEOREM_AUDIT §1.3 và CONTRIBUTIONS §1.2–1.4; đã ghi người phát hiện lỗi. **Còn lại:** ý kiến và ngày đọc của người đọc chéo, người chạy từng tập, lý do đổi phân công, xác nhận của các thành viên |
 | 11 | Số điện thoại, bài báo toàn văn | ✅ | Xóa số điện thoại ở slide tuần 1; 10 PDF không có giấy phép chia sẻ thay bằng liên kết. Hai nội dung này vẫn còn trong lịch sử git |
 
 CI tính lại lệch so với góp ý tối đa 0,5 điểm do seed lấy mẫu; tài liệu dùng số của `stats.json` (seed 2026).

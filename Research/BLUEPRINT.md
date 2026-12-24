@@ -54,7 +54,8 @@ Phương án phát triển QLScout sau học phần, theo 7 mục của thông b
 | Thực nghiệm | Mục đích |
 |---|---|
 | Gán nhãn độc lập cho D-test-P và một mẫu Java (2 người không xem ΔV và đầu ra công cụ, Cohen's kappa) | trả lời RQ-A |
-| Tách kết quả theo vị trí nhãn trên tập lớn hơn (đã làm trên D-QLC, nhóm nhãn ngoài ΔV chỉ có 2 truy vấn) | đo phần độ chính xác do trùng lặp với ΔV |
+| So ΔV theo cả tệp lẫn tên callable (lớp ẩn danh trùng tên, CVE-2021-30181), chạy lại các CVE bị ảnh hưởng | sửa lỗi quan hệ chạm của H2, H3 |
+| Tách kết quả theo vị trí nhãn trên tập lớn hơn (đã làm trên D-QLC, chưa có truy vấn nào có nhãn xác nhận là ngoài ΔV) | đo phần độ chính xác do trùng lặp với ΔV |
 | **Ưu tiên 1.** Ablation H4, H5 trên các CVE mà bản vá thêm hoặc siết một check, cỡ mẫu tính trước | trả lời RQ-B; đây cũng là điểm phân biệt với VulFix2Rule, vốn đã có phép thử hai phiên bản và giới hạn số cảnh báo |
 | Đo độ lệch tensor so với lượt chạy thật cho mọi nghiệm được kiểm | định lượng A1 |
 | Chạy lại QLCoder cùng mô hình và cùng phiên bản CodeQL | tách ảnh hưởng của mô hình và phiên bản khỏi ảnh hưởng của phương pháp |

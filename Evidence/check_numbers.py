@@ -25,6 +25,7 @@ RES = os.path.join(ROOT, "code", "qlscout", "experiments", "results")
 R = json.load(open(os.path.join(RES, "report_results.json")))
 X = json.load(open(os.path.join(RES, "report_extras.json")))
 S = json.load(open(os.path.join(RES, "stats.json")))
+B = json.load(open(os.path.join(ROOT, "Evidence", "data", "barrier_split.json")))["split"]
 
 P_BODY = "paper/latex/body.tex"
 P_ABS = "paper/latex/abstract.tex"
@@ -230,6 +231,14 @@ def claims() -> list[tuple[str, str, list[tuple[str, str]]]]:
         ("queries with a barrier", f"{bar} of {q['acc']}",
          [(P_BODY, rf"Of the {q['acc']} queries .{{0,40}}? {bar} \("), (P_ABS, rf"Only {bar} of the {q['acc']}"),
           (E_EXP, rf"{bar} of the {q['acc']}"), (SLIDES, rf"{bar}/{q['acc']}")]),
+        ("correct with / without a barrier", f"{B['with_barrier']['correct']}/{B['with_barrier']['accepted']}, "
+         f"{B['without_barrier']['correct']}/{B['without_barrier']['accepted']}",
+         [(P_BODY, rf"All {B['with_barrier']['correct']} queries with a barrier are correct, and "
+                   rf"{B['without_barrier']['correct']} of the {B['without_barrier']['accepted']}"),
+          (E_EXP, rf"All {B['with_barrier']['correct']} queries with a barrier are correct, against "
+                  rf"{B['without_barrier']['correct']} of the {B['without_barrier']['accepted']}"),
+          (SLIDES, rf"đúng {B['with_barrier']['correct']}/{B['with_barrier']['accepted']}.{{0,80}}?đúng "
+                   rf"{B['without_barrier']['correct']}/{B['without_barrier']['accepted']}")]),
         ("checker precision gain, clustered CI", f"{cc['estimate']:.4f} [{cc['lo']}, {cc['hi']}]",
          [(f, rf"{r1(cc['estimate'])} points.{{0,60}}?{r1(cc['lo'])}.{{1,6}}?{r1(cc['hi'])}")
           for f in (P_BODY, E_EXP)]),

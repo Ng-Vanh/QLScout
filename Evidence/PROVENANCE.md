@@ -85,6 +85,7 @@ Mọi tài liệu dùng một con số: **7.362 đơn vị trong log**.
 | So sánh chọn lọc, truy vấn cả hai cùng chấp nhận | `stats.selective` |
 | Khoảng tin cậy theo cụm repo | `stats.cluster_ci` |
 | Truy vấn có barrier (16/52) | `report_results.rq2_quality.main_llm.with_barrier` |
+| Success tách theo barrier (16/16 và 29/36), đường đi của 9 ca đã mở SARIF | `Evidence/data/accepted_queries.csv`, `sarif_review.json`, `barrier_split.json` (`Evidence/scripts/accepted_queries.py`); trích từ output của job cuối cùng của `main_llm`, tên job ghi ở từng dòng |
 | Kết quả tách theo vị trí của nhãn | `Evidence/data/label_strata.json` (`Evidence/scripts/label_strata.py`) |
 | Python | `report_results` (D-test-P), `stats.python_*` |
 
@@ -98,7 +99,7 @@ Lệnh `python Evidence/check_numbers.py` chạy từ gốc repo:
    sánh chọn lọc của bài báo.
 3. Kiểm các khẳng định chính (gồm cả tiêu đề slide) trong abstract, phần mở đầu, kết luận và slide.
 
-Kết quả lần chạy ngày 23/12/2026: **119/119 kiểm tra khớp**. Bản ISSTA đã lưu trữ (`paper/archive/`) không còn được kiểm.
+Kết quả lần chạy ngày 24/12/2026: **122/122 kiểm tra khớp**. Bản ISSTA đã lưu trữ (`paper/archive/`) không còn được kiểm.
 
 ## 6. Giới hạn của chuỗi nguồn gốc
 

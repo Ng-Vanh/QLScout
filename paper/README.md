@@ -5,7 +5,7 @@
 | `QLScout-submission.pdf` | **official version of the paper**: conference format, anonymous, 12 pages (ACM `sigconf`) |
 | `QLScout-arxiv.pdf` | long version with named authors and the full appendix (proofs), for arXiv |
 | `archive/` | ISSTA 2027 version (PDF and LaTeX), archived on 23/12/2026 and **no longer updated**: its text predates the last corrections (barrier scope, A8, selective comparison) |
-| `QLScout-M4.pdf` | course essay (128 pages), revised after the review; Section 2.2 reports the literature search with a PRISMA 2020 flow (48 included works) |
+| `QLScout-M4.pdf` | course essay (129 pages), revised after the review; Section 2.2 reports the literature search with a PRISMA 2020 flow (48 included works) |
 | `latex/` | LaTeX sources of the official and the arXiv version (below) |
 | `essay/` | LaTeX sources of the essay (HUST SoICT template); build with `sh build.sh` |
 

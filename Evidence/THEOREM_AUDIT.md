@@ -126,16 +126,16 @@ từng atom sau rollback sẽ cho phép dùng A8 yếu hơn (Research/BLUEPRINT)
 ### 1.3. Đọc chéo và việc còn thiếu
 
 Theo phân công (CONTRIBUTIONS, giai đoạn 13), hai người đọc chéo là Võ Nguyễn Hoàng và Trịnh Văn Hậu, không tham gia viết
-chứng minh. Biên bản dưới đây do chính người đọc điền; **ô trống nghĩa là chưa có ghi nhận**, không phải là đã xác nhận.
+chứng minh. Cột "Phát hiện bởi" ghi theo xác nhận của nhóm ngày 24/12/2026. Ba cột cuối do chính người đọc điền; **ô trống nghĩa là chưa có ghi nhận**, không phải là đã xác nhận.
 
 | Kết quả | Lỗi cũ | Phát hiện bởi | Người đọc chéo | Ngày đọc | Ý kiến của người đọc |
 |---|---|---|---|---|---|
-| #6 | §1.2.1 | | | | |
-| #10 | §1.2.2 | | | | |
-| #12 | xem bảng §1.1 | | | | |
-| #15 | §1.2.5 | | | | |
-| #16 | §1.2.3 và §1.2.6 (A8 sửa 23/12/2026, cần đọc lại) | | | | |
-| #8 | §1.2.4 (điều kiện (iii) sửa 23/12/2026, cần đọc) | | | | |
+| #6 | §1.2.1 | Nguyễn Quang Huy, Nguyễn Việt Anh | | | |
+| #10 | §1.2.2 | Nguyễn Quang Huy, Nguyễn Việt Anh | | | |
+| #12 | xem bảng §1.1 | Nguyễn Quang Huy, Nguyễn Việt Anh | | | |
+| #15 | §1.2.5 | Nguyễn Quang Huy, Nguyễn Việt Anh | | | |
+| #16 | §1.2.3 và §1.2.6 (A8 sửa 23/12/2026, cần đọc lại) | Nguyễn Quang Huy, Nguyễn Việt Anh (§1.2.3); giảng viên (A8, góp ý 23/12/2026) | | | |
+| #8 | §1.2.4 (điều kiện (iii) sửa 23/12/2026, cần đọc) | Nguyễn Quang Huy, Nguyễn Việt Anh (điều kiện (ii), (iv)); giảng viên (điều kiện (iii), góp ý 23/12/2026) | | | |
 
 ---
 
@@ -170,6 +170,10 @@ chứng minh. Biên bản dưới đây do chính người đọc điền; **ô 
 
 - **Đúng so với nhãn tham chiếu.** Mọi bảo đảm chỉ là đối với bộ kiểm H1–H5, S1. Một truy vấn qua bộ kiểm vẫn có thể báo
   một phương thức mà benchmark không coi là có lỗi: 7 trên 52 truy vấn Java được chấp nhận trên D-QLC.
+- **Bản vá là nguyên nhân của sự im lặng, khi truy vấn không có barrier.** 29/36 truy vấn loại này đúng, so với 16/16 truy vấn có
+  barrier; ở 5/7 false accept, phương thức bị báo đã bị xóa hoặc chuyển chỗ trên P⁺ ([GROUND_TRUTH.md](GROUND_TRUTH.md) §3).
+- **"Chạm ΔV" theo đúng vị trí.** Mã so ΔV theo tên callable, và mọi lớp ẩn danh trùng tên nhau. Ở CVE-2021-30181, H2 thỏa nhờ
+  trùng tên với một lớp ẩn danh không liên quan. Các chứng minh đúng với ΔV như mã định nghĩa, không phải với "code bị sửa".
 - **Tính đủ về ngữ nghĩa.** Barrier mô tả hành vi của một check; phương pháp không chứng minh check đó chặn được mọi
   payload.
 - **Tính đầy đủ trong cài đặt thật.** A1 chỉ xấp xỉ, frontier chỉ có bán kính một bước, A7 và A8 bị vi phạm (§2.2), A9
@@ -206,8 +210,8 @@ Ràng buộc H2 và H3 đòi đường đi chạm vùng thay đổi ΔV, tức c
   lập với bản vá**.
 - **Nhãn không trùng hoàn toàn với ΔV:**
   - Việc chấm điểm dùng truy vấn vị trí của QLCoder, không dùng ΔV.
-  - QLScout có 7 false accept trên D-QLC: mỗi ca hoặc không có đường P⁻ nào đi qua phương thức có
-    nhãn, hoặc còn đường P⁺ đi qua nhãn; chưa mở SARIF để phân loại ([GROUND_TRUTH.md](GROUND_TRUTH.md) §5).
+  - QLScout có 7 false accept trên D-QLC, đều không có barrier: 6 ca không có đường P⁻ nào đi qua phương thức có nhãn, 1 ca
+    còn đường P⁺ đi qua nhãn. Đã mở SARIF ([GROUND_TRUTH.md](GROUND_TRUTH.md) §3).
 - **Mức chồng lấp với ΔV (đã đo, 161/161 CVE; chi tiết ở [GROUND_TRUTH.md](GROUND_TRUTH.md)):**
   - 634/980 nhãn (64,7 %) nằm trong ΔV; tính riêng nhãn không phải test là 634/816 (77,7 %).
   - 164 nhãn là phương thức test, nằm ngoài ΔV theo định nghĩa; 142 nhãn thuộc tệp trong ΔV nhưng là phương thức không
@@ -282,7 +286,7 @@ chạy lại các công cụ này.
 | Việc | Trạng thái |
 |---|---|
 | Nguồn gốc từng tệp, cấu hình từng run, ánh xạ số liệu → khóa JSON | xong: [PROVENANCE.md](PROVENANCE.md) |
-| `Evidence/check_numbers.py`: so bảng tab:rq1 (P, E, slide), các bảng ablation, chi phí, cảnh báo, so sánh chọn lọc của P và các khẳng định chính với các tệp JSON | xong: 119/119 khớp |
+| `Evidence/check_numbers.py`: so bảng tab:rq1 (P, E, slide), các bảng ablation, chi phí, cảnh báo, so sánh chọn lọc của P và các khẳng định chính với các tệp JSON | xong: 122/122 khớp |
 | Trường `code_version` trong `kaggle_units.json` | là mã băm do script điều phối ghi, không phải commit git; 3.107/6.811 đơn vị để trống |
 | Số lượt gọi LLM và chi phí API | chờ tệp usage của nhóm |
 | Độ lệch giữa tensor và lượt chạy thật (giả thiết A1) | chỉ đo được nếu còn giữ các thư mục chạy |

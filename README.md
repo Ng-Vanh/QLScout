@@ -34,7 +34,7 @@ Phân công: [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 | Ràng buộc H2, H3, S1 làm bộ kiểm cho agent LLM (49 CVE) | false accept giảm từ 12 xuống 3 (p_H = 0,035); precision từ 30/42 lên 34/37 (+20,5 điểm, CI theo cụm repo [6,9; 34,7]) | đã kiểm chứng (Java) |
 | Độ chính xác của truy vấn QLScout chấp nhận, D-QLC (160 CVE Java) | 45/52 = 86,5 % [75, 93]; CodeQL-SE 5,7 % (trả lời 159/159), PatchSig 55,4 % (157/160), LLM-OneShot 43,8 % (32/129) | đã kiểm chứng |
 | QLScout so với LLM-Agent trên cùng 49 CVE | false accept 1 so với 12 (p_H = 0,014); precision 15/16 so với 30/42 (Fisher p = 0,087); số ca đúng 15 so với 30 | phần false accept đã kiểm chứng; phần precision chưa có ý nghĩa thống kê |
-| Truy vấn được chấp nhận có kiểm tra nhân quả thật (H4) | 16/52 trên D-QLC | đã kiểm chứng; tác dụng của H4, H5 chưa đo được |
+| Truy vấn được chấp nhận có kiểm tra nhân quả thật (H4) | 16/52 trên D-QLC; đúng 16/16, so với 29/36 khi không có barrier (Fisher p = 0,085) | đã kiểm chứng phần đếm; chênh lệch chưa có ý nghĩa thống kê, tác dụng của H4, H5 chưa đo được |
 | Nhãn H6 dự đoán bất biến khi đổi tên định danh | 93 % so với 27 % (p < 10⁻⁴) | đã kiểm chứng |
 | QLScout+Agent so với kết quả công bố của QLCoder | 69,2 % so với 50,9 % (+18,2 điểm %, CI theo cụm repo [9,4; 26,8]); không hơn agent cùng mô hình có cùng bộ kiểm | đã kiểm chứng; so sánh trộn khác biệt mô hình và phiên bản CodeQL |
 | QLScout một mình so với QLCoder | giải ít hơn (45 so với 82 CVE), chủ yếu do giới hạn thời gian | kết quả âm |

@@ -832,7 +832,7 @@ def build():
     text(s, 9.45, 1.5, 3.0, 3.9, [[("Khác biệt", {"bold": True, "size": 18, "color": RED})],
                                   [("H4: giải thích nhân quả", {"bold": True, "size": 15})],
                                   [("H5: barrier phân biệt", {"bold": True, "size": 15})],
-                                  [("Trên D-QLC, 16/52 query accept có barrier và qua H4, H5 thật; với 36 query còn lại, H4 và H5 đúng hiển nhiên, chưa loại trừ refactor",
+                                  [("Trên D-QLC, 16/52 query accept có barrier và qua H4, H5 thật: đúng 16/16. 36 query còn lại (H4, H5 đúng hiển nhiên): đúng 29/36; 5/7 ca sai do code bị xóa hoặc chuyển chỗ",
                                     {"size": 13})],
                                   [("Mọi ràng buộc đơn điệu theo một chiều của lattice → dùng được để cắt tỉa trong tìm kiếm",
                                     {"size": 14})]])
@@ -968,7 +968,7 @@ def build():
                                      (" 164 nhãn là phương thức test · 142 nhãn là phương thức không bị sửa trong tệp thuộc ΔV · "
                                       "một đường được tính khi đi qua một phương thức có nhãn (như QLCoder)", {"size": 15})]])
     comment(s, 0.6, 4.0, 12.2, 2.4, [
-        ("Hệ quả cho Java: ", "nhãn và H2, H3 cùng dựa trên bản vá, nên một phần precision có thể đến từ đó. Đúng/accept của QLScout: mọi nhãn trong ΔV 29/34, một phần 12/14, không nhãn nào 2/2 (mẫu quá nhỏ để kết luận)."),
+        ("Hệ quả cho Java: ", "nhãn và H2, H3 cùng dựa trên bản vá, nên một phần precision có thể đến từ đó. Đúng/accept của QLScout: mọi nhãn trong ΔV 29/34, một phần 12/14; chưa có ca nào xác nhận nhãn nằm ngoài ΔV."),
         ("Hệ quả cho Python: ", "nhãn gần như trùng ΔV, nên kết quả Python chỉ là thăm dò, không dùng làm bằng chứng; kiểm định chính chỉ dùng Java."),
         ("Kế hoạch: ", "2 người gán nhãn độc lập (không xem ΔV và đầu ra QLScout), đo Cohen's κ; Java: dùng PoC hoặc báo cáo khai thác thay cho diff."),
     ], title="Đánh giá")

@@ -90,4 +90,4 @@ Xem [GROUND_TRUTH.md](GROUND_TRUTH.md):
 ## 6. Số liệu thống nhất giữa các bản
 
 `python Evidence/check_numbers.py` so bảng tab:rq1 của bài báo, tiểu luận và slide, bốn bảng khác của bài báo và
-các khẳng định chính với các tệp JSON. Kết quả ngày 23/12/2026: 119/119 khớp ([PROVENANCE.md](PROVENANCE.md) §5).
+các khẳng định chính với các tệp JSON. Kết quả ngày 24/12/2026: 122/122 khớp ([PROVENANCE.md](PROVENANCE.md) §5).
