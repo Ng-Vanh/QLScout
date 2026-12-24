@@ -27,8 +27,8 @@ Bảng theo mẫu của thông báo IT5440 (mục 2.5).
 | 4 | Đầy đủ tương đối; số vòng lặp không phụ thuộc kích thước không gian | E `thm:completeness`, `thm:rate`; P Thm. 1(d) | — | — | Đã kiểm chứng: chứng minh, có điều kiện (A1 chính xác, A4–A9); A7, A8 bị vi phạm trong thực nghiệm (khẳng định 11) |
 | 5 | LLM chỉ ảnh hưởng tốc độ, không ảnh hưởng tính đúng hay điểm đến | E `cor:llm`; P sau Thm. 1 | `stats.json` (`rq5_llm`) | `stats_report.py` | Đúng về tính đúng; **bị bác bỏ** về độ phủ (khẳng định 11) |
 
-Các chứng minh đã sửa (THEOREM_AUDIT §1.3) đã được hai thành viên nhóm, không phải người viết, đọc chéo; biên bản nằm ở THEOREM_AUDIT §1.3 (ô trống nghĩa là
-chưa có ghi nhận). #8 và giả thiết A8 của #16 được sửa thêm ngày 23/12/2026 và cần đọc lại.
+Các chứng minh đã sửa (THEOREM_AUDIT §1.3) được Nguyễn Quang Huy và Nguyễn Việt Anh đọc chéo (Nguyễn Quang Huy có tham gia viết chứng minh); biên bản nằm ở
+THEOREM_AUDIT §1.3. Điều kiện (iii) của #8 và giả thiết A8 của #16 được sửa thêm ngày 23/12/2026 và được đọc ngày 24/12/2026.
 
 ## 2. Khẳng định thực nghiệm
 

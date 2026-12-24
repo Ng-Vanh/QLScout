@@ -125,17 +125,19 @@ từng atom sau rollback sẽ cho phép dùng A8 yếu hơn (Research/BLUEPRINT)
 
 ### 1.3. Đọc chéo và việc còn thiếu
 
-Theo phân công (CONTRIBUTIONS, giai đoạn 13), hai người đọc chéo là Võ Nguyễn Hoàng và Trịnh Văn Hậu, không tham gia viết
-chứng minh. Cột "Phát hiện bởi" ghi theo xác nhận của nhóm ngày 24/12/2026. Ba cột cuối do chính người đọc điền; **ô trống nghĩa là chưa có ghi nhận**, không phải là đã xác nhận.
+Theo phân công (CONTRIBUTIONS, giai đoạn 13), hai người đọc chéo là Nguyễn Quang Huy và Nguyễn Việt Anh. Nguyễn Quang Huy
+cũng tham gia viết chứng minh (giai đoạn 6), nên chỉ lượt đọc của Nguyễn Việt Anh là của người không viết chứng minh. Các cột ghi theo
+xác nhận của nhóm ngày 24/12/2026; ngày đọc và ý kiến là chung của hai người đọc. Hai điểm sửa ngày 23/12/2026 (A8 của #16, điều
+kiện (iii) của #8) được đọc ngày 24/12/2026.
 
 | Kết quả | Lỗi cũ | Phát hiện bởi | Người đọc chéo | Ngày đọc | Ý kiến của người đọc |
 |---|---|---|---|---|---|
-| #6 | §1.2.1 | Nguyễn Quang Huy, Nguyễn Việt Anh | | | |
-| #10 | §1.2.2 | Nguyễn Quang Huy, Nguyễn Việt Anh | | | |
-| #12 | xem bảng §1.1 | Nguyễn Quang Huy, Nguyễn Việt Anh | | | |
-| #15 | §1.2.5 | Nguyễn Quang Huy, Nguyễn Việt Anh | | | |
-| #16 | §1.2.3 và §1.2.6 (A8 sửa 23/12/2026, cần đọc lại) | Nguyễn Quang Huy, Nguyễn Việt Anh (§1.2.3); giảng viên (A8, góp ý 23/12/2026) | | | |
-| #8 | §1.2.4 (điều kiện (iii) sửa 23/12/2026, cần đọc) | Nguyễn Quang Huy, Nguyễn Việt Anh (điều kiện (ii), (iv)); giảng viên (điều kiện (iii), góp ý 23/12/2026) | | | |
+| #6 | §1.2.1 | Nguyễn Quang Huy, Nguyễn Việt Anh | Nguyễn Quang Huy, Nguyễn Việt Anh | 19/12/2026 | Đồng ý với việc sửa lỗi |
+| #10 | §1.2.2 | Nguyễn Quang Huy, Nguyễn Việt Anh | Nguyễn Quang Huy, Nguyễn Việt Anh | 19/12/2026 | Đồng ý với việc sửa lỗi |
+| #12 | xem bảng §1.1 | Nguyễn Quang Huy, Nguyễn Việt Anh | Nguyễn Quang Huy, Nguyễn Việt Anh | 19/12/2026 | Đồng ý với việc sửa lỗi |
+| #15 | §1.2.5 | Nguyễn Quang Huy, Nguyễn Việt Anh | Nguyễn Quang Huy, Nguyễn Việt Anh | 19/12/2026 | Đồng ý với việc sửa lỗi |
+| #16 | §1.2.3 và §1.2.6 (A8 sửa 23/12/2026) | Nguyễn Quang Huy, Nguyễn Việt Anh (§1.2.3); giảng viên (A8, góp ý 23/12/2026) | Nguyễn Quang Huy, Nguyễn Việt Anh | 19/12/2026 (§1.2.3); 24/12/2026 (A8) | Đồng ý với việc sửa lỗi |
+| #8 | §1.2.4 (điều kiện (iii) sửa 23/12/2026) | Nguyễn Quang Huy, Nguyễn Việt Anh (điều kiện (ii), (iv)); giảng viên (điều kiện (iii), góp ý 23/12/2026) | Nguyễn Quang Huy, Nguyễn Việt Anh | 19/12/2026 (điều kiện (ii), (iv)); 24/12/2026 (điều kiện (iii)) | Đồng ý với việc sửa lỗi |
 
 ---
 

@@ -155,7 +155,7 @@ Ngày 24/12/2026 nhóm lấy lại `result.json`, `gt.json` và SARIF từ outpu
 | 7 | RH2: 34 = 34 | ✅ | Thêm CI theo cụm repo [−10,2; +9,6] điểm; nêu không đặt biên non-inferiority trước |
 | 8 | Ba bản bài báo | ✅ | Bản 12 trang là bản chính thức; bản ISSTA chuyển vào `paper/archive/` |
 | 9 | Tag | ☐ | Chờ xác nhận tên tag; tạo sau lần sửa cuối rồi gửi commit id |
-| 10 | Biên bản đọc chéo, phân công chạy thực nghiệm, thay đổi so với tuần 1 | ◐ | Đã có bảng ở THEOREM_AUDIT §1.3 và CONTRIBUTIONS §1.2–1.4; đã ghi người phát hiện lỗi. **Còn lại:** ý kiến và ngày đọc của người đọc chéo, người chạy từng tập, lý do đổi phân công, xác nhận của các thành viên |
+| 10 | Biên bản đọc chéo, phân công chạy thực nghiệm, thay đổi so với tuần 1 | ✅ | Đã có bảng ở THEOREM_AUDIT §1.3 và CONTRIBUTIONS §1.2–1.4; đã ghi người phát hiện lỗi. đã ghi người đọc chéo và lý do đổi phân công; phân công do đại diện nhóm xác nhận. Nhóm không ghi riêng ai chạy tập nào. Đã ghi ngày đọc và ý kiến (19/12/2026; A8 và điều kiện (iii) của #8: 24/12/2026) |
 | 11 | Số điện thoại, bài báo toàn văn | ✅ | Xóa số điện thoại ở slide tuần 1; 10 PDF không có giấy phép chia sẻ thay bằng liên kết. Hai nội dung này vẫn còn trong lịch sử git |
 
 CI tính lại lệch so với góp ý tối đa 0,5 điểm do seed lấy mẫu; tài liệu dùng số của `stats.json` (seed 2026).
