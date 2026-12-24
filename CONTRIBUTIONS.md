@@ -31,7 +31,7 @@ Nguyễn Quang Huy cũng tham gia viết chứng minh (giai đoạn 6), còn Ngu
 | 14  | Viết bài báo                                 | bản chính thức 12 trang, bản arXiv có phụ lục; Threats to Validity                                                                                                                                                                                                           | Nguyễn Quang Huy, Nguyễn Việt Anh  | Trịnh Quốc Vương, Nguyễn Đình Hiếu                     | `paper/latex/`, `paper/*.pdf`                                                                                                                             |
 | 15  | Viết tiểu luận                               | tiểu luận đầy đủ: quá trình hình thành ý tưởng, chứng minh, xây dựng công cụ, kết quả âm, sử dụng AI                                                                                                                                                                                  | Lường Mạnh Tú, Nguyễn Đình Hiếu    | Trịnh Văn Hậu (kiểm tra), Võ Nguyễn Hoàng (kiểm tra)   | `paper/essay/`, `paper/QLScout-M4.pdf`                                                                                                                    |
 | 16  | Slide, demo, giải trình và đề xuất tiếp theo | slide bảo vệ và slide tiến độ; kịch bản demo tái lập một kết quả; bảng giải trình nhận xét; Research Blueprint                                                                                                                                                                        | Nguyễn Việt Anh, Lường Mạnh Tú     | Nguyễn Quang Huy (demo), Trịnh Văn Hậu                 | `slides/`, `REVIEW_RESPONSE.md`, `Research/BLUEPRINT.md`                                                                                                  |
-| 17  | Quản lý dự án (xuyên suốt)                   | lập kế hoạch và mốc tiến độ; chia việc và theo dõi; tổ chức họp nhóm và báo cáo tuần; làm đầu mối liên lạc với giảng viên; quản lý repo GitHub (nhánh, pull request, bản phát hành, Git tag); kiểm tra tính đầy đủ và nhất quán của hồ sơ trước mỗi lần nộp; gửi thông báo hoàn thành | Nguyễn Việt Anh                    | Nguyễn Quang Huy                                       | slide báo cáo tiến độ `slides/progress/`; `REVIEW_RESPONSE.md`; lịch sử commit, pull request, tag `v1.0.0`, `IT5440-R3-20261220`, tag bản cuối |
+| 17  | Quản lý dự án (xuyên suốt)                   | lập kế hoạch và mốc tiến độ; chia việc và theo dõi; tổ chức họp nhóm và báo cáo tuần; làm đầu mối liên lạc với giảng viên; quản lý repo GitHub (nhánh, pull request, bản phát hành, Git tag); kiểm tra tính đầy đủ và nhất quán của hồ sơ trước mỗi lần nộp; gửi thông báo hoàn thành | Nguyễn Việt Anh                    | Nguyễn Quang Huy                                       | slide báo cáo tiến độ `slides/progress/`; `REVIEW_RESPONSE.md`; lịch sử commit, pull request, tag `v1.0.0`, `IT5440-R3-20261220`, `IT5440-FINAL-20261223` |
 
 
 
@@ -84,18 +84,17 @@ ngày 03/12/2026.
 
 ### 1.4. Xác nhận của các thành viên
 
-Đại diện nhóm xác nhận phân công ở tệp này cho cả nhóm ngày 24/12/2026. Đây không phải chữ ký riêng của từng người; thành viên
-nào tự đọc và xác nhận thì ghi ngày vào bảng.
+Cả bảy thành viên đã đọc và xác nhận bảng phân công trong tệp này ngày 24/12/2026.
 
 | Thành viên | Ngày xác nhận |
 |---|---|
-| Nguyễn Việt Anh | |
-| Lường Mạnh Tú | |
-| Trịnh Quốc Vương | |
-| Võ Nguyễn Hoàng | |
-| Nguyễn Đình Hiếu | |
-| Nguyễn Quang Huy | |
-| Trịnh Văn Hậu | |
+| Nguyễn Việt Anh | 24/12/2026 |
+| Lường Mạnh Tú | 24/12/2026 |
+| Trịnh Quốc Vương | 24/12/2026 |
+| Võ Nguyễn Hoàng | 24/12/2026 |
+| Nguyễn Đình Hiếu | 24/12/2026 |
+| Nguyễn Quang Huy | 24/12/2026 |
+| Trịnh Văn Hậu | 24/12/2026 |
 
 ## 2. Về lịch sử commit
 
